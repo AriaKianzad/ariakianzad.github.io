@@ -23,6 +23,7 @@ const [
   snapshotsMigration,
   privateFunctionMigration,
   scheduleMigration,
+  contactRlsMigration,
 ] = await Promise.all([
   read("supabase/config.toml"),
   read("supabase/functions/download-stats/index.ts"),
@@ -43,6 +44,7 @@ const [
   read("supabase/migrations/20261121154515_create_download_snapshots.sql"),
   read("supabase/migrations/20261121171913_create_private_github_download_snapshot_job.sql"),
   read("supabase/migrations/20261121171937_schedule_daily_download_snapshots.sql"),
+  read("supabase/migrations/20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql"),
 ]);
 
 const contact = await read("supabase/functions/blog-contact/index.ts");
@@ -110,6 +112,19 @@ assert.match(privateFunctionMigration, /grant execute on function private\.captu
   "only the database postgres role should execute the snapshot function");
 assert.match(scheduleMigration, /15 0 \* \* \*/,
   "daily snapshot schedule must remain at 00:15 UTC");
+
+assert.match(contactRlsMigration, /alter table private\.blog_contact_rate_limits enable row level security/i,
+  "the private contact rate-limit table must have RLS enabled in a versioned production migration");
+assert.match(contactRlsMigration, /comment on table private\.blog_contact_rate_limits/i,
+  "the private contact rate-limit table must document its service-only access boundary");
+assert.doesNotMatch(contactRlsMigration, /create policy|force row level security/i,
+  "the private rate-limit table must not grant browser policies or force RLS on its postgres-owned helper");
+assert.match(blogAdmin, /function validatePublishedImageAlts\(/,
+  "the trusted blog-admin function must validate published hero and inline image alt text");
+assert.match(blogAdmin, /validatePublishedImageAlts\(current\)/,
+  "the publish action must enforce image alt validation on the server");
+assert.match(blogAdmin, /hexColor\(input\.accent_color, "#782C44"\)/,
+  "blog-admin must use the current site accent as its settings fallback");
 
 assert.ok(clientConfig.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co"),
   "browser config must point at the expected Supabase project");
