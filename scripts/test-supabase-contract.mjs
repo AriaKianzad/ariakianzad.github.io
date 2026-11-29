@@ -46,7 +46,7 @@ const [
   read("supabase/migrations/20261121171913_create_private_github_download_snapshot_job.sql"),
   read("supabase/migrations/20261121171937_schedule_daily_download_snapshots.sql"),
   read("supabase/migrations/20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql"),
-  read("supabase/migrations/20261129062500_harden_security_definer_search_paths.sql"),
+  read("supabase/migrations/20261129061519_harden_security_definer_search_paths.sql"),
 ]);
 
 const contact = await read("supabase/functions/blog-contact/index.ts");
