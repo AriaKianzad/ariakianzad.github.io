@@ -131,7 +131,7 @@ const definerFunctions = [
 ];
 for (const [name, args] of definerFunctions) {
   const pattern = new RegExp(
-    "alter function private\\." + name + "\\\\(" + args + "\\\\)\\s+set search_path = ''",
+    "alter function private\\." + name + "\\(" + args + "\)\\s+set search_path = ''",
     "i"
   );
   assert.match(definerSearchPathMigration, pattern,
