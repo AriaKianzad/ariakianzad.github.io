@@ -383,6 +383,24 @@ if (existsSync(sitemapPath)) {
     }
   }
 }
+const blogIndexPath = join(outDir, "blog", "index.html");
+if (!existsSync(blogIndexPath)) {
+  problems.push("blog/index.html: blog archive is missing from the export");
+} else if (blogPayload) {
+  const blogIndexHtml = readFileSync(blogIndexPath, "utf8");
+  const rssAlternate = [...blogIndexHtml.matchAll(/<link\b[^>]*>/gi)].some(([tag]) =>
+    /\brel=["']alternate["']/i.test(tag) &&
+    /\btype=["']application\/rss\+xml["']/i.test(tag) &&
+    /\bhref=["'][^"']*\/blog\/feed\.xml(?:[?#][^"']*)?["']/i.test(tag)
+  );
+  if (blogPayload.settings.enable_rss !== false && !rssAlternate) {
+    problems.push("blog/index.html: enabled RSS feed must have an autodiscovery alternate link");
+  }
+  if (blogPayload.settings.enable_rss === false && rssAlternate) {
+    problems.push("blog/index.html: RSS autodiscovery link must be omitted when RSS is disabled");
+  }
+}
+
 const rssPath = join(outDir, "blog", "feed.xml");
 if (!existsSync(rssPath)) {
   problems.push("blog/feed.xml: RSS feed is missing from the export");
