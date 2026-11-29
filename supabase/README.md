@@ -30,7 +30,7 @@ The repository source is the version-controlled reference for deployments. Edge 
 4. Only after authorization do the protected functions use server-side Supabase credentials to read/write private records, upload media or request Google reports.
 5. The public blog frontend never queries blog_posts or blog_settings directly. Its build calls get_public_blog_payload, which returns published snapshots and approved settings only.
 6. anon and authenticated have no direct table privileges on dashboard_admins, download_snapshots, blog_posts or blog_settings. The blog-media Storage bucket is public-read for rendering published images, but uploads are handled by the authenticated blog-admin function.
-7. blog-contact is intentionally public: it checks the expected Origin, accepts POST JSON only, caps the request body at 12 KB, validates the fields, ignores a filled honeypot and permits at most three submissions per client-IP fingerprint per hour. It does not store raw IP addresses. Email is forwarded using a server-only token to a Google Apps Script relay.
+7. blog-contact is intentionally public: it checks the expected Origin, accepts POST JSON only, caps the request body at 12 KB, validates the fields and ignores a filled honeypot. It permits at most three attempts per hour for each available Cloudflare client-IP fingerprint and each sender-email fingerprint. Both are HMAC-SHA-256 values; raw IP addresses and email addresses are never stored. If the managed IP header is unavailable, the email fingerprint still applies and no shared `unknown` bucket is used. Email is forwarded using a server-only token to a Google Apps Script relay.
 
 Each function's deno.json pins the direct @supabase/supabase-js dependency to an exact version and maps the package to its source import. The current pin is 2.119.2. There is not yet a committed deno.lock, so transitive Deno dependency resolution is not completely frozen; generate and commit per-function lockfiles before treating builds as fully reproducible.
 
@@ -40,7 +40,7 @@ The client configuration contains only the Supabase project URL and an sb_publis
 
 ## Leaked-password protection and Free-plan fallback
 
-The live organization was verified as **Free** on 2026-11-24, and the Security Advisor reported `auth_leaked_password_protection` as disabled. Supabase's current password-security documentation states that hosted leaked-password protection is available on **Pro and above**. It cannot be enabled through SQL migrations or a client-side check, and no plan upgrade or billing change has been made.
+The live organization was verified as **Free** on 2026-11-29, and the Security Advisor still reports `auth_leaked_password_protection` as disabled. Supabase's current password-security documentation states that hosted leaked-password protection is available on **Pro and above**. It cannot be enabled through SQL migrations or a client-side check, and no plan upgrade or billing change has been made.
 
 For the current Free plan, use the available password-strength controls in **Authentication → Sign In / Providers → Email**:
 
@@ -90,15 +90,9 @@ The click totals table remains inaccessible to `anon` and `authenticated`; only 
 
 ### Contact rate-limit table: live security finding
 
-The live Security Advisor still reports RLS disabled on `private.blog_contact_rate_limits` as a critical finding on 2026-11-25. Direct privilege inspection on the same date confirmed that anon and authenticated have no SELECT or INSERT table grants; the SECURITY DEFINER rate-limit helper is owned by postgres and has a fixed `search_path = pg_catalog, private`. This means the current table is not directly queryable through the client roles based on the grants inspected, but RLS is still a worthwhile defense-in-depth control.
+Production migration `20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql` was applied on 2026-11-29. It enables RLS on `private.blog_contact_rate_limits` while intentionally creating no browser policies and granting no direct table privileges to `anon` or `authenticated`. The private rate-limit helper remains owned by postgres and runs as `SECURITY DEFINER` with a fixed `search_path = pg_catalog, private`; its service-role-only public RPC was successfully re-tested after the migration. `FORCE ROW LEVEL SECURITY` remains disabled. Do not add public client policies or expose the private schema through the Data API.
 
-The safe hardening candidate is:
-
-    ALTER TABLE private.blog_contact_rate_limits ENABLE ROW LEVEL SECURITY;
-
-This SQL has **not** been applied. Do not add public client policies. Review the function owner, function grants and behaviour first; the SECURITY DEFINER function should continue to run as postgres, which bypasses RLS unless FORCE ROW LEVEL SECURITY is enabled. Do not enable FORCE RLS without re-testing the function.
-
-The Advisor also reports `rls_enabled_no_policy` informational notices for public.dashboard_admins and public.download_snapshots. Those are intentional: RLS is enabled and browser roles have no direct table privileges. Do not add broad policies merely to clear these notices.
+The Advisor may report `rls_enabled_no_policy` informational notices for private rate-limit tables, `public.blog_ad_click_counts`, `public.dashboard_admins` and `public.download_snapshots`. Those notices are expected for this deny-by-default model: RLS is enabled and browser roles have no direct table privileges. Do not add broad policies merely to silence them.
 
 ## Data and scheduled download snapshots
 
@@ -156,7 +150,7 @@ GA4 reports cover a rolling 30-day range ending today (`29daysAgo` through `toda
 
 The migration files in supabase/migrations/ create the tables, enable pg_cron and http, define the private snapshot function and schedule the daily job. The production project has these migrations applied. Do not edit already-applied migration files; add a new migration for any future database schema or function change.
 
-Migration `20261124111304_responsive_article_advertising.sql` is now applied in production with the matching version recorded in Supabase. It preserves existing banner settings, stores per-banner `show_on_mobile` (default true), and provides a third disabled article-end slot; the first two slots remain in the article sidebar. Production schema verification confirmed the three-slot minimum and the per-banner mobile field. The deployed `blog-admin` Edge Function is version 11, and its source matches `main`. Do not apply this migration again.
+Migration `20261124111304_responsive_article_advertising.sql` is now applied in production with the matching version recorded in Supabase. It preserves existing banner settings, stores per-banner `show_on_mobile` (default true), and provides a third disabled article-end slot; the first two slots remain in the article sidebar. Production schema verification confirmed the three-slot minimum and the per-banner mobile field. The deployed `blog-admin` Edge Function is version 13 as of 2026-11-29, and its deployed `index.ts` now matches `main` exactly. The live deployment includes the server-side validation that blocks publishing articles with missing hero or inline-image alt text, and uses the current brand accent fallback. Other live function versions verified on the same date are: `download-stats` v6, `site-analytics` v16, `blog-contact` v7 and `blog-ad-click` v3. Do not apply this migration again.
 
 To deploy a changed Edge Function with the Supabase CLI:
 
@@ -171,4 +165,4 @@ The CLI reads the verify_jwt settings from supabase/config.toml. Function deploy
 
 ### Migration history reconciliation
 
-The production migration list was checked after the November 25 abuse-control migration. All 26 applied migration names map to exactly one local SQL file by migration name. Eleven of the 26 version timestamps match the local filename prefixes; 15 earlier timestamps still differ. The `responsive_article_advertising` migration is aligned at version `20261124111304` and is already applied. Supabase tracks applied migrations by version, not just the descriptive name. Do not run `supabase db push` until the remaining 15 version differences are reconciled, because the CLI may treat renamed-version files as pending migrations and attempt to run them again. Do not rename or edit already-applied production migrations. Record the exact version-to-file mapping and use a new migration version for future changes.
+The production migration list was checked on 2026-11-29 and contains 27 applied migrations. After adding `20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql`, each applied version maps to one local migration file with the same version prefix and descriptive name. Supabase tracks applied migrations by version, not just the descriptive name. Do not rename or edit already-applied migration files. For future database changes, create a new timestamped migration, apply it once with the Supabase migration workflow and verify that the exact version appears in `list_migrations`; the GitHub Pages build does not execute migrations.
