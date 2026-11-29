@@ -130,11 +130,8 @@ const definerFunctions = [
   ["consume_blog_contact_rate_limit", "text"],
 ];
 for (const [name, args] of definerFunctions) {
-  const pattern = new RegExp(
-    "alter function private\\." + name + "\\(" + args + "\)\\s+set search_path = ''",
-    "i"
-  );
-  assert.match(definerSearchPathMigration, pattern,
+  const statement = "alter function private." + name + "(" + args + ")\n  set search_path = '';";
+  assert.ok(definerSearchPathMigration.includes(statement),
     name + " must use an empty search_path in the production hardening migration");
 }
 assert.doesNotMatch(definerSearchPathMigration, /set search_path = pg_catalog|force row level security/i,
