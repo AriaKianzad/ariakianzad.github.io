@@ -24,6 +24,7 @@ const [
   privateFunctionMigration,
   scheduleMigration,
   contactRlsMigration,
+  definerSearchPathMigration,
 ] = await Promise.all([
   read("supabase/config.toml"),
   read("supabase/functions/download-stats/index.ts"),
@@ -45,6 +46,7 @@ const [
   read("supabase/migrations/20261121171913_create_private_github_download_snapshot_job.sql"),
   read("supabase/migrations/20261121171937_schedule_daily_download_snapshots.sql"),
   read("supabase/migrations/20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql"),
+  read("supabase/migrations/20261129062500_harden_security_definer_search_paths.sql"),
 ]);
 
 const contact = await read("supabase/functions/blog-contact/index.ts");
@@ -82,7 +84,7 @@ assert.ok(analytics.includes("confirmed_at") || analytics.includes("email_confir
 const contactIpBlock = contact.slice(contact.indexOf("function clientIp"), contact.indexOf("class ServiceUnavailableError"));
 assert.ok(contactIpBlock.includes('request.headers.get("cf-connecting-ip")'), "blog-contact must obtain the client IP from Cloudflare's managed ingress header");
 assert.ok(!/x-real-ip|x-forwarded-for/i.test(contactIpBlock), "blog-contact must not trust caller-controlled forwarding headers");
-assert.ok(contactIpBlock.includes("return null") && contactIpBlock.includes("direct.length > 64") && contactIpBlock.includes("/[,;\\s]/"), "missing or malformed Cloudflare IP values must fail closed rather than share one rate-limit bucket");
+assert.ok(contactIpBlock.includes("return null") && contactIpBlock.includes("direct.length > 64") && contactIpBlock.includes("/[,;\\s]/"), "missing or malformed Cloudflare IP values must return null so the handler can use the keyed email fallback instead of a shared IP bucket");
 assert.ok(contact.includes('name: "HMAC"') && contact.includes('crypto.subtle.sign("HMAC"'), "blog-contact must create a keyed HMAC-SHA-256 fingerprint rather than an unkeyed IP hash");
 assert.ok(!contact.includes('crypto.subtle.digest("SHA-256"'), "blog-contact must not use a plain hash of the IP and secret");
 assert.ok(contact.includes("p_fingerprint: ipHash") && !contact.includes("p_ip:"), "blog-contact must send only the keyed fingerprint to the database rate limiter");
@@ -119,6 +121,24 @@ assert.match(contactRlsMigration, /comment on table private\.blog_contact_rate_l
   "the private contact rate-limit table must document its service-only access boundary");
 assert.doesNotMatch(contactRlsMigration, /create policy|force row level security/i,
   "the private rate-limit table must not grant browser policies or force RLS on its postgres-owned helper");
+
+const definerFunctions = [
+  ["blog_get_category_seo", ""],
+  ["blog_get_public_blog_settings_extras", ""],
+  ["blog_get_public_payload", ""],
+  ["capture_github_download_snapshot", ""],
+  ["consume_blog_contact_rate_limit", "text"],
+];
+for (const [name, args] of definerFunctions) {
+  const pattern = new RegExp(
+    "alter function private\\." + name + "\\\\(" + args + "\\\\)\\s+set search_path = ''",
+    "i"
+  );
+  assert.match(definerSearchPathMigration, pattern,
+    name + " must use an empty search_path in the production hardening migration");
+}
+assert.doesNotMatch(definerSearchPathMigration, /set search_path = pg_catalog|force row level security/i,
+  "the privileged-function migration must preserve empty search_path and must not force RLS");
 assert.match(blogAdmin, /function validatePublishedImageAlts\(/,
   "the trusted blog-admin function must validate published hero and inline image alt text");
 assert.match(blogAdmin, /validatePublishedImageAlts\(current\)/,
