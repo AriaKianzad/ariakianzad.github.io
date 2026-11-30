@@ -513,17 +513,17 @@
     const img=document.createElement("img");img.src=url;img.alt=String(alt||"").trim()||"پیش‌نمایش تصویر؛ متن جایگزین هنوز ثبت نشده";box.appendChild(img);
   }
   function parseFaqs(value) {
-    const faqs=value.split(/\n\s*\n/).map((block)=>{
+    const blocks=value.split(/\n\s*\n/).map((block)=>block.trim()).filter(Boolean);
+    if(blocks.length>30)throw new Error("حداکثر ۳۰ پرسش متداول می‌تونی برای هر مقاله ثبت کنی.");
+    const faqs=blocks.map((block,index)=>{
       const lines=block.split("\n").map((line)=>line.trim()).filter(Boolean);
-      if(lines.length<2)return null;
-      const question=(lines[0]||"").replace(/^(پرسش|سؤال|Q)\s*[:：]\s*/i,"");
-      const answer=lines.slice(1).join(" ").replace(/^(پاسخ|A)\s*[:：]\s*/i,"");
-      return question&&answer?{question,answer}:null;
-    }).filter(Boolean);
-    if(faqs.length>30)throw new Error("حداکثر ۳۰ پرسش متداول می‌تونی برای هر مقاله ثبت کنی.");
-    faqs.forEach((faq,index)=>{
-      if(faq.question.length>240)throw new Error("متن پرسش شماره "+(index+1)+" نباید بیشتر از ۲۴۰ نویسه باشه.");
-      if(faq.answer.length>2400)throw new Error("متن پاسخ شماره "+(index+1)+" نباید بیشتر از ۲۴۰۰ نویسه باشه.");
+      if(lines.length<2)throw new Error("بلوک پرسش شماره "+(index+1)+" ناقصه؛ پرسش و پاسخ رو در دو خط جدا وارد کن.");
+      const question=(lines[0]||"").replace(/^(پرسش|سؤال|Q)\s*[:：]\s*/i,"").trim();
+      const answer=lines.slice(1).join(" ").replace(/^(پاسخ|A)\s*[:：]\s*/i,"").trim();
+      if(!question||!answer)throw new Error("پرسش و پاسخ شماره "+(index+1)+" نباید خالی باشن.");
+      if(question.length>240)throw new Error("متن پرسش شماره "+(index+1)+" نباید بیشتر از ۲۴۰ نویسه باشه.");
+      if(answer.length>2400)throw new Error("متن پاسخ شماره "+(index+1)+" نباید بیشتر از ۲۴۰۰ نویسه باشه.");
+      return {question,answer};
     });
     return faqs;
   }
