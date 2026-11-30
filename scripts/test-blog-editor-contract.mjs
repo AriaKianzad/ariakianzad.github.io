@@ -68,8 +68,26 @@ assert.ok(editorApp.includes("state.richEditor.insertHTML(html)"),
   "safe HTML insertion must pass through the editor engine");
 assert.ok(editorApp.includes("function scheduleAutoSave()") &&
   editorApp.includes("window.setTimeout(()=>void autoSavePost(),3200)") &&
-  editorApp.includes("if(!post.title.trim()||!post.slug.trim()||!post.content.trim())"),
-  "autosave must be debounced and wait until title, slug and content are present");
+  editorApp.includes("if(!post.title.trim()||!post.slug.trim())"),
+  "autosave must be debounced and preserve incomplete drafts once title and slug exist");
+assert.ok(editorApp.includes('"#post-robots-follow":"robots_follow"') &&
+  editorApp.includes("post[key]=field.type===\"checkbox\"?field.checked:field.value.trim();") &&
+  editorApp.includes("function isValidPostCanonical(value)"),
+  "article-level robots follow, field collection and canonical validation must be wired into the editor");
+for (const field of [
+  "seo_title", "meta_description", "focus_keyword", "canonical_url",
+  "hero_image_alt", "hero_image_caption", "og_title", "og_description",
+  "robots_index", "robots_follow", "featured", "toc_enabled",
+  "drop_cap", "content_width", "accent_color", "hero_image_url", "og_image_url"
+]) {
+  assert.ok(editorHtml.includes('data-field="' + field + '"'),
+    "the editor must expose the " + field + " field");
+}
+assert.ok(editorHtml.includes('id="post-canonical" data-field="canonical_url" type="text" inputmode="url" dir="ltr"') &&
+  editorHtml.includes('id="post-robots-follow" data-field="robots_follow"') &&
+  editorApp.includes('addEventListener("submit",(event)=>{') &&
+  editorApp.includes('$("#seo-title-count").textContent=seoTitleInput.length'),
+  "metadata controls must accept URL input, expose follow state, handle keyboard submission and count their own values");
 assert.ok(editorApp.includes("savePost({silent:true,autosave:true})") &&
   editorApp.includes("state.editorChangeVersion===submittedVersion"),
   "autosave must use the existing server save endpoint and avoid clearing newer edits");
