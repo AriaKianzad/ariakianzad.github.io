@@ -83,11 +83,19 @@ for (const field of [
   assert.ok(editorHtml.includes('data-field="' + field + '"'),
     "the editor must expose the " + field + " field");
 }
-assert.ok(editorHtml.includes('id="post-canonical" data-field="canonical_url" type="text" inputmode="url" dir="ltr"') &&
+assert.ok(editorHtml.includes('id="post-slug" data-field="slug" dir="ltr" maxlength="120"') &&
+  editorHtml.includes('id="post-canonical" data-field="canonical_url" type="text" inputmode="url" dir="ltr"') &&
   !editorHtml.includes('id="post-robots-follow"') &&
   editorApp.includes('addEventListener("submit",(event)=>{') &&
   editorApp.includes('$("#seo-title-count").textContent=seoTitleInput.length'),
-  "metadata controls must accept URL input, keep follow policy global, handle keyboard submission and count their own values");
+  "metadata and slug controls must accept correctly directed text and count their own values");
+assert.ok(editorApp.includes("function parseTags(value)") &&
+  editorApp.includes("post.tags=parseTags($("#post-tags").value)") &&
+  editorApp.includes("حداکثر ۲۵ برچسب") &&
+  editorApp.includes("۴۰ نویسه") &&
+  editorApp.includes("if(faqs.length>30)") &&
+  editorApp.includes("۲۴۰۰ نویسه"),
+  "tags and FAQ fields must reject values that the backend would otherwise truncate or reject");
 assert.ok(editorApp.includes("savePost({silent:true,autosave:true})") &&
   editorApp.includes("state.editorChangeVersion===submittedVersion"),
   "autosave must use the existing server save endpoint and avoid clearing newer edits");
