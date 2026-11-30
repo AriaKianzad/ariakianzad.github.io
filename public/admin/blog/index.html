@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self'; connect-src 'self' https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>مدیریت بلاگ | آریا کیانزاد</title>
 <link rel="stylesheet" href="./blog.css?v=20261128-3">
-<script src="../config.js?v=20261121-2"></script><script src="./editor-core.js?v=20261128-1" defer></script><script src="./app.js?v=20261128-7" defer></script>
+<script src="../config.js?v=20261121-2"></script><script src="./editor-core.js?v=20261128-1" defer></script><script src="./app.js?v=20261130-1" defer></script>
 </head>
 <body>
 <main class="admin-root">
@@ -69,7 +69,7 @@
 <section id="view-editor" class="view" hidden>
 <div class="editor-topbar"><div class="editor-topbar-state"><button id="back-to-posts" class="back-button" type="button">← بازگشت به مقاله‌ها</button><span id="editor-state" class="status-badge draft">پیش‌نویس</span><span id="editor-dirty-indicator" class="editor-dirty-indicator" role="status" aria-live="polite" hidden>تغییرات ذخیره‌نشده</span><span id="editor-save-status" class="editor-save-status" role="status" aria-live="polite">ذخیرۀ خودکار آماده است</span></div>
 <div class="editor-actions"><button id="preview-toggle" class="button button-light" type="button">پیش‌نمایش</button><button id="save-post" class="button button-light" type="button">ذخیرۀ پیش‌نویس</button><button id="publish-post" class="button button-dark" type="button">انتشار مقاله ↗</button></div></div>
-<form id="editor-form" class="editor-layout">
+<form id="editor-form" class="editor-layout" novalidate>
 <div class="editor-main">
 <div class="content-panel editor-title-panel">
 <div class="editor-fields-row">
@@ -139,14 +139,14 @@
 <section class="tab-panel active" id="tab-seo" role="tabpanel" aria-labelledby="editor-tab-seo" tabindex="0"><div class="content-panel">
 <div class="panel-heading"><div><span class="kicker">پیش‌نمایش جست‌وجو</span><h2>نمایش در گوگل</h2></div><span id="seo-score" class="seo-score">۰ / ۱۰۰</span></div>
 <div id="google-preview" class="google-preview" dir="rtl"><span id="seo-preview-url">https://ariakianzad.github.io/blog/</span><strong id="seo-preview-title">عنوان مقاله</strong><p id="seo-preview-description">توضیحات مقاله در نتایج جست‌وجو اینجا نمایش داده می‌شه.</p></div>
-<label class="field-label">عنوان سئو <small id="seo-title-count">۰ / ۶۰</small><input id="post-seo-title" data-field="seo_title" maxlength="75" placeholder="عنوانی واضح برای نتیجۀ جست‌وجو"></label>
-<label class="field-label">توضیحات متا <small id="seo-description-count">۰ / ۱۶۰</small><textarea id="post-meta-description" data-field="meta_description" rows="3" maxlength="320" placeholder="توضیح دقیق و مفید درباره محتوای مقاله"></textarea></label>
-<label class="field-label">عبارت کلیدی اصلی<input id="post-focus-keyword" data-field="focus_keyword" maxlength="120" placeholder="عبارت اصلی که مقاله براش نوشته شده"></label>
-<label class="field-label">نشانی معیار<input id="post-canonical" data-field="canonical_url" type="url" placeholder="https://ariakianzad.github.io/blog/.../"></label>
+<label class="field-label">عنوان سئو <small id="seo-title-count" dir="ltr">۰ / ۶۰</small><input id="post-seo-title" data-field="seo_title" dir="auto" maxlength="75" autocomplete="off" placeholder="عنوانی واضح برای نتیجۀ جست‌وجو"></label>
+<label class="field-label">توضیحات متا <small id="seo-description-count" dir="ltr">۰ / ۱۶۰</small><textarea id="post-meta-description" data-field="meta_description" dir="auto" rows="3" maxlength="320" placeholder="توضیح دقیق و مفید درباره محتوای مقاله"></textarea></label>
+<label class="field-label">عبارت کلیدی اصلی<input id="post-focus-keyword" data-field="focus_keyword" dir="auto" maxlength="120" autocomplete="off" placeholder="عبارت اصلی که مقاله براش نوشته شده"></label>
+<label class="field-label">نشانی معیار<input id="post-canonical" data-field="canonical_url" type="text" inputmode="url" dir="ltr" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="500" placeholder="https://ariakianzad.github.io/blog/.../"></label>
 <div class="two-fields"><label class="field-label">عنوان اشتراک‌گذاری<input id="post-og-title" data-field="og_title" maxlength="100"></label><label class="field-label">توضیح اشتراک‌گذاری<textarea id="post-og-description" data-field="og_description" rows="2" maxlength="300"></textarea></label></div>
 <div class="check-row">
 <label><input id="post-robots-index" data-field="robots_index" type="checkbox" checked> در موتورهای جست‌وجو ایندکس شود</label>
-
+<label><input id="post-robots-follow" data-field="robots_follow" type="checkbox" checked> لینک‌های این صفحه دنبال شوند</label>
 </div>
 <div class="seo-checklist"><strong>چک‌لیست سئو</strong><ul id="seo-checks"></ul></div>
 </div></section>
