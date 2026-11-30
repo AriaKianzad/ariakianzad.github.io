@@ -65,6 +65,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
   read("assets-src/icons/telegram.svg"),
 ]);
 
+const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -814,13 +815,20 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 5)") && signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") && signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.72 : 2.35') && signalScene.includes("visibleHalfHeight / Math.tan") && !signalScene.includes("new THREE.SphereGeometry(0.92"), "shared homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
 assert.ok(signalScene.includes("new THREE.MeshPhysicalMaterial({") && signalScene.includes("new THREE.MeshStandardMaterial({") && signalScene.includes("innerGeometry.dispose()") && signalScene.includes("renderer.dispose()"), "shared homepage hero meshes and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
-assert.ok(blogLayout.includes("<style>{themeStyles}</style>") && !blogLayout.includes("style={") &&
-  articlePage.includes("<style>{articleStyles}</style>") && !articlePage.includes("style={"),
-  "dynamic blog theme values must use hashed style blocks instead of inline style attributes");
-assert.ok(articlePage.includes("Number.isFinite(configuredLineHeight)") &&
-  articlePage.includes("Math.min(2.4, Math.max(1.6, configuredLineHeight))") &&
-  articlePage.includes("--post-accent:var(--blog-accent)"),
-  "article CSS variables must be bounded and colour values validated before rendering");
+assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
+  rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
+  !rootLayout.includes("'unsafe-inline'") &&
+  blogLayout.includes("getBlogThemeStyles(settings)") &&
+  blogLayout.includes("<style>{themeStyles}</style>") &&
+  articlePage.includes("getBlogArticleStyles(post, settings)") &&
+  articlePage.includes("<style>{articleStyles}</style>") &&
+  !blogLayout.includes("style={") && !articlePage.includes("style={"),
+  "dynamic blog theme and article styles must be authorized by exact CSP hashes without enabling unsafe inline styles");
+assert.ok(blogStyleVariables.includes("post.accent_color") &&
+  blogStyleVariables.includes("--post-accent:${accentColor}") &&
+  blogStyleVariables.includes("createHash(\"sha256\")") &&
+  adminApp.includes('accent_color:state.settings?.accent_color||"#782C44"'),
+  "article accent colors must be validated, rendered from the saved field, and new articles must inherit the configured blog accent");
 assert.ok(rootLayout.includes("https://challenges.cloudflare.com") && staticHostHeaders.includes("https://challenges.cloudflare.com") && apacheHeaders.includes("https://challenges.cloudflare.com"), "the page and compatible static-host CSPs must allow Turnstile scripts and frames");
 assert.ok(configToml.includes("[functions.blog-contact]") && configToml.includes("verify_jwt = false"), "contact Edge Function must have public JWT configuration");
 assert.ok(!articlePage.includes("ARTICLE / ARCHIVE") && !categoryPage.includes("CATEGORY / ARCHIVE"), "public blog screens must not expose English archive labels");
