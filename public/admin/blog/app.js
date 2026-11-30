@@ -1406,16 +1406,18 @@
     return result.url;
   }
   async function handleImage(inputId,urlId,previewId,altSelector) {
-    const input=$("#"+inputId),file=input.files?.[0];if(!file)return;
+    const input=$("#"+inputId),altField=$(altSelector),file=input.files?.[0];if(!file)return;
     try {
       input.disabled=true;
+      if(urlId==="post-hero-url"&&altField)altField.disabled=true;
       const url=await uploadImage(file);$("#"+urlId).value=url;
-      updateImagePreview(previewId,url,$(altSelector)?.value||"");
+      if(urlId==="post-hero-url"&&altField)altField.value="";
+      updateImagePreview(previewId,url,altField?.value||"");
       markEditorDirty();
-      toast("تصویر فشرده و بارگذاری شد.");
+      toast(urlId==="post-hero-url"?"تصویر اصلی بارگذاری شد؛ متن جایگزین جدید رو وارد کن.":"تصویر فشرده و بارگذاری شد.");
       updateSeo();
     } catch(error) {toast(error.message,true);}
-    finally {input.disabled=false;input.value="";}
+    finally {input.disabled=false;if(altField)altField.disabled=false;input.value="";}
   }
   let pendingInlineImageFile=null;
   let pendingInlineImageObjectUrl="";
