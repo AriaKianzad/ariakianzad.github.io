@@ -539,7 +539,6 @@
       const key=field.dataset.field;
       post[key]=field.type==="checkbox"?field.checked:field.value.trim();
     });
-    post.robots_follow=true;
     post.content=editorToMarkdown($("#post-content"));
     post.categories=selectedEditorCategories();
     post.primary_category=post.categories.includes($("#post-primary-category").value)
