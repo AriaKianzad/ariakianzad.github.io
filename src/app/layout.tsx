@@ -3,6 +3,8 @@ import { estedad, geistMono } from "./fonts";
 import { rootMetadata, socialImage } from "@/lib/metadata";
 import { site, socials, knowsAbout, rexo } from "@/lib/site";
 import { SiteChrome } from "@/components/SiteChrome";
+import { getBlogPosts, getBlogSettings } from "@/lib/blog-data";
+import { getBlogInlineStyleHashes } from "@/lib/blog-style-variables";
 import "./globals.css";
 import "./chrome.css";
 import "./sections.css";
@@ -13,6 +15,10 @@ export const viewport: Viewport = {
   themeColor: "#FBFBF7",
   colorScheme: "light",
 };
+
+const blogSettings = getBlogSettings();
+const blogStyleHashes = getBlogInlineStyleHashes(blogSettings, getBlogPosts());
+const contentSecurityPolicy = `default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' ${blogStyleHashes}; frame-src https://challenges.cloudflare.com; img-src 'self' https://www.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`;
 
 const personId = site.url + "/#person";
 const rexoId = rexo.url.replace(/\/$/, "") + "/#organization";
@@ -75,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; frame-src https://challenges.cloudflare.com; img-src 'self' https://www.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+          content={contentSecurityPolicy}
         />
       </head>
       <body>
