@@ -470,7 +470,7 @@
     hero_image_url:"",hero_image_alt:"",hero_image_caption:"",og_image_url:"",
     seo_title:"",meta_description:"",focus_keyword:"",canonical_url:"",og_title:"",og_description:"",
     robots_index:true,robots_follow:true,featured:false,toc_enabled:true,drop_cap:false,
-    content_width:"reading",accent_color:state.settings?.accent_color||"#782C44",faqs:[],status:"draft",has_unpublished_changes:false,
+    content_width:"reading",faqs:[],status:"draft",has_unpublished_changes:false,
   });
   function showEditor(post) {
     state.currentPost={...newPost(),...(post||{})};
@@ -492,7 +492,7 @@
       "#post-seo-title":"seo_title","#post-meta-description":"meta_description","#post-focus-keyword":"focus_keyword",
       "#post-canonical":"canonical_url","#post-og-title":"og_title","#post-og-description":"og_description",
       "#post-robots-index":"robots_index","#post-featured":"featured",
-      "#post-toc":"toc_enabled","#post-dropcap":"drop_cap","#post-width":"content_width","#post-accent":"accent_color",
+      "#post-toc":"toc_enabled","#post-dropcap":"drop_cap","#post-width":"content_width",
     };
     Object.entries(fields).forEach(([selector,key])=>{
       const value=key==="accent_color"&&["#a86f54","#7b3f58"].includes(String(post[key]||"").toLowerCase())?"#782C44":post[key];
