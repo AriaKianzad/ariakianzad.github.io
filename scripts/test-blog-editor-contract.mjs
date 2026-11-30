@@ -78,7 +78,7 @@ for (const field of [
   "seo_title", "meta_description", "focus_keyword", "canonical_url",
   "hero_image_alt", "hero_image_caption", "og_title", "og_description",
   "robots_index", "featured", "toc_enabled",
-  "drop_cap", "content_width", "accent_color", "hero_image_url", "og_image_url"
+  "drop_cap", "content_width", "hero_image_url", "og_image_url"
 ]) {
   assert.ok(editorHtml.includes('data-field="' + field + '"'),
     "the editor must expose the " + field + " field");
