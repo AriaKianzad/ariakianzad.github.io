@@ -470,7 +470,7 @@
     hero_image_url:"",hero_image_alt:"",hero_image_caption:"",og_image_url:"",
     seo_title:"",meta_description:"",focus_keyword:"",canonical_url:"",og_title:"",og_description:"",
     robots_index:true,robots_follow:true,featured:false,toc_enabled:true,drop_cap:false,
-    content_width:"reading",accent_color:"#782C44",faqs:[],status:"draft",has_unpublished_changes:false,
+    content_width:"reading",accent_color:state.settings?.accent_color||"#782C44",faqs:[],status:"draft",has_unpublished_changes:false,
   });
   function showEditor(post) {
     state.currentPost={...newPost(),...(post||{})};
