@@ -90,7 +90,7 @@ assert.ok(editorHtml.includes('id="post-slug" data-field="slug" dir="ltr" maxlen
   editorApp.includes('$("#seo-title-count").textContent=seoTitleInput.length'),
   "metadata and slug controls must accept correctly directed text and count their own values");
 assert.ok(editorApp.includes("function parseTags(value)") &&
-  editorApp.includes("post.tags=parseTags($("#post-tags").value)") &&
+  editorApp.includes(`post.tags=parseTags($("#post-tags").value)`) &&
   editorApp.includes("حداکثر ۲۵ برچسب") &&
   editorApp.includes("۴۰ نویسه") &&
   editorApp.includes("if(faqs.length>30)") &&
