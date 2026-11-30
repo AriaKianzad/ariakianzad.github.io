@@ -706,3 +706,32 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
   .editor-richtext{min-height:420px;padding:18px}
   .editor-workarea{min-height:0}
 }
+
+
+/* Keep hero metadata inputs above the invisible file-picker hit area. */
+.media-editor { position:relative; isolation:isolate; }
+.media-editor > .file-button {
+  position:relative;
+  z-index:1;
+  width:max-content;
+  max-width:100%;
+}
+.media-editor > .file-button input[type="file"] { z-index:0; }
+.media-editor > .field-label {
+  position:relative;
+  z-index:2;
+  pointer-events:auto;
+}
+.media-editor > .field-label input,
+.media-editor > .field-label textarea {
+  position:relative;
+  z-index:3;
+  pointer-events:auto;
+  cursor:text;
+  user-select:text;
+}
+.media-editor > .field-label input:focus-visible,
+.media-editor > .field-label textarea:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
