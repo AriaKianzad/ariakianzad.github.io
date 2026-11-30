@@ -80,11 +80,11 @@
 <div id="post-category-options" class="post-category-options" role="group" aria-label="دسته‌بندی‌های مقاله"></div>
 <label class="primary-category-field">دسته‌بندی اصلی<select id="post-primary-category" aria-label="دسته‌بندی اصلی مقاله" disabled><option value="">ابتدا دسته‌بندی رو انتخاب کن</option></select></label>
 </div>
-<label class="field-label">برچسب‌ها<input id="post-tags" placeholder="با ویرگول جدا کن"></label>
+<label class="field-label">برچسب‌ها <small>حداکثر ۲۵ برچسب؛ هرکدوم حداکثر ۴۰ نویسه</small><input id="post-tags" dir="auto" placeholder="با ویرگول جدا کن"></label>
 </div>
-<label class="sr-only" for="post-title">عنوان مقاله</label><input id="post-title" class="title-input" data-field="title" maxlength="180" placeholder="عنوان مقاله رو بنویس…" required>
-<div class="slug-row"><span>نشانی</span><span>ariakianzad.github.io/blog/</span><input id="post-slug" data-field="slug" placeholder="نامک با حروف لاتین" autocomplete="off"></div>
-<label class="field-label block-label">خلاصۀ مقاله<textarea id="post-excerpt" data-field="excerpt" rows="2" maxlength="700" placeholder="خلاصه‌ای کوتاه برای کارت مقاله و توضیحات صفحه…"></textarea></label>
+<label class="sr-only" for="post-title">عنوان مقاله</label><input id="post-title" class="title-input" data-field="title" dir="auto" maxlength="180" placeholder="عنوان مقاله رو بنویس…" required>
+<div class="slug-row"><span>نشانی</span><span>ariakianzad.github.io/blog/</span><input id="post-slug" data-field="slug" dir="ltr" maxlength="120" spellcheck="false" placeholder="نامک با حروف لاتین" autocomplete="off"></div>
+<label class="field-label block-label">خلاصۀ مقاله<textarea id="post-excerpt" data-field="excerpt" dir="auto" rows="2" maxlength="700" placeholder="خلاصه‌ای کوتاه برای کارت مقاله و توضیحات صفحه…"></textarea></label>
 </div>
 <div class="editor-toolbar">
 <div class="editor-toolbar-heading"><span class="kicker">متن مقاله</span><span id="editor-word-count" class="editor-word-count">۰ واژه</span></div>
@@ -143,7 +143,7 @@
 <label class="field-label">توضیحات متا <small id="seo-description-count" dir="ltr">۰ / ۱۶۰</small><textarea id="post-meta-description" data-field="meta_description" dir="auto" rows="3" maxlength="320" placeholder="توضیح دقیق و مفید درباره محتوای مقاله"></textarea></label>
 <label class="field-label">عبارت کلیدی اصلی<input id="post-focus-keyword" data-field="focus_keyword" dir="auto" maxlength="120" autocomplete="off" placeholder="عبارت اصلی که مقاله براش نوشته شده"></label>
 <label class="field-label">نشانی معیار<input id="post-canonical" data-field="canonical_url" type="text" inputmode="url" dir="ltr" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="500" placeholder="https://ariakianzad.github.io/blog/.../"></label>
-<div class="two-fields"><label class="field-label">عنوان اشتراک‌گذاری<input id="post-og-title" data-field="og_title" maxlength="100"></label><label class="field-label">توضیح اشتراک‌گذاری<textarea id="post-og-description" data-field="og_description" rows="2" maxlength="300"></textarea></label></div>
+<div class="two-fields"><label class="field-label">عنوان اشتراک‌گذاری<input id="post-og-title" data-field="og_title" dir="auto" maxlength="100"></label><label class="field-label">توضیح اشتراک‌گذاری<textarea id="post-og-description" data-field="og_description" dir="auto" rows="2" maxlength="300"></textarea></label></div>
 <div class="check-row">
 <label><input id="post-robots-index" data-field="robots_index" type="checkbox" checked> در موتورهای جست‌وجو ایندکس شود</label>
 </div>
@@ -157,8 +157,8 @@
 <div class="media-editor"><div class="panel-heading"><div><span class="kicker">تصویر اصلی</span><h2>تصویر اصلی مقاله</h2></div></div>
 <div id="hero-image-preview" class="media-preview"><span>تصویر مقاله هنوز انتخاب نشده.</span></div><input id="post-hero-url" data-field="hero_image_url" type="hidden">
 <label class="file-button">انتخاب تصویر<input id="hero-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<label class="field-label">متن جایگزین تصویر<input id="post-hero-alt" data-field="hero_image_alt" maxlength="240" placeholder="شرح دقیق تصویر برای دسترس‌پذیری و سئو"></label>
-<label class="field-label">زیرنویس تصویر<input id="post-hero-caption" data-field="hero_image_caption" maxlength="400"></label></div>
+<label class="field-label">متن جایگزین تصویر<input id="post-hero-alt" data-field="hero_image_alt" dir="auto" maxlength="240" placeholder="شرح دقیق تصویر برای دسترس‌پذیری و سئو"></label>
+<label class="field-label">زیرنویس تصویر<input id="post-hero-caption" data-field="hero_image_caption" dir="auto" maxlength="400"></label></div>
 <div class="media-editor"><div class="panel-heading"><div><span class="kicker">پیش‌نمایش شبکه‌های اجتماعی</span><h2>تصویر اشتراک‌گذاری</h2></div></div>
 <div id="og-image-preview" class="media-preview media-preview-small"><span>تصویر اجتماعی جداگانه اختیاریه.</span></div><input id="post-og-url" data-field="og_image_url" type="hidden">
 <label class="file-button">انتخاب تصویر اشتراک‌گذاری<input id="og-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
@@ -167,7 +167,7 @@
 <section class="tab-panel" id="tab-faq" role="tabpanel" aria-labelledby="editor-tab-faq" tabindex="0" hidden><div class="content-panel">
 <div class="panel-heading"><div><span class="kicker">محتوای ساختاریافته</span><h2>پرسش‌های متداول</h2></div></div>
 <p class="help-text">هر پرسش و پاسخ رو در یک بلوک جدا وارد کن. ساختار: یک خط با «پرسش:» و خط بعد با «پاسخ:».</p>
-<textarea id="post-faqs" rows="9" placeholder="پرسش: استراتژی برند یعنی چی؟&#10;پاسخ: استراتژی برند چارچوب تصمیم‌هایی است که..."></textarea>
+<textarea id="post-faqs" dir="auto" rows="9" placeholder="پرسش: استراتژی برند یعنی چی؟&#10;پاسخ: استراتژی برند چارچوب تصمیم‌هایی است که..."></textarea>
 </div></section>
 </div>
 
