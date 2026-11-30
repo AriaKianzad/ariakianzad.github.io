@@ -216,8 +216,10 @@ function normalizePost(input: Record<string, unknown>) {
   if (canonical) {
     let url: URL;
     try { url = new URL(canonical); } catch { throw new Error("Canonical URL معتبر نیست."); }
-    if (url.origin !== SITE_ORIGIN || !url.pathname.startsWith("/blog/")) {
-      throw new Error("Canonical URL باید از همین دامنه و مسیر بلاگ باشه.");
+    if (url.protocol !== "https:" || url.origin !== SITE_ORIGIN ||
+      !url.pathname.startsWith("/blog/") || url.search || url.hash ||
+      url.username || url.password) {
+      throw new Error("Canonical URL باید یک نشانی HTTPS از مسیر بلاگ همین دامنه، بدون پارامتر یا شناسهٔ اضافه باشه.");
     }
   }
   const legacyCategory = textValue(input?.category, 120, "دسته‌بندی");

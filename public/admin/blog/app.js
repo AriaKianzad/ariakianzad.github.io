@@ -39,8 +39,8 @@
       $("#editor-save-status").title=error.message;
       return;
     }
-    if(!post.title.trim()||!post.slug.trim()||!post.content.trim()){
-      setEditorSaveStatus("برای ذخیرۀ خودکار، عنوان، نامک و متن رو کامل کن","idle");
+    if(!post.title.trim()||!post.slug.trim()){
+      setEditorSaveStatus("برای ذخیرۀ خودکار، عنوان و نامک مقاله رو کامل کن","idle");
       return;
     }
     setEditorSaveStatus("در حال ذخیرۀ خودکار…","saving");
@@ -513,13 +513,25 @@
     const img=document.createElement("img");img.src=url;img.alt=String(alt||"").trim()||"پیش‌نمایش تصویر؛ متن جایگزین هنوز ثبت نشده";box.appendChild(img);
   }
   function parseFaqs(value) {
-    return value.split(/\n\s*\n/).map((block)=>{
+    const blocks=value.split(/\n\s*\n/).map((block)=>block.trim()).filter(Boolean);
+    if(blocks.length>30)throw new Error("حداکثر ۳۰ پرسش متداول می‌تونی برای هر مقاله ثبت کنی.");
+    const faqs=blocks.map((block,index)=>{
       const lines=block.split("\n").map((line)=>line.trim()).filter(Boolean);
-      if(lines.length<2)return null;
-      const question=(lines[0]||"").replace(/^(پرسش|سؤال|Q)\s*[:：]\s*/i,"");
-      const answer=lines.slice(1).join(" ").replace(/^(پاسخ|A)\s*[:：]\s*/i,"");
-      return question&&answer?{question,answer}:null;
-    }).filter(Boolean);
+      if(lines.length<2)throw new Error("بلوک پرسش شماره "+(index+1)+" ناقصه؛ پرسش و پاسخ رو در دو خط جدا وارد کن.");
+      const question=(lines[0]||"").replace(/^(پرسش|سؤال|Q)\s*[:：]\s*/i,"").trim();
+      const answer=lines.slice(1).join(" ").replace(/^(پاسخ|A)\s*[:：]\s*/i,"").trim();
+      if(!question||!answer)throw new Error("پرسش و پاسخ شماره "+(index+1)+" نباید خالی باشن.");
+      if(question.length>240)throw new Error("متن پرسش شماره "+(index+1)+" نباید بیشتر از ۲۴۰ نویسه باشه.");
+      if(answer.length>2400)throw new Error("متن پاسخ شماره "+(index+1)+" نباید بیشتر از ۲۴۰۰ نویسه باشه.");
+      return {question,answer};
+    });
+    return faqs;
+  }
+  function parseTags(value) {
+    const tags=[...new Set(value.split(/[،,]/).map((item)=>item.trim()).filter(Boolean))];
+    if(tags.length>25)throw new Error("حداکثر ۲۵ برچسب می‌تونی برای هر مقاله ثبت کنی.");
+    if(tags.some((tag)=>tag.length>40))throw new Error("طول هر برچسب نباید بیشتر از ۴۰ نویسه باشه.");
+    return tags;
   }
   function collectPost() {
     const post={...(state.currentPost||newPost())};
@@ -534,7 +546,7 @@
       ? $("#post-primary-category").value
       : (post.categories[0]||"");
     post.category=post.primary_category;
-    post.tags=$("#post-tags").value.split(/[،,]/).map((s)=>s.trim()).filter(Boolean);
+    post.tags=parseTags($("#post-tags").value);
     post.faqs=parseFaqs($("#post-faqs").value);
     return post;
   }
@@ -1245,10 +1257,21 @@
     }
     return missing;
   }
+  function isValidPostCanonical(value) {
+    const candidate=String(value||"").trim();
+    if(!candidate)return true;
+    try{
+      const url=new URL(candidate);
+      return url.protocol==="https:"&&url.origin==="https://ariakianzad.github.io"&&
+        url.pathname.startsWith("/blog/")&&!url.search&&!url.hash&&!url.username&&!url.password;
+    }catch{return false;}
+  }
   function updateSeo() {
     const title=$("#post-title").value.trim(), slug=$("#post-slug").value.trim();
-    const seoTitle=$("#post-seo-title").value.trim()||title;
-    const description=$("#post-meta-description").value.trim()||$("#post-excerpt").value.trim();
+    const seoTitleInput=$("#post-seo-title").value.trim();
+    const metaDescriptionInput=$("#post-meta-description").value.trim();
+    const seoTitle=seoTitleInput||title;
+    const description=metaDescriptionInput||$("#post-excerpt").value.trim();
     const keyword=$("#post-focus-keyword").value.trim().toLocaleLowerCase();
     const content=editorToMarkdown($("#post-content"));
     const firstParagraph=content.split(/\n\s*\n/)[0]||"";
@@ -1262,14 +1285,14 @@
       {label:"متن جایگزین تصویر",pass:!$("#post-hero-url").value||!!$("#post-hero-alt").value.trim()},
       {label:"متن جایگزین برای همۀ تصاویر درون‌متنی",pass:missingMarkdownImageAlts(content).length===0},
       {label:"تصویر اجتماعی اختصاصی",pass:!!$("#post-og-url").value||!!$("#post-hero-url").value},
-      {label:"Canonical URL معتبر یا خودکار",pass:!$("#post-canonical").value.trim()||$("#post-canonical").value.startsWith("https://ariakianzad.github.io/blog/")},
+      {label:"Canonical URL معتبر یا خودکار",pass:isValidPostCanonical($("#post-canonical").value)},
     ];
     const score=Math.round(checks.filter((c)=>c.pass).length/checks.length*100);
     $("#seo-score").textContent=score.toLocaleString("fa-IR")+" / ۱۰۰";
     const list=$("#seo-checks");list.replaceChildren();
     checks.forEach((check)=>{const li=document.createElement("li");li.textContent=check.label;li.className=check.pass?"pass":"";list.appendChild(li);});
-    $("#seo-title-count").textContent=seoTitle.length.toLocaleString("fa-IR")+" / ۶۰";
-    $("#seo-description-count").textContent=description.length.toLocaleString("fa-IR")+" / ۱۶۰";
+    $("#seo-title-count").textContent=seoTitleInput.length.toLocaleString("fa-IR")+" / ۶۰";
+    $("#seo-description-count").textContent=metaDescriptionInput.length.toLocaleString("fa-IR")+" / ۱۶۰";
     $("#seo-preview-url").textContent="https://ariakianzad.github.io/blog/"+(slug||"article-slug")+"/";
     $("#seo-preview-title").textContent=seoTitle||"عنوان مقاله";
     $("#seo-preview-description").textContent=description||"توضیحات مقاله در نتایج جست‌وجو اینجا نمایش داده می‌شه.";
@@ -2063,6 +2086,10 @@
     $("#article-analytics-search").addEventListener("input",renderArticleAnalytics);
     $("#editor-form").addEventListener("input",markEditorDirty);
     $("#editor-form").addEventListener("change",markEditorDirty);
+    $("#editor-form").addEventListener("submit",(event)=>{
+      event.preventDefault();
+      void savePost().catch((error)=>toast(error.message,true));
+    });
     $("#post-content").addEventListener("input",()=>{updatePreview();updateSeo();refreshLinkManager();updateFormatToolbar();});
     $("#post-content").addEventListener("keydown",handleNumberedHeadingEnter);
     ["keyup","mouseup","focus"].forEach((eventName)=>$("#post-content").addEventListener(eventName,updateFormatToolbar));
@@ -2114,7 +2141,12 @@
     });
     ["#post-title","#post-slug","#post-excerpt","#post-seo-title","#post-meta-description","#post-focus-keyword","#post-hero-alt","#post-canonical"]
       .forEach((selector)=>$(selector).addEventListener("input",updateSeo));
-    $("#post-title").addEventListener("input",()=>{if(!$("#post-slug").value)$("#post-slug").value=slugSuggestion($("#post-title").value);});
+    $("#post-title").addEventListener("input",()=>{
+      if(!$("#post-slug").value){
+        $("#post-slug").value=slugSuggestion($("#post-title").value);
+        updateSeo();
+      }
+    });
     $("#preview-toggle").addEventListener("click",()=>{
       state.preview=!state.preview;$("#post-content").hidden=state.preview;$("#markdown-preview").hidden=!state.preview;
       $("#editor-workarea").classList.toggle("preview-mode",state.preview);

@@ -68,8 +68,35 @@ assert.ok(editorApp.includes("state.richEditor.insertHTML(html)"),
   "safe HTML insertion must pass through the editor engine");
 assert.ok(editorApp.includes("function scheduleAutoSave()") &&
   editorApp.includes("window.setTimeout(()=>void autoSavePost(),3200)") &&
-  editorApp.includes("if(!post.title.trim()||!post.slug.trim()||!post.content.trim())"),
-  "autosave must be debounced and wait until title, slug and content are present");
+  editorApp.includes("if(!post.title.trim()||!post.slug.trim())"),
+  "autosave must be debounced and preserve incomplete drafts once title and slug exist");
+assert.ok(editorApp.includes("post.robots_follow=true") &&
+  editorApp.includes("post[key]=field.type===\"checkbox\"?field.checked:field.value.trim();") &&
+  editorApp.includes("function isValidPostCanonical(value)"),
+  "the editor must preserve the configured global robots follow policy and collect form fields");
+for (const field of [
+  "seo_title", "meta_description", "focus_keyword", "canonical_url",
+  "hero_image_alt", "hero_image_caption", "og_title", "og_description",
+  "robots_index", "featured", "toc_enabled",
+  "drop_cap", "content_width", "accent_color", "hero_image_url", "og_image_url"
+]) {
+  assert.ok(editorHtml.includes('data-field="' + field + '"'),
+    "the editor must expose the " + field + " field");
+}
+assert.ok(editorHtml.includes('id="post-slug" data-field="slug" dir="ltr" maxlength="120"') &&
+  editorHtml.includes('id="post-canonical" data-field="canonical_url" type="text" inputmode="url" dir="ltr"') &&
+  !editorHtml.includes('id="post-robots-follow"') &&
+  editorApp.includes('addEventListener("submit",(event)=>{') &&
+  editorApp.includes('$("#seo-title-count").textContent=seoTitleInput.length'),
+  "metadata and slug controls must accept correctly directed text and count their own values");
+assert.ok(editorApp.includes("function parseTags(value)") &&
+  editorApp.includes(`post.tags=parseTags($("#post-tags").value)`) &&
+  editorApp.includes("حداکثر ۲۵ برچسب") &&
+  editorApp.includes("۴۰ نویسه") &&
+  editorApp.includes("if(blocks.length>30)") &&
+  editorApp.includes("پرسش و پاسخ رو در دو خط جدا وارد کن") &&
+  editorApp.includes("۲۴۰۰ نویسه"),
+  "tags and FAQ fields must reject values that the backend would otherwise truncate, drop or reject");
 assert.ok(editorApp.includes("savePost({silent:true,autosave:true})") &&
   editorApp.includes("state.editorChangeVersion===submittedVersion"),
   "autosave must use the existing server save endpoint and avoid clearing newer edits");
