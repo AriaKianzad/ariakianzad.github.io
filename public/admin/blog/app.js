@@ -1234,13 +1234,16 @@
   function updatePreview() {
     const title=$("#post-title").value||"عنوان مقاله";
     const content=editorToMarkdown($("#post-content"));
-    const direction=$("#post-language").value==="fa"?"rtl":"ltr";
+    const isPersian=$("#post-language").value==="fa";
+    const direction=isPersian?"rtl":"ltr";
     $("#google-preview").dir=direction;
     $("#post-content").dir=direction;
     $("#preview-content").dir=direction;
     $("#preview-content").innerHTML="<h1>"+escapeHtml(title)+"</h1>"+renderPreviewMarkdown(content);
     const wordCount=content.trim()?content.trim().split(/\s+/).length:0;
-    const wordCountLabel=wordCount.toLocaleString("fa-IR")+" واژه";
+    const wordCountLabel=isPersian
+      ? wordCount.toLocaleString("fa-IR")+" واژه"
+      : wordCount.toLocaleString("en-US")+" words";
     const counter=$("#editor-word-count");
     if(counter)counter.textContent=wordCountLabel;
   }
@@ -2142,10 +2145,15 @@
     ["#post-title","#post-slug","#post-excerpt","#post-seo-title","#post-meta-description","#post-focus-keyword","#post-hero-alt","#post-canonical"]
       .forEach((selector)=>$(selector).addEventListener("input",updateSeo));
     $("#post-title").addEventListener("input",()=>{
+      updatePreview();
       if(!$("#post-slug").value){
         $("#post-slug").value=slugSuggestion($("#post-title").value);
         updateSeo();
       }
+    });
+    $("#post-language").addEventListener("change",()=>{
+      updatePreview();
+      updateSeo();
     });
     $("#preview-toggle").addEventListener("click",()=>{
       state.preview=!state.preview;$("#post-content").hidden=state.preview;$("#markdown-preview").hidden=!state.preview;
