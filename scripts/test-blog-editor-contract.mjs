@@ -93,9 +93,10 @@ assert.ok(editorApp.includes("function parseTags(value)") &&
   editorApp.includes(`post.tags=parseTags($("#post-tags").value)`) &&
   editorApp.includes("حداکثر ۲۵ برچسب") &&
   editorApp.includes("۴۰ نویسه") &&
-  editorApp.includes("if(faqs.length>30)") &&
+  editorApp.includes("if(blocks.length>30)") &&
+  editorApp.includes("پرسش و پاسخ رو در دو خط جدا وارد کن") &&
   editorApp.includes("۲۴۰۰ نویسه"),
-  "tags and FAQ fields must reject values that the backend would otherwise truncate or reject");
+  "tags and FAQ fields must reject values that the backend would otherwise truncate, drop or reject");
 assert.ok(editorApp.includes("savePost({silent:true,autosave:true})") &&
   editorApp.includes("state.editorChangeVersion===submittedVersion"),
   "autosave must use the existing server save endpoint and avoid clearing newer edits");
