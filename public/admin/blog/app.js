@@ -2142,7 +2142,28 @@
     });
     $("#inline-image-form").addEventListener("submit",(event)=>void saveInlineImage(event));
     $("#inline-image-cancel").addEventListener("click",closeInlineImageDialog);
-    $("#inline-image-dialog").addEventListener("cancel",(event)=>{event.preventDefault();closeInlineImageDialog();});
+    const inlineImageDialog=$("#inline-image-dialog");
+    const focusInlineImageFieldFromPointer=(event)=>{
+      const selector='input:not([type="hidden"]):not([type="file"]),textarea,select';
+      const directTarget=event.target instanceof Element?event.target.closest(selector):null;
+      let control=directTarget&&inlineImageDialog.contains(directTarget)?directTarget:null;
+      if(!control&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)){
+        control=Array.from(inlineImageDialog.querySelectorAll(selector)).find((field)=>{
+          if(field.disabled||field.readOnly||field.getAttribute("aria-hidden")==="true")return false;
+          const rect=field.getBoundingClientRect();
+          return rect.width>0&&rect.height>0&&event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
+        })||null;
+      }
+      if(!control||control.disabled||control.readOnly)return;
+      window.requestAnimationFrame(()=>{
+        if(!inlineImageDialog.open||!control.isConnected||document.activeElement===control)return;
+        try{control.focus({preventScroll:true});}
+        catch{control.focus();}
+      });
+    };
+    inlineImageDialog.addEventListener("pointerdown",focusInlineImageFieldFromPointer,true);
+    inlineImageDialog.addEventListener("click",focusInlineImageFieldFromPointer,true);
+    inlineImageDialog.addEventListener("cancel",(event)=>{event.preventDefault();closeInlineImageDialog();});
     $("#post-content").addEventListener("dblclick",(event)=>{
       const image=event.target instanceof Element?event.target.closest("figure img"):null;
       const figure=image?.closest("figure");
