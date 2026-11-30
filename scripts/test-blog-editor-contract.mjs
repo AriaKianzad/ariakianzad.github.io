@@ -70,10 +70,12 @@ assert.ok(editorApp.includes("function scheduleAutoSave()") &&
   editorApp.includes("window.setTimeout(()=>void autoSavePost(),3200)") &&
   editorApp.includes("if(!post.title.trim()||!post.slug.trim())"),
   "autosave must be debounced and preserve incomplete drafts once title and slug exist");
-assert.ok(editorApp.includes("post.robots_follow=true") &&
+assert.ok(editorApp.includes("robots_follow:true") &&
+  editorApp.includes("const post={...(state.currentPost||newPost())};") &&
+  !editorApp.includes("post.robots_follow=true") &&
   editorApp.includes("post[key]=field.type===\"checkbox\"?field.checked:field.value.trim();") &&
   editorApp.includes("function isValidPostCanonical(value)"),
-  "the editor must preserve the configured global robots follow policy and collect form fields");
+  "the editor must default new posts to follow while preserving each existing article's robots follow value");
 for (const field of [
   "seo_title", "meta_description", "focus_keyword", "canonical_url",
   "hero_image_alt", "hero_image_caption", "og_title", "og_description",
