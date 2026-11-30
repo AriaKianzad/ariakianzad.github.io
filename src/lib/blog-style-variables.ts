@@ -6,12 +6,6 @@ function boundedNumber(value: unknown, min: number, max: number, fallback: numbe
   return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
 }
 
-function safeHexColor(value: unknown, fallback: string): string {
-  return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)
-    ? value
-    : fallback;
-}
-
 export function getBlogThemeStyles(settings: BlogSettings): string {
   const headingScale = boundedNumber(settings.heading_scale, 0.85, 1.2, 1);
   const lineHeight = boundedNumber(settings.body_line_height, 1.6, 2.4, 1.95);
@@ -25,11 +19,7 @@ export function getBlogArticleStyles(post: BlogPost, settings: BlogSettings): st
     : 1.95;
   const articleLineHeight = post.language === "fa" ? persianLineHeight : 1.7;
   const paragraphGap = post.language === "fa" ? articleLineHeight * 1.05 : 1.45;
-  const accentColor = safeHexColor(
-    post.accent_color,
-    safeHexColor(settings.accent_color, "#782C44"),
-  );
-  return `.blog-article-main{--post-accent:${accentColor};--blog-line-height:${articleLineHeight};--blog-paragraph-gap:${paragraphGap}em}`;
+  return `.blog-article-main{--post-accent:var(--blog-accent);--blog-line-height:${articleLineHeight};--blog-paragraph-gap:${paragraphGap}em}`;
 }
 
 export function getBlogInlineStyleHashes(settings: BlogSettings, posts: BlogPost[]): string {
