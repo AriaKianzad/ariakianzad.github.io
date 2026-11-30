@@ -155,6 +155,8 @@
 
     captureSelection() {
       if (this.destroyed) return;
+      const activeElement = document.activeElement;
+      if (activeElement !== this.root && !this.root.contains(activeElement)) return;
       const selection = window.getSelection();
       if (!selection || !selection.rangeCount) return;
       const range = selection.getRangeAt(0);
@@ -164,6 +166,11 @@
     }
 
     restoreSelection() {
+      // Never restore the editor's saved caret while another form control owns focus.
+      // The global selectionchange listener also runs when users move the caret in inputs
+      // and textareas; restoring this range there steals their insertion point.
+      const activeElement = document.activeElement;
+      if (activeElement !== this.root && !this.root.contains(activeElement)) return null;
       const selection = window.getSelection();
       if (!selection) return null;
       if (this.savedRange && this.root.contains(this.savedRange.startContainer) && this.root.contains(this.savedRange.endContainer)) {
