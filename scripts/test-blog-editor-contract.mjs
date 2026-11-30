@@ -82,6 +82,8 @@ const editorRuntimeForFocusTest = {
   document: editorDocumentForFocusTest,
   window: { getSelection: () => editorSelectionForFocusTest },
   HTMLElement: MockEditorHTMLElement,
+  Element: class MockEditorElement {},
+  Node: { TEXT_NODE: 3, ELEMENT_NODE: 1 },
 };
 new Script(editorCore, { filename: "public/admin/blog/editor-core.js" }).runInNewContext(editorRuntimeForFocusTest);
 const editorRootForFocusTest = new MockEditorHTMLElement();
