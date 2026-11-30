@@ -74,6 +74,11 @@ assert.ok(editorApp.includes("post.robots_follow=true") &&
   editorApp.includes("post[key]=field.type===\"checkbox\"?field.checked:field.value.trim();") &&
   editorApp.includes("function isValidPostCanonical(value)"),
   "the editor must preserve the configured global robots follow policy and collect form fields");
+assert.ok(editorApp.includes('language:state.settings?.default_language==="en"?"en":"fa"') &&
+  editorApp.includes("robots_index:state.settings?.default_robots_index!==false") &&
+  editorApp.includes("toc_enabled:state.settings?.show_toc!==false") &&
+  editorApp.includes('content_width:state.settings?.content_width==="wide"?"wide":"reading"'),
+  "new article drafts must inherit the configured blog defaults for language, indexability, TOC and content width");
 for (const field of [
   "seo_title", "meta_description", "focus_keyword", "canonical_url",
   "hero_image_alt", "hero_image_caption", "og_title", "og_description",
