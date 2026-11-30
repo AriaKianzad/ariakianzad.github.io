@@ -513,13 +513,25 @@
     const img=document.createElement("img");img.src=url;img.alt=String(alt||"").trim()||"پیش‌نمایش تصویر؛ متن جایگزین هنوز ثبت نشده";box.appendChild(img);
   }
   function parseFaqs(value) {
-    return value.split(/\n\s*\n/).map((block)=>{
+    const faqs=value.split(/\n\s*\n/).map((block)=>{
       const lines=block.split("\n").map((line)=>line.trim()).filter(Boolean);
       if(lines.length<2)return null;
       const question=(lines[0]||"").replace(/^(پرسش|سؤال|Q)\s*[:：]\s*/i,"");
       const answer=lines.slice(1).join(" ").replace(/^(پاسخ|A)\s*[:：]\s*/i,"");
       return question&&answer?{question,answer}:null;
     }).filter(Boolean);
+    if(faqs.length>30)throw new Error("حداکثر ۳۰ پرسش متداول می‌تونی برای هر مقاله ثبت کنی.");
+    faqs.forEach((faq,index)=>{
+      if(faq.question.length>240)throw new Error("متن پرسش شماره "+(index+1)+" نباید بیشتر از ۲۴۰ نویسه باشه.");
+      if(faq.answer.length>2400)throw new Error("متن پاسخ شماره "+(index+1)+" نباید بیشتر از ۲۴۰۰ نویسه باشه.");
+    });
+    return faqs;
+  }
+  function parseTags(value) {
+    const tags=[...new Set(value.split(/[،,]/).map((item)=>item.trim()).filter(Boolean))];
+    if(tags.length>25)throw new Error("حداکثر ۲۵ برچسب می‌تونی برای هر مقاله ثبت کنی.");
+    if(tags.some((tag)=>tag.length>40))throw new Error("طول هر برچسب نباید بیشتر از ۴۰ نویسه باشه.");
+    return tags;
   }
   function collectPost() {
     const post={...(state.currentPost||newPost())};
@@ -534,7 +546,7 @@
       ? $("#post-primary-category").value
       : (post.categories[0]||"");
     post.category=post.primary_category;
-    post.tags=$("#post-tags").value.split(/[،,]/).map((s)=>s.trim()).filter(Boolean);
+    post.tags=parseTags($("#post-tags").value);
     post.faqs=parseFaqs($("#post-faqs").value);
     return post;
   }
