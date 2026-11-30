@@ -6,6 +6,7 @@ import { extractToc, extractMarkdownImageUrls, renderMarkdown } from "@/lib/blog
 import { BlogHeader, BlogFooter } from "../BlogHeader";
 import { CopyLinkButton } from "../CopyLinkButton";
 import { BlogPostCard } from "../BlogListingClient";
+import { getBlogArticleStyles } from "@/lib/blog-style-variables";
 
 export const dynamicParams = false;
 
@@ -126,14 +127,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     });
   };
   const publishedDateParts = formatBlogDateParts(post.published_at, post.language);
-  const configuredLineHeight = Number(settings.body_line_height);
-  const articleLineHeight = post.language === "fa"
-    ? Number.isFinite(configuredLineHeight)
-      ? Math.min(2.4, Math.max(1.6, configuredLineHeight))
-      : 1.95
-    : 1.7;
-  const articleParagraphGap = post.language === "fa" ? articleLineHeight * 1.05 : 1.45;
-  const articleStyles = `.blog-article-main{--post-accent:var(--blog-accent);--blog-line-height:${articleLineHeight};--blog-paragraph-gap:${articleParagraphGap}em}`;
+  const articleStyles = getBlogArticleStyles(post, settings);
   return (
     <>
       <BlogHeader />
