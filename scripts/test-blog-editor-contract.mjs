@@ -78,7 +78,7 @@ for (const field of [
   "seo_title", "meta_description", "focus_keyword", "canonical_url",
   "hero_image_alt", "hero_image_caption", "og_title", "og_description",
   "robots_index", "featured", "toc_enabled",
-  "drop_cap", "content_width", "accent_color", "hero_image_url", "og_image_url"
+  "drop_cap", "content_width", "hero_image_url", "og_image_url"
 ]) {
   assert.ok(editorHtml.includes('data-field="' + field + '"'),
     "the editor must expose the " + field + " field");
@@ -105,8 +105,12 @@ assert.ok(editorApp.includes('case "undo": editor.undo()') &&
   editorApp.includes('editor.toggleList("OL")'),
   "toolbar actions must be delegated to the editor engine");
 assert.ok(editorApp.includes("function updatePreview()") &&
-  editorApp.includes('editorToMarkdown($("#post-content")'),
-  "the existing Markdown publishing pipeline and preview must remain connected");
+  editorApp.includes('editorToMarkdown($("#post-content")') &&
+  editorApp.includes('$("#post-language").addEventListener("change",()=>{') &&
+  editorApp.includes('const isPersian=$("#post-language").value==="fa"') &&
+  editorApp.includes('wordCount.toLocaleString("en-US")+" words"') &&
+  editorApp.includes('$("#post-title").addEventListener("input",()=>{\n      updatePreview();'),
+  "language changes must immediately update direction and localized word count, while title edits refresh the preview");
 assert.ok(editorCss.includes(".editor-save-status[data-state=\"saved\"]") &&
   editorCss.includes(".editor-save-status[data-state=\"saving\"]") &&
   editorCss.includes(".editor-save-status[data-state=\"error\"]"),

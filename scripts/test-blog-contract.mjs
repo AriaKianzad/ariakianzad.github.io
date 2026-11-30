@@ -65,6 +65,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
   read("assets-src/icons/telegram.svg"),
 ]);
 
+const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -814,13 +815,21 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 5)") && signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") && signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.72 : 2.35') && signalScene.includes("visibleHalfHeight / Math.tan") && !signalScene.includes("new THREE.SphereGeometry(0.92"), "shared homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
 assert.ok(signalScene.includes("new THREE.MeshPhysicalMaterial({") && signalScene.includes("new THREE.MeshStandardMaterial({") && signalScene.includes("innerGeometry.dispose()") && signalScene.includes("renderer.dispose()"), "shared homepage hero meshes and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
-assert.ok(blogLayout.includes("<style>{themeStyles}</style>") && !blogLayout.includes("style={") &&
-  articlePage.includes("<style>{articleStyles}</style>") && !articlePage.includes("style={"),
-  "dynamic blog theme values must use hashed style blocks instead of inline style attributes");
-assert.ok(articlePage.includes("Number.isFinite(configuredLineHeight)") &&
-  articlePage.includes("Math.min(2.4, Math.max(1.6, configuredLineHeight))") &&
-  articlePage.includes("--post-accent:var(--blog-accent)"),
-  "article CSS variables must be bounded and colour values validated before rendering");
+assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
+  rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
+  !rootLayout.includes("'unsafe-inline'") &&
+  blogLayout.includes("getBlogThemeStyles(settings)") &&
+  blogLayout.includes("<style>{themeStyles}</style>") &&
+  articlePage.includes("getBlogArticleStyles(post, settings)") &&
+  articlePage.includes("<style>{articleStyles}</style>") &&
+  !blogLayout.includes("style={") && !articlePage.includes("style={"),
+  "dynamic blog theme and article styles must be authorized by exact CSP hashes without enabling unsafe inline styles");
+assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") &&
+  !blogStyleVariables.includes("post.accent_color") &&
+  blogStyleVariables.includes("createHash(\"sha256\")") &&
+  !adminHtml.includes('id="post-accent"') &&
+  !adminApp.includes('"#post-accent":"accent_color"'),
+  "article accents must inherit the shared brand palette without exposing an inert per-article override");
 assert.ok(rootLayout.includes("https://challenges.cloudflare.com") && staticHostHeaders.includes("https://challenges.cloudflare.com") && apacheHeaders.includes("https://challenges.cloudflare.com"), "the page and compatible static-host CSPs must allow Turnstile scripts and frames");
 assert.ok(configToml.includes("[functions.blog-contact]") && configToml.includes("verify_jwt = false"), "contact Edge Function must have public JWT configuration");
 assert.ok(!articlePage.includes("ARTICLE / ARCHIVE") && !categoryPage.includes("CATEGORY / ARCHIVE"), "public blog screens must not expose English archive labels");
@@ -875,7 +884,7 @@ assert.ok(notFoundContent.includes("usePathname") && notFoundContent.includes("n
 assert.ok(legacyCategoryMigration.includes("category = 'brand-and-business'") && legacyCategoryMigration.includes("category_seo =") && legacyCategoryMigration.includes("- 'برند-و-کسب‌وکار'"), "legacy Persian category metadata and article slugs must be removed or migrated");
 assert.ok(legacyCategoryRedirect.includes('http-equiv="refresh"') && legacyCategoryRedirect.includes('http-equiv="Content-Security-Policy"') && legacyCategoryRedirect.includes("/blog/category/brand-and-business/") && legacyCategoryRedirect.includes('name="robots" content="noindex,follow"'), "the former Persian category URL must forward to the English archive without remaining indexable");
 assert.ok(adminApp.includes("function categorySeoEntries()") && !adminApp.slice(adminApp.indexOf("function categorySeoEntries()"),adminApp.indexOf("function renderCategorySeoEditor")).includes("Object.entries(state.settings?.category_seo"), "orphaned category SEO keys must not create ghost categories in the CMS");
-assert.ok(articlePage.includes("--blog-line-height") && articlePage.includes("--blog-paragraph-gap") && articlePage.includes("articleLineHeight * 1.05") && blogCss.includes("margin-block-end:var(--blog-paragraph-gap,2.05em)") && blogCss.includes("line-height:var(--blog-line-height,1.95)") && blogCss.includes("line-height:var(--blog-line-height,1.95);text-align:start;letter-spacing:normal"), "Persian paragraphs must use RTL-aware text rhythm and a gap slightly larger than line height on desktop and mobile");
+assert.ok(blogStyleVariables.includes("--blog-line-height:${articleLineHeight}") && blogStyleVariables.includes("--blog-paragraph-gap:${paragraphGap}em") && blogStyleVariables.includes("articleLineHeight * 1.05") && blogCss.includes("margin-block-end:var(--blog-paragraph-gap,2.05em)") && blogCss.includes("line-height:var(--blog-line-height,1.95)") && blogCss.includes("line-height:var(--blog-line-height,1.95);text-align:start;letter-spacing:normal"), "Persian paragraphs must use RTL-aware text rhythm and a gap slightly larger than line height on desktop and mobile");
 assert.ok(adminHtml.includes("سایت‌مپ هم خودکار بازسازی می‌شه") && adminEdge.includes('if (tokenConfigured) await dispatchAfterWrite("save_settings")') && adminEdge.includes('await dispatchAfterWrite("publish_post")') && workflow.includes("workflow_dispatch:"), "saving category settings and publishing an article must trigger a site build and sitemap regeneration");
 
 
@@ -926,7 +935,7 @@ assert.ok(adminApp.includes('relation="follow"') && adminApp.includes('"data-lin
 assert.ok(!adminApp.slice(adminApp.indexOf("function clipboardHeadingLevel"),adminApp.indexOf("function cleanClipboardNode")).includes('querySelectorAll?.("[style]")'), "Google Docs heading detection must not promote an entire paragraph based on a single styled child run");
 
 assert.ok(adminApp.includes('explicitRelation==="follow"') && adminApp.includes('if(relation!=="follow"||explicitRelation==="follow")'), "an explicitly selected follow relation must survive Markdown serialization and subsequent editing");
-assert.ok(adminHtml.includes('app.js?v=20261130-1') && adminHtml.includes('blog.css?v=20261128-3') && adminHtml.includes('editor-core.js?v=20261128-1'), "the admin editor assets must use current cache keys after the professional editor upgrade");
+assert.ok(adminHtml.includes('app.js?v=20261130-2') && adminHtml.includes('blog.css?v=20261128-3') && adminHtml.includes('editor-core.js?v=20261128-1'), "the admin editor assets must use current cache keys after the professional editor upgrade");
 assert.ok(adminApp.includes("function handleNumberedHeadingEnter(event)") && adminApp.includes('$("#post-content").addEventListener("keydown",handleNumberedHeadingEnter)') && adminApp.includes('list?.tagName!=="OL"') && adminApp.includes("numberedListItemHasHeading(item)") && adminApp.includes("trailing.extractContents()") && adminApp.includes('const nextItem=document.createElement("li")'), "Enter inside a numbered heading item must create continuation paragraphs in the same LI and only create the next LI from an empty continuation");
 assert.ok(blogCss.includes(".blog-prose li>h3") && blogCss.includes("display:block") && blogCss.includes(".blog-prose li>h3 + p") && adminCss.includes(".editor-richtext li>h3") && adminCss.includes(".editor-richtext li>h3 + p") && adminCss.includes("display:block"), "numbered H3 headings and their descriptions must remain separate visual blocks inside one list item");
 assert.ok(adminHtml.includes("وقتی به خط خالی رسیدی، یک Enter دیگه شمارۀ بعدی رو می‌سازه"), "the editor must explain how to continue the current numbered item and start the next one");
@@ -1040,7 +1049,7 @@ assert.ok(adminEdge.includes('action === "get_ad_click_counts"') && adminEdge.in
 assert.ok(adClickExpansionMigration.includes("banner-[1-9][0-9]*") && adClickExpansionMigration.includes("create or replace function public.record_blog_ad_click") && adClickExpansionMigration.includes("create or replace function public.reset_blog_ad_click_count") && adClickEdge.includes("/^banner-[1-9][0-9]*$/") && adClickTracker.includes("/^banner-[1-9][0-9]*$/") && adminEdge.includes("/^banner-[1-9][0-9]*$/"), "custom banner IDs must remain unique across repeated remove-and-add cycles without exceeding the eight simultaneously configured slots");
 assert.ok(adminApp.includes('api("get_ad_click_counts")') && adminApp.includes('api("reset_ad_click_count"') && adminApp.includes("data-ad-click-count") && adminApp.includes("data-reset-ad-clicks") && adminApp.includes("window.confirm(") && adminHtml.includes("به‌روزرسانی آمار"), "the ad workspace must display per-banner click totals and confirm independent resets");
 assert.ok(adminCss.includes(".ad-click-metrics") && adminCss.includes(".ad-click-stat") && adminCss.includes(".ad-reset-clicks") && adminCss.includes("@media(max-width:600px)"), "click metrics and reset controls must remain legible and operable on mobile");
-assert.ok(adminHtml.includes('id="ad-banners-form" class="ad-banners-form" novalidate') && adminHtml.includes('app.js?v=20261130-1'), "banner form must route validation through the admin handler and load the patched app asset");
+assert.ok(adminHtml.includes('id="ad-banners-form" class="ad-banners-form" novalidate') && adminHtml.includes('app.js?v=20261130-2'), "banner form must route validation through the admin handler and load the patched app asset");
 assert.ok(adminApp.includes("function validateAdBanners(banners)") && adminApp.includes("url.protocol!==\"https:\"") && adminApp.includes("function showAdBannerValidation(problem)"), "banner destinations and required enabled-banner fields must be validated explicitly with actionable field focus");
 assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes("تغییرات جدیدتری که بعد از شروع ذخیره انجام دادی هنوز ذخیره نشدن") && adminApp.includes("firstField?.focus({preventScroll:true})"), "banner edits made during saves must remain in the form and newly added placements must receive focus");
 
@@ -1066,9 +1075,9 @@ for (const token of [
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
-assert.ok(blogLayout.includes("--blog-heading-scale") && !blogLayout.includes("settings.accent_color"),
+assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.includes("settings.accent_color"),
   "the public blog palette must not be overridden by the CMS accent setting");
-assert.ok(articlePage.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
+assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
 assert.ok(blogOgSource.includes('const accent="#782C44"') &&
   blogOgSource.includes('fill="#E3B72F"') &&

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { getBlogSettings } from "@/lib/blog-data";
+import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
 
 export const metadata: Metadata = {
@@ -22,13 +23,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
   const settings = getBlogSettings();
   const language = settings.default_language === "en" ? "en" : "fa";
   const direction = language === "fa" ? "rtl" : "ltr";
-  const boundedNumber = (value: number, min: number, max: number, fallback: number) => {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
-  };
-  const headingScale = boundedNumber(settings.heading_scale, 0.85, 1.2, 1);
-  const lineHeight = boundedNumber(settings.body_line_height, 1.6, 2.4, 1.95);
-  const themeStyles = `.blog-theme{--blog-heading-scale:${headingScale};--blog-line-height:${lineHeight}}`;
+  const themeStyles = getBlogThemeStyles(settings);
   return (
     <div
       lang={language}
