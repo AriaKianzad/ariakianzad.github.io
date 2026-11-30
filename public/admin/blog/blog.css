@@ -735,3 +735,41 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
   outline:2px solid var(--accent);
   outline-offset:2px;
 }
+
+/* Keep all CMS text controls interactive across forms and short viewports. */
+:is(#editor-form, #settings-form, #ad-banners-form, #inline-image-form)
+  :is(input, textarea, select):not([type="hidden"]):not([type="file"]) {
+  position:relative;
+  z-index:1;
+  pointer-events:auto !important;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+}
+:is(#editor-form, #settings-form, #ad-banners-form, #inline-image-form)
+  :is(input, textarea, select):not([type="hidden"]):not([type="file"]):focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+#inline-image-dialog {
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#inline-image-dialog .field-label {
+  position:relative;
+  z-index:1;
+  pointer-events:auto;
+}
+#inline-image-dialog .field-label :is(input, textarea, select) {
+  position:relative;
+  z-index:2;
+  pointer-events:auto !important;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+  cursor:text;
+}
+#inline-image-dialog .image-insert-dialog-actions {
+  position:relative;
+  z-index:2;
+}
