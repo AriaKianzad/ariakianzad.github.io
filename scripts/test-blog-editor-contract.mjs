@@ -22,6 +22,8 @@ const coreScriptIndex = editorHtml.indexOf("editor-core.js");
 const appScriptIndex = editorHtml.indexOf("./app.js");
 assert.ok(coreScriptIndex >= 0 && appScriptIndex > coreScriptIndex,
   "the editor engine must load before the CMS application");
+assert.ok(editorHtml.includes('editor-core.js?v=20261130-2'),
+  "the editor core asset must use a fresh cache key after focus behavior changes");
 assert.ok(editorHtml.includes('role="toolbar"') && editorHtml.includes('aria-label="ابزارهای ویرایش متن"'),
   "the formatting controls must expose a named accessible toolbar");
 assert.ok(editorHtml.includes('data-command="undo"') && editorHtml.includes('data-command="redo"'),
