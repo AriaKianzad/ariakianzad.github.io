@@ -97,6 +97,10 @@ assert.ok(editorApp.includes("function parseTags(value)") &&
   editorApp.includes("پرسش و پاسخ رو در دو خط جدا وارد کن") &&
   editorApp.includes("۲۴۰۰ نویسه"),
   "tags and FAQ fields must reject values that the backend would otherwise truncate, drop or reject");
+assert.ok(editorApp.includes('if(urlId==="post-hero-url"&&altField)altField.disabled=true;') &&
+  editorApp.includes('if(urlId==="post-hero-url"&&altField)altField.value="";') &&
+  editorApp.includes('if(altField)altField.disabled=false;'),
+  "replacing a hero image must require a fresh alt description without clearing the social-image title");
 assert.ok(editorApp.includes("savePost({silent:true,autosave:true})") &&
   editorApp.includes("state.editorChangeVersion===submittedVersion"),
   "autosave must use the existing server save endpoint and avoid clearing newer edits");
