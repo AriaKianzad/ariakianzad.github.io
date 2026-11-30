@@ -824,11 +824,12 @@ assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPos
   articlePage.includes("<style>{articleStyles}</style>") &&
   !blogLayout.includes("style={") && !articlePage.includes("style={"),
   "dynamic blog theme and article styles must be authorized by exact CSP hashes without enabling unsafe inline styles");
-assert.ok(blogStyleVariables.includes("post.accent_color") &&
-  blogStyleVariables.includes("--post-accent:${accentColor}") &&
+assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") &&
+  !blogStyleVariables.includes("post.accent_color") &&
   blogStyleVariables.includes("createHash(\"sha256\")") &&
-  adminApp.includes('accent_color:state.settings?.accent_color||"#782C44"'),
-  "article accent colors must be validated, rendered from the saved field, and new articles must inherit the configured blog accent");
+  !adminHtml.includes('id="post-accent"') &&
+  !adminApp.includes('"#post-accent":"accent_color"'),
+  "article accents must inherit the shared brand palette without exposing an inert per-article override");
 assert.ok(rootLayout.includes("https://challenges.cloudflare.com") && staticHostHeaders.includes("https://challenges.cloudflare.com") && apacheHeaders.includes("https://challenges.cloudflare.com"), "the page and compatible static-host CSPs must allow Turnstile scripts and frames");
 assert.ok(configToml.includes("[functions.blog-contact]") && configToml.includes("verify_jwt = false"), "contact Edge Function must have public JWT configuration");
 assert.ok(!articlePage.includes("ARTICLE / ARCHIVE") && !categoryPage.includes("CATEGORY / ARCHIVE"), "public blog screens must not expose English archive labels");
@@ -1074,9 +1075,9 @@ for (const token of [
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
-assert.ok(blogLayout.includes("--blog-heading-scale") && !blogLayout.includes("settings.accent_color"),
+assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.includes("settings.accent_color"),
   "the public blog palette must not be overridden by the CMS accent setting");
-assert.ok(articlePage.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
+assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
 assert.ok(blogOgSource.includes('const accent="#782C44"') &&
   blogOgSource.includes('fill="#E3B72F"') &&
