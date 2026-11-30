@@ -466,11 +466,15 @@
     }
   }
   const newPost=()=>({
-    id:"",slug:"",title:"",excerpt:"",content:"",language:"fa",category:"",categories:[],primary_category:"",tags:[],
+    id:"",slug:"",title:"",excerpt:"",content:"",
+    language:state.settings?.default_language==="en"?"en":"fa",
+    category:"",categories:[],primary_category:"",tags:[],
     hero_image_url:"",hero_image_alt:"",hero_image_caption:"",og_image_url:"",
     seo_title:"",meta_description:"",focus_keyword:"",canonical_url:"",og_title:"",og_description:"",
-    robots_index:true,robots_follow:true,featured:false,toc_enabled:true,drop_cap:false,
-    content_width:"reading",faqs:[],status:"draft",has_unpublished_changes:false,
+    robots_index:state.settings?.default_robots_index!==false,robots_follow:true,
+    featured:false,toc_enabled:state.settings?.show_toc!==false,drop_cap:false,
+    content_width:state.settings?.content_width==="wide"?"wide":"reading",
+    faqs:[],status:"draft",has_unpublished_changes:false,
   });
   function showEditor(post) {
     state.currentPost={...newPost(),...(post||{})};
