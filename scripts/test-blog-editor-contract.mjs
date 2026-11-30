@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [
@@ -22,6 +23,8 @@ const coreScriptIndex = editorHtml.indexOf("editor-core.js");
 const appScriptIndex = editorHtml.indexOf("./app.js");
 assert.ok(coreScriptIndex >= 0 && appScriptIndex > coreScriptIndex,
   "the editor engine must load before the CMS application");
+assert.ok(editorHtml.includes('editor-core.js?v=20261130-2'),
+  "the editor core asset must use a fresh cache key after focus behavior changes");
 assert.ok(editorHtml.includes('role="toolbar"') && editorHtml.includes('aria-label="ابزارهای ویرایش متن"'),
   "the formatting controls must expose a named accessible toolbar");
 assert.ok(editorHtml.includes('data-command="undo"') && editorHtml.includes('data-command="redo"'),
@@ -46,6 +49,63 @@ assert.ok(editorCore.includes("class BlogRichEditor") &&
   editorCore.includes("redo()") &&
   editorCore.includes("maxHistory = 120"),
   "the editor must maintain bounded history snapshots and restore selections");
+
+assert.ok(editorCore.includes("const activeElement = document.activeElement;") &&
+  editorCore.includes("if (activeElement !== this.root && !this.root.contains(activeElement)) return null;") &&
+  editorCore.includes("if (activeElement !== this.root && !this.root.contains(activeElement)) return;"),
+  "saved editor selections must never steal the caret from inputs or textareas outside the contenteditable root");
+
+// Exercise the actual editor core: a document-level selectionchange must not restore
+// the article caret while a normal form control owns focus.
+const editorNodeForFocusTest = {};
+const editorSavedRangeForFocusTest = {
+  startContainer: editorNodeForFocusTest,
+  endContainer: editorNodeForFocusTest,
+  cloneRange() { return this; },
+};
+const editorSelectionForFocusTest = {
+  rangeCount: 0,
+  range: null,
+  removeCount: 0,
+  addCount: 0,
+  removeAllRanges() { this.removeCount += 1; this.rangeCount = 0; this.range = null; },
+  addRange(range) { this.addCount += 1; this.range = range; this.rangeCount = 1; },
+  getRangeAt() { return this.range; },
+};
+const editorDocumentForFocusTest = { activeElement: null, addEventListener() {} };
+class MockEditorHTMLElement {
+  constructor() { this.innerHTML = ""; }
+  addEventListener() {}
+  removeEventListener() {}
+  contains(node) { return node === editorNodeForFocusTest; }
+}
+const editorRuntimeForFocusTest = {
+  document: editorDocumentForFocusTest,
+  window: { getSelection: () => editorSelectionForFocusTest },
+  HTMLElement: MockEditorHTMLElement,
+  Element: class MockEditorElement {},
+  Node: { TEXT_NODE: 3, ELEMENT_NODE: 1 },
+};
+new Script(editorCore, { filename: "public/admin/blog/editor-core.js" }).runInNewContext(editorRuntimeForFocusTest);
+const editorRootForFocusTest = new MockEditorHTMLElement();
+editorDocumentForFocusTest.activeElement = editorRootForFocusTest;
+const editorInstanceForFocusTest = new editorRuntimeForFocusTest.window.BlogRichEditor(editorRootForFocusTest);
+editorInstanceForFocusTest.savedRange = editorSavedRangeForFocusTest;
+const externalInputForFocusTest = {};
+editorDocumentForFocusTest.activeElement = externalInputForFocusTest;
+assert.equal(editorInstanceForFocusTest.restoreSelection(), null,
+  "restoring an article selection must be skipped while an external input owns focus");
+assert.equal(editorInstanceForFocusTest.isActive("bold"), false,
+  "toolbar state checks must not pull the caret out of an external form input");
+assert.equal(editorSelectionForFocusTest.removeCount, 0,
+  "an external form input must retain its own insertion point without a selection reset");
+assert.equal(editorSelectionForFocusTest.addCount, 0,
+  "an external form input must not receive the article's stale saved range");
+editorDocumentForFocusTest.activeElement = editorRootForFocusTest;
+assert.equal(editorInstanceForFocusTest.restoreSelection(), editorSavedRangeForFocusTest,
+  "the saved article selection must still restore when the contenteditable editor owns focus");
+assert.equal(editorSelectionForFocusTest.addCount, 1,
+  "restoring the article selection must continue to work for toolbar operations");
 assert.ok(editorCore.includes("event.ctrlKey || event.metaKey") &&
   editorCore.includes('this.toggleMark("strong")') &&
   editorCore.includes('this.toggleMark("em")') &&
