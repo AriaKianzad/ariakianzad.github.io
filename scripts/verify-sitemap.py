@@ -61,7 +61,9 @@ def exported_html_path(export_root, url_path):
         fail("URL path is not a safe absolute site path: " + url_path)
 
     relative_path = decoded_path.lstrip("/")
-    if not relative_path or decoded_path.endswith("/"):
+    if not relative_path:
+        relative_path = "index.html"
+    elif decoded_path.endswith("/"):
         relative_path = relative_path.rstrip("/") + "/index.html"
     elif not relative_path.endswith(".html"):
         relative_path += "/index.html"
