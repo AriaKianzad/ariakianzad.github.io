@@ -181,6 +181,7 @@ assert.equal(copyFeedback.textContent, "لینک کپی شد", "successful copy 
 assert.equal(copyFeedback.hidden, false, "successful copy toast must become visible");
 const analyticsConsent = await read("public/analytics-consent.js");
 const notFoundContent = await read("src/app/NotFoundContent.tsx");
+const notFoundRoute = await read("src/app/not-found.tsx");
 const notFoundCss = await read("src/app/not-found.css");
 const blogNotFound = await read("src/app/blog/not-found.tsx");
 const legacyCategoryMigration = await read("supabase/migrations/20261123202602_cleanup_legacy_persian_blog_category.sql");
@@ -222,6 +223,7 @@ assert.ok(categoryPage.includes("settings.category_seo") && categoryPage.include
 assert.ok(categoryPage.includes('{ category: "__empty__" }') && categoryPage.includes("robots: { index: false, follow: false }"), "empty category fallback must remain noindex");
 assert.ok(rssRoute.includes("application/rss+xml"), "the blog must publish an RSS feed");
 assert.ok(rssRoute.includes("post.canonical_url || site.url + \"/blog/\" + post.slug + \"/\"") && rssRoute.includes("settings.canonical_url || site.url + \"/blog/\""), "RSS item and channel links must stay aligned with the canonical blog URLs");
+assert.ok(rssRoute.includes("settings.description?.trim()") && rssRoute.includes("settings.default_meta_description?.trim()") && rssRoute.includes("xml(channelDescription)"), "RSS channel description must fall back to the configured meta description when the editorial description is empty");
 assert.ok(blogCss.includes("@media(prefers-reduced-motion:reduce)") && blogCss.includes("animation-duration:.01ms") && blogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
 assert.ok(adminCss.includes("@media(prefers-reduced-motion:reduce)") && adminCss.includes("animation-duration:.01ms") && adminCss.includes("transition-duration:.01ms"), "the blog CMS must honour reduced-motion preferences");
 const verifyExport = await read("scripts/verify-export.mjs");
@@ -913,6 +915,9 @@ assert.ok(adminApp.includes("const setext=lines[index+1].trim().match") && admin
 const blogConsentBranch = analyticsConsent.slice(analyticsConsent.indexOf("if (blogRoute)"), analyticsConsent.indexOf("if (savedChoice ==="));
 assert.ok(analyticsConsent.includes('const blogRoute = window.location.pathname === "/blog"') && analyticsConsent.includes('const persian = window.location.pathname.startsWith("/Mian-e-Ma/") || blogRoute') && blogConsentBranch.includes("panel.hidden = true") && blogConsentBranch.includes("preferences.hidden = true") && !blogConsentBranch.includes("preferences.hidden = false") && analyticsConsent.includes('if (blogRoute) return;') && analyticsConsent.includes('savedChoice === "granted"'), "blog paths must always hide the consent panel and floating preferences control while preserving consent-aware analytics and Persian labels");
 assert.ok(notFoundContent.includes("usePathname") && notFoundContent.includes("not-found-blog") && notFoundCss.includes(".not-found-blog") && blogNotFound.includes("این آدرس به نوشته‌ای نمی‌رسه"), "blog must have a dedicated branded 404 page");
+assert.ok(notFoundRoute.includes("alternates: { canonical: null }") && notFoundRoute.includes("robots: { index: false, follow: false }") && notFoundRoute.includes("title: notFoundTitle"), "the global 404 page must clear inherited homepage canonical and index directives");
+assert.ok(blogNotFound.includes("alternates: { canonical: null }") && blogNotFound.includes("robots: { index: false, follow: false }") && blogNotFound.includes('locale: "fa_IR"') && blogNotFound.includes('lang="fa"'), "the blog 404 page must use Persian metadata and remain non-indexable without a canonical target");
+assert.ok(notFoundContent.includes('id="main" tabIndex={-1} lang="fa"') && blogLayout.includes("lang={language}"), "Persian blog and blog-404 content must carry an explicit Persian language scope");
 assert.ok(legacyCategoryMigration.includes("category = 'brand-and-business'") && legacyCategoryMigration.includes("category_seo =") && legacyCategoryMigration.includes("- 'برند-و-کسب‌وکار'"), "legacy Persian category metadata and article slugs must be removed or migrated");
 assert.ok(legacyCategoryRedirect.includes('http-equiv="refresh"') && legacyCategoryRedirect.includes('http-equiv="Content-Security-Policy"') && legacyCategoryRedirect.includes("/blog/category/brand-and-business/") && legacyCategoryRedirect.includes('name="robots" content="noindex,follow"'), "the former Persian category URL must forward to the English archive without remaining indexable");
 assert.ok(adminApp.includes("function categorySeoEntries()") && !adminApp.slice(adminApp.indexOf("function categorySeoEntries()"),adminApp.indexOf("function renderCategorySeoEditor")).includes("Object.entries(state.settings?.category_seo"), "orphaned category SEO keys must not create ghost categories in the CMS");

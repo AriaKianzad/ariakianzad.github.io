@@ -18,6 +18,10 @@ export function GET() {
     .filter((timestamp) => Number.isFinite(timestamp))
     .reduce((latest, timestamp) => Math.max(latest, timestamp), 0);
   const lastBuildDate = new Date(latestBuildTimestamp || Date.now()).toUTCString();
+  const channelDescription =
+    settings.description?.trim() ||
+    settings.default_meta_description?.trim() ||
+    "یادداشت‌هایی درباره برند، معنا و ارتباط از آریا کیانزاد.";
   const items = posts.map((post) => {
     const articleUrl = post.canonical_url || site.url + "/blog/" + post.slug + "/";
     return [
@@ -33,7 +37,7 @@ export function GET() {
   }).join("");
   const body = '<?xml version="1.0" encoding="UTF-8"?>' +
     '<rss version="2.0"><channel><title>' + xml(settings.title) + '</title>' +
-    '<link>' + xml(blogUrl) + '</link><description>' + xml(settings.description) + '</description>' +
+    '<link>' + xml(blogUrl) + '</link><description>' + xml(channelDescription) + '</description>' +
     '<lastBuildDate>' + lastBuildDate + '</lastBuildDate>' +
     '<language>' + (settings.default_language === "fa" ? "fa-ir" : "en-us") + '</language>' +
     items + '</channel></rss>';
