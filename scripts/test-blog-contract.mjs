@@ -213,6 +213,9 @@ assert.ok(articlePage.includes("canonical") && articlePage.includes("robots_inde
 assert.ok(articlePage.includes("openGraph:") && articlePage.includes("twitter:"), "article metadata must include OG and X cards");
 assert.ok(articlePage.includes('const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261128-1"'), "article OG and X metadata must use the normalized 1200x630 build asset rather than the raw uploaded image");
 assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg", width: 1200, height: 630 }]') && contactPage.includes('card: "summary_large_image"'), "blog contact metadata must include a large social preview image");
+assert.ok(listingPage.includes('locale: blogSettings.default_language === "fa" ? "fa_IR" : "en_US"'), "blog archive Open Graph locale must match its configured content language");
+assert.ok(categoryPage.includes('locale: settings.default_language === "fa" ? "fa_IR" : "en_US"'), "category Open Graph locale must match its configured content language");
+assert.ok(contactPage.includes('locale: "fa_IR"'), "the Persian contact page must declare its Open Graph locale");
 assert.ok(articlePage.includes("extractToc"), "articles must support a table of contents");
 assert.ok(categoryPage.includes("generateStaticParams"), "category archives must be static pages");
 assert.ok(categoryPage.includes("settings.category_seo") && categoryPage.includes("meta_description"), "category archives must support separate metadata per category");
@@ -312,7 +315,7 @@ assert.ok(listingClient.includes('headingLevel="h3"') && articlePage.includes('h
 assert.ok(blogCss.includes(".blog-card-copy h2,.blog-card-copy h3") && blogCss.includes(".blog-card-featured .blog-card-copy h2,.blog-card-featured .blog-card-copy h3"), "article cards must retain identical styles for H2 and H3 titles");
 assert.ok(adminApp.includes("editorToMarkdown") && adminApp.includes("refreshLinkManager"), "CMS must serialize rich text and expose per-link settings");
 assert.ok(adminApp.includes("function ensureMarkdownHeadingBreaks") && adminApp.includes("(?=#{2,4}"), "CMS must separate heading blocks from preceding paragraph text when serializing rich text");
-assert.ok(markdownSource.includes("rel=(follow|nofollow|sponsored|ugc)") && markdownSource.includes("target=(_blank|_self)") && markdownSource.includes('(external?"nofollow":"follow")'), "public Markdown renderer must preserve link relationship and target settings while defaulting external links to nofollow");
+assert.ok(markdownSource.includes("rel=(follow|nofollow|sponsored|ugc)") && markdownSource.includes("target=(_blank|_self)") && markdownSource.includes('||"follow"'), "public Markdown renderer must preserve explicit link relationships and default ordinary links to follow");
 assert.ok(markdownSource.includes('class="blog-table-scroll"') && markdownSource.includes('class="blog-table"') && markdownSource.includes("<thead>") && markdownSource.includes("<tbody>") && markdownSource.includes("<u>"), "public Markdown renderer must emit an accessible, styled table wrapper with semantic table sections and underline support");
 
 const markdownRuntime = { exports: {} };
@@ -361,6 +364,35 @@ const externalRepeatedPathLink = markdownRuntime.exports.renderMarkdown(
 assert.ok(
   externalRepeatedPathLink.includes('href="https://example.com/a//b/"'),
   "URL normalization must not rewrite external paths",
+);
+const defaultExternalLink = markdownRuntime.exports.renderMarkdown(
+  "[منبع خارجی](https://example.com/research)",
+);
+assert.ok(
+  defaultExternalLink.includes('target="_blank" rel="noopener noreferrer"') &&
+    !defaultExternalLink.includes("nofollow"),
+  "ordinary external citations must remain followable while retaining safe new-tab attributes",
+);
+const explicitNoFollowLink = markdownRuntime.exports.renderMarkdown(
+  "[منبع نامطمئن](https://example.com/untrusted){rel=nofollow}",
+);
+assert.ok(
+  explicitNoFollowLink.includes('rel="nofollow noopener noreferrer"'),
+  "an explicitly selected nofollow relationship must be preserved",
+);
+const explicitSponsoredLink = markdownRuntime.exports.renderMarkdown(
+  "[لینک تبلیغاتی](https://example.com/sponsor){rel=sponsored}",
+);
+assert.ok(
+  explicitSponsoredLink.includes('rel="sponsored noopener noreferrer"'),
+  "an explicitly selected sponsored relationship must be preserved",
+);
+const explicitUgcLink = markdownRuntime.exports.renderMarkdown(
+  "[لینک کاربر](https://example.com/community){rel=ugc}",
+);
+assert.ok(
+  explicitUgcLink.includes('rel="ugc noopener noreferrer"'),
+  "an explicitly selected UGC relationship must be preserved",
 );
 const protocolRelativeLink = markdownRuntime.exports.renderMarkdown(
   "[external](//ariakianzad.github.io//blog/category/brand-and-business/)",

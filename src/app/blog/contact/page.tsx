@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: site.url + "/blog/contact/" },
   openGraph: {
     type: "website",
+    locale: "fa_IR",
     url: site.url + "/blog/contact/",
     siteName: "Aria Kianzad",
     title: "تماس با من",

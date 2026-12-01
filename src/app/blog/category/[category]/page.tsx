@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     alternates: { canonical },
     robots: { index, follow },
     openGraph: settings.open_graph_enabled ? {
-      type: "website", url: canonical, siteName: "Aria Kianzad", title: ogTitle, description: ogDescription,
+      type: "website", locale: settings.default_language === "fa" ? "fa_IR" : "en_US", url: canonical, siteName: "Aria Kianzad", title: ogTitle, description: ogDescription,
       images: [{ url: blogOgImage, width: 1200, height: 630 }],
     } : undefined,
     twitter: {
