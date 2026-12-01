@@ -698,7 +698,7 @@ for (const [format, fragment] of [
 const underscoredUrl = "https://en.wikipedia.org/wiki/Brand_positioning?utm_source=weekly_newsletter";
 const renderedUnderscoredLink = markdownRuntime.exports.renderMarkdown("[**مقالۀ مرتبط**](" + underscoredUrl + ")");
 assert.ok(renderedUnderscoredLink.includes('href="' + underscoredUrl + '"'), "underscores in external URLs and query parameters must remain unchanged");
-assert.ok(renderedUnderscoredLink.includes('target="_blank"') && renderedUnderscoredLink.includes('rel="nofollow noopener noreferrer"'), "protected link tags must retain safe external-link attributes");
+assert.ok(renderedUnderscoredLink.includes('target="_blank"') && renderedUnderscoredLink.includes('rel="noopener noreferrer"') && !renderedUnderscoredLink.includes("nofollow"), "ordinary external links must keep safe new-tab attributes without an unnecessary nofollow qualifier");
 assert.ok(renderedUnderscoredLink.includes("<strong>مقالۀ مرتبط</strong>"), "inline formatting inside a link label must still render");
 const renderedEmptyLabelLink = markdownRuntime.exports.renderMarkdown("[ ](https://www.justice.gov/usao-ndca/example){rel=follow}هولمز");
 assert.ok(renderedEmptyLabelLink.includes(">مشاهده منبع</a> هولمز"), "empty Markdown link labels must render as accessible visible text with spacing around the link");
