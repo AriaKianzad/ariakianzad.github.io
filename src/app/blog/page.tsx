@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     types: blogSettings.enable_rss ? { "application/rss+xml": site.url + "/blog/feed.xml" } : undefined,
   },
   openGraph: blogSettings.open_graph_enabled ? {
-    type: "website", url: blogCanonicalUrl, siteName: "Aria Kianzad",
+    type: "website", locale: blogSettings.default_language === "fa" ? "fa_IR" : "en_US", url: blogCanonicalUrl, siteName: "Aria Kianzad",
     title: blogSettings.default_og_title || "یادداشت‌هایی درباره برند، معنا و ارتباط | آریا کیانزاد",
     description: blogSettings.default_og_description || blogSettings.description,
     images: [{ url: blogOgImage, width: 1200, height: 630 }],
