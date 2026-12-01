@@ -2,6 +2,7 @@
 """Verify the generated XML sitemap against the static export before deployment."""
 
 import argparse
+from collections import Counter
 import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
@@ -184,11 +185,11 @@ def main():
             for item in content.split(",")
             if item.strip()
         }
-        if "noindex" in directives:
+        if directives.intersection({"noindex", "none"}):
             fail("sitemap includes a page marked noindex: " + location)
 
-    if len(set(locations)) != len(locations):
-        duplicates = sorted({url for url in locations if locations.count(url) > 1})
+    duplicates = sorted(url for url, count in Counter(locations).items() if count > 1)
+    if duplicates:
         fail("duplicate locations: " + ", ".join(duplicates))
 
     if expected_book_url not in locations:
