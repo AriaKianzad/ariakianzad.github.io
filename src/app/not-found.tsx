@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: notFoundTitle,
   description: notFoundDescription,
   alternates: { canonical: null },
-  robots: { index: false, follow: false },
+  robots: null,
   openGraph: {
     type: "website",
     locale: "en_US",
