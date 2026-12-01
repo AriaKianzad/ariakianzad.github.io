@@ -124,6 +124,7 @@ jobs:
           find out/_hero/chunks -type f -name '*.js' -print -quit | grep -q .
           test -s out/sitemap.xml
           test -s out/robots.txt
+          python3 scripts/verify-sitemap.py --site-url "${NEXT_PUBLIC_SITE_URL%/}" --root out
           test -s out/llms.txt
           grep -Fq '<title>Aria Kianzad | Brand Strategy &amp; Personal Branding</title>' out/index.html
           grep -Fq 'Find the difference.' out/index.html
