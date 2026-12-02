@@ -345,6 +345,37 @@ assert.equal(normalizedFiveH3Fixture.split("### ").length-1,5,"all five H3 headi
 assert.equal(renderedFiveH3Fixture.split("<h3 ").length-1,5,"all five adjacent CMS H3 headings must render as semantic H3 elements");
 assert.equal(markdownRuntime.exports.extractToc(normalizedFiveH3Fixture).filter((item)=>item.level===3).length,5,"all five CMS H3 headings must be included in the table of contents");
 
+const copyablePromptFixture = [
+  "### پرامپت نمونه",
+  "",
+  String.fromCharCode(96,96,96) + "text",
+  "در نقش یک استراتژیست برند عمل کن.",
+  "",
+  "1. اطلاعات را بررسی کن.",
+  "2. فرضیه‌ها را از واقعیت جدا کن.",
+  String.fromCharCode(96,96,96),
+].join("\\n");
+const renderedCopyablePrompt = markdownRuntime.exports.renderMarkdown(copyablePromptFixture);
+assert.ok(renderedCopyablePrompt.includes('<figure class="blog-code-block" data-code-block') &&
+  renderedCopyablePrompt.includes('data-code-copy') &&
+  renderedCopyablePrompt.includes('data-code-feedback') &&
+  renderedCopyablePrompt.includes('data-code-copy-manual-wrap'),
+  "Markdown fenced code must render as an accessible code card with one-click copy and a manual fallback");
+assert.ok(renderedCopyablePrompt.includes("در نقش یک استراتژیست برند عمل کن.") &&
+  renderedCopyablePrompt.includes("1. اطلاعات را بررسی کن.") &&
+  renderedCopyablePrompt.includes("2. فرضیه‌ها را از واقعیت جدا کن."),
+  "code blocks must preserve the exact multiline prompt text and ordered-list markers");
+assert.ok(renderedCopyablePrompt.includes('dir="auto"') && renderedCopyablePrompt.includes("متن قابل کپی"),
+  "copyable code blocks must support automatic text direction and a clear Persian label");
+assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('data-code-copy-manual'),
+  "the public Markdown renderer must provide copy and manual recovery controls");
+assert.ok(blogCss.includes(".blog-prose .blog-code-block") &&
+  blogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
+  blogCss.includes("@media(max-width:700px)") &&
+  blogCss.includes(".blog-prose .blog-code-manual textarea"),
+  "copyable code cards must have accessible focus states and responsive manual-copy styling");
+
+
 const normalizedAbsoluteCategoryLink = markdownRuntime.exports.renderMarkdown(
   "[دسته](https://ariakianzad.github.io//blog/category/brand-and-business/)",
 );
