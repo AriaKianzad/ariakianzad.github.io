@@ -432,7 +432,7 @@
             }
           });
           const marker = tag === "OL" ? String(number++) + "." : "-";
-          const body = content.join("").replace(/\n{3,}/g, "\n\n").trim();
+          const body = content.filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
           return "  ".repeat(depth) + marker + (body ? " " + body : "")
             + (nested.length ? "\n" + nested.join("\n") : "");
         }).join("\n");
@@ -445,7 +445,18 @@
         ).join("\n");
       }
       if (tag === "PRE") return node.textContent || "";
-      const content = Array.from(node.childNodes).map((child) => this.serializeCodeNode(child, depth)).join("");
+      const childNodes = Array.from(node.childNodes);
+      const blockTags = new Set(["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "UL", "OL", "TABLE", "PRE", "FIGURE", "HR"]);
+      let content = "";
+      let previousWasBlock = false;
+      childNodes.forEach((child) => {
+        const value = this.serializeCodeNode(child, depth);
+        if (!value) return;
+        const isBlock = child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName);
+        if (content && (isBlock || previousWasBlock)) content += "\n\n";
+        content += value;
+        previousWasBlock = isBlock;
+      });
       if (["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE"].includes(tag)) {
         return content.replace(/\n{3,}/g, "\n\n").trim();
       }
