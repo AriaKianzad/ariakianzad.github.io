@@ -399,20 +399,161 @@
       return true;
     }
 
-    toggleCodeBlock() {
-      const block = this.closestBlock(this.restoreSelection()?.startContainer);
-      if (!block) return false;
-      if (block.tagName === "PRE") {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = block.textContent || "";
-        block.replaceWith(paragraph);
-      } else {
-        const pre = document.createElement("pre");
-        const code = document.createElement("code");
-        code.textContent = block.textContent || "";
-        pre.appendChild(code);
-        block.replaceWith(pre);
+    serializeCodeNode(node, depth = 0) {
+      if (!node) return "";
+      if (node.nodeType === Node.TEXT_NODE) return String(node.nodeValue || "").replace(/\\u200b/g, "");
+      if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
+        return Array.from(node.childNodes).map((child) => this.serializeCodeNode(child, depth))
+          .filter((value) => value !== "").join("\\n\\n");
       }
+      if (node.nodeType !== Node.ELEMENT_NODE) return "";
+      const tag = node.tagName;
+      if (tag === "BR") return "\\n";
+      if (tag === "UL" || tag === "OL") {
+        let number = Math.max(1, Number(node.getAttribute("start")) || 1);
+        return Array.from(node.children).filter((child) => child.tagName === "LI").map((item) => {
+          const content = [];
+          const nested = [];
+          Array.from(item.childNodes).forEach((child) => {
+            if (child.nodeType === Node.ELEMENT_NODE && ["UL", "OL"].includes(child.tagName)) {
+              nested.push(this.serializeCodeNode(child, depth + 1));
+            } else {
+              content.push(this.serializeCodeNode(child, depth));
+            }
+          });
+          const marker = tag === "OL" ? String(number++) + "." : "-";
+          const body = content.join("").replace(/\\n{3,}/g, "\\n\\n").trim();
+          return "  ".repeat(depth) + marker + (body ? " " + body : "")
+            + (nested.length ? "\\n" + nested.join("\\n") : "");
+        }).join("\\n");
+      }
+      if (tag === "TABLE") {
+        return Array.from(node.querySelectorAll("tr")).map((row) =>
+          Array.from(row.querySelectorAll("th,td")).map((cell) =>
+            this.serializeCodeNode(cell, depth).replace(/\\s*\\n\\s*/g, " ").trim()
+          ).join("\\t")
+        ).join("\\n");
+      }
+      if (tag === "PRE") return node.textContent || "";
+      const content = Array.from(node.childNodes).map((child) => this.serializeCodeNode(child, depth)).join("");
+      if (["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE"].includes(tag)) {
+        return content.replace(/\\n{3,}/g, "\\n\\n").trim();
+      }
+      if (tag === "IMG") return node.getAttribute("alt") ? "[تصویر: " + node.getAttribute("alt") + "]" : "";
+      return content;
+    }
+
+    cloneCodeRemainder(block, fragment) {
+      if (!fragment || !fragment.childNodes.length) return null;
+      const copy = block.cloneNode(false);
+      copy.appendChild(fragment);
+      const content = this.serializeCodeNode(copy).trim();
+      return content ? copy : null;
+    }
+
+    toggleCodeBlock() {
+      const range = this.restoreSelection();
+      if (!range) return false;
+      const blocks = this.selectedTopLevelBlocks(range).filter((block) =>
+        block && block.parentNode === this.root && ELEMENT_BLOCKS.has(block.tagName)
+      );
+
+      // A collapsed caret inside an existing code block toggles it back to normal text.
+      if (range.collapsed) {
+        const block = this.closestBlock(range.startContainer);
+        if (!block) return false;
+        if (block.tagName === "PRE") {
+          const paragraph = document.createElement("p");
+          const lines = String(block.textContent || "").split("\\n");
+          lines.forEach((line, index) => {
+            if (index) paragraph.appendChild(document.createElement("br"));
+            if (line) paragraph.appendChild(document.createTextNode(line));
+          });
+          if (!paragraph.childNodes.length) paragraph.appendChild(document.createElement("br"));
+          block.replaceWith(paragraph);
+          this.placeCaretAtEndOf(paragraph);
+        } else {
+          const source = block.parentNode === this.root ? block : (blocks[0] || block);
+          if (!source || source === this.root) return false;
+          const pre = document.createElement("pre");
+          const code = document.createElement("code");
+          const content = this.serializeCodeNode(source);
+          if (content) code.textContent = content;
+          else code.appendChild(document.createElement("br"));
+          pre.appendChild(code);
+          source.replaceWith(pre);
+          this.placeCaretAfter(pre);
+        }
+      } else {
+        if (!blocks.length) return false;
+        // Selecting text inside an existing code block removes the code formatting
+        // from that whole block instead of nesting another <pre> inside it.
+        if (blocks.length === 1 && blocks[0].tagName === "PRE") {
+          const block = blocks[0];
+          const paragraph = document.createElement("p");
+          const lines = String(block.textContent || "").split("\\n");
+          lines.forEach((line, index) => {
+            if (index) paragraph.appendChild(document.createElement("br"));
+            if (line) paragraph.appendChild(document.createTextNode(line));
+          });
+          if (!paragraph.childNodes.length) paragraph.appendChild(document.createElement("br"));
+          block.replaceWith(paragraph);
+          this.placeCaretAfter(paragraph);
+        } else {
+          const first = blocks[0];
+          const last = blocks[blocks.length - 1];
+          const selectedParts = [];
+          let beforeBlock = null;
+          let afterBlock = null;
+
+          blocks.forEach((block, index) => {
+            const local = document.createRange();
+            local.selectNodeContents(block);
+            const hasStart = index === 0 && block.contains(range.startContainer);
+            const hasEnd = index === blocks.length - 1 && block.contains(range.endContainer);
+            const startNode = hasStart ? range.startContainer : block;
+            const startOffset = hasStart ? range.startOffset : 0;
+            const endNode = hasEnd ? range.endContainer : block;
+            const endOffset = hasEnd ? range.endOffset : block.childNodes.length;
+
+            if (index === 0 && hasStart) {
+              const beforeRange = local.cloneRange();
+              beforeRange.setEnd(startNode, startOffset);
+              beforeBlock = this.cloneCodeRemainder(block, beforeRange.cloneContents());
+            }
+            if (index === blocks.length - 1 && hasEnd) {
+              const afterRange = local.cloneRange();
+              afterRange.setStart(endNode, endOffset);
+              afterBlock = this.cloneCodeRemainder(block, afterRange.cloneContents());
+            }
+
+            const selectedRange = local.cloneRange();
+            selectedRange.setStart(startNode, startOffset);
+            selectedRange.setEnd(endNode, endOffset);
+            selectedParts.push(this.serializeCodeNode(selectedRange.cloneContents()));
+          });
+
+          const codeText = selectedParts.join("\\n\\n")
+            .replace(/\\n{3,}/g, "\\n\\n")
+            .replace(/^(?:[ \\t]*\\n)+|(?:\\n[ \\t]*)+$/g, "");
+          if (!codeText.trim()) return false;
+
+          const pre = document.createElement("pre");
+          const code = document.createElement("code");
+          code.textContent = codeText;
+          pre.appendChild(code);
+
+          const replacement = document.createDocumentFragment();
+          if (beforeBlock) replacement.appendChild(beforeBlock);
+          replacement.appendChild(pre);
+          if (afterBlock) replacement.appendChild(afterBlock);
+          first.before(replacement);
+          blocks.forEach((block) => block.remove());
+          this.placeCaretAfter(pre);
+        }
+      }
+
+      this.root.focus();
       this.commit(false);
       this.dispatchInput();
       return true;
