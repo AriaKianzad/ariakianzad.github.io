@@ -132,6 +132,8 @@ assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0)") &&
   editorCore.includes('code.setAttribute("dir", "auto")') &&
   editorCore.includes('codeText = selectedParts.join("\\n\\n")'),
   "code-block conversion must preserve selected text across multiple blocks, format list markers, keep surrounding text and detect RTL/LTR direction");
+assert.ok(editorCore.includes('if (command === "insertCodeBlock") return block?.tagName === "PRE";'),
+  "the code-block control must accurately reflect whether the caret is inside a code block");
 assert.ok(editorHtml.includes('data-command="insertCodeBlock"') &&
   editorHtml.includes('aria-pressed="false"') &&
   editorHtml.includes("تبدیل انتخاب به بلوک کد"),
