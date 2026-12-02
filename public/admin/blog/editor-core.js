@@ -524,7 +524,6 @@
           this.placeCaretAfter(paragraph);
         } else {
           const first = blocks[0];
-          const last = blocks[blocks.length - 1];
           const selectedParts = [];
           let beforeBlock = null;
           let afterBlock = null;
