@@ -137,6 +137,11 @@ assert.equal(listingCards[1].hidden,false,"search must show matching cards in th
 const copyLinkButton = await read("src/app/blog/CopyLinkButton.tsx");
 const blogCopyScript = await read("public/blog-copy.js");
 new Script(blogCopyScript, { filename: "public/blog-copy.js" });
+assert.ok(blogCopyScript.includes('target?.closest("[data-code-copy]")') &&
+  blogCopyScript.includes('wrapper.querySelector("pre code")') &&
+  blogCopyScript.includes("showManualCodeCopy(wrapper, value)") &&
+  blogCopyScript.includes("navigator.clipboard.writeText(value)"),
+  "the public copy controller must copy code text and expose a selectable fallback if clipboard access is blocked");
 
 const copyHandlers = {};
 let copiedUrl = "";
@@ -246,6 +251,7 @@ assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg", width: 
 assert.ok(listingPage.includes('locale: blogSettings.default_language === "fa" ? "fa_IR" : "en_US"'), "blog archive Open Graph locale must match its configured content language");
 assert.ok(categoryPage.includes('locale: settings.default_language === "fa" ? "fa_IR" : "en_US"'), "category Open Graph locale must match its configured content language");
 assert.ok(contactPage.includes('locale: "fa_IR"'), "the Persian contact page must declare its Open Graph locale");
+assert.ok(articlePage.includes("/blog-copy.js?v=20261202-1"), "article pages must load the cache-busted copy handler for code blocks");
 assert.ok(articlePage.includes("extractToc"), "articles must support a table of contents");
 assert.ok(categoryPage.includes("generateStaticParams"), "category archives must be static pages");
 assert.ok(categoryPage.includes("settings.category_seo") && categoryPage.includes("meta_description"), "category archives must support separate metadata per category");
