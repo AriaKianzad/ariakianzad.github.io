@@ -125,6 +125,21 @@ assert.ok(editorCore.includes("moveTableCell") &&
   editorCore.includes("insertTable(rows = 3, columns = 3)") &&
   editorCore.includes("toggleCodeBlock()"),
   "table navigation, table insertion and code blocks must be handled by the editor core");
+assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0)") &&
+  editorCore.includes("cloneCodeRemainder(block, fragment)") &&
+  editorCore.includes("this.selectedTopLevelBlocks(range)") &&
+  editorCore.includes("selectedRange.cloneContents()") &&
+  editorCore.includes('code.setAttribute("dir", "auto")') &&
+  editorCore.includes('codeText = selectedParts.join("\\n\\n")'),
+  "code-block conversion must preserve selected text across multiple blocks, format list markers, keep surrounding text and detect RTL/LTR direction");
+assert.ok(editorHtml.includes('data-command="insertCodeBlock"') &&
+  editorHtml.includes('aria-pressed="false"') &&
+  editorHtml.includes("تبدیل انتخاب به بلوک کد"),
+  "the code-block toolbar action must be explicit, accessible and expose its pressed state");
+assert.ok(editorCss.includes(".editor-richtext pre::before") &&
+  editorCss.includes(".markdown-preview article pre::before") &&
+  editorCss.includes("بلوک کد · متن قابل کپی"),
+  "the editor and live preview must present code blocks as a distinct, readable surface");
 assert.ok(!editorApp.includes("document.execCommand") &&
   !editorApp.includes("document.queryCommandState"),
   "the CMS must not depend on deprecated browser editing commands");
