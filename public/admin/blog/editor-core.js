@@ -497,6 +497,7 @@
           const source = block.parentNode === this.root ? block : (blocks[0] || block);
           if (!source || source === this.root) return false;
           const pre = document.createElement("pre");
+          pre.setAttribute("dir", "auto");
           const code = document.createElement("code");
           code.setAttribute("dir", "auto");
           const content = this.serializeCodeNode(source);
@@ -561,6 +562,7 @@
           if (!codeText.trim()) return false;
 
           const pre = document.createElement("pre");
+          pre.setAttribute("dir", "auto");
           const code = document.createElement("code");
           code.setAttribute("dir", "auto");
           code.textContent = codeText;
@@ -683,6 +685,7 @@
       if (command === "strike") return Boolean(element?.closest("del,s,strike"));
       if (command === "insertUnorderedList") return Boolean(element?.closest("ul"));
       if (command === "insertOrderedList") return Boolean(element?.closest("ol"));
+      if (command === "insertCodeBlock") return block?.tagName === "PRE";
       if (command === "formatBlock") return value.toLowerCase() === "blockquote"
         ? Boolean(element?.closest("blockquote"))
         : block?.tagName?.toLowerCase() === value.toLowerCase();
