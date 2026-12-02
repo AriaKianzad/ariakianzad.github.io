@@ -401,7 +401,7 @@
 
     serializeCodeNode(node, depth = 0) {
       if (!node) return "";
-      if (node.nodeType === Node.TEXT_NODE) return String(node.nodeValue || "").replace(/\\u200b/g, "");
+      if (node.nodeType === Node.TEXT_NODE) return String(node.nodeValue || "").replace(/\u200b/g, "");
       if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
         let output = "";
         let previousWasBlock = false;
@@ -410,7 +410,7 @@
           const value = this.serializeCodeNode(child, depth);
           if (!value) return;
           const isBlock = child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName);
-          if (output && (isBlock || previousWasBlock)) output += "\\n\\n";
+          if (output && (isBlock || previousWasBlock)) output += "\n\n";
           output += value;
           previousWasBlock = isBlock;
         });
@@ -418,7 +418,7 @@
       }
       if (node.nodeType !== Node.ELEMENT_NODE) return "";
       const tag = node.tagName;
-      if (tag === "BR") return "\\n";
+      if (tag === "BR") return "\n";
       if (tag === "UL" || tag === "OL") {
         let number = Math.max(1, Number(node.getAttribute("start")) || 1);
         return Array.from(node.children).filter((child) => child.tagName === "LI").map((item) => {
@@ -432,22 +432,22 @@
             }
           });
           const marker = tag === "OL" ? String(number++) + "." : "-";
-          const body = content.join("").replace(/\\n{3,}/g, "\\n\\n").trim();
+          const body = content.join("").replace(/\n{3,}/g, "\n\n").trim();
           return "  ".repeat(depth) + marker + (body ? " " + body : "")
-            + (nested.length ? "\\n" + nested.join("\\n") : "");
-        }).join("\\n");
+            + (nested.length ? "\n" + nested.join("\n") : "");
+        }).join("\n");
       }
       if (tag === "TABLE") {
         return Array.from(node.querySelectorAll("tr")).map((row) =>
           Array.from(row.querySelectorAll("th,td")).map((cell) =>
-            this.serializeCodeNode(cell, depth).replace(/\\s*\\n\\s*/g, " ").trim()
-          ).join("\\t")
-        ).join("\\n");
+            this.serializeCodeNode(cell, depth).replace(/\s*\n\s*/g, " ").trim()
+          ).join("\t")
+        ).join("\n");
       }
       if (tag === "PRE") return node.textContent || "";
       const content = Array.from(node.childNodes).map((child) => this.serializeCodeNode(child, depth)).join("");
       if (["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE"].includes(tag)) {
-        return content.replace(/\\n{3,}/g, "\\n\\n").trim();
+        return content.replace(/\n{3,}/g, "\n\n").trim();
       }
       if (tag === "IMG") return node.getAttribute("alt") ? "[تصویر: " + node.getAttribute("alt") + "]" : "";
       return content;
@@ -474,7 +474,7 @@
         if (!block) return false;
         if (block.tagName === "PRE") {
           const paragraph = document.createElement("p");
-          const lines = String(block.textContent || "").split("\\n");
+          const lines = String(block.textContent || "").split("\n");
           lines.forEach((line, index) => {
             if (index) paragraph.appendChild(document.createElement("br"));
             if (line) paragraph.appendChild(document.createTextNode(line));
@@ -502,7 +502,7 @@
         if (blocks.length === 1 && blocks[0].tagName === "PRE") {
           const block = blocks[0];
           const paragraph = document.createElement("p");
-          const lines = String(block.textContent || "").split("\\n");
+          const lines = String(block.textContent || "").split("\n");
           lines.forEach((line, index) => {
             if (index) paragraph.appendChild(document.createElement("br"));
             if (line) paragraph.appendChild(document.createTextNode(line));
@@ -544,9 +544,9 @@
             selectedParts.push(this.serializeCodeNode(selectedRange.cloneContents()));
           });
 
-          const codeText = selectedParts.join("\\n\\n")
-            .replace(/\\n{3,}/g, "\\n\\n")
-            .replace(/^(?:[ \\t]*\\n)+|(?:\\n[ \\t]*)+$/g, "");
+          const codeText = selectedParts.join("\n\n")
+            .replace(/\n{3,}/g, "\n\n")
+            .replace(/^(?:[ \t]*\n)+|(?:\n[ \t]*)+$/g, "");
           if (!codeText.trim()) return false;
 
           const pre = document.createElement("pre");
