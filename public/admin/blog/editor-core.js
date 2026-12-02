@@ -403,8 +403,18 @@
       if (!node) return "";
       if (node.nodeType === Node.TEXT_NODE) return String(node.nodeValue || "").replace(/\\u200b/g, "");
       if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
-        return Array.from(node.childNodes).map((child) => this.serializeCodeNode(child, depth))
-          .filter((value) => value !== "").join("\\n\\n");
+        let output = "";
+        let previousWasBlock = false;
+        const blockTags = new Set(["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "UL", "OL", "TABLE", "PRE", "FIGURE", "HR"]);
+        Array.from(node.childNodes).forEach((child) => {
+          const value = this.serializeCodeNode(child, depth);
+          if (!value) return;
+          const isBlock = child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName);
+          if (output && (isBlock || previousWasBlock)) output += "\\n\\n";
+          output += value;
+          previousWasBlock = isBlock;
+        });
+        return output;
       }
       if (node.nodeType !== Node.ELEMENT_NODE) return "";
       const tag = node.tagName;
