@@ -138,7 +138,7 @@ const copyLinkButton = await read("src/app/blog/CopyLinkButton.tsx");
 const blogCopyScript = await read("public/blog-copy.js");
 new Script(blogCopyScript, { filename: "public/blog-copy.js" });
 assert.ok(blogCopyScript.includes('target?.closest("[data-code-copy]")') &&
-  blogCopyScript.includes('wrapper.querySelector("pre code")') &&
+  blogCopyScript.includes('wrapper?.querySelector("pre code")') &&
   blogCopyScript.includes("showManualCodeCopy(wrapper, value)") &&
   blogCopyScript.includes("navigator.clipboard.writeText(value)"),
   "the public copy controller must copy code text and expose a selectable fallback if clipboard access is blocked");
