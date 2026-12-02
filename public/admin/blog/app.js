@@ -2132,6 +2132,11 @@
         updatePreview();updateSeo();refreshLinkManager();updateFormatToolbar();
       });
     });
+    $("#insert-link").addEventListener("mousedown",(event)=>{
+      // Keep focus inside the contenteditable root so the current DOM selection survives the toolbar click.
+      state.richEditor?.captureSelection();
+      event.preventDefault();
+    });
     $("#insert-link").addEventListener("click",insertLink);
     $("#insert-image").addEventListener("mousedown",(event)=>event.preventDefault());
     $("#insert-image").addEventListener("click",beginInlineImageInsert);
