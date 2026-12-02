@@ -794,6 +794,7 @@ const formatMarkdown = [
   "![شرح تصویر](https://example.com/image.png \"عنوان تصویر\")",
 ].join("\n");
 const renderedFormats = markdownRuntime.exports.renderMarkdown(formatMarkdown);
+assert.ok(renderedFormats.includes('class="language-js" dir="auto">const answer = 42;</code>'), "fenced code must retain its language marker and exact source text inside the copyable code card");
 for (const [format, fragment] of [
   ["heading level 2","<h2"],
   ["heading level 3","<h3"],
@@ -807,7 +808,7 @@ for (const [format, fragment] of [
   ["external link","href=\"https://example.com\""],
   ["blockquote","<blockquote><p>این یک نقل‌قول است.</p></blockquote>"],
   ["horizontal rule","<hr>"],
-  ["fenced code","<pre><code class=\"language-js\">const answer = 42;</code></pre>"],
+  ["fenced code","<figure class=\"blog-code-block\" data-code-block"],
   ["inline image","<figure class=\"blog-inline-image\"><img"],
 ]) assert.ok(renderedFormats.includes(fragment), format + " must render to semantic HTML");
 
