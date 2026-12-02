@@ -185,7 +185,7 @@ assert.equal(copiedUrl, "https://ariakianzad.github.io/blog/copy-test/", "copy c
 assert.equal(copyFeedback.textContent, "لینک کپی شد", "successful copy must show the Persian success toast");
 assert.equal(copyFeedback.hidden, false, "successful copy toast must become visible");
 
-const codePromptText = "در نقش یک استراتژیست برند عمل کن.\\n\\n1. اطلاعات را بررسی کن.\\n2. فرضیه‌ها را از واقعیت جدا کن.";
+const codePromptText = ["در نقش یک استراتژیست برند عمل کن.", "", "1. اطلاعات را بررسی کن.", "2. فرضیه‌ها را از واقعیت جدا کن."].join(String.fromCharCode(10));
 const codeFeedback = { hidden: true, textContent: "", classList: { toggle() {} } };
 const codeManualPanel = { hidden: true };
 const codeManualField = { value: "", focus() {}, select() {}, setSelectionRange() {} };
@@ -389,7 +389,7 @@ const copyablePromptFixture = [
   "1. اطلاعات را بررسی کن.",
   "2. فرضیه‌ها را از واقعیت جدا کن.",
   String.fromCharCode(96,96,96),
-].join("\\n");
+].join(String.fromCharCode(10));
 const renderedCopyablePrompt = markdownRuntime.exports.renderMarkdown(copyablePromptFixture);
 assert.ok(renderedCopyablePrompt.includes('<figure class="blog-code-block" data-code-block') &&
   renderedCopyablePrompt.includes('data-code-copy') &&
