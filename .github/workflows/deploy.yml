@@ -2,7 +2,7 @@ name: Deploy personal website to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/blog-editor-copyable-code-blocks]
   pull_request:
     branches: [main]
   workflow_dispatch:
