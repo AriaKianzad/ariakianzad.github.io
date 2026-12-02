@@ -215,7 +215,7 @@ function renderCodeBlock(value:string,language:string){
     +'<pre dir="auto" tabindex="0" aria-label="متن قابل کپی"><code'+codeClass+' dir="auto">'+esc(value)+'</code></pre>'
     +'<span class="blog-code-feedback" data-code-feedback role="status" aria-live="polite" hidden></span>'
     +'<div class="blog-code-manual" data-code-copy-manual-wrap hidden>'
-    +'<textarea data-code-copy-manual readonly rows="4" aria-label="متن بلوک کد برای کپی دستی"></textarea>'
+    +'<textarea data-code-copy-manual readonly rows="4" dir="auto" aria-label="متن بلوک کد برای کپی دستی"></textarea>'
     +'<p>کپی خودکار در دسترس نیست؛ متن انتخاب شده. برای کپی از Ctrl+C یا در موبایل از گزینۀ Copy استفاده کن.</p>'
     +'</div></figure>';
 }
