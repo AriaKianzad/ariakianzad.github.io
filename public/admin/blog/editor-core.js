@@ -487,6 +487,7 @@
           if (!source || source === this.root) return false;
           const pre = document.createElement("pre");
           const code = document.createElement("code");
+          code.setAttribute("dir", "auto");
           const content = this.serializeCodeNode(source);
           if (content) code.textContent = content;
           else code.appendChild(document.createElement("br"));
@@ -550,6 +551,7 @@
 
           const pre = document.createElement("pre");
           const code = document.createElement("code");
+          code.setAttribute("dir", "auto");
           code.textContent = codeText;
           pre.appendChild(code);
 
