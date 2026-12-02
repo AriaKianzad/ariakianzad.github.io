@@ -23,7 +23,7 @@ const coreScriptIndex = editorHtml.indexOf("editor-core.js");
 const appScriptIndex = editorHtml.indexOf("./app.js");
 assert.ok(coreScriptIndex >= 0 && appScriptIndex > coreScriptIndex,
   "the editor engine must load before the CMS application");
-assert.ok(editorHtml.includes('editor-core.js?v=20261130-2'),
+assert.ok(editorHtml.includes('editor-core.js?v=20261202-2'),
   "the editor core asset must use a fresh cache key after focus behavior changes");
 assert.ok(editorHtml.includes('role="toolbar"') && editorHtml.includes('aria-label="ابزارهای ویرایش متن"'),
   "the formatting controls must expose a named accessible toolbar");
@@ -125,6 +125,23 @@ assert.ok(editorCore.includes("moveTableCell") &&
   editorCore.includes("insertTable(rows = 3, columns = 3)") &&
   editorCore.includes("toggleCodeBlock()"),
   "table navigation, table insertion and code blocks must be handled by the editor core");
+assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0)") &&
+  editorCore.includes("cloneCodeRemainder(block, fragment)") &&
+  editorCore.includes("this.selectedTopLevelBlocks(range)") &&
+  editorCore.includes("selectedRange.cloneContents()") &&
+  editorCore.includes('code.setAttribute("dir", "auto")') &&
+  editorCore.includes('codeText = selectedParts.join("\\n\\n")'),
+  "code-block conversion must preserve selected text across multiple blocks, format list markers, keep surrounding text and detect RTL/LTR direction");
+assert.ok(editorCore.includes('if (command === "insertCodeBlock") return block?.tagName === "PRE";'),
+  "the code-block control must accurately reflect whether the caret is inside a code block");
+assert.ok(editorHtml.includes('data-command="insertCodeBlock"') &&
+  editorHtml.includes('aria-pressed="false"') &&
+  editorHtml.includes("تبدیل انتخاب به بلوک کد"),
+  "the code-block toolbar action must be explicit, accessible and expose its pressed state");
+assert.ok(editorCss.includes(".editor-richtext pre::before") &&
+  editorCss.includes(".markdown-preview article pre::before") &&
+  editorCss.includes("بلوک کد · متن قابل کپی"),
+  "the editor and live preview must present code blocks as a distinct, readable surface");
 assert.ok(!editorApp.includes("document.execCommand") &&
   !editorApp.includes("document.queryCommandState"),
   "the CMS must not depend on deprecated browser editing commands");
@@ -221,3 +238,5 @@ assert.ok(fetchBlog.includes("get_public_blog_payload") &&
   "the rebuilt sitemap and RSS must be generated from the latest published blog payload");
 
 console.log("Blog editor contract tests passed.");
+
+// Regression coverage includes selection-aware code conversion and public copy controls.

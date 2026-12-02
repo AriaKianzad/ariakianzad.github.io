@@ -137,6 +137,11 @@ assert.equal(listingCards[1].hidden,false,"search must show matching cards in th
 const copyLinkButton = await read("src/app/blog/CopyLinkButton.tsx");
 const blogCopyScript = await read("public/blog-copy.js");
 new Script(blogCopyScript, { filename: "public/blog-copy.js" });
+assert.ok(blogCopyScript.includes('target?.closest("[data-code-copy]")') &&
+  blogCopyScript.includes('wrapper?.querySelector("pre code")') &&
+  blogCopyScript.includes("showManualCodeCopy(wrapper, value)") &&
+  blogCopyScript.includes("navigator.clipboard.writeText(value)"),
+  "the public copy controller must copy code text and expose a selectable fallback if clipboard access is blocked");
 
 const copyHandlers = {};
 let copiedUrl = "";
@@ -179,6 +184,83 @@ await copyHandlers.click({
 assert.equal(copiedUrl, "https://ariakianzad.github.io/blog/copy-test/", "copy click must send the canonical article URL to the clipboard");
 assert.equal(copyFeedback.textContent, "لینک کپی شد", "successful copy must show the Persian success toast");
 assert.equal(copyFeedback.hidden, false, "successful copy toast must become visible");
+
+const codePromptText = ["در نقش یک استراتژیست برند عمل کن.", "", "1. اطلاعات را بررسی کن.", "2. فرضیه‌ها را از واقعیت جدا کن."].join(String.fromCharCode(10));
+const codeFeedback = { hidden: true, textContent: "", classList: { toggle() {} } };
+const codeManualPanel = { hidden: true };
+const codeManualField = { value: "", focus() {}, select() {}, setSelectionRange() {} };
+const codeWrapper = {
+  querySelector(selector) {
+    if (selector === "pre code") return { textContent: codePromptText };
+    if (selector === "[data-code-feedback]") return codeFeedback;
+    if (selector === "[data-code-copy-manual-wrap]") return codeManualPanel;
+    if (selector === "[data-code-copy-manual]") return codeManualField;
+    return null;
+  },
+};
+const codeCopyButton = {
+  disabled: false, dataset: {}, textContent: "کپی کد", isConnected: true,
+  closest(selector) { return selector === "[data-code-block]" ? codeWrapper : null; },
+  setAttribute() {}, removeAttribute() {},
+};
+await copyHandlers.click({
+  target: { closest: (selector) => selector === "[data-code-copy]" ? codeCopyButton : null },
+  preventDefault() {},
+});
+assert.equal(copiedUrl, codePromptText, "one click must copy the complete multiline prompt, including paragraph breaks");
+assert.equal(codeFeedback.textContent, "متن کامل کپی شد.", "successful code copy must announce its result");
+assert.equal(codeFeedback.hidden, false, "the code-copy status must become visible");
+assert.equal(codeCopyButton.textContent, "کپی شد", "the copy control must acknowledge success in place");
+assert.equal(codeManualPanel.hidden, true, "the manual fallback must remain hidden after a successful copy");
+
+const fallbackHandlers = {};
+let fallbackSelected = false;
+const fallbackStatus = { hidden: true, textContent: "", classList: { toggle() {} } };
+const fallbackPanel = { hidden: true };
+const fallbackField = {
+  value: "", focus() {}, select() { fallbackSelected = true; },
+  setSelectionRange() {},
+};
+const fallbackWrapper = {
+  querySelector(selector) {
+    if (selector === "pre code") return { textContent: codePromptText };
+    if (selector === "[data-code-feedback]") return fallbackStatus;
+    if (selector === "[data-code-copy-manual-wrap]") return fallbackPanel;
+    if (selector === "[data-code-copy-manual]") return fallbackField;
+    return null;
+  },
+};
+const fallbackButton = {
+  disabled: false, dataset: {}, textContent: "کپی کد",
+  closest(selector) { return selector === "[data-code-block]" ? fallbackWrapper : null; },
+  setAttribute() {}, removeAttribute() {},
+};
+const fallbackTextarea = {
+  value: "", style: {}, setAttribute() {}, focus() {}, select() {},
+  setSelectionRange() {}, remove() {},
+};
+const fallbackDocument = {
+  activeElement: null,
+  body: { appendChild() {} },
+  createElement: () => fallbackTextarea,
+  execCommand: () => false,
+  addEventListener(type, handler) { fallbackHandlers[type] = handler; },
+};
+runInNewContext(blogCopyScript, {
+  document: fallbackDocument,
+  navigator: {},
+  window: { isSecureContext: false, setTimeout: () => 1, clearTimeout() {} },
+});
+await fallbackHandlers.click({
+  target: { closest: (selector) => selector === "[data-code-copy]" ? fallbackButton : null },
+  preventDefault() {},
+});
+assert.equal(fallbackPanel.hidden, false, "blocked clipboard access must expose the manual-copy panel");
+assert.equal(fallbackField.value, codePromptText, "manual fallback must contain the complete code block text");
+assert.equal(fallbackSelected, true, "manual fallback must select the code so the reader can copy it");
+assert.ok(fallbackStatus.textContent.includes("متن انتخاب شده"), "manual fallback must explain how to copy the selected text");
+
+
 const analyticsConsent = await read("public/analytics-consent.js");
 const notFoundContent = await read("src/app/NotFoundContent.tsx");
 const notFoundRoute = await read("src/app/not-found.tsx");
@@ -217,6 +299,7 @@ assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg", width: 
 assert.ok(listingPage.includes('locale: blogSettings.default_language === "fa" ? "fa_IR" : "en_US"'), "blog archive Open Graph locale must match its configured content language");
 assert.ok(categoryPage.includes('locale: settings.default_language === "fa" ? "fa_IR" : "en_US"'), "category Open Graph locale must match its configured content language");
 assert.ok(contactPage.includes('locale: "fa_IR"'), "the Persian contact page must declare its Open Graph locale");
+assert.ok(articlePage.includes("/blog-copy.js?v=20261202-1"), "article pages must load the cache-busted copy handler for code blocks");
 assert.ok(articlePage.includes("extractToc"), "articles must support a table of contents");
 assert.ok(categoryPage.includes("generateStaticParams"), "category archives must be static pages");
 assert.ok(categoryPage.includes("settings.category_seo") && categoryPage.includes("meta_description"), "category archives must support separate metadata per category");
@@ -344,6 +427,37 @@ const renderedFiveH3Fixture = markdownRuntime.exports.renderMarkdown(normalizedF
 assert.equal(normalizedFiveH3Fixture.split("### ").length-1,5,"all five H3 headings must be separated into Markdown blocks");
 assert.equal(renderedFiveH3Fixture.split("<h3 ").length-1,5,"all five adjacent CMS H3 headings must render as semantic H3 elements");
 assert.equal(markdownRuntime.exports.extractToc(normalizedFiveH3Fixture).filter((item)=>item.level===3).length,5,"all five CMS H3 headings must be included in the table of contents");
+
+const copyablePromptFixture = [
+  "### پرامپت نمونه",
+  "",
+  String.fromCharCode(96,96,96) + "text",
+  "در نقش یک استراتژیست برند عمل کن.",
+  "",
+  "1. اطلاعات را بررسی کن.",
+  "2. فرضیه‌ها را از واقعیت جدا کن.",
+  String.fromCharCode(96,96,96),
+].join(String.fromCharCode(10));
+const renderedCopyablePrompt = markdownRuntime.exports.renderMarkdown(copyablePromptFixture);
+assert.ok(renderedCopyablePrompt.includes('<figure class="blog-code-block" data-code-block') &&
+  renderedCopyablePrompt.includes('data-code-copy') &&
+  renderedCopyablePrompt.includes('data-code-feedback') &&
+  renderedCopyablePrompt.includes('data-code-copy-manual-wrap'),
+  "Markdown fenced code must render as an accessible code card with one-click copy and a manual fallback");
+assert.ok(renderedCopyablePrompt.includes("در نقش یک استراتژیست برند عمل کن.") &&
+  renderedCopyablePrompt.includes("1. اطلاعات را بررسی کن.") &&
+  renderedCopyablePrompt.includes("2. فرضیه‌ها را از واقعیت جدا کن."),
+  "code blocks must preserve the exact multiline prompt text and ordered-list markers");
+assert.ok(renderedCopyablePrompt.includes('dir="auto"') && renderedCopyablePrompt.includes("متن قابل کپی"),
+  "copyable code blocks must support automatic text direction and a clear Persian label");
+assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('data-code-copy-manual'),
+  "the public Markdown renderer must provide copy and manual recovery controls");
+assert.ok(blogCss.includes(".blog-prose .blog-code-block") &&
+  blogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
+  blogCss.includes("@media(max-width:700px)") &&
+  blogCss.includes(".blog-prose .blog-code-manual textarea"),
+  "copyable code cards must have accessible focus states and responsive manual-copy styling");
+
 
 const normalizedAbsoluteCategoryLink = markdownRuntime.exports.renderMarkdown(
   "[دسته](https://ariakianzad.github.io//blog/category/brand-and-business/)",
@@ -680,6 +794,7 @@ const formatMarkdown = [
   "![شرح تصویر](https://example.com/image.png \"عنوان تصویر\")",
 ].join("\n");
 const renderedFormats = markdownRuntime.exports.renderMarkdown(formatMarkdown);
+assert.ok(renderedFormats.includes('class="language-js" dir="auto">const answer = 42;</code>'), "fenced code must retain its language marker and exact source text inside the copyable code card");
 for (const [format, fragment] of [
   ["heading level 2","<h2"],
   ["heading level 3","<h3"],
@@ -693,7 +808,7 @@ for (const [format, fragment] of [
   ["external link","href=\"https://example.com\""],
   ["blockquote","<blockquote><p>این یک نقل‌قول است.</p></blockquote>"],
   ["horizontal rule","<hr>"],
-  ["fenced code","<pre><code class=\"language-js\">const answer = 42;</code></pre>"],
+  ["fenced code","<figure class=\"blog-code-block\" data-code-block"],
   ["inline image","<figure class=\"blog-inline-image\"><img"],
 ]) assert.ok(renderedFormats.includes(fragment), format + " must render to semantic HTML");
 
@@ -901,7 +1016,7 @@ assert.ok(articlePage.includes("settings.schema_type") && articlePage.includes("
 assert.ok(!articlePage.includes("mailto:") && !articlePage.includes(">ایمیل"), "article share row must not expose an email action");
 assert.ok(!copyLinkButton.includes("\"use client\"") && copyLinkButton.includes("data-copy-link") && copyLinkButton.includes("data-copy-url") && copyLinkButton.includes("data-copy-feedback"), "copy-link markup must be a static server-rendered control, not a React hydration component");
 assert.ok(blogCopyScript.includes('document.addEventListener("click"') && blogCopyScript.includes("navigator.clipboard.writeText") && blogCopyScript.includes('document.execCommand("copy")') && blogCopyScript.includes("showManualCopy") && blogCopyScript.includes("لینک کپی شد"), "standalone copy script must handle click, clipboard, fallback and success feedback");
-assert.ok(articlePage.includes('<script src="/blog-copy.js" defer />') && blogCss.includes(".blog-share-copy-wrap [hidden]"), "static copy script must load on article routes under the same-origin CSP and keep inactive feedback hidden");
+assert.ok(articlePage.includes('<script src="/blog-copy.js?v=20261202-1" defer />') && blogCss.includes(".blog-share-copy-wrap [hidden]"), "static copy script must load on article routes under the same-origin CSP and keep inactive feedback hidden");
 assert.ok(articlePage.includes('className="blog-reading-time-number"') && articlePage.includes('className="blog-reading-time-unit"') && listingClient.includes('className="blog-reading-time-number"') && listingClient.includes('className="blog-reading-time-unit"') && blogCss.includes('grid-template-areas:"unit number"') && blogCss.includes(".blog-reading-time.is-en") && blogCss.includes("grid-area:number") && blogCss.includes("grid-area:unit") && blogCss.includes("direction:ltr !important"), "reading-time number and unit must use explicit physical grid positions: Persian number right, unit left");
 assert.ok(fetchScript.includes("ad_banners:Array.isArray(s.ad_banners)") && fetchScript.includes("show_on_mobile:banner.show_on_mobile!==false"), "static blog payload must preserve global ad banner settings from the public Supabase RPC");
 assert.ok(adminHtml.includes('id="view-analytics"') && adminHtml.includes('data-view="analytics"') && adminApp.includes("async function loadArticleAnalytics") && adminApp.includes("function renderArticleAnalytics"), "the CMS must include a protected per-article analytics workspace");
@@ -972,7 +1087,7 @@ assert.ok(adminApp.includes('relation="follow"') && adminApp.includes('"data-lin
 assert.ok(!adminApp.slice(adminApp.indexOf("function clipboardHeadingLevel"),adminApp.indexOf("function cleanClipboardNode")).includes('querySelectorAll?.("[style]")'), "Google Docs heading detection must not promote an entire paragraph based on a single styled child run");
 
 assert.ok(adminApp.includes('explicitRelation==="follow"') && adminApp.includes('if(relation!=="follow"||explicitRelation==="follow")'), "an explicitly selected follow relation must survive Markdown serialization and subsequent editing");
-assert.ok(adminHtml.includes('app.js?v=20261202-1') && adminHtml.includes('blog.css?v=20261130-2') && adminHtml.includes('editor-core.js?v=20261130-2'), "the admin editor assets must use current cache keys after the professional editor upgrade");
+assert.ok(adminHtml.includes('app.js?v=20261202-1') && adminHtml.includes('blog.css?v=20261202-1') && adminHtml.includes('editor-core.js?v=20261202-2'), "the admin editor assets must use current cache keys after the professional editor upgrade");
 assert.ok(adminApp.includes("function handleNumberedHeadingEnter(event)") && adminApp.includes('$("#post-content").addEventListener("keydown",handleNumberedHeadingEnter)') && adminApp.includes('list?.tagName!=="OL"') && adminApp.includes("numberedListItemHasHeading(item)") && adminApp.includes("trailing.extractContents()") && adminApp.includes('const nextItem=document.createElement("li")'), "Enter inside a numbered heading item must create continuation paragraphs in the same LI and only create the next LI from an empty continuation");
 assert.ok(blogCss.includes(".blog-prose li>h3") && blogCss.includes("display:block") && blogCss.includes(".blog-prose li>h3 + p") && adminCss.includes(".editor-richtext li>h3") && adminCss.includes(".editor-richtext li>h3 + p") && adminCss.includes("display:block"), "numbered H3 headings and their descriptions must remain separate visual blocks inside one list item");
 assert.ok(adminHtml.includes("وقتی به خط خالی رسیدی، یک Enter دیگه شمارۀ بعدی رو می‌سازه"), "the editor must explain how to continue the current numbered item and start the next one");

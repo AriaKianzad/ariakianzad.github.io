@@ -205,6 +205,21 @@ function parseMarkdownListItem(line:string):MarkdownListItem|null{
     headingLevel:heading?Math.min(4,Math.max(2,heading[1].length)):null
   };
 }
+function renderCodeBlock(value:string,language:string){
+  const safeLanguage=String(language||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,32);
+  const label=safeLanguage&&safeLanguage!=="text" ? esc(safeLanguage.toUpperCase()) : "متن قابل کپی";
+  const codeClass=safeLanguage?' class="language-'+esc(safeLanguage)+'"':"";
+  return '<figure class="blog-code-block" data-code-block aria-label="بلوک کد قابل کپی">'
+    +'<div class="blog-code-header"><span class="blog-code-language">'+label+'</span>'
+    +'<button class="blog-code-copy" type="button" data-code-copy aria-label="کپی متن بلوک کد">کپی کد</button></div>'
+    +'<pre dir="auto" tabindex="0" aria-label="متن قابل کپی"><code'+codeClass+' dir="auto">'+esc(value)+'</code></pre>'
+    +'<span class="blog-code-feedback" data-code-feedback role="status" aria-live="polite" hidden></span>'
+    +'<div class="blog-code-manual" data-code-copy-manual-wrap hidden>'
+    +'<textarea data-code-copy-manual readonly rows="4" dir="auto" aria-label="متن بلوک کد برای کپی دستی"></textarea>'
+    +'<p>کپی خودکار در دسترس نیست؛ متن انتخاب شده. برای کپی از Ctrl+C یا در موبایل از گزینۀ Copy استفاده کن.</p>'
+    +'</div></figure>';
+}
+
 export function renderMarkdown(markdown:string):string{
   const lines=markdown.replace(/\r\n/g,"\n").split("\n"),out:string[]=[];
   const seen=new Map<string,number>();let paragraph:string[]=[],code:string[]|null=null,language="";
@@ -278,7 +293,7 @@ export function renderMarkdown(markdown:string):string{
     const legacyList=code?null:parseLegacyNumberedHeadingList(lines,index);
     if(legacyList){closeP();closeL();renderLegacyNumberedHeadingList(legacyList.items);index=legacyList.endIndex;continue;}
     if(code){
-      if(/^\x60{3}\s*$/.test(line)){out.push('<pre><code'+(language?' class="language-'+esc(language)+'"':"")+'>'+esc(code.join("\n"))+"</code></pre>");code=null;language="";}
+      if(/^\x60{3}\s*$/.test(line)){out.push(renderCodeBlock(code.join("\n"),language));code=null;language="";}
       else code.push(line);continue;
     }
     const fence=line.match(/^\x60{3}\s*([a-z0-9_-]*)/i);
@@ -342,6 +357,6 @@ export function renderMarkdown(markdown:string):string{
     if(continuationIndent(line)){paragraph.push(line.trim());continue;}
     closeL();paragraph.push(line.trim());
   }
-  closeP();closeL();if(code)out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");
+  closeP();closeL();if(code)out.push(renderCodeBlock(code.join("\n"),language));
   return out.join("\n");
 }
