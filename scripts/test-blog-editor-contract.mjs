@@ -236,3 +236,5 @@ assert.ok(fetchBlog.includes("get_public_blog_payload") &&
   "the rebuilt sitemap and RSS must be generated from the latest published blog payload");
 
 console.log("Blog editor contract tests passed.");
+
+// Regression coverage includes selection-aware code conversion and public copy controls.
