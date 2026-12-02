@@ -213,6 +213,54 @@ assert.equal(codeFeedback.hidden, false, "the code-copy status must become visib
 assert.equal(codeCopyButton.textContent, "کپی شد", "the copy control must acknowledge success in place");
 assert.equal(codeManualPanel.hidden, true, "the manual fallback must remain hidden after a successful copy");
 
+const fallbackHandlers = {};
+let fallbackSelected = false;
+const fallbackStatus = { hidden: true, textContent: "", classList: { toggle() {} } };
+const fallbackPanel = { hidden: true };
+const fallbackField = {
+  value: "", focus() {}, select() { fallbackSelected = true; },
+  setSelectionRange() {},
+};
+const fallbackWrapper = {
+  querySelector(selector) {
+    if (selector === "pre code") return { textContent: codePromptText };
+    if (selector === "[data-code-feedback]") return fallbackStatus;
+    if (selector === "[data-code-copy-manual-wrap]") return fallbackPanel;
+    if (selector === "[data-code-copy-manual]") return fallbackField;
+    return null;
+  },
+};
+const fallbackButton = {
+  disabled: false, dataset: {}, textContent: "کپی کد",
+  closest(selector) { return selector === "[data-code-block]" ? fallbackWrapper : null; },
+  setAttribute() {}, removeAttribute() {},
+};
+const fallbackTextarea = {
+  value: "", style: {}, setAttribute() {}, focus() {}, select() {},
+  setSelectionRange() {}, remove() {},
+};
+const fallbackDocument = {
+  activeElement: null,
+  body: { appendChild() {} },
+  createElement: () => fallbackTextarea,
+  execCommand: () => false,
+  addEventListener(type, handler) { fallbackHandlers[type] = handler; },
+};
+runInNewContext(blogCopyScript, {
+  document: fallbackDocument,
+  navigator: {},
+  window: { isSecureContext: false, setTimeout: () => 1, clearTimeout() {} },
+});
+await fallbackHandlers.click({
+  target: { closest: (selector) => selector === "[data-code-copy]" ? fallbackButton : null },
+  preventDefault() {},
+});
+assert.equal(fallbackPanel.hidden, false, "blocked clipboard access must expose the manual-copy panel");
+assert.equal(fallbackField.value, codePromptText, "manual fallback must contain the complete code block text");
+assert.equal(fallbackSelected, true, "manual fallback must select the code so the reader can copy it");
+assert.ok(fallbackStatus.textContent.includes("متن انتخاب شده"), "manual fallback must explain how to copy the selected text");
+
+
 const analyticsConsent = await read("public/analytics-consent.js");
 const notFoundContent = await read("src/app/NotFoundContent.tsx");
 const notFoundRoute = await read("src/app/not-found.tsx");
