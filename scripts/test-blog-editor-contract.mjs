@@ -42,6 +42,16 @@ assert.ok(editorHtml.includes('id="editor-save-status"') && editorHtml.includes(
 assert.ok(editorHtml.includes('name="robots" content="noindex, nofollow, noarchive"'),
   "the CMS must remain noindex");
 
+const insertLinkMouseDown = editorApp.indexOf('$("#insert-link").addEventListener("mousedown",(event)=>{');
+const insertLinkClick = editorApp.indexOf('$("#insert-link").addEventListener("click",insertLink);');
+const insertLinkMouseDownHandler = insertLinkMouseDown >= 0 && insertLinkClick > insertLinkMouseDown
+  ? editorApp.slice(insertLinkMouseDown, insertLinkClick)
+  : "";
+assert.ok(insertLinkMouseDown >= 0 && insertLinkClick > insertLinkMouseDown &&
+  insertLinkMouseDownHandler.includes("state.richEditor?.captureSelection();") &&
+  insertLinkMouseDownHandler.includes("event.preventDefault();"),
+  "the link toolbar must save the selected article range and prevent focus loss before its click handler runs");
+
 assert.ok(editorCore.includes("class BlogRichEditor") &&
   editorCore.includes("snapshot()") &&
   editorCore.includes("nodePath(node)") &&
