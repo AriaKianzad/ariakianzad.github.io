@@ -179,6 +179,35 @@ await copyHandlers.click({
 assert.equal(copiedUrl, "https://ariakianzad.github.io/blog/copy-test/", "copy click must send the canonical article URL to the clipboard");
 assert.equal(copyFeedback.textContent, "لینک کپی شد", "successful copy must show the Persian success toast");
 assert.equal(copyFeedback.hidden, false, "successful copy toast must become visible");
+
+const codePromptText = "در نقش یک استراتژیست برند عمل کن.\\n\\n1. اطلاعات را بررسی کن.\\n2. فرضیه‌ها را از واقعیت جدا کن.";
+const codeFeedback = { hidden: true, textContent: "", classList: { toggle() {} } };
+const codeManualPanel = { hidden: true };
+const codeManualField = { value: "", focus() {}, select() {}, setSelectionRange() {} };
+const codeWrapper = {
+  querySelector(selector) {
+    if (selector === "pre code") return { textContent: codePromptText };
+    if (selector === "[data-code-feedback]") return codeFeedback;
+    if (selector === "[data-code-copy-manual-wrap]") return codeManualPanel;
+    if (selector === "[data-code-copy-manual]") return codeManualField;
+    return null;
+  },
+};
+const codeCopyButton = {
+  disabled: false, dataset: {}, textContent: "کپی کد", isConnected: true,
+  closest(selector) { return selector === "[data-code-block]" ? codeWrapper : null; },
+  setAttribute() {}, removeAttribute() {},
+};
+await copyHandlers.click({
+  target: { closest: (selector) => selector === "[data-code-copy]" ? codeCopyButton : null },
+  preventDefault() {},
+});
+assert.equal(copiedUrl, codePromptText, "one click must copy the complete multiline prompt, including paragraph breaks");
+assert.equal(codeFeedback.textContent, "متن کامل کپی شد.", "successful code copy must announce its result");
+assert.equal(codeFeedback.hidden, false, "the code-copy status must become visible");
+assert.equal(codeCopyButton.textContent, "کپی شد", "the copy control must acknowledge success in place");
+assert.equal(codeManualPanel.hidden, true, "the manual fallback must remain hidden after a successful copy");
+
 const analyticsConsent = await read("public/analytics-consent.js");
 const notFoundContent = await read("src/app/NotFoundContent.tsx");
 const notFoundRoute = await read("src/app/not-found.tsx");
