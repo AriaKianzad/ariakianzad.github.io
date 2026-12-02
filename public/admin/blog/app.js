@@ -737,7 +737,7 @@
         const code=[];
         while(index+1<lines.length&&!/^\x60{3}/.test(lines[index+1]))code.push(lines[++index]);
         if(index+1<lines.length)index++;
-        output.push("<pre dir="auto"><code dir="auto">"+escapeHtml(code.join("\n"))+"</code></pre>");
+        output.push("<pre dir=\"auto\"><code dir=\"auto\">"+escapeHtml(code.join("\n"))+"</code></pre>");
         continue;
       }
       if(/^\s*\|?.+\|.+\|?\s*$/.test(line)&&index+1<lines.length&&/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[index+1])){
