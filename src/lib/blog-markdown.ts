@@ -208,7 +208,9 @@ function parseMarkdownListItem(line:string):MarkdownListItem|null{
 function renderCodeBlock(value:string,language:string){
   const safeLanguage=String(language||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,32);
   const label=safeLanguage&&safeLanguage!=="text" ? esc(safeLanguage.toUpperCase()) : "متن قابل کپی";
-  const codeClass=safeLanguage?' class="language-'+esc(safeLanguage)+'"':"";
+  // "text" is a human-readable prompt block, not source code. Do not assign
+  // a language-* class because the public syntax-code rule intentionally uses monospace.
+  const codeClass=safeLanguage&&safeLanguage!=="text"?' class="language-'+esc(safeLanguage)+'"':"";
   return '<figure class="blog-code-block" data-code-block aria-label="بلوک کد قابل کپی">'
     +'<div class="blog-code-header"><span class="blog-code-language">'+label+'</span>'
     +'<button class="blog-code-copy" type="button" data-code-copy aria-label="کپی متن بلوک کد">کپی کد</button></div>'
