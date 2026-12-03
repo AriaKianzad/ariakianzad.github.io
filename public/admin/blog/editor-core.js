@@ -399,43 +399,64 @@
       return true;
     }
 
-    serializeCodeNode(node, depth = 0) {
+    serializeListItem(node, depth = 0, listContext = null) {
+      const parent = node.parentElement;
+      const list = parent && ["UL", "OL"].includes(parent.tagName) ? parent : null;
+      const siblings = list ? Array.from(list.children).filter((child) => child.tagName === "LI") : [];
+      const ownIndex = list ? siblings.indexOf(node) : -1;
+      const contextType = list?.tagName || listContext?.type || "UL";
+      const contextStart = Math.max(1, Number(list?.getAttribute("start") || listContext?.start) || 1);
+      const contextIndex = ownIndex >= 0 ? ownIndex : Math.max(0, Number(listContext?.index) || 0);
+      const explicitValue = Number(node.getAttribute("value"));
+      const marker = contextType === "OL"
+        ? String(Number.isInteger(explicitValue) && explicitValue > 0 ? explicitValue : contextStart + contextIndex) + "."
+        : "-";
+      const content = [];
+      const nested = [];
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.ELEMENT_NODE && ["UL", "OL"].includes(child.tagName)) {
+          nested.push(this.serializeCodeNode(child, depth + 1));
+        } else {
+          content.push(this.serializeCodeNode(child, depth));
+        }
+      });
+      const body = content.filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+      return "  ".repeat(depth) + marker + (body ? " " + body : "")
+        + (nested.length ? "\n" + nested.join("\n") : "");
+    }
+
+    serializeCodeNode(node, depth = 0, listContext = null) {
       if (!node) return "";
       if (node.nodeType === Node.TEXT_NODE) return String(node.nodeValue || "").replace(/\u200b/g, "");
       if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
         let output = "";
         let previousWasBlock = false;
-        const blockTags = new Set(["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "UL", "OL", "TABLE", "PRE", "FIGURE", "HR"]);
+        let previousWasListItem = false;
+        let detachedListIndex = Math.max(0, Number(listContext?.index) || 0);
+        const blockTags = new Set(["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "UL", "OL", "LI", "TABLE", "PRE", "FIGURE", "HR"]);
         Array.from(node.childNodes).forEach((child) => {
-          const value = this.serializeCodeNode(child, depth);
+          const isListItem = child.nodeType === Node.ELEMENT_NODE && child.tagName === "LI";
+          const childContext = isListItem && listContext
+            ? { ...listContext, index: detachedListIndex++ }
+            : null;
+          const value = this.serializeCodeNode(child, depth, childContext);
           if (!value) return;
           const isBlock = child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName);
-          if (output && (isBlock || previousWasBlock)) output += "\n\n";
+          if (output && isListItem && previousWasListItem) output += "\n";
+          else if (output && (isBlock || previousWasBlock)) output += "\n\n";
           output += value;
           previousWasBlock = isBlock;
+          previousWasListItem = isListItem;
         });
         return output;
       }
       if (node.nodeType !== Node.ELEMENT_NODE) return "";
       const tag = node.tagName;
       if (tag === "BR") return "\n";
+      if (tag === "LI") return this.serializeListItem(node, depth, listContext);
       if (tag === "UL" || tag === "OL") {
-        let number = Math.max(1, Number(node.getAttribute("start")) || 1);
-        return Array.from(node.children).filter((child) => child.tagName === "LI").map((item) => {
-          const content = [];
-          const nested = [];
-          Array.from(item.childNodes).forEach((child) => {
-            if (child.nodeType === Node.ELEMENT_NODE && ["UL", "OL"].includes(child.tagName)) {
-              nested.push(this.serializeCodeNode(child, depth + 1));
-            } else {
-              content.push(this.serializeCodeNode(child, depth));
-            }
-          });
-          const marker = tag === "OL" ? String(number++) + "." : "-";
-          const body = content.filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
-          return "  ".repeat(depth) + marker + (body ? " " + body : "")
-            + (nested.length ? "\n" + nested.join("\n") : "");
-        }).join("\n");
+        return Array.from(node.children).filter((child) => child.tagName === "LI")
+          .map((item) => this.serializeListItem(item, depth)).join("\n");
       }
       if (tag === "TABLE") {
         return Array.from(node.querySelectorAll("tr")).map((row) =>
@@ -446,16 +467,20 @@
       }
       if (tag === "PRE") return node.textContent || "";
       const childNodes = Array.from(node.childNodes);
-      const blockTags = new Set(["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "UL", "OL", "TABLE", "PRE", "FIGURE", "HR"]);
+      const blockTags = new Set(["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "UL", "OL", "LI", "TABLE", "PRE", "FIGURE", "HR"]);
       let content = "";
       let previousWasBlock = false;
+      let previousWasListItem = false;
       childNodes.forEach((child) => {
+        const isListItem = child.nodeType === Node.ELEMENT_NODE && child.tagName === "LI";
         const value = this.serializeCodeNode(child, depth);
         if (!value) return;
         const isBlock = child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName);
-        if (content && (isBlock || previousWasBlock)) content += "\n\n";
+        if (content && isListItem && previousWasListItem) content += "\n";
+        else if (content && (isBlock || previousWasBlock)) content += "\n\n";
         content += value;
         previousWasBlock = isBlock;
+        previousWasListItem = isListItem;
       });
       if (["P", "DIV", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE"].includes(tag)) {
         return content.replace(/\n{3,}/g, "\n\n").trim();
@@ -552,7 +577,30 @@
             const selectedRange = local.cloneRange();
             selectedRange.setStart(startNode, startOffset);
             selectedRange.setEnd(endNode, endOffset);
-            selectedParts.push(this.serializeCodeNode(selectedRange.cloneContents()));
+            let listContext = null;
+            const startElement = startNode.nodeType === Node.ELEMENT_NODE ? startNode : startNode.parentElement;
+            const sourceList = block.tagName === "UL" || block.tagName === "OL"
+              ? block
+              : startElement?.closest?.("ul,ol");
+            if (sourceList) {
+              const listItems = Array.from(sourceList.children).filter((child) => child.tagName === "LI");
+              let startItem = startElement?.closest?.("li") || null;
+              while (startItem && startItem.parentElement !== sourceList) {
+                startItem = startItem.parentElement?.closest?.("li") || null;
+              }
+              let listIndex = startItem ? listItems.indexOf(startItem) : 0;
+              if (!startItem && startNode === sourceList) {
+                listIndex = Array.from(sourceList.childNodes).slice(0, startOffset)
+                  .filter((child) => child.nodeType === Node.ELEMENT_NODE && child.tagName === "LI").length;
+              }
+              if (!(index === 0 && hasStart)) listIndex = 0;
+              listContext = {
+                type: sourceList.tagName,
+                start: Math.max(1, Number(sourceList.getAttribute("start")) || 1),
+                index: Math.max(0, listIndex)
+              };
+            }
+            selectedParts.push(this.serializeCodeNode(selectedRange.cloneContents(), 0, listContext));
           });
 
           const codeText = selectedParts.join("\n\n")
