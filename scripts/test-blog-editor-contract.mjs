@@ -23,7 +23,7 @@ const coreScriptIndex = editorHtml.indexOf("editor-core.js");
 const appScriptIndex = editorHtml.indexOf("./app.js");
 assert.ok(coreScriptIndex >= 0 && appScriptIndex > coreScriptIndex,
   "the editor engine must load before the CMS application");
-assert.ok(editorHtml.includes('editor-core.js?v=20261202-2'),
+assert.ok(editorHtml.includes('editor-core.js?v=20261203-1'),
   "the editor core asset must use a fresh cache key after focus behavior changes");
 assert.ok(editorHtml.includes('role="toolbar"') && editorHtml.includes('aria-label="ابزارهای ویرایش متن"'),
   "the formatting controls must expose a named accessible toolbar");
@@ -94,12 +94,50 @@ const editorRuntimeForFocusTest = {
   window: { getSelection: () => editorSelectionForFocusTest },
   HTMLElement: MockEditorHTMLElement,
   Element: class MockEditorElement {},
-  Node: { TEXT_NODE: 3, ELEMENT_NODE: 1 },
+  Node: { TEXT_NODE: 3, ELEMENT_NODE: 1, DOCUMENT_FRAGMENT_NODE: 11 },
 };
 new Script(editorCore, { filename: "public/admin/blog/editor-core.js" }).runInNewContext(editorRuntimeForFocusTest);
 const editorRootForFocusTest = new MockEditorHTMLElement();
 editorDocumentForFocusTest.activeElement = editorRootForFocusTest;
 const editorInstanceForFocusTest = new editorRuntimeForFocusTest.window.BlogRichEditor(editorRootForFocusTest);
+
+// A browser Range can return detached LI nodes without their original OL/UL wrapper.
+// The serializer must still retain each list marker, its order, and its own line.
+const makeCodeText = (value) => ({ nodeType: 3, nodeValue: value, parentElement: null });
+const makeCodeElement = (tagName, children = [], attributes = {}) => {
+  const element = {
+    nodeType: 1,
+    tagName: tagName.toUpperCase(),
+    childNodes: children,
+    children: children.filter((child) => child.nodeType === 1),
+    parentElement: null,
+    getAttribute(name) { return Object.hasOwn(attributes, name) ? attributes[name] : null; },
+  };
+  children.forEach((child) => { child.parentElement = element; });
+  return element;
+};
+const makeCodeFragment = (children) => ({ nodeType: 11, childNodes: children });
+const orderedCodeItems = [
+  makeCodeElement("li", [makeCodeElement("p", [makeCodeText("پرسش اول")])]),
+  makeCodeElement("li", [makeCodeElement("p", [makeCodeText("پرسش دوم")])]),
+  makeCodeElement("li", [makeCodeElement("p", [makeCodeText("پرسش سوم")])]),
+];
+const detachedOrderedFragment = makeCodeFragment(orderedCodeItems);
+assert.equal(editorInstanceForFocusTest.serializeCodeNode(detachedOrderedFragment, 0, {
+  type: "OL", start: 1, index: 0,
+}), "1. پرسش اول\n2. پرسش دوم\n3. پرسش سوم",
+"detached ordered-list items must keep numbered markers and line breaks inside code blocks");
+const detachedBulletFragment = makeCodeFragment([
+  makeCodeElement("li", [makeCodeElement("p", [makeCodeText("خلاصه تشخیص")])]),
+  makeCodeElement("li", [makeCodeElement("p", [makeCodeText("ریسک‌ها و فرضیه‌ها")])]),
+]);
+assert.equal(editorInstanceForFocusTest.serializeCodeNode(detachedBulletFragment, 0, {
+  type: "UL", start: 1, index: 0,
+}), "- خلاصه تشخیص\n- ریسک‌ها و فرضیه‌ها",
+"detached unordered-list items must keep bullet markers and line breaks inside code blocks");
+const orderedCodeList = makeCodeElement("ol", orderedCodeItems, { start: "4" });
+assert.equal(editorInstanceForFocusTest.serializeCodeNode(orderedCodeList), "4. پرسش اول\n5. پرسش دوم\n6. پرسش سوم",
+"ordered lists must preserve their configured start index when serialized");
 editorInstanceForFocusTest.savedRange = editorSavedRangeForFocusTest;
 const externalInputForFocusTest = {};
 editorDocumentForFocusTest.activeElement = externalInputForFocusTest;
@@ -125,7 +163,8 @@ assert.ok(editorCore.includes("moveTableCell") &&
   editorCore.includes("insertTable(rows = 3, columns = 3)") &&
   editorCore.includes("toggleCodeBlock()"),
   "table navigation, table insertion and code blocks must be handled by the editor core");
-assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0)") &&
+assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0, listContext = null)") &&
+  editorCore.includes("serializeListItem(node, depth = 0, listContext = null)") &&
   editorCore.includes("cloneCodeRemainder(block, fragment)") &&
   editorCore.includes("this.selectedTopLevelBlocks(range)") &&
   editorCore.includes("selectedRange.cloneContents()") &&

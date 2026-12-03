@@ -788,9 +788,9 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 }
 .editor-richtext pre code,.markdown-preview article pre code{
   display:block;padding:0;background:transparent;color:inherit;
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;
-  font-size:12px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;
-  direction:inherit;unicode-bidi:plaintext;
+  font-family:Estedad,Tahoma,sans-serif!important;
+  font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;
+  letter-spacing:normal;word-spacing:normal;direction:inherit;unicode-bidi:plaintext;
 }
 .editor-richtext pre:focus-within{outline:2px solid rgba(120,44,68,.4);outline-offset:2px}
 @media(max-width:560px){
