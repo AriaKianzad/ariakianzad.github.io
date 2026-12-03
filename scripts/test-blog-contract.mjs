@@ -450,13 +450,25 @@ assert.ok(renderedCopyablePrompt.includes("در نقش یک استراتژیست
   "code blocks must preserve the exact multiline prompt text and ordered-list markers");
 assert.ok(renderedCopyablePrompt.includes('dir="auto"') && renderedCopyablePrompt.includes("متن قابل کپی"),
   "copyable code blocks must support automatic text direction and a clear Persian label");
+assert.ok(!renderedCopyablePrompt.includes('class="language-text"'),
+  "plain-text prompt blocks must not receive the monospace syntax-code class");
+const renderedJavaScriptCode = markdownRuntime.exports.renderMarkdown([
+  String.fromCharCode(96,96,96) + "js",
+  "const answer = 42;",
+  String.fromCharCode(96,96,96),
+].join(String.fromCharCode(10)));
+assert.ok(renderedJavaScriptCode.includes('class="language-js"'),
+  "actual source-code blocks must retain their language class");
 assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('data-code-copy-manual'),
   "the public Markdown renderer must provide copy and manual recovery controls");
 assert.ok(blogCss.includes(".blog-prose .blog-code-block") &&
   blogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
   blogCss.includes("@media(max-width:700px)") &&
-  blogCss.includes(".blog-prose .blog-code-manual textarea"),
-  "copyable code cards must have accessible focus states and responsive manual-copy styling");
+  blogCss.includes(".blog-prose .blog-code-manual textarea") &&
+  blogCss.includes("var(--font-estedad)") &&
+  blogCss.includes("max-height:320px") &&
+  blogCss.includes("max-height:240px"),
+  "copyable prompt cards must use the loaded Estedad font and compact scroll heights");
 
 
 const normalizedAbsoluteCategoryLink = markdownRuntime.exports.renderMarkdown(
@@ -1087,7 +1099,7 @@ assert.ok(adminApp.includes('relation="follow"') && adminApp.includes('"data-lin
 assert.ok(!adminApp.slice(adminApp.indexOf("function clipboardHeadingLevel"),adminApp.indexOf("function cleanClipboardNode")).includes('querySelectorAll?.("[style]")'), "Google Docs heading detection must not promote an entire paragraph based on a single styled child run");
 
 assert.ok(adminApp.includes('explicitRelation==="follow"') && adminApp.includes('if(relation!=="follow"||explicitRelation==="follow")'), "an explicitly selected follow relation must survive Markdown serialization and subsequent editing");
-assert.ok(adminHtml.includes('app.js?v=20261202-1') && adminHtml.includes('blog.css?v=20261203-1') && adminHtml.includes('editor-core.js?v=20261203-1'), "the admin editor assets must use current cache keys after code-block list preservation and prompt typography updates");
+assert.ok(adminHtml.includes('app.js?v=20261202-1') && adminHtml.includes('blog.css?v=20261203-2') && adminHtml.includes('editor-core.js?v=20261203-1'), "the admin editor assets must use current cache keys after code-block list preservation and prompt typography updates");
 assert.ok(adminApp.includes("function handleNumberedHeadingEnter(event)") && adminApp.includes('$("#post-content").addEventListener("keydown",handleNumberedHeadingEnter)') && adminApp.includes('list?.tagName!=="OL"') && adminApp.includes("numberedListItemHasHeading(item)") && adminApp.includes("trailing.extractContents()") && adminApp.includes('const nextItem=document.createElement("li")'), "Enter inside a numbered heading item must create continuation paragraphs in the same LI and only create the next LI from an empty continuation");
 assert.ok(blogCss.includes(".blog-prose li>h3") && blogCss.includes("display:block") && blogCss.includes(".blog-prose li>h3 + p") && adminCss.includes(".editor-richtext li>h3") && adminCss.includes(".editor-richtext li>h3 + p") && adminCss.includes("display:block"), "numbered H3 headings and their descriptions must remain separate visual blocks inside one list item");
 assert.ok(adminHtml.includes("وقتی به خط خالی رسیدی، یک Enter دیگه شمارۀ بعدی رو می‌سازه"), "the editor must explain how to continue the current numbered item and start the next one");
