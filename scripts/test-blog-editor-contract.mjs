@@ -163,7 +163,8 @@ assert.ok(editorCore.includes("moveTableCell") &&
   editorCore.includes("insertTable(rows = 3, columns = 3)") &&
   editorCore.includes("toggleCodeBlock()"),
   "table navigation, table insertion and code blocks must be handled by the editor core");
-assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0)") &&
+assert.ok(editorCore.includes("serializeCodeNode(node, depth = 0, listContext = null)") &&
+  editorCore.includes("serializeListItem(node, depth = 0, listContext = null)") &&
   editorCore.includes("cloneCodeRemainder(block, fragment)") &&
   editorCore.includes("this.selectedTopLevelBlocks(range)") &&
   editorCore.includes("selectedRange.cloneContents()") &&
