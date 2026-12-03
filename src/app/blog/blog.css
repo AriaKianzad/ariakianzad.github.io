@@ -273,6 +273,12 @@ body:has(.blog-theme) > main#main { display:contents; }
   font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important;
 }
 .blog-theme code,.blog-theme pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important; }
+/* Plain-text prompt cards are readable Persian content, not source code.
+   This higher-specificity exception intentionally outranks the global !important rule above. */
+.blog-theme .blog-prose .blog-code-block pre[data-code-font="prompt"],
+.blog-theme .blog-prose .blog-code-block pre[data-code-font="prompt"] code {
+  font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important;
+}
 .blog-theme { min-height:100vh; }
 .blog-header { border-bottom:1px solid rgba(37, 27, 32,.16); background:rgba(255, 255, 255,.94); }
 .blog-header-inner { min-height:88px; direction:ltr; }
