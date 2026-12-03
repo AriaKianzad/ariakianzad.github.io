@@ -208,13 +208,15 @@ function parseMarkdownListItem(line:string):MarkdownListItem|null{
 function renderCodeBlock(value:string,language:string){
   const safeLanguage=String(language||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,32);
   const label=safeLanguage&&safeLanguage!=="text" ? esc(safeLanguage.toUpperCase()) : "متن قابل کپی";
-  // "text" is a human-readable prompt block, not source code. Do not assign
-  // a language-* class because the public syntax-code rule intentionally uses monospace.
-  const codeClass=safeLanguage&&safeLanguage!=="text"?' class="language-'+esc(safeLanguage)+'"':"";
+  // Plain text prompts must use Estedad. A dedicated data attribute lets the
+  // typography rule override the blog's global monospace rule for pre/code.
+  const isPromptText=!safeLanguage||safeLanguage==="text";
+  const codeClass=safeLanguage&&!isPromptText?' class="language-'+esc(safeLanguage)+'"':"";
+  const promptFontAttribute=isPromptText?' data-code-font="prompt"':"";
   return '<figure class="blog-code-block" data-code-block aria-label="بلوک کد قابل کپی">'
     +'<div class="blog-code-header"><span class="blog-code-language">'+label+'</span>'
     +'<button class="blog-code-copy" type="button" data-code-copy aria-label="کپی متن بلوک کد">کپی کد</button></div>'
-    +'<pre dir="auto" tabindex="0" aria-label="متن قابل کپی"><code'+codeClass+' dir="auto">'+esc(value)+'</code></pre>'
+    +'<pre dir="auto"'+promptFontAttribute+' tabindex="0" aria-label="متن قابل کپی"><code'+codeClass+' dir="auto">'+esc(value)+'</code></pre>'
     +'<span class="blog-code-feedback" data-code-feedback role="status" aria-live="polite" hidden></span>'
     +'<div class="blog-code-manual" data-code-copy-manual-wrap hidden>'
     +'<textarea data-code-copy-manual readonly rows="4" dir="auto" aria-label="متن بلوک کد برای کپی دستی"></textarea>'

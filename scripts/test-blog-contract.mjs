@@ -450,8 +450,9 @@ assert.ok(renderedCopyablePrompt.includes("در نقش یک استراتژیست
   "code blocks must preserve the exact multiline prompt text and ordered-list markers");
 assert.ok(renderedCopyablePrompt.includes('dir="auto"') && renderedCopyablePrompt.includes("متن قابل کپی"),
   "copyable code blocks must support automatic text direction and a clear Persian label");
-assert.ok(!renderedCopyablePrompt.includes('class="language-text"'),
-  "plain-text prompt blocks must not receive the monospace syntax-code class");
+assert.ok(!renderedCopyablePrompt.includes('class="language-text"') &&
+  renderedCopyablePrompt.includes('data-code-font="prompt"'),
+  "plain-text prompt blocks must carry an explicit Estedad typography marker and must not receive the syntax-code class");
 const renderedJavaScriptCode = markdownRuntime.exports.renderMarkdown([
   String.fromCharCode(96,96,96) + "js",
   "const answer = 42;",
@@ -461,7 +462,10 @@ assert.ok(renderedJavaScriptCode.includes('class="language-js"'),
   "actual source-code blocks must retain their language class");
 assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('data-code-copy-manual'),
   "the public Markdown renderer must provide copy and manual recovery controls");
-assert.ok(blogCss.includes(".blog-prose .blog-code-block") &&
+assert.ok(blogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
+  blogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
+  blogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
+  blogCss.includes(".blog-prose .blog-code-block") &&
   blogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
   blogCss.includes("@media(max-width:700px)") &&
   blogCss.includes(".blog-prose .blog-code-manual textarea") &&
