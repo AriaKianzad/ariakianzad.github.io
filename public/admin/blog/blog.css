@@ -777,7 +777,7 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 
 /* Rich-text code blocks use a distinct surface without adding controls to editable content. */
 .editor-richtext pre,.markdown-preview article pre{
-  position:relative;min-width:0;margin:1.55em 0;padding:43px 16px 16px;
+  position:relative;min-width:0;max-height:320px;margin:1.35em 0;padding:38px 14px 12px;
   overflow:auto;border:1px solid #5b3d49;border-radius:5px;
   background:#2A1921;color:#FBFBF7;text-align:start;white-space:pre-wrap;
   overflow-wrap:anywhere;word-break:normal;unicode-bidi:plaintext;
@@ -794,6 +794,6 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 }
 .editor-richtext pre:focus-within{outline:2px solid rgba(120,44,68,.4);outline-offset:2px}
 @media(max-width:560px){
-  .editor-richtext pre,.markdown-preview article pre{margin:1.2em 0;padding:40px 11px 12px;font-size:11px}
-  .editor-richtext pre code,.markdown-preview article pre code{font-size:11px;line-height:1.85}
+  .editor-richtext pre,.markdown-preview article pre{max-height:240px;margin:1.1em 0;padding:36px 10px 10px;font-size:12px}
+  .editor-richtext pre code,.markdown-preview article pre code{font-size:11px;line-height:1.8}
 }
