@@ -1,6 +1,6 @@
 # Aria Kianzad
 
-> Aria Kianzad is a brand strategist and personal branding consultant working across research, positioning, brand identity and communication.
+> Aria Kianzad is a brand strategist and creative copywriter working across research, positioning, brand identity and communication.
 
 Canonical website: https://ariakianzad.github.io/
 
@@ -23,12 +23,12 @@ Core areas of work:
 - Expertise: research and insight, positioning and identity, content and communication.
 - Method: listen, investigate, position and express.
 - Rexo: an independent creative agency founded by Aria Kianzad in 2024, connecting brand strategy with creative execution.
-- Writing: Aria's first-party Persian/English editorial blog, plus selected external publications.
+- Writing: Aria's first-party Persian-language editorial blog, plus selected external publications.
 - About and contact: professional background and direct contact.
 
 ## Personal blog
 
-The personal blog is the primary home for Aria's long-form writing on brand strategy, positioning, identity, communication and personal branding. Articles are published as static, crawlable pages in Persian and English.
+The personal blog is the primary home for Aria's long-form writing on brand strategy, positioning, identity, communication and personal branding. The 13 currently published articles are in Persian and are delivered as static, crawlable pages.
 
 - Blog archive: https://ariakianzad.github.io/blog/
 - RSS feed: https://ariakianzad.github.io/blog/feed.xml
