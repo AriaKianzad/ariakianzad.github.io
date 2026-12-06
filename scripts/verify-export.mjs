@@ -48,6 +48,12 @@ try {
     if (!profile || profile.mainEntity?.["@id"] !== personId) {
       problems.push("index.html: ProfilePage.mainEntity must reference the Person entity");
     }
+    if (!person || person.jobTitle !== "Brand Strategist & Creative Copywriter") {
+      problems.push("index.html: Person.jobTitle must match the public brand strategist and creative copywriter positioning");
+    }
+    if (!person || !String(person.description || "").toLowerCase().includes("creative copywriter")) {
+      problems.push("index.html: Person.description must match the public brand strategist and creative copywriter positioning");
+    }
     if (!person || !Array.isArray(person.sameAs) || person.sameAs.length !== 6) {
       problems.push("index.html: Person.sameAs must contain the six supplied social profiles");
     }
