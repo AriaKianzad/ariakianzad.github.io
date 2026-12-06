@@ -4,25 +4,25 @@
  */
 
 export const hero = {
-  eyebrow: "Brand strategy / Creative copywriting / Personal branding",
+  eyebrow: "Brand strategy / Brand positioning / Creative copywriting",
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help brands get clear on what makes them different, then turn that into a clear position, a distinct voice and words people remember.",
+    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
-    { number: "01", label: "Insight", note: "Understand what is true" },
-    { number: "02", label: "Position", note: "Decide what should matter" },
-    { number: "03", label: "Expression", note: "Make the meaning clear" },
+    { number: "01", label: "Insight", note: "Understand the audience and category" },
+    { number: "02", label: "Position", note: "Define a credible difference" },
+    { number: "03", label: "Expression", note: "Make the position clear" },
   ],
 } as const;
 
 export const manifesto = {
-  eyebrow: "The point of view",
-  heading: "Clarity isn't the opposite of ambition. It's how a brand earns attention.",
+  eyebrow: "A point of view",
+  heading: "A brand needs a clear reason to be remembered.",
   body:
-    "Every market is full of brands trying to get noticed. The real question is what's worth saying, who needs to hear it, and why they'd care.",
+    "That reason starts with understanding the people it wants to reach, the category it competes in and the alternatives already available. From there, a brand can make deliberate choices about what it stands for and how it communicates.",
   closing: "Brands grow when they communicate with intention, not volume.",
 } as const;
 
@@ -30,63 +30,67 @@ export const expertise = {
   eyebrow: "Where I work",
   heading: "Strategy first. Everything else follows.",
   intro:
-    "A strong brand isn't a pile of disconnected deliverables. It's a clear position, brought to life through identity, storytelling and the way the business communicates.",
+    "Brand identity, messaging and content work best when they express the same strategic idea. I connect the decisions behind them, from audience insight and positioning to how a brand looks, sounds and communicates.",
   items: [
     {
       number: "01",
       code: "DISCOVER",
-      title: "Research & insight",
+      title: "Research & audience insight",
       body:
-        "Before deciding what a brand should say, I want to understand the people around it: how customers behave, what the market rewards and where competitors are all saying the same thing.",
+        "I look at customer behaviour, category expectations and competitors to understand what people need, what the market already offers and where a credible opportunity for difference exists.",
       tags: ["Consumer insight", "Market research", "Competitive analysis"],
     },
     {
       number: "02",
       code: "DEFINE",
-      title: "Positioning & identity",
+      title: "Positioning & brand identity",
       body:
-        "Get clear on the difference a brand can genuinely own, why it matters to its audience and how it should shape the brand's identity, voice and place in the market.",
-      tags: ["Brand positioning", "Brand identity", "Verbal identity"],
+        "I define the space a business or personal brand can credibly occupy, who it needs to matter to and what makes that position relevant. That direction guides the brand's identity, voice and place in the market.",
+      tags: ["Brand positioning", "Brand identity", "Personal branding"],
     },
     {
       number: "03",
       code: "EXPRESS",
       title: "Content & communication",
       body:
-        "I turn that direction into a clear communication system, from messaging and storytelling to content strategy, creative copywriting and search-focused content.",
-      tags: ["Content strategy", "Storytelling", "Copywriting"],
+        "I translate the strategy into a coherent communication system: core messaging, storytelling, content planning and copy that carries the brand's position across its channels.",
+      tags: ["Content strategy", "Brand messaging", "SEO content strategy"],
     },
   ],
 } as const;
 
 export const method = {
-  eyebrow: "The working method",
+  eyebrow: "How I work",
   heading: "The most important work happens before the first line.",
   intro:
-    "I don't start with a format or a headline. First, I need to understand what the brand is trying to solve, who it's speaking to and what needs to change.",
+    "Before recommending a direction, I need to understand the business, its audience and the decision the work needs to support. That context gives the strategy a sound basis before the first line, visual or campaign takes shape.",
   steps: [
     {
       number: "01",
       title: "Listen",
-      body: "Get clear on the business, what it's trying to do, what can't change and the question that needs an answer.",
+      body:
+        "Understand the business, what it is trying to change, the constraints around it and the question the project needs to answer.",
       output: "The real problem",
     },
     {
       number: "02",
       title: "Investigate",
-      body: "Look at the audience, category, competition and behaviour around the brand. The point is to separate what we assume from what we can actually use.",
+      body:
+        "Examine audience behaviour, category conventions and competitors. Separate what the team assumes from what the evidence supports.",
       output: "A sharper view",
     },
     {
       number: "03",
       title: "Position",
-      body: "Find the difference the brand can credibly own, who it matters to and why anyone should care.",
+      body:
+        "Define the difference the brand can credibly own, who it matters to and the reasons that make it relevant.",
       output: "A clear direction",
     },
     {
       number: "04",
       title: "Express",
-      body: "Bring the position to life through identity, messaging and communication people can recognise and understand.",
+      body:
+        "Translate that position into identity, messaging and communication the audience can recognise and understand.",
       output: "A coherent system",
     },
   ],
@@ -95,11 +99,11 @@ export const method = {
 export const rexoSection = {
   eyebrow: "Strategy put into practice",
   meta: "Founded in 2024",
-  heading: "A place for ideas to become real.",
+  heading: "Strategy and creative work, in the same room.",
   body:
-    "I started Rexo to bring strategic thinking and creative work into the same conversation. We start by understanding what makes a business different, why that difference matters and how it should show up.",
+    "I founded Rexo in 2024 to connect strategic thinking with creative execution. We begin by understanding the business, its audience and the difference it needs to communicate, then shape the work around that direction.",
   secondary:
-    "The work spans brand strategy, creative direction, identity and campaigns. The brief shapes the work, not a fixed list of services.",
+    "Rexo works across brand strategy, creative direction, identity and campaigns. The scope follows the brief and the problem to solve.",
   diagram: [
     { number: "01", label: "Understand", note: "The business and its context" },
     { number: "02", label: "Position", note: "The difference worth owning" },
@@ -115,13 +119,13 @@ export const notes = {
   eyebrow: "Ideas in progress",
   heading: "Thinking is part of the work.",
   body:
-    "I use my own blog to think through brand strategy, positioning, communication and the choices that shape how people see a business.",
+    "My personal blog is where I explore brand strategy, marketing, communication, creativity, media and the ideas that shape how people understand brands and the world around them.",
   items: [
     {
       type: "Personal blog",
       title: "My personal blog",
       description:
-        "I write about brand strategy, positioning, creative work and the words that help people make sense of a brand. It's where I explore the thinking behind the work, one idea at a time.",
+        "Notes on brands, marketing, audience behaviour, creativity, media and culture, with a focus on the thinking behind the work.",
       href: "/blog/",
       action: "Read the blog",
     },
@@ -130,19 +134,19 @@ export const notes = {
 
 export const about = {
   eyebrow: "A little context",
-  heading: "Curious about what makes people understand.",
+  heading: "Interested in how people make sense of things.",
   paragraphs: [
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I work with brands and people to get clear on what makes them distinct, then shape how that difference comes through in positioning, identity and communication. Personal branding is part of that work: making sure the way you show up feels like you, and makes sense to the people you want to reach.",
-    "I started out closer to technology. That experience left me curious about patterns, behaviour and the questions hiding behind the obvious answers. I still bring that way of thinking into brand work, just with a different set of tools.",
-    "I founded Rexo in 2024 to bring strategy and creative execution closer together. I also write on my own blog about branding, communication and the choices that shape perception.",
+    "I'm Aria Kianzad, a brand strategist and creative copywriter. My work connects research, positioning and language: understanding how people see a business, deciding what it should stand for and making that direction clear in the way it communicates.",
+    "I also work on personal brands, helping people clarify what they want to be known for and make their public communication consistent with that direction.",
+    "I started out in technology and programming. That experience shaped how I approach problems: I look for patterns, question assumptions and try to understand the system before changing one of its parts. I bring the same habit of investigation to brand work.",
   ],
 } as const;
 
 export const contactSection = {
   eyebrow: "Start here",
-  heading: "Got a brand question you're trying to untangle?",
+  heading: "Have a brand decision to work through?",
   body:
-    "Tell me what you're working on, what's not quite clicking, or what you want people to understand. We can start there and work out what the project actually needs.",
+    "Tell me what you're building, what feels unclear and what you need people to understand. We can work out whether research, positioning or creative communication is the right place to start.",
   email: "kianzadaria@gmail.com",
   cta: { label: "Email Me", href: "mailto:kianzadaria@gmail.com" },
   copyLabel: "Copy email",
