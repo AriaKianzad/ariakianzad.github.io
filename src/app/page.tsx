@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import {
   hero,
   manifesto,
@@ -10,6 +12,39 @@ import {
 } from "@/content/home";
 import HeroVisual from "@/components/hero-visual";
 import { ExtArrow, FlowArrow } from "@/components/icons";
+
+const homepageTitle = "Aria Kianzad | Brand Strategist & Creative Copywriter";
+const homepageDescription =
+  "Aria Kianzad is a brand strategist and creative copywriter working across positioning, research, identity and content for businesses and personal brands.";
+
+export const metadata: Metadata = {
+  title: homepageTitle,
+  description: homepageDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    siteName: "Aria Kianzad",
+    locale: "en_US",
+    url: "/",
+    title: homepageTitle,
+    description: homepageDescription,
+    images: [
+      {
+        url: "/og/og.jpg?v=20261128-1",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Aria Kianzad, brand strategist and creative copywriter.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homepageTitle,
+    description: homepageDescription,
+    images: ["/og/og.jpg?v=20261128-1"],
+  },
+};
 
 export default function HomePage() {
   return (
