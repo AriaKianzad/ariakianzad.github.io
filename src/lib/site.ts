@@ -31,9 +31,9 @@ export const site = {
   name: "Aria Kianzad",
   displayName: "Aria Kianzad",
   givenName: "Aria",
-  title: "Brand Strategist & Personal Branding Consultant",
+  title: "Brand Strategist & Creative Copywriter",
   description:
-    "Aria Kianzad is a brand strategist and personal branding consultant working across positioning, research, identity and communication.",
+    "Aria Kianzad is a brand strategist and creative copywriter working across research, positioning, identity and communication.",
   locale: "en",
   ogLocale: "en_US",
   url: siteUrl,
