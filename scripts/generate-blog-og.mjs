@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { Resvg } from "@resvg/resvg-js";
 import { mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 const data=JSON.parse(await readFile(".cache/blog-content.json","utf8"));
@@ -6,6 +7,19 @@ const outputDir=resolve("public/og/blog");
 const MEDIA_ORIGIN="https://bkohdqwecnvbmeaiuyyx.supabase.co";
 const MEDIA_PATH="/storage/v1/object/public/blog-media/";
 const MAX_MEDIA_BYTES=8*1024*1024;
+const estedadFontFiles = [
+  resolve("assets-src/Estedad-Regular.ttf"),
+  resolve("assets-src/Estedad-SemiBold.ttf"),
+];
+
+const renderSvg = (svg) =>
+  new Resvg(svg, {
+    font: {
+      fontFiles: estedadFontFiles,
+      loadSystemFonts: true,
+    },
+    textRendering: 1,
+  }).render().asPng();
 
 function trustedMediaUrl(value){
   if(typeof value!=="string"||!value)return null;
@@ -52,6 +66,7 @@ for(const post of data.posts||[]){
     '<path d="M120 510 H1080" stroke="#782C44" stroke-opacity=".24" stroke-width="2"/>',
     '<text x="1080" y="568" text-anchor="end" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#7D6D74">BRAND STRATEGY · PERSONAL BRANDING</text></svg>'
   ].join("");
-  await sharp(Buffer.from(svg)).jpeg({quality:88,mozjpeg:true}).toFile(target);
+  const png = renderSvg(svg);
+  await sharp(png).jpeg({quality:88,mozjpeg:true}).toFile(target);
 }
 console.log("Generated "+(data.posts||[]).length+" blog social image(s).");
