@@ -28,7 +28,7 @@ assert.equal(
   2,
   "Open Graph and Twitter titles must use the independent social title with visible-title fallback",
 );
-assert.ok(metadata.includes("headline: post.title"), "structured-data headline must preserve the visible article title");
+assert.ok(article.includes("headline: post.title"), "structured-data headline must preserve the visible article title");
 assert.ok(!metadata.includes("settings.default_og_title"), "the global blog title must not override an article's social title");
 
 assert.match(
