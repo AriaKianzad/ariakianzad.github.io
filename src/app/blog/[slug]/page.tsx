@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [{ url: image, width: 1200, height: 630, alt: post.hero_image_alt || post.title }],
     } : undefined,
     twitter: {
-      card: settings.twitter_card_type, title: post.title,
+      card: settings.twitter_card_type, title: post.og_title || post.title,
       description: post.og_description || settings.default_og_description || description, images: [image],
     },
   };
