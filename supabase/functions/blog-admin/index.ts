@@ -240,9 +240,10 @@ function normalizePost(input: Record<string, unknown>) {
   if (!categories.length && primaryCategory) {
     throw new Error("برای تعیین دسته‌بندی اصلی، ابتدا یک دسته‌بندی انتخاب کن.");
   }
+  const title = textValue(input?.title, 180, "عنوان مقاله", true);
   return {
     slug,
-    title: textValue(input?.title, 180, "عنوان مقاله", true),
+    title,
     excerpt: textValue(input?.excerpt, 700, "خلاصه"),
     content: textValue(input?.content, 180000, "محتوای مقاله"),
     language,
@@ -254,11 +255,11 @@ function normalizePost(input: Record<string, unknown>) {
     hero_image_alt: textValue(input?.hero_image_alt, 240, "متن جایگزین تصویر"),
     hero_image_caption: textValue(input?.hero_image_caption, 400, "زیرنویس تصویر"),
     og_image_url: mediaUrl(input?.og_image_url),
-    seo_title: textValue(input?.seo_title, 75, "عنوان SEO"),
+    seo_title: title,
     meta_description: textValue(input?.meta_description, 320, "توضیحات متا"),
     focus_keyword: textValue(input?.focus_keyword, 120, "کلمۀ کلیدی"),
     canonical_url: canonical,
-    og_title: textValue(input?.og_title, 100, "عنوان شبکه‌های اجتماعی"),
+    og_title: title,
     og_description: textValue(input?.og_description, 300, "توضیحات شبکه‌های اجتماعی"),
     robots_index: input?.robots_index !== false,
     robots_follow: input?.robots_follow !== false,
