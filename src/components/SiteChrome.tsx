@@ -15,12 +15,12 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   const siteHost = new URL(site.url).host;
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header" data-header>
+      <a className="skip-link" href="#main" lang="en">Skip to content</a>
+      <header className="site-header" data-header lang="en">
         <div className="shell site-header__row">
           <a className="wordmark" href="/#top" aria-label="Aria Kianzad, home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="wordmark__mark" src="/brand-logo.png?v=20261128-2" alt="لوگوی آریا کیانزاد" width="42" height="42" decoding="async" />
+            <img className="wordmark__mark" src="/brand-logo.png?v=20261128-2" alt="لوگوی آریا کیانزاد" lang="fa" width="42" height="42" decoding="async" />
             <span className="wordmark__copy">
               <strong>Aria Kianzad</strong>
               <small>Brand strategy / Personal branding</small>
@@ -49,7 +49,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main id="main" tabIndex={-1} lang="en">{children}</main>
-      <footer className="site-footer">
+      <footer className="site-footer" lang="en">
         <div className="shell">
           <div className="site-footer__top">
             <div className="site-footer__identity">
@@ -58,7 +58,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </div>
             <div className="site-footer__links" aria-label="Related projects">
               <a href="https://rexo.agency/" target="_blank" rel="noopener noreferrer">Rexo <ExtArrow /></a>
-              <a href="/Mian-e-Ma/">میانِ ما</a>
+              <a href="/Mian-e-Ma/" lang="fa">میانِ ما</a>
               <a href="mailto:kianzadaria@gmail.com">Email</a>
             </div>
           </div>
