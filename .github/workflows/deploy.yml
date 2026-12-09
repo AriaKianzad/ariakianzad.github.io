@@ -74,6 +74,9 @@ jobs:
       - name: Test personal blog and CMS contracts
         run: npm run test:blog
 
+      - name: Test article title and document-language consistency
+        run: npm run test:blog-titles
+
       - name: Test professional blog editor
         run: npm run test:editor
 
