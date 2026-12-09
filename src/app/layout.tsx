@@ -77,7 +77,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={estedad.variable + " " + geistMono.variable}>
+    <html lang="fa" className={estedad.variable + " " + geistMono.variable}>
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
