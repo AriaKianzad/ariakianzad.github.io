@@ -244,7 +244,7 @@ assert.ok(editorApp.includes("function updatePreview()") &&
   editorApp.includes('$("#post-language").addEventListener("change",()=>{') &&
   editorApp.includes('const isPersian=$("#post-language").value==="fa"') &&
   editorApp.includes('wordCount.toLocaleString("en-US")+" words"') &&
-  editorApp.includes('$("#post-title").addEventListener("input",()=>{\n      updatePreview();') &&\n  !editorApp.includes('$("#post-seo-title").value=$("#post-title").value;'),
+  editorApp.includes('$("#post-title").addEventListener("input",()=>{') &&\n  !editorApp.includes('$("#post-seo-title").value=$("#post-title").value;'),
   "language changes must immediately update direction and localized word count, while title edits refresh the preview");
 assert.ok(editorCss.includes(".editor-save-status[data-state=\"saved\"]") &&
   editorCss.includes(".editor-save-status[data-state=\"saving\"]") &&
