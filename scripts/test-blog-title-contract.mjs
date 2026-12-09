@@ -15,6 +15,8 @@ const [layout, chrome, article, fetchBlog, adminHtml, adminApp, adminEdge] =
 
 assert.match(layout, /<html lang="fa"/, "Persian blog pages need a Persian document language");
 assert.match(chrome, /<main id="main" tabIndex=\{-1\} lang="en">/, "the English homepage must declare its own language");
+assert.match(chrome, /<header className="site-header" data-header lang="en">[\s\S]*<footer className="site-footer" lang="en">/, "the English homepage header and footer must declare their own language");
+assert.match(chrome, /<a href="\/Mian-e-Ma\/" lang="fa">/, "the Persian book link in the English footer must retain its language");
 
 const metadata = article.slice(
   article.indexOf("export async function generateMetadata"),
