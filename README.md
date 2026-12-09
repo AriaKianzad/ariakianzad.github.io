@@ -222,3 +222,15 @@ The three protected functions use the exact Supabase JS version declared in thei
 ## Fonts and licences
 
 Estedad by Amin Abedi and the included Geist Mono subset are distributed under the SIL Open Font License 1.1. Their licence texts are included in LICENSES/; the standalone book page also carries the Estedad licence alongside its local font asset.
+
+## Blog title and metadata contract
+
+The blog keeps three title fields independent:
+
+- `title` is the visible article heading (`h1`) and the structured-data `headline`.
+- `seo_title` is the search-facing document title. If it is empty, the visible title is used as a fallback.
+- `og_title` is the social-sharing title used by Open Graph and Twitter cards. If it is empty, the visible title is used as a fallback.
+
+The CMS fields for SEO and social titles are editable. The `blog-admin` Edge Function must preserve supplied values and apply the visible title only as an empty-field fallback. The static content fetcher must also preserve these values; do not overwrite them from `title`.
+
+Published pages are built from `published_snapshot`, not directly from the editable row. When changing metadata on an already published post outside the CMS publish flow, update both the row fields and the corresponding snapshot fields, then rebuild and deploy GitHub Pages. Keep `published_at` unchanged for metadata-only edits; update `updated_at` to reflect the actual modification.
