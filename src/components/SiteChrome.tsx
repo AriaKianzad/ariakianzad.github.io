@@ -48,7 +48,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           </a>
         </div>
       </header>
-      <main id="main" tabIndex={-1}>{children}</main>
+      <main id="main" tabIndex={-1} lang="en">{children}</main>
       <footer className="site-footer">
         <div className="shell">
           <div className="site-footer__top">
