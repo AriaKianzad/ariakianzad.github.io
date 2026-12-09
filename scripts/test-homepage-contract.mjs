@@ -511,11 +511,17 @@ for (const schemaType of ["WebSite", "ProfilePage", "Person", "Organization"]) {
 }
 assert.ok(metadata.includes("Brand Strategy & Personal Branding"), "SEO page title must reflect the new positioning");
 assert.ok(metadata.includes("brand positioning"), "SEO description/keywords must mention positioning");
-assert.ok(site.includes("Personal Branding Consultant"), "Person job title must match public positioning");
+assert.ok(site.includes('title: "Brand Strategist & Creative Copywriter"') &&
+  site.includes("brand strategist and creative copywriter"),
+  "Person job title and description must match the public homepage positioning");
 assert.ok(llms.includes("Personal branding"), "llms.txt must describe personal branding");
 assert.ok(llms.includes("research and insight"), "llms.txt must describe research-led strategy");
 assert.ok(llms.includes("RexoMag"), "llms.txt must expose the editorial platform");
-assert.ok(llms.includes("## Personal blog") && llms.includes("https://ariakianzad.github.io/blog/") && llms.includes("https://ariakianzad.github.io/blog/feed.xml"), "llms.txt must identify the first-party blog and its RSS feed");
+assert.ok(llms.includes("## Personal blog") &&
+  llms.includes("https://ariakianzad.github.io/blog/") &&
+  llms.includes("https://ariakianzad.github.io/blog/feed.xml") &&
+  llms.includes("currently published articles are in Persian"),
+  "llms.txt must identify the first-party blog, RSS feed and actual published language");
 assert.ok(llms.includes("creative agency"), "llms.txt must describe Rexo as an agency");
 
 // Security invariants: no new external runtime origin, unsafe inline JS or eval.
