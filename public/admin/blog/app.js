@@ -493,8 +493,8 @@
       "#post-title":"title","#post-slug":"slug","#post-excerpt":"excerpt","#post-language":"language",
       "#post-hero-url":"hero_image_url",
       "#post-hero-alt":"hero_image_alt","#post-hero-caption":"hero_image_caption","#post-og-url":"og_image_url",
-      "#post-seo-title":"seo_title","#post-meta-description":"meta_description","#post-focus-keyword":"focus_keyword",
-      "#post-canonical":"canonical_url","#post-og-title":"og_title","#post-og-description":"og_description",
+      "#post-seo-title":"title","#post-meta-description":"meta_description","#post-focus-keyword":"focus_keyword",
+      "#post-canonical":"canonical_url","#post-og-title":"title","#post-og-description":"og_description",
       "#post-robots-index":"robots_index","#post-featured":"featured",
       "#post-toc":"toc_enabled","#post-dropcap":"drop_cap","#post-width":"content_width",
     };
@@ -509,7 +509,7 @@
     $("#post-tags").value=(post.tags||[]).join("، ");
     $("#post-faqs").value=(post.faqs||[]).map((faq)=>"پرسش: "+faq.question+"\nپاسخ: "+faq.answer).join("\n\n");
     updateImagePreview("hero-image-preview",post.hero_image_url,post.hero_image_alt);
-    updateImagePreview("og-image-preview",post.og_image_url,post.og_title||post.title);
+    updateImagePreview("og-image-preview",post.og_image_url,post.title);
   }
   function updateImagePreview(id,url,alt) {
     const box=$("#"+id);box.replaceChildren();
@@ -544,6 +544,8 @@
       post[key]=field.type==="checkbox"?field.checked:field.value.trim();
     });
     post.robots_follow=true;
+    post.seo_title=post.title;
+    post.og_title=post.title;
     post.content=editorToMarkdown($("#post-content"));
     post.categories=selectedEditorCategories();
     post.primary_category=post.categories.includes($("#post-primary-category").value)
@@ -1275,9 +1277,9 @@
   }
   function updateSeo() {
     const title=$("#post-title").value.trim(), slug=$("#post-slug").value.trim();
-    const seoTitleInput=$("#post-seo-title").value.trim();
+    const seoTitleInput=title;
     const metaDescriptionInput=$("#post-meta-description").value.trim();
-    const seoTitle=seoTitleInput||title;
+    const seoTitle=title;
     const description=metaDescriptionInput||$("#post-excerpt").value.trim();
     const keyword=$("#post-focus-keyword").value.trim().toLocaleLowerCase();
     const content=editorToMarkdown($("#post-content"));
@@ -2177,6 +2179,8 @@
     ["#post-title","#post-slug","#post-excerpt","#post-seo-title","#post-meta-description","#post-focus-keyword","#post-hero-alt","#post-canonical"]
       .forEach((selector)=>$(selector).addEventListener("input",updateSeo));
     $("#post-title").addEventListener("input",()=>{
+      $("#post-seo-title").value=$("#post-title").value;
+      $("#post-og-title").value=$("#post-title").value;
       updatePreview();
       if(!$("#post-slug").value){
         $("#post-slug").value=slugSuggestion($("#post-title").value);

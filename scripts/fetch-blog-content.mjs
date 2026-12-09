@@ -49,7 +49,7 @@ const result = {
       ?s.ad_banners.filter((banner)=>banner&&typeof banner==="object"&&!Array.isArray(banner)).map((banner)=>({...banner,show_on_mobile:banner.show_on_mobile!==false}))
       :[],
   },
-  posts:payload.posts.filter((p)=>p&&typeof p.slug==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)&&typeof p.content==="string"),
+  posts:payload.posts.filter((p)=>p&&typeof p.slug==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)&&typeof p.content==="string").map((post)=>({...post,seo_title:post.title,og_title:post.title})),
   fetchedAt:new Date().toISOString(),
 };
 const imageAltIssues = getBlogImageAltIssues(result.posts, result.settings);
