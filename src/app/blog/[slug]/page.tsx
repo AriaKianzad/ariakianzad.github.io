@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const robotsIndex = post.robots_index !== false && settings.default_robots_index !== false;
   const robotsFollow = post.robots_follow !== false && settings.default_robots_follow !== false;
   return {
-    title: post.seo_title || post.title,
+    title: post.title,
     description,
     alternates: { canonical },
     robots: {
@@ -38,14 +38,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     openGraph: settings.open_graph_enabled ? {
       type: "article", siteName: "Aria Kianzad", url: canonical,
-      title: post.og_title || settings.default_og_title || post.seo_title || post.title,
+      title: post.title,
       description: post.og_description || settings.default_og_description || description,
       publishedTime: post.published_at, modifiedTime: post.updated_at,
       locale: post.language === "fa" ? "fa_IR" : "en_US",
       images: [{ url: image, width: 1200, height: 630, alt: post.hero_image_alt || post.title }],
     } : undefined,
     twitter: {
-      card: settings.twitter_card_type, title: post.og_title || settings.default_og_title || post.title,
+      card: settings.twitter_card_type, title: post.title,
       description: post.og_description || settings.default_og_description || description, images: [image],
     },
   };
