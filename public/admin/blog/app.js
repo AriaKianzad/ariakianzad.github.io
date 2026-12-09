@@ -1300,7 +1300,7 @@
     $("#seo-score").textContent=score.toLocaleString("fa-IR")+" / ۱۰۰";
     const list=$("#seo-checks");list.replaceChildren();
     checks.forEach((check)=>{const li=document.createElement("li");li.textContent=check.label;li.className=check.pass?"pass":"";list.appendChild(li);});
-    $("#seo-title-count").textContent=seoTitleInput.length.toLocaleString("fa-IR")+" / ۶۰";
+    $("#seo-title-count").textContent=seoTitleInput.length.toLocaleString("fa-IR")+" / ۷۵";
     $("#seo-description-count").textContent=metaDescriptionInput.length.toLocaleString("fa-IR")+" / ۱۶۰";
     $("#seo-preview-url").textContent="https://ariakianzad.github.io/blog/"+(slug||"article-slug")+"/";
     $("#seo-preview-title").textContent=seoTitle||"عنوان مقاله";
