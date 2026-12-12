@@ -16,9 +16,9 @@ const brassSoft = new THREE.Color("#F4D976");
 const ink = new THREE.Color("#5A4A51");
 
 function orbitScene(world: THREE.Group): Motion {
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.66, 3),
+  const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.7, 1),
     new THREE.MeshPhysicalMaterial({ color: "#4B1D2C", metalness: 0.48, roughness: 0.24, clearcoat: 1,
-      emissive: "#251B20", emissiveIntensity: 0.34 }));
+      flatShading: true, emissive: "#251B20", emissiveIntensity: 0.34 }));
   world.add(core);
 
   const rings = [
@@ -36,6 +36,9 @@ function orbitScene(world: THREE.Group): Motion {
   const nodeGeo = new THREE.SphereGeometry(0.035, 12, 12);
   const nodeMats = [new THREE.MeshBasicMaterial({ color: plumSoft }), new THREE.MeshBasicMaterial({ color: brass }), new THREE.MeshBasicMaterial({ color: ink })];
   const nodes: THREE.Mesh[] = [];
+  const pickTargets: THREE.Mesh[] = [];
+  const pickGeometry = new THREE.SphereGeometry(0.16, 8, 8);
+  const pickMaterial = new THREE.MeshBasicMaterial({ visible: false });
   const points: THREE.Vector3[] = [];
   for (let i = 0; i < 11; i += 1) {
     const angle = i / 11 * Math.PI * 2;
@@ -46,6 +49,13 @@ function orbitScene(world: THREE.Group): Motion {
     node.position.copy(point);
     world.add(node);
     nodes.push(node);
+
+    // Invisible hit areas make each signal node practical to select on touch screens.
+    const pickTarget = new THREE.Mesh(pickGeometry, pickMaterial);
+    pickTarget.position.copy(point);
+    pickTarget.userData.node = node;
+    world.add(pickTarget);
+    pickTargets.push(pickTarget);
   }
 
   const linkPositions: number[] = [];
@@ -73,7 +83,7 @@ function orbitScene(world: THREE.Group): Motion {
   glow.position.set(0.5, 0.45, 1.3);
   world.add(glow);
 
-  world.userData.pickables = nodes;
+  world.userData.pickables = pickTargets;
 
   return (time, delta, interaction) => {
     const energy = interaction.pulse;
@@ -282,7 +292,7 @@ function init(root: HTMLElement): (() => void) | undefined {
     raycaster.setFromCamera(pointer, camera);
     const pickables = world.userData.pickables as THREE.Object3D[] | undefined;
     const selected = pickables ? raycaster.intersectObjects(pickables, false)[0] : undefined;
-    interaction.selectedNode = selected?.object ?? null;
+    interaction.selectedNode = selected?.object.userData.node ?? null;
     if (raycaster.ray.intersectPlane(touchPlane, touchPoint)) {
       interaction.touchX = touchPoint.x;
       interaction.touchY = touchPoint.y;
