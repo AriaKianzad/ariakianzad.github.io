@@ -1,6 +1,14 @@
 import * as THREE from "three";
 
-type Motion = (time: number, delta: number) => void;
+type Interaction = {
+  pointerX: number;
+  pointerY: number;
+  pulse: number;
+  touchX: number;
+  touchY: number;
+  selectedNode: THREE.Object3D | null;
+};
+type Motion = (time: number, delta: number, interaction: Interaction) => void;
 const plum = new THREE.Color("#782C44");
 const plumSoft = new THREE.Color("#A45A70");
 const brass = new THREE.Color("#E3B72F");
@@ -65,17 +73,22 @@ function orbitScene(world: THREE.Group): Motion {
   glow.position.set(0.5, 0.45, 1.3);
   world.add(glow);
 
-  return (time, delta) => {
-    core.rotation.y += delta * 0.22;
-    core.rotation.x = Math.sin(time * 0.32) * 0.08;
-    rings[0].rotation.z += delta * 0.06;
-    rings[1].rotation.x -= delta * 0.035;
-    rings[2].rotation.y += delta * 0.048;
+  world.userData.pickables = nodes;
+
+  return (time, delta, interaction) => {
+    const energy = interaction.pulse;
+    core.rotation.y += delta * (0.22 + energy * 0.12);
+    core.rotation.x = Math.sin(time * 0.32) * 0.08 + interaction.pointerY * 0.06;
+    core.scale.setScalar(1 + energy * 0.07);
+    rings[0].rotation.z += delta * (0.06 + energy * 0.16);
+    rings[1].rotation.x -= delta * (0.035 + energy * 0.08);
+    rings[2].rotation.y += delta * (0.048 + energy * 0.1);
     nodes.forEach((node, i) => {
-      node.scale.setScalar(1 + Math.sin(time * 1.7 + i * 0.8) * 0.28);
+      const selectedBoost = interaction.selectedNode === node ? energy * 0.42 : energy * 0.08;
+      node.scale.setScalar(1 + Math.sin(time * 1.7 + i * 0.8) * 0.22 + selectedBoost);
       node.position.z = points[i].z + Math.sin(time * 0.7 + i) * 0.09;
     });
-    world.rotation.y = Math.sin(time * 0.2) * 0.08;
+    world.rotation.y = Math.sin(time * 0.2) * 0.08 + interaction.pointerX * 0.12;
   };
 }
 
@@ -144,13 +157,17 @@ function flowScene(world: THREE.Group, compact: boolean, viewportWidth: number):
     opacity: 0.48,
   })));
 
-  return (time) => {
+  return (time, _delta, interaction) => {
     const dotPositions = dotsGeo.attributes.position.array as Float32Array;
     for (let i = 0; i < positions.count; i += 1) {
       const x = positions.getX(i);
       const y = positions.getY(i);
+      const distance = Math.hypot(x - interaction.touchX, y - interaction.touchY);
+      const ripple = Math.sin(distance * 5.2 - time * 7.5)
+        * Math.exp(-distance * 0.9) * interaction.pulse * 0.26;
       const z = Math.sin(x * (compact ? 1.28 : 1.15) - time * 1.18) * (compact ? 0.29 : 0.2)
-        + Math.cos(y * 2.4 + time * 0.82) * (compact ? 0.19 : 0.13);
+        + Math.cos(y * 2.4 + time * 0.82) * (compact ? 0.19 : 0.13)
+        + ripple;
       positions.setZ(i, z);
       dotPositions[i * 3] = x;
       dotPositions[i * 3 + 1] = y;
@@ -161,9 +178,9 @@ function flowScene(world: THREE.Group, compact: boolean, viewportWidth: number):
     beads.forEach((bead, i) => {
       const point = curve.getPointAt((time * (0.075 + i * 0.012) + i / beads.length) % 1);
       bead.position.copy(point);
-      bead.scale.setScalar(0.88 + Math.sin(time * 2.2 + i) * 0.22);
+      bead.scale.setScalar(0.88 + Math.sin(time * 2.2 + i) * 0.22 + interaction.pulse * 0.08);
     });
-    world.rotation.y = Math.sin(time * 0.18) * 0.055;
+    world.rotation.y = Math.sin(time * 0.18) * 0.055 + interaction.pointerX * 0.055;
   };
 }
 
@@ -200,8 +217,18 @@ function init(root: HTMLElement): (() => void) | undefined {
   let lastFrame = 0;
   let lastTime = 0;
   let visible = true;
-  let pointerX = 0;
-  let pointerY = 0;
+  const interaction: Interaction = {
+    pointerX: 0,
+    pointerY: 0,
+    pulse: 0,
+    touchX: 0,
+    touchY: 0,
+    selectedNode: null,
+  };
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const touchPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.25);
+  const touchPoint = new THREE.Vector3();
   const stop = () => {
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
@@ -216,9 +243,11 @@ function init(root: HTMLElement): (() => void) | undefined {
     const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
     lastFrame = now;
     lastTime = now;
-    motion(now / 1000, delta);
-    world.rotation.x += (pointerY * 0.045 - world.rotation.x) * 0.025;
-    world.rotation.z += (pointerX * 0.04 - world.rotation.z) * 0.025;
+    interaction.pulse = Math.max(0, interaction.pulse - delta * 1.35);
+    if (interaction.pulse === 0) interaction.selectedNode = null;
+    motion(now / 1000, delta, interaction);
+    world.rotation.x += (interaction.pointerY * 0.045 - world.rotation.x) * 0.025;
+    world.rotation.z += (interaction.pointerX * 0.04 - world.rotation.z) * 0.025;
     render();
     frame = window.requestAnimationFrame(tick);
   };
@@ -239,10 +268,31 @@ function init(root: HTMLElement): (() => void) | undefined {
   };
   const move = (event: PointerEvent) => {
     const rect = root.getBoundingClientRect();
-    pointerX = ((event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
-    pointerY = ((event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+    interaction.pointerX = ((event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+    interaction.pointerY = ((event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
   };
-  const leave = () => { pointerX = 0; pointerY = 0; };
+  const down = (event: PointerEvent) => {
+    move(event);
+    const rect = root.getBoundingClientRect();
+    pointer.set(
+      ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1,
+      -((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 + 1,
+    );
+    scene.updateMatrixWorld(true);
+    raycaster.setFromCamera(pointer, camera);
+    const pickables = world.userData.pickables as THREE.Object3D[] | undefined;
+    const selected = pickables ? raycaster.intersectObjects(pickables, false)[0] : undefined;
+    interaction.selectedNode = selected?.object ?? null;
+    if (raycaster.ray.intersectPlane(touchPlane, touchPoint)) {
+      interaction.touchX = touchPoint.x;
+      interaction.touchY = touchPoint.y;
+    }
+    interaction.pulse = Math.max(interaction.pulse, selected ? 1.35 : 1.1);
+  };
+  const leave = () => {
+    interaction.pointerX = 0;
+    interaction.pointerY = 0;
+  };
   const visibility = () => document.visibilityState === "hidden" ? stop() : start();
   const intersection = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
     visible = Boolean(entries[0]?.isIntersecting);
@@ -258,7 +308,9 @@ function init(root: HTMLElement): (() => void) | undefined {
   if (resizeObserver) resizeObserver.observe(root);
   else window.addEventListener("resize", resize, { passive: true });
   root.addEventListener("pointermove", move, { passive: true });
+  root.addEventListener("pointerdown", down, { passive: true });
   root.addEventListener("pointerleave", leave, { passive: true });
+  root.addEventListener("pointercancel", leave, { passive: true });
   document.addEventListener("visibilitychange", visibility);
   resize();
   root.classList.add("is-live");
@@ -270,7 +322,9 @@ function init(root: HTMLElement): (() => void) | undefined {
     resizeObserver?.disconnect();
     if (!resizeObserver) window.removeEventListener("resize", resize);
     root.removeEventListener("pointermove", move);
+    root.removeEventListener("pointerdown", down);
     root.removeEventListener("pointerleave", leave);
+    root.removeEventListener("pointercancel", leave);
     document.removeEventListener("visibilitychange", visibility);
     const geometries = new Set<THREE.BufferGeometry>();
     const materials = new Set<THREE.Material>();
