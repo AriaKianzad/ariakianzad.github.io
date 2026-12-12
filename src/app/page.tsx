@@ -126,6 +126,7 @@ export default function HomePage() {
             <div className="home-scene__fallback" />
             <span className="home-scene__label">01 / FIND THE SIGNAL</span>
             <span className="home-scene__caption">INSIGHT · POSITION · EXPRESSION</span>
+            <span className="home-scene__hint">TAP TO DISTURB</span>
           </div>
         </div>
       </div>
@@ -209,6 +210,7 @@ export default function HomePage() {
             <div className="home-scene__fallback" />
             <span className="home-scene__label">02 / FOLLOW THE IDEA</span>
             <span className="home-scene__caption">LISTEN · INVESTIGATE · POSITION · EXPRESS</span>
+            <span className="home-scene__hint">TAP TO TRACE</span>
           </div>
         </div>
       </div>
