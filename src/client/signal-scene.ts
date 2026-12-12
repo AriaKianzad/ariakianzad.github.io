@@ -196,7 +196,7 @@ export function initSignalScene(host: HTMLElement) {
   let targetX = 0;
   let targetY = 0;
   let impulse = 0;
-  let frameId = 0;
+  let running = false;
   let lastTime = 0;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
@@ -247,8 +247,10 @@ export function initSignalScene(host: HTMLElement) {
   };
 
   const animate = (time: number) => {
-    frameId = 0;
-    if (document.visibilityState === "hidden") return;
+    if (document.visibilityState === "hidden" || reduced) {
+      stop();
+      return;
+    }
 
     const delta = lastTime === 0 ? 0 : Math.min((time - lastTime) / 1000, 0.04);
     lastTime = time;
@@ -283,22 +285,22 @@ export function initSignalScene(host: HTMLElement) {
     }
 
     renderer.render(scene, camera);
-    if (!reduced) frameId = window.requestAnimationFrame(animate);
   };
 
   const start = () => {
-    if (!reduced && frameId === 0 && document.visibilityState === "visible") {
+    if (!reduced && !running && document.visibilityState === "visible") {
       lastTime = 0;
-      frameId = window.requestAnimationFrame(animate);
+      running = true;
+      renderer.setAnimationLoop(animate);
     } else if (reduced) {
       renderer.render(scene, camera);
     }
   };
 
   const stop = () => {
-    if (frameId !== 0) {
-      window.cancelAnimationFrame(frameId);
-      frameId = 0;
+    if (running) {
+      renderer.setAnimationLoop(null);
+      running = false;
     }
   };
 
