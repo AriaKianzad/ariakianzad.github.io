@@ -166,3 +166,134 @@
     bottom: 10px;
   }
 }
+
+
+/* Mobile navigation and reading refinements */
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgba(251, 251, 247, .82);
+}
+
+.main-nav a {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
+
+.section-heading,
+.hero-subtitle,
+.hero-description {
+  text-wrap: pretty;
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    min-height: 0;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding-block: 10px;
+  }
+
+  .brand {
+    width: auto;
+    min-height: 44px;
+  }
+
+  .main-nav {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 8px 18px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-block: 4px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .main-nav a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-block: 38px 44px;
+  }
+
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+  }
+
+  .button-primary {
+    min-height: 52px;
+  }
+
+  .hero-note {
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fact {
+    min-width: 0;
+  }
+
+  .topics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic-card {
+    min-height: 0;
+  }
+
+  .download-panel {
+    border-radius: 18px;
+  }
+
+  .download-panel .button-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .main-nav {
+    gap: 8px 14px;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary,
+  .text-link span {
+    transition: none !important;
+  }
+
+  .button-primary:hover {
+    transform: none;
+  }
+}
