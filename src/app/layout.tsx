@@ -40,7 +40,7 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": site.url + "/#profilepage",
       url: site.url,
-      name: "Aria Kianzad | Brand Strategy & Personal Branding",
+      name: `${site.name} | ${site.title}`,
       description: site.description,
       inLanguage: site.locale,
       isPartOf: { "@id": siteId },
