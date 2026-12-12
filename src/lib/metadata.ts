@@ -6,12 +6,11 @@ export const socialImage = {
   width: 1200,
   height: 630,
   type: "image/jpeg",
-  alt: "Aria Kianzad. Brand strategy and personal branding. Find the difference. Make it matter.",
+  alt: "Aria Kianzad, brand strategist and creative copywriter. Find the difference. Make it matter.",
 } as const;
 
-const pageTitle = "Aria Kianzad | Brand Strategy & Personal Branding";
-const pageDescription =
-  "Brand strategist Aria Kianzad works across positioning, research, identity and communication, helping brands turn insight into clear, distinctive meaning.";
+const pageTitle = `${site.name} | ${site.title}`;
+const pageDescription = site.description;
 
 export function rootMetadata(): Metadata {
   return {
