@@ -38,7 +38,7 @@ export default function NotFoundContent() {
   }
 
   return (
-    <div className="not-found-page not-found-main" dir="ltr">
+    <main className="not-found-page not-found-main" lang="en" dir="ltr">
       <div className="not-found-number" aria-hidden="true">404</div>
       <section className="not-found-content" aria-labelledby="not-found-title">
         <p className="not-found-eyebrow">PAGE NOT FOUND</p>
@@ -49,6 +49,6 @@ export default function NotFoundContent() {
           <a className="not-found-secondary" href="/blog/">Visit the blog</a>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
