@@ -509,10 +509,12 @@ assert.ok(ui.includes('querySelectorAll("[data-reveal]")'), "existing progressiv
 for (const schemaType of ["WebSite", "ProfilePage", "Person", "Organization"]) {
   assert.ok(layout.includes(`"@type": "${schemaType}"`), `JSON-LD ${schemaType} missing`);
 }
-assert.ok(metadata.includes("Brand Strategy & Personal Branding"), "SEO page title must reflect the new positioning");
+assert.ok(metadata.includes("const pageTitle = `${site.name} | ${site.title}`;"), "SEO page title must use the shared public positioning");
 assert.ok(metadata.includes("brand positioning"), "SEO description/keywords must mention positioning");
-assert.ok(site.includes("Personal Branding Consultant"), "Person job title must match public positioning");
+assert.ok(site.includes('title: "Brand Strategist & Creative Copywriter"'), "Person job title must match the current public positioning");
+assert.ok(layout.includes('name: `${site.name} | ${site.title}`'), "ProfilePage structured data must use the same public positioning");
 assert.ok(llms.includes("Personal branding"), "llms.txt must describe personal branding");
+assert.ok(llms.includes("brand strategist and creative copywriter"), "llms.txt must use the current public professional positioning");
 assert.ok(llms.includes("research and insight"), "llms.txt must describe research-led strategy");
 assert.ok(llms.includes("RexoMag"), "llms.txt must expose the editorial platform");
 assert.ok(llms.includes("## Personal blog") && llms.includes("https://ariakianzad.github.io/blog/") && llms.includes("https://ariakianzad.github.io/blog/feed.xml"), "llms.txt must identify the first-party blog and its RSS feed");
