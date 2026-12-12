@@ -295,8 +295,10 @@ html[data-js] .hero-intro {
   top: 9%;
   right: 10%;
   color: var(--accent);
-  opacity: 0.72;
+  opacity: 0;
+  transition: opacity 500ms ease;
 }
+.hero-visual.is-live .hero-visual__label--touch { opacity: 0.72; }
 
 .hero-visual__coordinate {
   right: 8%;
@@ -1669,8 +1671,10 @@ html[data-js] .hero-intro {
   top: 0.25rem;
   right: 0.25rem;
   color: var(--accent);
-  opacity: 0.72;
+  opacity: 0;
+  transition: opacity 500ms ease;
 }
+.home-scene.is-live .home-scene__hint { opacity: 0.72; }
 @keyframes home-orbit-fallback {
   to { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(332deg); }
 }
