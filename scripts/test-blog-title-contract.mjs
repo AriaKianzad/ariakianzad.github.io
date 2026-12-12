@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const files = [
   "src/app/layout.tsx",
+  "src/app/blog/layout.tsx",
   "src/components/SiteChrome.tsx",
   "src/app/blog/[slug]/page.tsx",
   "scripts/fetch-blog-content.mjs",
@@ -10,10 +11,11 @@ const files = [
   "public/admin/blog/app.js",
   "supabase/functions/blog-admin/index.ts",
 ];
-const [layout, chrome, article, fetchBlog, adminHtml, adminApp, adminEdge] =
+const [layout, blogLayout, chrome, article, fetchBlog, adminHtml, adminApp, adminEdge] =
   await Promise.all(files.map((path) => readFile(path, "utf8")));
 
-assert.match(layout, /<html lang="fa"/, "Persian blog pages need a Persian document language");
+assert.match(layout, /<html lang="en"/, "the portfolio document language must match its English primary content");
+assert.match(blogLayout, /<div\s+lang=\{language\}/, "the Persian blog layout must declare its own language independently of the portfolio document");
 assert.match(chrome, /<main id="main" tabIndex=\{-1\} lang="en">/, "the English homepage must declare its own language");
 assert.match(chrome, /<header className="site-header" data-header lang="en">[\s\S]*<footer className="site-footer" lang="en">/, "the English homepage header and footer must declare their own language");
 assert.match(chrome, /<a href="\/Mian-e-Ma\/" lang="fa">/, "the Persian book link in the English footer must retain its language");
