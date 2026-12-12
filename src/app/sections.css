@@ -292,8 +292,8 @@ html[data-js] .hero-intro {
 }
 
 .hero-visual__label--touch {
+  top: 9%;
   right: 10%;
-  bottom: 10%;
   color: var(--accent);
   opacity: 0.72;
 }
@@ -1685,7 +1685,7 @@ html[data-js] .hero-intro {
   .home-scene__label { top: 0; left: 0; }
   .home-scene__hint { top: 0; right: 0; }
   .home-scene__caption { right: 0; bottom: 0; max-width: 58%; }
-  .hero-visual__label--touch { right: 8%; bottom: 7%; font-size: 0.48rem; }
+  .hero-visual__label--touch { top: 7%; right: 8%; font-size: 0.48rem; }
   .notes-grid--single .note-card { min-height: 260px; }
 }
 @media (max-width: 420px) {
@@ -1695,6 +1695,8 @@ html[data-js] .hero-intro {
 @media (prefers-reduced-motion: reduce) {
   .home-scene__fallback::before { animation: none !important; }
   .home-scene__canvas, .home-scene__fallback { transition: none; }
+  .home-scene__hint, .hero-visual__label--touch { display: none; }
+  .home-scene__canvas, .signal-canvas { pointer-events: none; }
 }
 
 
