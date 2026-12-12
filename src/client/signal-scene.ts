@@ -51,15 +51,34 @@ export function initSignalScene(host: HTMLElement) {
   rimLight.position.set(-4, -2, -3);
   scene.add(rimLight);
 
-  const coreGeometry = new THREE.IcosahedronGeometry(0.92, 5);
+  // A deliberately uneven, low-poly signal crystal: less like a generic sphere,
+  // more like a distinct idea taking shape from several competing inputs.
+  const coreGeometry = new THREE.IcosahedronGeometry(0.92, 2);
+  const corePositions = coreGeometry.attributes.position as THREE.BufferAttribute;
+  for (let index = 0; index < corePositions.count; index += 1) {
+    const x = corePositions.getX(index);
+    const y = corePositions.getY(index);
+    const z = corePositions.getZ(index);
+    const radial = 1
+      + Math.sin(x * 4.1 + z * 2.7) * 0.055
+      + Math.cos(y * 5.3 - z * 3.2) * 0.035;
+    corePositions.setXYZ(
+      index,
+      x * radial,
+      y * (radial + Math.sin(z * 3.2) * 0.025),
+      z * radial,
+    );
+  }
+  coreGeometry.computeVertexNormals();
   const coreMaterial = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color("#4B1D2C"),
-    metalness: 0.72,
-    roughness: 0.2,
-    clearcoat: 0.82,
-    clearcoatRoughness: 0.18,
+    metalness: 0.58,
+    roughness: 0.27,
+    flatShading: true,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.16,
     emissive: 0x2b1d27,
-    emissiveIntensity: 0.28,
+    emissiveIntensity: 0.32,
   });
   const core = new THREE.Mesh(coreGeometry, coreMaterial);
   world.add(core);
@@ -100,6 +119,9 @@ export function initSignalScene(host: HTMLElement) {
   rings[0].rotation.set(0.96, 0.22, -0.35);
   rings[1].rotation.set(0.35, 1.05, 0.16);
   rings[2].rotation.set(1.42, -0.5, 0.82);
+  rings[0].scale.set(1.12, 0.82, 1);
+  rings[1].scale.set(0.82, 1.14, 1);
+  rings[2].scale.set(1.18, 0.72, 1);
   rings.forEach((ring) => world.add(ring));
 
   const nodeGeometry = new THREE.SphereGeometry(0.035, 12, 12);
