@@ -223,7 +223,7 @@ function init(root: HTMLElement): (() => void) | undefined {
   const initialWidth = Math.max(1, root.getBoundingClientRect().width);
   const motion = isFlowScene ? flowScene(world, initialWidth < 620, initialWidth) : orbitScene(world);
 
-  let frame = 0;
+  let running = false;
   let lastFrame = 0;
   let lastTime = 0;
   let visible = true;
@@ -240,16 +240,20 @@ function init(root: HTMLElement): (() => void) | undefined {
   const touchPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.25);
   const touchPoint = new THREE.Vector3();
   const stop = () => {
-    if (frame) window.cancelAnimationFrame(frame);
-    frame = 0;
+    if (running) {
+      renderer.setAnimationLoop(null);
+      running = false;
+    }
     lastFrame = 0;
     lastTime = 0;
   };
   const render = () => renderer.render(scene, camera);
   const tick = (now: number) => {
-    frame = 0;
-    if (!visible || document.visibilityState === "hidden") return;
-    if (now - lastFrame < 32) { frame = window.requestAnimationFrame(tick); return; }
+    if (!visible || document.visibilityState === "hidden") {
+      stop();
+      return;
+    }
+    if (now - lastFrame < 32) return;
     const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
     lastFrame = now;
     lastTime = now;
@@ -259,11 +263,13 @@ function init(root: HTMLElement): (() => void) | undefined {
     world.rotation.x += (interaction.pointerY * 0.045 - world.rotation.x) * 0.025;
     world.rotation.z += (interaction.pointerX * 0.04 - world.rotation.z) * 0.025;
     render();
-    frame = window.requestAnimationFrame(tick);
   };
   const start = () => {
-    if (!frame && visible && document.visibilityState !== "hidden") {
-      lastFrame = 0; lastTime = 0; frame = window.requestAnimationFrame(tick);
+    if (!running && visible && document.visibilityState !== "hidden") {
+      lastFrame = 0;
+      lastTime = 0;
+      running = true;
+      renderer.setAnimationLoop(tick);
     }
   };
   const resize = () => {
