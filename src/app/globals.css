@@ -322,3 +322,58 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
     transform: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Cross-page refinement: clearer reading rhythm and resilient interaction
+   -------------------------------------------------------------------------- */
+:root {
+  --gutter: clamp(1.15rem, 4vw, 4.5rem);
+  --section-space: clamp(4.5rem, 7.6vw, 8rem);
+  --reading-measure: 68ch;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg) 82%, transparent);
+}
+
+:where(button, input, select, textarea) {
+  accent-color: var(--accent);
+}
+
+:where(img, video, canvas, svg) {
+  max-inline-size: 100%;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--signal-soft);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: clamp(1rem, 5vw, 1.5rem);
+    --section-space: clamp(3.8rem, 12vw, 5.5rem);
+  }
+
+  .section-heading {
+    max-width: 18ch;
+    font-size: clamp(2.15rem, 8vw, 3.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+  }
+
+  .button {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-reveal],
+  html[data-js] [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
