@@ -1678,3 +1678,180 @@ html[data-js] .hero-intro {
   .home-scene__fallback::before { animation: none !important; }
   .home-scene__canvas, .home-scene__fallback { transition: none; }
 }
+
+
+/* Responsive composition refinements; the existing Three.js visual remains intact. */
+@media (max-width: 1024px) and (min-width: 761px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .82fr);
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .hero__title {
+    font-size: clamp(3.6rem, 7vw, 6.2rem);
+  }
+
+  .expertise-card {
+    min-height: 470px;
+  }
+
+  .method-step {
+    grid-template-columns: 72px minmax(0, 1fr) minmax(130px, .34fr);
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(2.8rem, 9vw, 4rem) 2rem;
+  }
+
+  .hero__grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .hero__copy {
+    max-width: 42rem;
+    padding-block: .5rem 0;
+  }
+
+  .hero__title {
+    max-width: 12ch;
+    font-size: clamp(3.15rem, 12vw, 5.1rem);
+    line-height: 1.02;
+  }
+
+  .hero__lede {
+    max-width: 48ch;
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .hero__actions {
+    gap: .6rem 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero__signal-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-signal {
+    min-width: 0;
+    padding: .8rem .55rem;
+  }
+
+  .hero-signal + .hero-signal {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .hero-signal__note {
+    font-size: .68rem;
+    line-height: 1.5;
+  }
+
+  .hero__scroll-cue {
+    display: none;
+  }
+
+  .expertise__intro,
+  .method__intro,
+  .notes__intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .expertise-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .expertise-card {
+    min-height: 0;
+    padding: 1.4rem;
+  }
+
+  .expertise-card__graphic {
+    height: 130px;
+    margin-block: .25rem .8rem;
+  }
+
+  .expertise-card h3 {
+    max-width: 22ch;
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+    line-height: 1.35;
+  }
+
+  .expertise-card__tags {
+    margin-top: 1rem;
+  }
+
+  .method {
+    background-size: 50% 100%;
+  }
+
+  .method-step {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: .85rem 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .method-step__output {
+    grid-column: 2;
+    max-width: 44ch;
+    margin-top: -.25rem;
+  }
+
+  .rexo-panel__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rexo-flow {
+    margin-top: 1.5rem;
+  }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__title {
+    font-size: clamp(2.8rem, 11.6vw, 3.5rem);
+  }
+
+  .hero__signal-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-signal {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: .1rem .65rem;
+    padding: .65rem 0;
+  }
+
+  .hero-signal + .hero-signal {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-signal__number {
+    grid-row: span 2;
+  }
+
+  .hero-signal__note {
+    font-size: .76rem;
+  }
+}
