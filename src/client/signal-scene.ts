@@ -51,15 +51,34 @@ export function initSignalScene(host: HTMLElement) {
   rimLight.position.set(-4, -2, -3);
   scene.add(rimLight);
 
-  const coreGeometry = new THREE.IcosahedronGeometry(0.92, 5);
+  // A deliberately uneven, low-poly signal crystal: less like a generic sphere,
+  // more like a distinct idea taking shape from several competing inputs.
+  const coreGeometry = new THREE.IcosahedronGeometry(0.92, 2);
+  const corePositions = coreGeometry.attributes.position as THREE.BufferAttribute;
+  for (let index = 0; index < corePositions.count; index += 1) {
+    const x = corePositions.getX(index);
+    const y = corePositions.getY(index);
+    const z = corePositions.getZ(index);
+    const radial = 1
+      + Math.sin(x * 4.1 + z * 2.7) * 0.055
+      + Math.cos(y * 5.3 - z * 3.2) * 0.035;
+    corePositions.setXYZ(
+      index,
+      x * radial,
+      y * (radial + Math.sin(z * 3.2) * 0.025),
+      z * radial,
+    );
+  }
+  coreGeometry.computeVertexNormals();
   const coreMaterial = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color("#4B1D2C"),
-    metalness: 0.72,
-    roughness: 0.2,
-    clearcoat: 0.82,
-    clearcoatRoughness: 0.18,
+    metalness: 0.58,
+    roughness: 0.27,
+    flatShading: true,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.16,
     emissive: 0x2b1d27,
-    emissiveIntensity: 0.28,
+    emissiveIntensity: 0.32,
   });
   const core = new THREE.Mesh(coreGeometry, coreMaterial);
   world.add(core);
@@ -100,6 +119,9 @@ export function initSignalScene(host: HTMLElement) {
   rings[0].rotation.set(0.96, 0.22, -0.35);
   rings[1].rotation.set(0.35, 1.05, 0.16);
   rings[2].rotation.set(1.42, -0.5, 0.82);
+  rings[0].scale.set(1.12, 0.82, 1);
+  rings[1].scale.set(0.82, 1.14, 1);
+  rings[2].scale.set(1.18, 0.72, 1);
   rings.forEach((ring) => world.add(ring));
 
   const nodeGeometry = new THREE.SphereGeometry(0.035, 12, 12);
@@ -167,17 +189,41 @@ export function initSignalScene(host: HTMLElement) {
   const particles = new THREE.Points(particleGeometry, particleMaterial);
   scene.add(particles);
 
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
   let pointerX = 0;
   let pointerY = 0;
-  let frameId = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let impulse = 0;
+  let running = false;
   let lastTime = 0;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
 
+  const updatePointer = (event: PointerEvent) => {
+    const bounds = canvas.getBoundingClientRect();
+    targetX = ((event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5) * 2;
+    targetY = ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) * 2;
+    pointer.set(targetX, -targetY);
+  };
+
   const onPointerMove = (event: PointerEvent) => {
-    const bounds = host.getBoundingClientRect();
-    pointerX = ((event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5) * 2;
-    pointerY = ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) * 2;
+    updatePointer(event);
+  };
+
+  const onPointerDown = (event: PointerEvent) => {
+    updatePointer(event);
+    scene.updateMatrixWorld(true);
+    raycaster.setFromCamera(pointer, camera);
+    const hitCore = raycaster.intersectObject(core, false).length > 0;
+    impulse = Math.max(impulse, hitCore ? 1.55 : 1.05);
+    if (hitCore) core.rotation.z += 0.16;
+  };
+
+  const onPointerLeave = () => {
+    targetX = 0;
+    targetY = 0;
   };
 
   const resize = () => {
@@ -201,48 +247,60 @@ export function initSignalScene(host: HTMLElement) {
   };
 
   const animate = (time: number) => {
-    frameId = 0;
-    if (document.visibilityState === "hidden") return;
+    if (document.visibilityState === "hidden" || reduced) {
+      stop();
+      return;
+    }
 
     const delta = lastTime === 0 ? 0 : Math.min((time - lastTime) / 1000, 0.04);
     lastTime = time;
 
     if (!reduced) {
-      world.rotation.y += delta * 0.095;
-      world.rotation.x += delta * 0.026;
-      world.rotation.z = THREE.MathUtils.lerp(world.rotation.z, pointerX * 0.08, 0.025);
-      world.position.x = THREE.MathUtils.lerp(world.position.x, 0.08 + pointerX * 0.16, 0.025);
-      world.position.y = THREE.MathUtils.lerp(
+      pointerX = THREE.MathUtils.damp(pointerX, targetX, 5.2, delta);
+      pointerY = THREE.MathUtils.damp(pointerY, targetY, 5.2, delta);
+      impulse = Math.max(0, impulse - delta * 1.35);
+
+      world.rotation.y += delta * (0.095 + impulse * 0.045);
+      world.rotation.x = THREE.MathUtils.damp(world.rotation.x, pointerY * 0.1, 3.8, delta);
+      world.rotation.z = THREE.MathUtils.damp(world.rotation.z, pointerX * 0.13, 3.8, delta);
+      world.position.x = THREE.MathUtils.damp(world.position.x, 0.08 + pointerX * 0.19, 4.2, delta);
+      world.position.y = THREE.MathUtils.damp(
         world.position.y,
-        0.02 - pointerY * 0.12 + Math.sin(time * 0.00036) * 0.035,
-        0.025,
+        0.02 - pointerY * 0.15 + Math.sin(time * 0.00036) * 0.035 + impulse * 0.035,
+        4.2,
+        delta,
       );
-      shell.rotation.y -= delta * 0.045;
+
+      core.scale.setScalar(1 + impulse * 0.065);
+      innerCore.scale.setScalar(1 + impulse * 0.035);
+      shell.scale.setScalar(1 + impulse * 0.095);
+      shell.rotation.y -= delta * (0.045 + impulse * 0.055);
       innerCore.rotation.y += delta * 0.12;
       innerCore.rotation.x += delta * 0.018;
-      rings[0].rotation.z += delta * 0.035;
-      rings[1].rotation.x -= delta * 0.022;
-      rings[2].rotation.y += delta * 0.028;
+      rings[0].rotation.z += delta * (0.035 + impulse * 0.13);
+      rings[1].rotation.x -= delta * (0.022 + impulse * 0.07);
+      rings[2].rotation.y += delta * (0.028 + impulse * 0.09);
       particles.rotation.y -= delta * 0.006;
+      innerGlow.intensity = 22 + impulse * 18;
     }
 
     renderer.render(scene, camera);
-    if (!reduced) frameId = window.requestAnimationFrame(animate);
   };
 
   const start = () => {
-    if (!reduced && frameId === 0 && document.visibilityState === "visible") {
+    if (!reduced && !running && document.visibilityState === "visible") {
       lastTime = 0;
-      frameId = window.requestAnimationFrame(animate);
+      running = true;
+      renderer.setAnimationLoop(animate);
     } else if (reduced) {
       renderer.render(scene, camera);
     }
   };
 
   const stop = () => {
-    if (frameId !== 0) {
-      window.cancelAnimationFrame(frameId);
-      frameId = 0;
+    if (running) {
+      renderer.setAnimationLoop(null);
+      running = false;
     }
   };
 
@@ -265,6 +323,9 @@ export function initSignalScene(host: HTMLElement) {
   if (resizeObserver) resizeObserver.observe(host);
   else window.addEventListener("resize", resize, { passive: true });
   canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+  canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
+  canvas.addEventListener("pointerleave", onPointerLeave, { passive: true });
+  canvas.addEventListener("pointercancel", onPointerLeave, { passive: true });
   document.addEventListener("visibilitychange", onVisibilityChange);
   motionQuery.addEventListener("change", onMotionPreferenceChange);
 
@@ -277,6 +338,9 @@ export function initSignalScene(host: HTMLElement) {
     resizeObserver?.disconnect();
     if (!resizeObserver) window.removeEventListener("resize", resize);
     canvas.removeEventListener("pointermove", onPointerMove);
+    canvas.removeEventListener("pointerdown", onPointerDown);
+    canvas.removeEventListener("pointerleave", onPointerLeave);
+    canvas.removeEventListener("pointercancel", onPointerLeave);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     motionQuery.removeEventListener("change", onMotionPreferenceChange);
 

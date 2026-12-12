@@ -17,6 +17,9 @@ export default function HeroVisual() {
       <span className="hero-visual__label hero-visual__label--bottom">
         SIGNAL / NOISE
       </span>
+      <span className="hero-visual__label hero-visual__label--touch">
+        TOUCH TO SHIFT THE SIGNAL
+      </span>
       <span className="hero-visual__coordinate">35°41&apos;N · 51°25&apos;E</span>
     </div>
   );

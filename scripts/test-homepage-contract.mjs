@@ -336,11 +336,14 @@ assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a loc
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
 assert.ok(page.includes("<HeroVisual />") && blogPage.includes("<HeroVisual />"),
   "homepage and blog archive must mount the same reusable hero component");
-assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 5)') &&
+assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
+  heroScene.includes("const corePositions = coreGeometry.attributes.position") &&
+  heroScene.includes("coreGeometry.computeVertexNormals()") &&
+  heroScene.includes("flatShading: true") &&
   heroScene.includes('new THREE.Color("#4B1D2C")') &&
   heroScene.includes('new THREE.Color("#E3B72F")') &&
   !/isBlog|blogTheme|blogAccent|0x718b86|#28483e|new THREE\.SphereGeometry\(0\.92/.test(heroScene),
-  "homepage and blog must share the same 3D geometry, materials, palette and motion configuration");
+  "homepage and blog must share the asymmetric signal crystal, materials, palette and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
 assert.ok(homeScenes.includes('size: compact ? 0.024 : 0.022') &&

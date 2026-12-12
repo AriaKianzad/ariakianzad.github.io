@@ -977,7 +977,14 @@ assert.ok(contactEdge.includes("GOOGLE_APPS_SCRIPT_URL") && contactEdge.includes
 assert.ok(googleContactScript.includes("MailApp.sendEmail") && googleContactScript.includes("BLOG_CONTACT_TOKEN") && googleContactScript.includes("BLOG_CONTACT_TO_EMAIL") && googleContactScript.includes("CacheService"), "Google Apps Script mail sender must protect its endpoint, use the owner's Gmail and deduplicate submissions");
 assert.ok(contactEdge.includes("consume_blog_contact_rate_limit") && contactEdge.includes("companyFax") && contactEdge.includes("SITE_ORIGIN"), "contact endpoint must enforce origin, honeypot and rate limits");
 assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && contactMigration.includes("SECURITY DEFINER") && contactMigration.includes("GRANT EXECUTE ON FUNCTION public.consume_blog_contact_rate_limit"), "contact rate limiting must use a private database function");
-assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 5)") && signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") && signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.72 : 2.35') && signalScene.includes("visibleHalfHeight / Math.tan") && !signalScene.includes("new THREE.SphereGeometry(0.92"), "shared homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
+assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
+  signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
+  signalScene.includes("coreGeometry.computeVertexNormals()") &&
+  signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") &&
+  signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.72 : 2.35') &&
+  signalScene.includes("visibleHalfHeight / Math.tan") &&
+  !signalScene.includes("new THREE.SphereGeometry(0.92"),
+  "shared asymmetric homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
 assert.ok(signalScene.includes("new THREE.MeshPhysicalMaterial({") && signalScene.includes("new THREE.MeshStandardMaterial({") && signalScene.includes("innerGeometry.dispose()") && signalScene.includes("renderer.dispose()"), "shared homepage hero meshes and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
