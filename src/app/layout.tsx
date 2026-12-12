@@ -40,7 +40,7 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": site.url + "/#profilepage",
       url: site.url,
-      name: "Aria Kianzad | Brand Strategy & Personal Branding",
+      name: `${site.name} | ${site.title}`,
       description: site.description,
       inLanguage: site.locale,
       isPartOf: { "@id": siteId },
@@ -77,7 +77,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" className={estedad.variable + " " + geistMono.variable}>
+    <html lang="en" className={estedad.variable + " " + geistMono.variable}>
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
