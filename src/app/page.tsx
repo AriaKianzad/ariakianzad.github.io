@@ -12,10 +12,10 @@ import {
 } from "@/content/home";
 import HeroVisual from "@/components/hero-visual";
 import { ExtArrow, FlowArrow } from "@/components/icons";
+import { site } from "@/lib/site";
 
-const homepageTitle = "Aria Kianzad | Brand Strategist & Creative Copywriter";
-const homepageDescription =
-  "Aria Kianzad is a brand strategist and creative copywriter working across positioning, research, identity and content for businesses and personal brands.";
+const homepageTitle = `${site.name} | ${site.title}`;
+const homepageDescription = site.description;
 
 export const metadata: Metadata = {
   title: homepageTitle,
