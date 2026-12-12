@@ -11,6 +11,7 @@ const response = await fetch(url.replace(/\/+$/, "") + "/rest/v1/rpc/get_public_
   body: "{}", signal: AbortSignal.timeout(20000),
 });
 if (!response.ok) throw new Error("Could not fetch published blog payload (HTTP " + response.status + ").");
+// The public RPC serves published snapshots; keep static exports aligned with the approved CMS version.
 const payload = await response.json();
 if (!payload || !Array.isArray(payload.posts) || typeof payload.settings !== "object") throw new Error("Published blog payload has an unexpected structure.");
 const s = payload.settings || {};
