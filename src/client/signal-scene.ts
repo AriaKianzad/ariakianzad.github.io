@@ -99,7 +99,7 @@ export function initSignalScene(host: HTMLElement) {
     color: accentSoftColor,
     wireframe: true,
     transparent: true,
-    opacity: 0.16,
+    opacity: isCompactBlogFrame ? 0.28 : 0.16,
     depthWrite: false,
   });
   const shell = new THREE.Mesh(shellGeometry, shellMaterial);
@@ -107,14 +107,14 @@ export function initSignalScene(host: HTMLElement) {
   world.add(shell);
 
   const ringMaterials = [
-    new THREE.MeshBasicMaterial({ color: accentColor, transparent: true, opacity: 0.65 }),
-    new THREE.MeshBasicMaterial({ color: accentSoftColor, transparent: true, opacity: 0.34 }),
-    new THREE.MeshBasicMaterial({ color: secondaryColor, transparent: true, opacity: 0.42 }),
+    new THREE.MeshBasicMaterial({ color: accentColor, transparent: true, opacity: isCompactBlogFrame ? 0.82 : 0.65 }),
+    new THREE.MeshBasicMaterial({ color: accentSoftColor, transparent: true, opacity: isCompactBlogFrame ? 0.58 : 0.34 }),
+    new THREE.MeshBasicMaterial({ color: secondaryColor, transparent: true, opacity: isCompactBlogFrame ? 0.66 : 0.42 }),
   ];
   const rings = [
-    new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.005, 6, 220), ringMaterials[0]),
-    new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.004, 6, 220), ringMaterials[1]),
-    new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.003, 6, 220), ringMaterials[2]),
+    new THREE.Mesh(new THREE.TorusGeometry(1.52, isCompactBlogFrame ? 0.016 : 0.005, 8, 220), ringMaterials[0]),
+    new THREE.Mesh(new THREE.TorusGeometry(1.82, isCompactBlogFrame ? 0.013 : 0.004, 8, 220), ringMaterials[1]),
+    new THREE.Mesh(new THREE.TorusGeometry(1.35, isCompactBlogFrame ? 0.011 : 0.003, 8, 220), ringMaterials[2]),
   ];
   rings[0].rotation.set(0.96, 0.22, -0.35);
   rings[1].rotation.set(0.35, 1.05, 0.16);
@@ -124,7 +124,7 @@ export function initSignalScene(host: HTMLElement) {
   rings[2].scale.set(1.18, 0.72, 1);
   rings.forEach((ring) => world.add(ring));
 
-  const nodeGeometry = new THREE.SphereGeometry(0.035, 12, 12);
+  const nodeGeometry = new THREE.SphereGeometry(isCompactBlogFrame ? 0.06 : 0.035, 16, 16);
   const nodeMaterial = new THREE.MeshBasicMaterial({ color: accentSoftColor });
   const nodePositions: THREE.Vector3[] = [];
   const nodeCount = 9;
@@ -142,30 +142,46 @@ export function initSignalScene(host: HTMLElement) {
     world.add(node);
   }
 
-  const connectorPositions: number[] = [];
-  for (let index = 0; index < nodePositions.length; index += 1) {
-    const current = nodePositions[index];
-    const next = nodePositions[(index + 1) % nodePositions.length];
-    connectorPositions.push(current.x, current.y, current.z, next.x, next.y, next.z);
+  let connectorGeometry: THREE.BufferGeometry;
+  let connectorMaterial: THREE.Material;
+  if (isCompactBlogFrame) {
+    const connectorCurve = new THREE.CatmullRomCurve3(nodePositions, true, "centripetal");
+    connectorGeometry = new THREE.TubeGeometry(connectorCurve, 180, 0.016, 7, true);
+    connectorMaterial = new THREE.MeshBasicMaterial({
+      color: accentColor,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false,
+    });
+    world.add(new THREE.Mesh(connectorGeometry, connectorMaterial));
+  } else {
+    const connectorPositions: number[] = [];
+    for (let index = 0; index < nodePositions.length; index += 1) {
+      const current = nodePositions[index];
+      const next = nodePositions[(index + 1) % nodePositions.length];
+      connectorPositions.push(current.x, current.y, current.z, next.x, next.y, next.z);
+    }
+    connectorGeometry = new THREE.BufferGeometry();
+    connectorGeometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(connectorPositions, 3),
+    );
+    connectorMaterial = new THREE.LineBasicMaterial({
+      color: accentColor,
+      transparent: true,
+      opacity: 0.22,
+    });
+    world.add(new THREE.LineSegments(connectorGeometry, connectorMaterial as THREE.LineBasicMaterial));
   }
-  const connectorGeometry = new THREE.BufferGeometry();
-  connectorGeometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(connectorPositions, 3),
-  );
-  const connectorMaterial = new THREE.LineBasicMaterial({
-    color: accentColor,
-    transparent: true,
-    opacity: 0.22,
-  });
-  world.add(new THREE.LineSegments(connectorGeometry, connectorMaterial));
 
   const particlePositions: number[] = [];
   for (let index = 0; index < 240; index += 1) {
     const seed = index + 1;
     const angle = seed * 2.399963229728653;
     const vertical = ((seed * 0.61803398875) % 1) * 2 - 1;
-    const spread = 2.25 + ((seed * 0.173) % 1) * 1.35;
+    const spread = isCompactBlogFrame
+      ? 1.82 + ((seed * 0.173) % 1) * 0.72
+      : 2.25 + ((seed * 0.173) % 1) * 1.35;
     const horizontal = Math.sqrt(1 - vertical * vertical);
     particlePositions.push(
       Math.cos(angle) * horizontal * spread,
@@ -180,9 +196,9 @@ export function initSignalScene(host: HTMLElement) {
   );
   const particleMaterial = new THREE.PointsMaterial({
     color: 0xA45A70,
-    size: 0.012,
+    size: isCompactBlogFrame ? 0.06 : 0.012,
     transparent: true,
-    opacity: 0.55,
+    opacity: isCompactBlogFrame ? 0.82 : 0.55,
     sizeAttenuation: true,
     depthWrite: false,
   });
@@ -235,7 +251,7 @@ export function initSignalScene(host: HTMLElement) {
     if (isCompactBlogFrame) {
       // The blog places the same artwork in a compact square-ish column beside the title.
       // Increase only the camera distance; geometry, lighting and motion remain identical.
-      const fitRadius = window.matchMedia("(max-width: 700px)").matches ? 2.72 : 2.35;
+      const fitRadius = window.matchMedia("(max-width: 700px)").matches ? 2.5 : 2.35;
       const visibleHalfHeight = fitRadius / Math.min(1, camera.aspect);
       camera.position.z = visibleHalfHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
     } else {
