@@ -933,9 +933,11 @@ assert.ok(adminCss.includes(".editor-richtext strong") && adminCss.includes(".ed
 
 assert.ok(siteChrome.includes("usePathname") && siteChrome.includes("isBlog"), "blog routes must not inherit the portfolio chrome");
 assert.ok(listingPage.includes('settings.tagline || "یادداشت‌هایی درباره برند، معنا و ارتباط"'), "blog archive H1 must use the descriptive tagline");
-assert.ok(listingPage.includes('import HeroVisual from "@/components/hero-visual"') && listingPage.includes("<HeroVisual />"), "blog archive must reuse the homepage signal animation");
+assert.ok(listingPage.includes('import HeroVisual from "@/components/hero-visual"') && listingPage.includes('<HeroVisual showAnnotations={false} />'), "blog archive must reuse the homepage signal animation");
 assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") && !listingPage.includes("ایده‌ها، تحقیق و نگاه شخصی") && !listingPage.includes("آرشیو نوشته‌ها"), "blog archive must remove the three redundant microcopy labels");
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
+assert.ok(heroVisualComponent.includes("showAnnotations = true") && heroVisualComponent.includes("{showAnnotations ? (") && listingPage.includes("showAnnotations={false}"), "the blog must suppress decorative English hero annotations without changing the homepage default");
+assert.ok(blogCss.includes('grid-template-columns: minmax(0, 1fr) 190px') && blogCss.includes('grid-template-areas: "copy visual"') && blogCss.includes("justify-content: center;") && blogCss.includes(".blog-theme .blog-load-more button"), "mobile blog hero must sit beside the H1 at full visual size and the load-more label must be centered");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#782C44")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");

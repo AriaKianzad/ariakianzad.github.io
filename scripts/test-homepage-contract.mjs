@@ -334,7 +334,7 @@ assert.ok(heroEntry.includes('window.addEventListener("pageshow"'), "the scene m
 assert.ok(hero.includes("hero-visual__fallback"), "hero must provide a CSS visual fallback");
 assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a local dependency");
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
-assert.ok(page.includes("<HeroVisual />") && blogPage.includes("<HeroVisual />"),
+assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual showAnnotations={false} />'),
   "homepage and blog archive must mount the same reusable hero component");
 assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
   heroScene.includes("const corePositions = coreGeometry.attributes.position") &&
