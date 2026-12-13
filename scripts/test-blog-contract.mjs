@@ -984,7 +984,7 @@ assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
   signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
   signalScene.includes("coreGeometry.computeVertexNormals()") &&
   signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") &&
-  signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.72 : 2.35') &&
+  signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.5 : 2.35') &&
   signalScene.includes("visibleHalfHeight / Math.tan") &&
   !signalScene.includes("new THREE.SphereGeometry(0.92"),
   "shared asymmetric homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
