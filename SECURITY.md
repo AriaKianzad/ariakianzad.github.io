@@ -55,6 +55,7 @@ Last checked: **2026-12-14**.
 - The CMS `save_settings` action completed successfully, and a corresponding `workflow_dispatch` run deployed successfully. The CMS contract test checks that article publication, unpublishing, archive changes, ad settings and category/settings changes request a rebuild.
 - `npm audit --audit-level=high` reported zero vulnerabilities in the locked dependency tree. This is a point-in-time result, not a guarantee against future advisories.
 - Supabase Auth leaked-password protection remains disabled because the project is on the Free plan. This is a documented platform/plan limitation, not a code-level control that can be enabled from this repository.
+- The database has one active dashboard administrator and currently no verified MFA factor for that account. Basic MFA is available on the Free plan, so TOTP enrollment is the recommended next account-level hardening step. Enforcement was not enabled automatically to avoid locking out the only administrator before enrollment and recovery are confirmed.
 - GitHub Pages still does not apply the repository's `_headers` or `.htaccess` files. Response-level security headers, especially `frame-ancestors`, remain unavailable on the default host; the CSP meta policy is not a substitute.
 
 Repeat these checks after changes to authentication, Edge Functions, migrations, deployment actions, publication logic or hosting configuration. Do not mark the Google integrations as healthy solely because their secrets exist: confirm the runtime diagnostics for both APIs.
