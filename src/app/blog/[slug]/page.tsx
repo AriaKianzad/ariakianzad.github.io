@@ -5,6 +5,7 @@ import { getBlogPost, getBlogPosts, getBlogSettings, readingTime, formatBlogDate
 import { extractToc, extractMarkdownImageUrls, renderMarkdown } from "@/lib/blog-markdown";
 import { BlogHeader, BlogFooter } from "../BlogHeader";
 import { CopyLinkButton } from "../CopyLinkButton";
+import { ArticleReadingTools } from "../ArticleReadingTools";
 import { BlogPostCard } from "../BlogListingClient";
 import { getBlogArticleStyles } from "@/lib/blog-style-variables";
 
@@ -169,12 +170,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             </div>
           </div>
         </header>
+        <ArticleReadingTools storageKey={post.slug} language={language} />
         <div className={"blog-article-grid blog-container " + (hasArticleSidebar ? "has-sidebar " : "no-sidebar ") + (toc.length ? "has-toc " : "no-toc ") + (adBanners.length ? "has-ads " : "") + (post.content_width === "wide" || settings.content_width === "wide" ? "content-wide" : "")}>
           {hasArticleSidebar ? (
             <aside className="blog-article-sidebar">
               {toc.length ? (
                 <>
-                  <details className="blog-toc blog-toc-desktop">
+                  <details className="blog-toc blog-toc-desktop" open>
                     <summary className="blog-toc-summary">
                       <span className="blog-toc-summary-copy">
                         <span>فهرست مقاله</span>
