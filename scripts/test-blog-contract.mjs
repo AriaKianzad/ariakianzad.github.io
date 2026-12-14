@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
   listingPage, articlePage, categoryPage, rssRoute, blogCss, adminHtml, adminCss,
-  adminApp, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
+  adminApp, adminEditorCore, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
   publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders,
   blogLayout, contactPage, contactForm, contactEdge, contactMigration, rootLayout, configToml, googleContactScript, contactBrowserScript,
   adClickTracker, adClickEdge, adClickMigration, adClickExpansionMigration, adClickHardeningMigration,
@@ -25,6 +25,7 @@ const [
   read("public/admin/blog/index.html"),
   read("public/admin/blog/blog.css"),
   read("public/admin/blog/app.js"),
+  read("public/admin/blog/editor-core.js"),
   read("supabase/functions/blog-admin/index.ts"),
   read("supabase/migrations/20261123112106_harden_public_blog_rpc.sql"),
   read("supabase/migrations/20261123095924_deny_browser_access_to_blog_cms.sql"),
@@ -463,7 +464,7 @@ assert.ok(blogCss.includes(".blog-inline-image>img") && blogCss.includes(".blog-
 assert.ok(adminApp.includes("previewInline"), "Markdown preview must use an escaped renderer");
 assert.ok(!/localStorage|sessionStorage/.test(adminApp), "CMS session tokens must not be persisted in Web Storage");
 assert.ok(adminApp.includes("PasswordCredential") && adminApp.includes("navigator.credentials.get") && adminApp.includes("preventSilentAccess"), "remember-me must rely on browser-managed credentials, not client-side token storage");
-assert.ok(adminApp.includes("updateFormatToolbar") && adminApp.includes("getSelectedBlockquote") && adminApp.includes("unwrapBlockquote"), "format toolbar must reflect selection state and allow unwrapping blockquotes");
+assert.ok(adminApp.includes("updateFormatToolbar") && adminHtml.includes('data-command="formatBlock" data-value="BLOCKQUOTE"') && adminEditorCore.includes('const existing = active?.closest("blockquote")') && adminEditorCore.includes("existing.replaceWith(fragment)"), "format toolbar must reflect selection state and the editor engine must unwrap an active blockquote");
 assert.ok(adminApp.includes("category_seo:collectCategorySeo") && adminApp.includes("renderCategorySeoEditor"), "CMS must edit and persist per-category SEO settings");
 assert.ok(sitemap.includes("settings.sitemap_include_categories") && sitemap.includes("settings.category_seo?.[category.slug]") && sitemap.includes("settings.noindex_empty_categories"), "sitemap must respect global category inclusion and category robots settings");
 assert.ok(!/sb_secret_|service_role|GITHUB_WORKFLOW_TOKEN|ghp_/.test(adminApp), "privileged credentials must never enter the browser bundle");
