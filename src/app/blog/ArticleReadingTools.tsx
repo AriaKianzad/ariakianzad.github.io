@@ -15,21 +15,25 @@ export function ArticleReadingTools({ storageKey, language = "fa" }: Props) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    let savedPreferences: { fontScale?: number; theme?: ReaderTheme } | null = null;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const preferences = JSON.parse(saved) as { fontScale?: number; theme?: ReaderTheme };
-        if (typeof preferences.fontScale === "number" && preferences.fontScale >= 0.9 && preferences.fontScale <= 1.25) {
-          setFontScale(preferences.fontScale);
-        }
-        if (preferences.theme === "light" || preferences.theme === "paper" || preferences.theme === "dark") {
-          setTheme(preferences.theme);
-        }
-      }
+      if (saved) savedPreferences = JSON.parse(saved) as { fontScale?: number; theme?: ReaderTheme };
     } catch {
       // Preferences remain usable when browser storage is unavailable.
     }
-    setReady(true);
+    const frame = window.requestAnimationFrame(() => {
+      if (savedPreferences) {
+        if (typeof savedPreferences.fontScale === "number" && savedPreferences.fontScale >= 0.9 && savedPreferences.fontScale <= 1.25) {
+          setFontScale(savedPreferences.fontScale);
+        }
+        if (savedPreferences.theme === "light" || savedPreferences.theme === "paper" || savedPreferences.theme === "dark") {
+          setTheme(savedPreferences.theme);
+        }
+      }
+      setReady(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
