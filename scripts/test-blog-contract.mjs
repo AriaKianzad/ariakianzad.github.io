@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { Script, runInNewContext } from "node:vm";
 import ts from "typescript";
-import { extractMarkdownImages, getBlogImageAltIssues } from "./image-alt-validation.mjs";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [
