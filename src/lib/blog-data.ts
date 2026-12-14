@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getPostCategorySlugs, getPrimaryCategorySlug } from "./blog-category-utils";
+import { getPostCategorySlugs } from "./blog-category-utils";
 export { getPostCategorySlugs, getPrimaryCategorySlug } from "./blog-category-utils";
 
 export type BlogCategory={slug:string;name:string};
