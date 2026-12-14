@@ -151,7 +151,8 @@ assert.ok(articlePage.includes('<ArticleReadingTools language={language} />') &&
   articlePage.includes('src="/blog-reading-tools.js?v=20261214-1"') &&
   articlePage.includes('data-reader-theme="light" data-reader-font-scale="1.00"'),
   "article pages must render reader controls and load their same-origin static controller");
-assert.ok(readerScript.includes('tools.addEventListener("click"') &&
+assert.ok(!readerComponent.includes("data-reader-progress-label") && !readerScript.includes("data-reader-progress-label"), "reading progress must be shown as a bar without a numeric percentage label");
+assert.ok(readerScript.includes('blogShell.dataset.readerTheme = theme') && readerScript.includes('tools.addEventListener("click"') &&
   readerScript.includes('window.addEventListener("scroll", scheduleProgress') &&
   readerScript.includes('window.localStorage.setItem(STORAGE_KEY'),
   "the static reader controller must handle settings, progress and persistent preferences");
@@ -188,18 +189,18 @@ const readerTools = {
   addEventListener(type,handler){readerClick[type]=handler;},
 };
 const readerProgress = {value:0,attributes:{},setAttribute(name,value){this.attributes[name]=value;}};
-const readerProgressLabel = {textContent:""};
 const readerFontLabel = {textContent:""};
 let readerArticleTop = 500;
 const readerArticle = {scrollHeight:2200,getBoundingClientRect:()=>({top:readerArticleTop,height:2200})};
+const readerShell = {dataset:{}};
 const readerMain = {
   lang:"fa",dataset:{},
+  closest(selector){return selector === ".blog-theme" ? readerShell : null;},
   querySelector(selector) {
     return ({
       "[data-reader-tools]":readerTools,
       ".blog-prose-content":readerArticle,
       "[data-reader-progress]":readerProgress,
-      "[data-reader-progress-label]":readerProgressLabel,
       "[data-reader-font-label]":readerFontLabel,
     })[selector] || null;
   },
@@ -233,8 +234,10 @@ assert.equal(readerMain.dataset.readerFontScale,"1.05","the font-size control mu
 assert.equal(JSON.parse(readerStorage["aria-blog-reading-preferences-v1"]).fontScale,1.05,"font preferences must persist");
 readerClick.click({target:new ReaderElement(themeDark)});
 assert.equal(readerMain.dataset.readerTheme,"dark","the dark theme control must update the article theme");
+assert.equal(readerShell.dataset.readerTheme,"dark","the selected reading theme must also update the blog header shell");
 readerClick.click({target:new ReaderElement(reset)});
 assert.equal(readerMain.dataset.readerTheme,"light","reset must restore the light theme");
+assert.equal(readerShell.dataset.readerTheme,"light","reset must also restore the blog header theme");
 assert.equal(readerMain.dataset.readerFontScale,"1.00","reset must restore the default font scale");
 
 const copyHandlers = {};

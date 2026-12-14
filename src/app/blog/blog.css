@@ -280,7 +280,11 @@ body:has(.blog-theme) > main#main { display:contents; }
   font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important;
 }
 .blog-theme { min-height:100vh; }
-.blog-header { border-bottom:1px solid rgba(37, 27, 32,.16); background:rgba(255, 255, 255,.94); }
+.blog-header {
+  border-bottom:1px solid var(--blog-line);
+  background:color-mix(in srgb,var(--blog-paper) 94%,transparent);
+  color:var(--blog-ink);
+}
 .blog-header-inner { min-height:88px; direction:ltr; }
 .blog-header-blog-link { order:2; display:inline-flex; align-items:center; gap:10px; color:var(--blog-ink); font-size:13px; font-weight:750; text-decoration:none; direction:rtl; }
 .blog-header-blog-link:hover { color:var(--blog-accent); }
@@ -2598,6 +2602,33 @@ body:has(.blog-theme) .analytics-preferences:hover {
 }
 
 
+
+/* Reader theme tokens also reach the site header, not just the article canvas. */
+.blog-theme[data-reader-theme="paper"] {
+  --blog-paper:#F2EBDD;
+  --blog-surface:#FAF5E9;
+  --blog-deep:#E7DDCA;
+  --blog-ink:#342B22;
+  --blog-ink-soft:#574936;
+  --blog-muted:#776750;
+  --blog-line:rgba(52,43,34,.16);
+  --blog-line-strong:rgba(52,43,34,.28);
+  --blog-accent:#754536;
+}
+.blog-theme[data-reader-theme="dark"] {
+  --blog-paper:#191619;
+  --blog-surface:#241E22;
+  --blog-deep:#30272C;
+  --blog-ink:#F2E9ED;
+  --blog-ink-soft:#D8C8D0;
+  --blog-muted:#B5A2AB;
+  --blog-line:rgba(242,233,237,.15);
+  --blog-line-strong:rgba(242,233,237,.28);
+  --blog-accent:#E3A0B4;
+  --blog-accent-soft:#E9B5C4;
+  --blog-accent-dark:#F0C9D4;
+}
+
 /* Reader-first controls: quiet, optional adjustments that stay out of the text flow. */
 .blog-reading-progress {
   position:fixed;
@@ -2612,10 +2643,10 @@ body:has(.blog-theme) .analytics-preferences:hover {
   appearance:none;
   -webkit-appearance:none;
   pointer-events:none;
-  background:transparent;
+  background:var(--blog-line);
   color:var(--blog-accent);
 }
-.blog-reading-progress::-webkit-progress-bar {background:transparent}
+.blog-reading-progress::-webkit-progress-bar {background:var(--blog-line)}
 .blog-reading-progress::-webkit-progress-value {
   background:var(--blog-accent);
   transition:width 120ms linear;
@@ -2684,11 +2715,6 @@ body:has(.blog-theme) .analytics-preferences:hover {
   background:color-mix(in srgb,var(--blog-accent) 9%,var(--blog-surface));
   color:var(--blog-accent);
   font-weight:750;
-}
-.blog-reading-progress-label {
-  margin-inline-start:auto;
-  color:var(--blog-muted);
-  font-variant-numeric:tabular-nums;
 }
 .blog-reading-reset {
   border-color:transparent !important;
@@ -2782,9 +2808,6 @@ body:has(.blog-theme) .analytics-preferences:hover {
   }
   .blog-reading-tools-label {
     flex-basis:100%;
-  }
-  .blog-reading-progress-label {
-    margin-inline-start:0;
   }
   .blog-reading-reset {
     margin-inline-start:auto;

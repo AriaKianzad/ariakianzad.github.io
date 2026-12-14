@@ -29,7 +29,6 @@ export function ArticleReadingTools({ language = "fa" }: Props) {
           <button type="button" data-reader-theme-choice="paper" aria-pressed="false">{isFa ? "کاغذی" : "Paper"}</button>
           <button type="button" data-reader-theme-choice="dark" aria-pressed="false">{isFa ? "تیره" : "Dark"}</button>
         </div>
-        <span className="blog-reading-progress-label" data-reader-progress-label aria-live="off">۰٪ {isFa ? "مطالعه شده" : "read"}</span>
         <button type="button" className="blog-reading-reset" data-reader-reset>{isFa ? "بازنشانی" : "Reset"}</button>
       </section>
     </>
