@@ -41,7 +41,7 @@ export function ArticleReadingTools({ storageKey, language = "fa" }: Props) {
     const main = document.querySelector<HTMLElement>(".blog-article-main");
     if (main) {
       main.dataset.readerTheme = theme;
-      main.style.setProperty("--reader-font-scale", String(fontScale));
+      main.dataset.readerFontScale = fontScale.toFixed(2);
     }
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ fontScale, theme }));
@@ -79,16 +79,12 @@ export function ArticleReadingTools({ storageKey, language = "fa" }: Props) {
 
   return (
     <>
-      <div
+      <progress
         className="blog-reading-progress"
-        role="progressbar"
         aria-label={isFa ? "میزان پیشرفت مطالعه مقاله" : "Article reading progress"}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={progress}
-      >
-        <span style={{ width: progress + "%" }} />
-      </div>
+        value={progress}
+        max={100}
+      >{progress}%</progress>
       <section className="blog-reading-tools blog-container" aria-label={isFa ? "تنظیمات مطالعه" : "Reading preferences"} dir={isFa ? "rtl" : "ltr"}>
         <span className="blog-reading-tools-label">{isFa ? "تنظیم مطالعه" : "Reading settings"}</span>
         <div className="blog-reading-font" role="group" aria-label={isFa ? "اندازه متن" : "Text size"}>
