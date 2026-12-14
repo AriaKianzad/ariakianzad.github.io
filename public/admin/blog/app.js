@@ -1150,11 +1150,6 @@
     refreshLinkManager();
     updateFormatToolbar();
   }
-  function listItemContentBlock(item,preferred) {
-    const allowed=["P","DIV","H2","H3","H4"];
-    if(preferred&&item.contains(preferred)&&allowed.includes(preferred.tagName))return preferred;
-    return Array.from(item.children).find((child)=>allowed.includes(child.tagName))||null;
-  }
   function updateFormatToolbar() {
     const editor=$("#post-content");
     if(!editor||!editor.isConnected)return;
