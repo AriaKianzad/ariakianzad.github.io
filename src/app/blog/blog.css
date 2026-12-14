@@ -2603,13 +2603,24 @@ body:has(.blog-theme) .analytics-preferences:hover {
   position:fixed;
   z-index:30;
   inset:0 0 auto;
+  display:block;
+  width:100%;
   height:3px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  appearance:none;
+  -webkit-appearance:none;
   pointer-events:none;
   background:transparent;
+  color:var(--blog-accent);
 }
-.blog-reading-progress span {
-  display:block;
-  height:100%;
+.blog-reading-progress::-webkit-progress-bar {background:transparent}
+.blog-reading-progress::-webkit-progress-value {
+  background:var(--blog-accent);
+  transition:width 120ms linear;
+}
+.blog-reading-progress::-moz-progress-bar {
   background:var(--blog-accent);
   transition:width 120ms linear;
 }
@@ -2684,9 +2695,15 @@ body:has(.blog-theme) .analytics-preferences:hover {
   background:transparent !important;
   color:var(--blog-muted) !important;
 }
-.blog-article-main .blog-prose {
-  font-size:calc(16px * var(--reader-font-scale,1));
-}
+.blog-article-main .blog-prose {font-size:16px}
+.blog-article-main[data-reader-font-scale="0.90"] .blog-prose {font-size:calc(16px * .90)}
+.blog-article-main[data-reader-font-scale="0.95"] .blog-prose {font-size:calc(16px * .95)}
+.blog-article-main[data-reader-font-scale="1.00"] .blog-prose {font-size:16px}
+.blog-article-main[data-reader-font-scale="1.05"] .blog-prose {font-size:calc(16px * 1.05)}
+.blog-article-main[data-reader-font-scale="1.10"] .blog-prose {font-size:calc(16px * 1.10)}
+.blog-article-main[data-reader-font-scale="1.15"] .blog-prose {font-size:calc(16px * 1.15)}
+.blog-article-main[data-reader-font-scale="1.20"] .blog-prose {font-size:calc(16px * 1.20)}
+.blog-article-main[data-reader-font-scale="1.25"] .blog-prose {font-size:calc(16px * 1.25)}
 .blog-article-main[data-reader-theme="paper"] {
   --blog-paper:#F2EBDD;
   --blog-surface:#FAF5E9;
@@ -2774,5 +2791,5 @@ body:has(.blog-theme) .analytics-preferences:hover {
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  .blog-reading-progress span {transition:none}
+  .blog-reading-progress::-webkit-progress-value,.blog-reading-progress::-moz-progress-bar {transition:none}
 }
