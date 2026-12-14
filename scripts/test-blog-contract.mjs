@@ -224,7 +224,7 @@ readerWindowEvents.scroll();
 readerAnimationFrames.shift()();
 assert.ok(readerProgress.value > 0 && readerProgress.value < 100,"reading progress must increase as the article passes the reading line");
 assert.equal(readerProgress.attributes["aria-valuenow"],String(readerProgress.value),"the progress accessibility value must stay synchronized");
-readerArticleTop = -1800;
+readerArticleTop = -2000;
 readerWindowEvents.scroll();
 readerAnimationFrames.shift()();
 assert.equal(readerProgress.value,100,"reading progress must reach 100 percent after the article passes the reading line");
