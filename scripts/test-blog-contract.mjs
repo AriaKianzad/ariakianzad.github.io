@@ -143,6 +143,86 @@ assert.ok(blogCopyScript.includes('target?.closest("[data-code-copy]")') &&
   blogCopyScript.includes("navigator.clipboard.writeText(value)"),
   "the public copy controller must copy code text and expose a selectable fallback if clipboard access is blocked");
 
+const readerComponent = await read("src/app/blog/ArticleReadingTools.tsx");
+const readerScript = await read("public/blog-reading-tools.js");
+new Script(readerScript, { filename: "public/blog-reading-tools.js" });
+assert.ok(!readerComponent.includes('"use client"'), "reader controls must remain server-rendered because the static export strips Next.js hydration");
+assert.ok(articlePage.includes('<ArticleReadingTools language={language} />') &&
+  articlePage.includes('src="/blog-reading-tools.js?v=20261214-1"') &&
+  articlePage.includes('data-reader-theme="light" data-reader-font-scale="1.00"'),
+  "article pages must render reader controls and load their same-origin static controller");
+assert.ok(readerScript.includes('tools.addEventListener("click"') &&
+  readerScript.includes('window.addEventListener("scroll", scheduleProgress') &&
+  readerScript.includes('window.localStorage.setItem(STORAGE_KEY'),
+  "the static reader controller must handle settings, progress and persistent preferences");
+
+class ReaderElement {
+  constructor(button) { this.button = button; }
+  closest(selector) {
+    if (!this.button) return null;
+    if (selector === "[data-reader-font-step]" && this.button.dataset.readerFontStep !== undefined) return this.button;
+    if (selector === "[data-reader-theme-choice]" && this.button.dataset.readerThemeChoice !== undefined) return this.button;
+    if (selector === "[data-reader-reset]" && this.button.isReset) return this.button;
+    return null;
+  }
+}
+const readerClick = {};
+const readerStorage = {};
+const makeReaderButton = (dataset = {}) => ({
+  dataset, disabled:false, attributes:{}, classList:{toggle(){}},
+  setAttribute(name,value){this.attributes[name]=value;},
+});
+const fontDown = makeReaderButton({readerFontStep:"-1"});
+const fontUp = makeReaderButton({readerFontStep:"1"});
+const themeLight = makeReaderButton({readerThemeChoice:"light"});
+const themePaper = makeReaderButton({readerThemeChoice:"paper"});
+const themeDark = makeReaderButton({readerThemeChoice:"dark"});
+const reset = makeReaderButton({});
+reset.isReset = true;
+const readerTools = {
+  querySelectorAll(selector) {
+    if (selector === "[data-reader-font-step]") return [fontDown,fontUp];
+    if (selector === "[data-reader-theme-choice]") return [themeLight,themePaper,themeDark];
+    return [];
+  },
+  addEventListener(type,handler){readerClick[type]=handler;},
+};
+const readerProgress = {value:0,attributes:{},setAttribute(name,value){this.attributes[name]=value;}};
+const readerProgressLabel = {textContent:""};
+const readerFontLabel = {textContent:""};
+const readerArticle = {scrollHeight:2200,getBoundingClientRect:()=>({top:500})};
+const readerMain = {
+  lang:"fa",dataset:{},
+  querySelector(selector) {
+    return ({
+      "[data-reader-tools]":readerTools,
+      ".blog-prose-content":readerArticle,
+      "[data-reader-progress]":readerProgress,
+      "[data-reader-progress-label]":readerProgressLabel,
+      "[data-reader-font-label]":readerFontLabel,
+    })[selector] || null;
+  },
+};
+runInNewContext(readerScript, {
+  document:{querySelectorAll:()=>[readerMain]},
+  window:{
+    localStorage:{getItem:()=>null,setItem:(key,value)=>{readerStorage[key]=value;}},
+    scrollY:0,innerHeight:800,requestAnimationFrame:()=>1,
+    addEventListener(){},
+  },
+  Element:ReaderElement,
+});
+assert.equal(readerMain.dataset.readerFontScale,"1.00","reader controls must initialize the default font scale");
+assert.equal(readerFontLabel.textContent,"۱۰۰٪","reader controls must render the current font size");
+readerClick.click({target:new ReaderElement(fontUp)});
+assert.equal(readerMain.dataset.readerFontScale,"1.05","the font-size control must change the article scale");
+assert.equal(JSON.parse(readerStorage["aria-blog-reading-preferences-v1"]).fontScale,1.05,"font preferences must persist");
+readerClick.click({target:new ReaderElement(themeDark)});
+assert.equal(readerMain.dataset.readerTheme,"dark","the dark theme control must update the article theme");
+readerClick.click({target:new ReaderElement(reset)});
+assert.equal(readerMain.dataset.readerTheme,"light","reset must restore the light theme");
+assert.equal(readerMain.dataset.readerFontScale,"1.00","reset must restore the default font scale");
+
 const copyHandlers = {};
 let copiedUrl = "";
 const copyFeedback = { hidden: true, textContent: "", classList: { toggle() {} } };
