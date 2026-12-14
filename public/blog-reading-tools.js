@@ -32,6 +32,8 @@
     const fontLabel = main.querySelector("[data-reader-font-label]");
     if (!tools || !article || !progress || !fontLabel) return;
 
+    const isFa = main.lang === "fa";
+    const locale = isFa ? "fa-IR" : "en-US";
     const preferences = readPreferences();
     let fontScale = preferences.fontScale;
     let theme = preferences.theme;
@@ -40,7 +42,7 @@
     function renderPreferences() {
       main.dataset.readerTheme = theme;
       main.dataset.readerFontScale = fontScale.toFixed(2);
-      fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(document.documentElement.lang === "fa" ? "fa-IR" : "en-US") + "٪";
+      fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(locale) + "٪";
 
       tools.querySelectorAll("[data-reader-font-step]").forEach((button) => {
         const step = Number(button.dataset.readerFontStep);
@@ -70,9 +72,8 @@
       progress.value = rounded;
       progress.setAttribute("aria-valuenow", String(rounded));
       if (progressLabel) {
-        const locale = document.documentElement.lang === "fa" ? "fa-IR" : "en-US";
         progressLabel.textContent = rounded.toLocaleString(locale) + "٪ " +
-          (document.documentElement.lang === "fa" ? "مطالعه شده" : "read");
+          (isFa ? "مطالعه شده" : "read");
       }
     }
 
