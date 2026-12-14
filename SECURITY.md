@@ -45,6 +45,19 @@ On GitHub Pages, the repository's `_headers` and `.htaccess` files are not appli
 
 The Supabase organization was verified as **Free** on 2026-11-29, and the live Security Advisor still reports `auth_leaked_password_protection` as disabled. Supabase's current password-security documentation states that hosted leaked-password protection is available on **Pro and above**. It cannot be enabled through SQL or browser code. Until the plan is eligible, use a unique 12+ character administrator password, enable the available password-strength requirements, keep public sign-ups disabled and enable MFA where practical. Do not implement Have I Been Pwned screening in browser code. This Advisor warning does not mean that an existing password has been identified in a breach.
 
+## Latest operational verification
+
+Last checked: **2026-12-14**.
+
+- The repository CI completed a full static build and Pages deployment successfully. The build fetched 19 published articles and validated 29 unique same-origin sitemap URLs against the exported HTML, canonical tags and robots directives.
+- The live `site-analytics` Edge Function returned a successful diagnostics record for 19 articles: GA4, historical GA4, acquisition sources and Search Console all reported `ok`.
+- The CMS `save_settings` action completed successfully, and a corresponding `workflow_dispatch` run deployed successfully. The CMS contract test checks that article publication, unpublishing, archive changes, ad settings and category/settings changes request a rebuild.
+- `npm audit --audit-level=high` reported zero vulnerabilities in the locked dependency tree. This is a point-in-time result, not a guarantee against future advisories.
+- Supabase Auth leaked-password protection remains disabled because the project is on the Free plan. This is a documented platform/plan limitation, not a code-level control that can be enabled from this repository.
+- GitHub Pages still does not apply the repository's `_headers` or `.htaccess` files. Response-level security headers, especially `frame-ancestors`, remain unavailable on the default host; the CSP meta policy is not a substitute.
+
+Repeat these checks after changes to authentication, Edge Functions, migrations, deployment actions, publication logic or hosting configuration. Do not mark the Google integrations as healthy solely because their secrets exist: confirm the runtime diagnostics for both APIs.
+
 ## Supported version
 
 The main branch is the supported version. The site is deployed through GitHub Actions. No static-hosting configuration or third-party service control can eliminate every risk.
