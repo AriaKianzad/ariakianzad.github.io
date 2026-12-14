@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- Article media is user-managed Supabase content; preserve its original URL and intrinsic markup in the static export. */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
