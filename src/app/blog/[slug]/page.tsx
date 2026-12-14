@@ -176,7 +176,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             <aside className="blog-article-sidebar">
               {toc.length ? (
                 <>
-                  <details className="blog-toc blog-toc-desktop" open>
+                  <details className="blog-toc blog-toc-desktop">
                     <summary className="blog-toc-summary">
                       <span className="blog-toc-summary-copy">
                         <span>فهرست مقاله</span>
