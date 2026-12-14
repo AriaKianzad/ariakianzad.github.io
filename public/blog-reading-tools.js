@@ -1,0 +1,124 @@
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "aria-blog-reading-preferences-v1";
+  const SCALES = [0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25];
+  const THEMES = ["light", "paper", "dark"];
+
+  function readPreferences() {
+    try {
+      const value = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}");
+      const fontScale = SCALES.includes(value.fontScale) ? value.fontScale : 1;
+      const theme = THEMES.includes(value.theme) ? value.theme : "light";
+      return { fontScale, theme };
+    } catch {
+      return { fontScale: 1, theme: "light" };
+    }
+  }
+
+  function savePreferences(preferences) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+    } catch {
+      // The controls still work for the current page when storage is unavailable.
+    }
+  }
+
+  function initialize(main) {
+    const tools = main.querySelector("[data-reader-tools]");
+    const article = main.querySelector(".blog-prose-content");
+    const progress = main.querySelector("[data-reader-progress]");
+    const progressLabel = main.querySelector("[data-reader-progress-label]");
+    const fontLabel = main.querySelector("[data-reader-font-label]");
+    if (!tools || !article || !progress || !fontLabel) return;
+
+    const preferences = readPreferences();
+    let fontScale = preferences.fontScale;
+    let theme = preferences.theme;
+    let progressFrame = 0;
+
+    function renderPreferences() {
+      main.dataset.readerTheme = theme;
+      main.dataset.readerFontScale = fontScale.toFixed(2);
+      fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(document.documentElement.lang === "fa" ? "fa-IR" : "en-US") + "٪";
+
+      tools.querySelectorAll("[data-reader-font-step]").forEach((button) => {
+        const step = Number(button.dataset.readerFontStep);
+        button.disabled = step < 0 ? fontScale <= SCALES[0] : fontScale >= SCALES[SCALES.length - 1];
+      });
+
+      tools.querySelectorAll("[data-reader-theme-choice]").forEach((button) => {
+        const active = button.dataset.readerThemeChoice === theme;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function updateProgress() {
+      progressFrame = 0;
+      const articleTop = article.getBoundingClientRect().top + window.scrollY;
+      const articleHeight = article.scrollHeight;
+      const start = articleTop;
+      const end = articleTop + articleHeight - window.innerHeight * 0.72;
+      let value;
+      if (end <= start) {
+        value = window.scrollY >= start ? 100 : 0;
+      } else {
+        value = Math.min(100, Math.max(0, ((window.scrollY - start) / (end - start)) * 100));
+      }
+      const rounded = Math.round(value);
+      progress.value = rounded;
+      progress.setAttribute("aria-valuenow", String(rounded));
+      if (progressLabel) {
+        const locale = document.documentElement.lang === "fa" ? "fa-IR" : "en-US";
+        progressLabel.textContent = rounded.toLocaleString(locale) + "٪ " +
+          (document.documentElement.lang === "fa" ? "مطالعه شده" : "read");
+      }
+    }
+
+    function scheduleProgress() {
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(updateProgress);
+    }
+
+    tools.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const fontButton = target && target.closest("[data-reader-font-step]");
+      const themeButton = target && target.closest("[data-reader-theme-choice]");
+      const resetButton = target && target.closest("[data-reader-reset]");
+
+      if (fontButton && !fontButton.disabled) {
+        const direction = Number(fontButton.dataset.readerFontStep);
+        const currentIndex = SCALES.indexOf(fontScale);
+        fontScale = SCALES[Math.min(SCALES.length - 1, Math.max(0, currentIndex + direction))];
+      } else if (themeButton) {
+        const selected = themeButton.dataset.readerThemeChoice;
+        if (THEMES.includes(selected)) theme = selected;
+      } else if (resetButton) {
+        fontScale = 1;
+        theme = "light";
+      } else {
+        return;
+      }
+
+      renderPreferences();
+      savePreferences({ fontScale, theme });
+    });
+
+    renderPreferences();
+    updateProgress();
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
+    window.addEventListener("load", scheduleProgress, { once: true });
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(scheduleProgress);
+      observer.observe(article);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleProgress).catch(() => {});
+    }
+  }
+
+  document.querySelectorAll(".blog-article-main").forEach(initialize);
+})();
