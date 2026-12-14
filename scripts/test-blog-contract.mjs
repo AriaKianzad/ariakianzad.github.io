@@ -190,7 +190,8 @@ const readerTools = {
 const readerProgress = {value:0,attributes:{},setAttribute(name,value){this.attributes[name]=value;}};
 const readerProgressLabel = {textContent:""};
 const readerFontLabel = {textContent:""};
-const readerArticle = {scrollHeight:2200,getBoundingClientRect:()=>({top:500})};
+let readerArticleTop = 500;
+const readerArticle = {scrollHeight:2200,getBoundingClientRect:()=>({top:readerArticleTop,height:2200})};
 const readerMain = {
   lang:"fa",dataset:{},
   querySelector(selector) {
@@ -203,17 +204,30 @@ const readerMain = {
     })[selector] || null;
   },
 };
+const readerWindowEvents = {};
+const readerAnimationFrames = [];
 runInNewContext(readerScript, {
   document:{querySelectorAll:()=>[readerMain]},
   window:{
     localStorage:{getItem:()=>null,setItem:(key,value)=>{readerStorage[key]=value;}},
-    scrollY:0,innerHeight:800,requestAnimationFrame:()=>1,
-    addEventListener(){},
+    scrollY:0,innerHeight:800,
+    requestAnimationFrame:(callback)=>{readerAnimationFrames.push(callback);return readerAnimationFrames.length;},
+    addEventListener(type,handler){readerWindowEvents[type]=handler;},
   },
   Element:ReaderElement,
 });
 assert.equal(readerMain.dataset.readerFontScale,"1.00","reader controls must initialize the default font scale");
 assert.equal(readerFontLabel.textContent,"۱۰۰٪","reader controls must render the current font size");
+assert.equal(readerProgress.value,0,"reading progress must start at zero before the article reaches the reading line");
+readerArticleTop = 80;
+readerWindowEvents.scroll();
+readerAnimationFrames.shift()();
+assert.ok(readerProgress.value > 0 && readerProgress.value < 100,"reading progress must increase as the article passes the reading line");
+assert.equal(readerProgress.attributes["aria-valuenow"],String(readerProgress.value),"the progress accessibility value must stay synchronized");
+readerArticleTop = -2000;
+readerWindowEvents.scroll();
+readerAnimationFrames.shift()();
+assert.equal(readerProgress.value,100,"reading progress must reach 100 percent after the article passes the reading line");
 readerClick.click({target:new ReaderElement(fontUp)});
 assert.equal(readerMain.dataset.readerFontScale,"1.05","the font-size control must change the article scale");
 assert.equal(JSON.parse(readerStorage["aria-blog-reading-preferences-v1"]).fontScale,1.05,"font preferences must persist");
