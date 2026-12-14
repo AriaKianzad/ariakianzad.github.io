@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- Supabase-hosted CMS media must keep its original URL in this static export; no image optimizer or custom loader is configured. */
 import Link from "next/link";
 import { getPostCategorySlugs, getPrimaryCategorySlug } from "@/lib/blog-category-utils";
 import { formatBlogDate, readingTime, type BlogPost } from "@/lib/blog-data";

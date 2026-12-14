@@ -1063,7 +1063,6 @@
     });
   }
   function insertLink() {
-    const editor=$("#post-content");
     state.richEditor?.captureSelection();
     const selected=window.getSelection()?.toString()||"";
     const raw=window.prompt("آدرس پیوند را وارد کن:","https://");
@@ -1151,78 +1150,10 @@
     refreshLinkManager();
     updateFormatToolbar();
   }
-  function currentEditorBlock() {
-    const editor=$("#post-content"),selection=window.getSelection();
-    if(!selection||!selection.rangeCount||!editor.contains(selection.anchorNode))return null;
-    let node=selection.anchorNode;
-    if(node.nodeType===Node.TEXT_NODE)node=node.parentElement;
-    return node instanceof Element?node.closest("h2,h3,h4,blockquote,li,p,div"):null;
-  }
-  function selectedEditorListItems() {
-    const editor=$("#post-content"),selection=window.getSelection();
-    if(!selection||!selection.rangeCount||!editor.contains(selection.anchorNode))return [];
-    const findItem=(node)=>{
-      if(node?.nodeType===Node.TEXT_NODE)node=node.parentElement;
-      const item=node instanceof Element?node.closest("li"):null;
-      return item&&editor.contains(item)?item:null;
-    };
-    const anchor=findItem(selection.anchorNode),focus=findItem(selection.focusNode);
-    if(anchor&&focus&&anchor.parentElement===focus.parentElement&&["UL","OL"].includes(anchor.parentElement.tagName)){
-      const siblings=Array.from(anchor.parentElement.children).filter((node)=>node.tagName==="LI");
-      const start=siblings.indexOf(anchor),end=siblings.indexOf(focus);
-      if(start>=0&&end>=0)return siblings.slice(Math.min(start,end),Math.max(start,end)+1);
-    }
-    return anchor?[anchor]:focus?[focus]:[];
-  }
   function listItemContentBlock(item,preferred) {
     const allowed=["P","DIV","H2","H3","H4"];
     if(preferred&&item.contains(preferred)&&allowed.includes(preferred.tagName))return preferred;
     return Array.from(item.children).find((child)=>allowed.includes(child.tagName))||null;
-  }
-  function formatListItemHeading(item,tag,remove,preferred) {
-    const block=listItemContentBlock(item,preferred);
-    const replacement=document.createElement(remove?"p":tag.toLowerCase());
-    if(block){
-      while(block.firstChild)replacement.appendChild(block.firstChild);
-      if(!replacement.childNodes.length)replacement.appendChild(document.createElement("br"));
-      block.replaceWith(replacement);
-      return true;
-    }
-    const nestedList=Array.from(item.children).find((child)=>["UL","OL"].includes(child.tagName))||null;
-    while(item.firstChild&&item.firstChild!==nestedList){
-      const child=item.firstChild;
-      if(child.nodeType===Node.TEXT_NODE&&!child.nodeValue.trim()){item.removeChild(child);continue;}
-      replacement.appendChild(child);
-    }
-    if(!replacement.childNodes.length)replacement.appendChild(document.createElement("br"));
-    item.insertBefore(replacement,nestedList);
-    return true;
-  }
-  function getSelectedBlockquote() {
-    const editor=$("#post-content"),selection=window.getSelection();
-    if(!selection||!selection.rangeCount)return null;
-    const nodes=[selection.anchorNode,selection.focusNode];
-    for(let node of nodes){
-      if(node?.nodeType===Node.TEXT_NODE)node=node.parentElement;
-      const quote=node instanceof Element?node.closest("blockquote"):null;
-      if(quote&&editor.contains(quote))return quote;
-    }
-    return null;
-  }
-  function unwrapBlockquote(quote) {
-    const fragment=document.createDocumentFragment();
-    const children=Array.from(quote.childNodes);
-    children.forEach((child)=>{
-      if(child.nodeType===Node.ELEMENT_NODE&&["P","DIV"].includes(child.tagName)){
-        fragment.appendChild(child);
-      }else if(child.nodeType===Node.TEXT_NODE&&!child.textContent.trim()){
-        return;
-      }else{
-        const paragraph=document.createElement("p");paragraph.appendChild(child);fragment.appendChild(paragraph);
-      }
-    });
-    if(!fragment.childNodes.length){const paragraph=document.createElement("p");paragraph.appendChild(document.createElement("br"));fragment.appendChild(paragraph);}
-    quote.replaceWith(fragment);
   }
   function updateFormatToolbar() {
     const editor=$("#post-content");

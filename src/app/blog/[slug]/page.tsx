@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- Article media is user-managed Supabase content; preserve its original URL and intrinsic markup in the static export. */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
@@ -272,7 +273,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       </main>
       <BlogFooter />
       <script src="/blog-copy.js?v=20261202-1" defer />
-      <script src="/blog-reading-tools.js?v=20261214-1" defer />
+      <script src="/blog-reading-tools.js?v=20261214-2" defer />
     </>
   );
 }

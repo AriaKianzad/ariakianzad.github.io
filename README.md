@@ -164,6 +164,14 @@ The repository keeps response-header policies in public/_headers (for compatible
 
 A CSP meta tag cannot set every HTTP response header. Directives such as frame-ancestors, HSTS, X-Frame-Options, Referrer-Policy and Permissions-Policy require response-header support. They are therefore available on compatible hosts through the header configuration, but should not be assumed to be active on GitHub Pages.
 
+## CMS publication and static index files
+
+The editorial CMS is backed by Supabase, but the public blog is a static export. Publishing an article writes an approved `published_snapshot` and dispatches the GitHub Pages workflow on `main`. Saving blog settings—including adding, renaming or changing categories—also dispatches a rebuild when the server-side `GITHUB_WORKFLOW_TOKEN` is configured. Draft-only saves do not change the public snapshot.
+
+Each build fetches the public payload through `get_public_blog_payload`, then Next.js generates article pages, category pages, `sitemap.xml` and `blog/feed.xml` from that same snapshot. The build verifies that every published, indexable article and category is represented correctly, that canonical URLs match exported pages, and that RSS contains the published article titles and links. A failed fetch, missing image alt text, invalid sitemap or broken local asset blocks deployment.
+
+Do not edit generated files under `out/` or treat the static export as the CMS source of truth. To recover a missed automatic build, use the workflow's `workflow_dispatch` action after confirming the published snapshot and repository token configuration.
+
 ## Supabase backend
 
 Supabase migrations and Edge Function sources are versioned under supabase/. The five Supabase Edge Functions defined for this project are:
