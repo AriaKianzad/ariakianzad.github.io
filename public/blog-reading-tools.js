@@ -28,12 +28,12 @@
     const tools = main.querySelector("[data-reader-tools]");
     const article = main.querySelector(".blog-prose-content");
     const progress = main.querySelector("[data-reader-progress]");
-    const progressLabel = main.querySelector("[data-reader-progress-label]");
     const fontLabel = main.querySelector("[data-reader-font-label]");
     if (!tools || !article || !progress || !fontLabel) return;
 
     const isFa = main.lang === "fa";
     const locale = isFa ? "fa-IR" : "en-US";
+    const blogShell = main.closest(".blog-theme");
     const preferences = readPreferences();
     let fontScale = preferences.fontScale;
     let theme = preferences.theme;
@@ -41,6 +41,7 @@
 
     function renderPreferences() {
       main.dataset.readerTheme = theme;
+      if (blogShell) blogShell.dataset.readerTheme = theme;
       main.dataset.readerFontScale = fontScale.toFixed(2);
       fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(locale) + "٪";
 
@@ -68,10 +69,6 @@
       const rounded = Math.round(value);
       progress.value = rounded;
       progress.setAttribute("aria-valuenow", String(rounded));
-      if (progressLabel) {
-        progressLabel.textContent = rounded.toLocaleString(locale) + "٪ " +
-          (isFa ? "مطالعه شده" : "read");
-      }
     }
 
     function scheduleProgress() {
