@@ -58,16 +58,13 @@
 
     function updateProgress() {
       progressFrame = 0;
-      const articleTop = article.getBoundingClientRect().top + window.scrollY;
-      const articleHeight = article.scrollHeight;
-      const start = articleTop;
-      const end = articleTop + articleHeight - window.innerHeight * 0.72;
-      let value;
-      if (end <= start) {
-        value = window.scrollY >= start ? 100 : 0;
-      } else {
-        value = Math.min(100, Math.max(0, ((window.scrollY - start) / (end - start)) * 100));
-      }
+      const articleRect = article.getBoundingClientRect();
+      const articleHeight = Math.max(article.scrollHeight, articleRect.height || 0);
+      const readingLine = window.innerHeight * 0.35;
+      const distanceRead = readingLine - articleRect.top;
+      const value = articleHeight > 0
+        ? Math.min(100, Math.max(0, (distanceRead / articleHeight) * 100))
+        : 0;
       const rounded = Math.round(value);
       progress.value = rounded;
       progress.setAttribute("aria-valuenow", String(rounded));
