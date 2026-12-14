@@ -133,7 +133,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <>
       <BlogHeader />
       <style>{articleStyles}</style>
-      <main id="main" tabIndex={-1} className="blog-article-main" lang={language} dir={direction}>
+      <main id="main" tabIndex={-1} className="blog-article-main" lang={language} dir={direction} data-reader-theme="light" data-reader-font-scale="1.00">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
         {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} /> : null}
         {settings.breadcrumbs_enabled ? (
@@ -170,7 +170,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             </div>
           </div>
         </header>
-        <ArticleReadingTools storageKey={post.slug} language={language} />
+        <ArticleReadingTools language={language} />
         <div className={"blog-article-grid blog-container " + (hasArticleSidebar ? "has-sidebar " : "no-sidebar ") + (toc.length ? "has-toc " : "no-toc ") + (adBanners.length ? "has-ads " : "") + (post.content_width === "wide" || settings.content_width === "wide" ? "content-wide" : "")}>
           {hasArticleSidebar ? (
             <aside className="blog-article-sidebar">
@@ -272,6 +272,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       </main>
       <BlogFooter />
       <script src="/blog-copy.js?v=20261202-1" defer />
+      <script src="/blog-reading-tools.js?v=20261214-1" defer />
     </>
   );
 }
