@@ -1078,15 +1078,17 @@ assert.ok(contactEdge.includes("GOOGLE_APPS_SCRIPT_URL") && contactEdge.includes
 assert.ok(googleContactScript.includes("MailApp.sendEmail") && googleContactScript.includes("BLOG_CONTACT_TOKEN") && googleContactScript.includes("BLOG_CONTACT_TO_EMAIL") && googleContactScript.includes("CacheService"), "Google Apps Script mail sender must protect its endpoint, use the owner's Gmail and deduplicate submissions");
 assert.ok(contactEdge.includes("consume_blog_contact_rate_limit") && contactEdge.includes("companyFax") && contactEdge.includes("SITE_ORIGIN"), "contact endpoint must enforce origin, honeypot and rate limits");
 assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && contactMigration.includes("SECURITY DEFINER") && contactMigration.includes("GRANT EXECUTE ON FUNCTION public.consume_blog_contact_rate_limit"), "contact rate limiting must use a private database function");
-assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
-  signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  signalScene.includes("coreGeometry.computeVertexNormals()") &&
-  signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") &&
-  signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.5 : 2.35') &&
-  signalScene.includes("visibleHalfHeight / Math.tan") &&
-  !signalScene.includes("new THREE.SphereGeometry(0.92"),
-  "shared asymmetric homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
-assert.ok(signalScene.includes("new THREE.MeshPhysicalMaterial({") && signalScene.includes("new THREE.MeshStandardMaterial({") && signalScene.includes("innerGeometry.dispose()") && signalScene.includes("renderer.dispose()"), "shared homepage hero meshes and WebGL resources must be disposed cleanly");
+assert.ok(signalScene.includes("const columns = compact ? 96 : 180") &&
+  signalScene.includes("const rows = compact ? 60 : 120") &&
+  signalScene.includes("new THREE.ShaderMaterial({") &&
+  signalScene.includes("gl_PointSize = clamp") &&
+  signalScene.includes("renderer.setClearColor(0x0b1118, 0)"),
+  "the shared Vantage point-cloud scene must scale its density and point size for the blog viewport");
+assert.ok(signalScene.includes("cloudGeometry.dispose()") &&
+  signalScene.includes("cloudMaterial.dispose()") &&
+  signalScene.includes("sweepGeometry.dispose()") &&
+  signalScene.includes("sweepMaterial.dispose()") &&
+  signalScene.includes("renderer.dispose()"), "shared point-cloud and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
   rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
@@ -1358,11 +1360,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#315B43"') &&
-  blogOgSource.includes('fill="#F0F2E8"') &&
-  blogOgSource.includes('fill="#F8F9F1"') &&
-  blogOgSource.includes('fill="#17271E"'),
-  "fallback blog social previews must use the same mineral, surface, ink and forest palette");
+assert.ok(blogOgSource.includes('const accent="#C7EF55"') &&
+  blogOgSource.includes('fill="#0B1118"') &&
+  blogOgSource.includes('fill="#121A22"') &&
+  blogOgSource.includes('fill="#DCE5EB"'),
+  "fallback blog social previews must use the same Vantage graphite, surface, steel and signal palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
