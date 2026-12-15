@@ -352,8 +352,8 @@ img, svg, canvas { max-width: 100%; }
 .menu-btn[aria-expanded="true"] .menu-btn__icon { background: transparent; }
 .social-list a { border-color: var(--line); background: transparent; color: var(--muted); }
 .social-list a:hover { border-color: var(--accent); color: var(--accent); }
-.not-found-blog-skip { color: var(--muted); font-size: 13px; }
-.not-found-blog-skip:hover { color: var(--accent); }
+.blog-skip-link, .not-found-blog-skip { border: 0; border-radius: var(--radius-card); background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 400; box-shadow: none; }
+.blog-skip-link:hover, .not-found-blog-skip:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .analytics-consent__copy strong { color: var(--ink); font-size: 14px; font-weight: 400; }
 .analytics-consent__copy p { color: var(--ink-soft); font-size: 13px; }
 .analytics-consent__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
