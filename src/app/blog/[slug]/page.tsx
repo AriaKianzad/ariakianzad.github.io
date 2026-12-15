@@ -63,7 +63,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <BlogHeader />
         <main id="main" tabIndex={-1} className="blog-article-main" dir="rtl">
           <section className="blog-container blog-category-heading">
-            <div className="blog-section-meta">آرشیو نوشته‌ها</div>
+            
             <h1>هنوز مقاله‌ای برای نمایش وجود نداره.</h1>
             <p>بعد از انتشار اولین نوشته، صفحه‌های مقاله اینجا ساخته می‌شن.</p>
             <Link href="/blog/">بازگشت به همۀ یادداشت‌ها</Link>
@@ -266,7 +266,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         ) : null}
         {related.length ? (
           <section className="blog-related blog-container">
-            <div className="blog-section-heading"><div><span className="blog-section-label"><span>۰۳</span> مرتبط</span><h2>نوشته‌های مرتبط</h2></div></div>
+            <div className="blog-section-heading"><div><h2>نوشته‌های مرتبط</h2></div></div>
             <div className="blog-card-grid">{related.map((item) => <BlogPostCard key={item.slug} post={item} categoryName={item.category ? getBlogCategoryName(item.category) : ""} showReadingTime={settings.show_reading_time} headingLevel="h3" />)}</div>
           </section>
         ) : null}
