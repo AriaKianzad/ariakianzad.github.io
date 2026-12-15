@@ -177,3 +177,20 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px
 }
 
 /* Hallmark · answered F7 · shared flat panels form one editor workspace; tabs, headings and status rules carry hierarchy. */
+
+
+:root {
+  --accent-dark: oklch(37% 0.160 350);
+  --panel-ink: oklch(93.5% 0.008 245);
+}
+a:active { color: var(--accent-dark); }
+button:active, .button-dark:active, .button-full:active {
+  background: var(--accent-dark);
+  color: var(--panel-ink);
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+  border-color: var(--line);
+  background: var(--deep);
+  color: var(--muted);
+}
