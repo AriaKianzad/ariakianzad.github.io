@@ -191,7 +191,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                     </summary>
                     <ol>{renderTocItems()}</ol>
                   </details>
-                  <details className="blog-toc-mobile">
+                  <details className="blog-toc-mobile" open>
                     <summary>
                       <span className="blog-toc-summary-copy">
                         <span>فهرست مقاله</span>
