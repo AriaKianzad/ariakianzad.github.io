@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: data-led dashboard header · job: inspect site analytics · signature: live GA4 and Search Console reporting · nav: application shell · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: data-led dashboard header · job: inspect site analytics · signature: live GA4 and Search Console reporting · nav: application shell · deal: manual */
 /* Hallmark · waived 85 · the email field is an authentication credential, not a newsletter signup. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve all reporting and authentication states */
 /* Hallmark · answered F7 · metrics are open ruled rows; panels are framed only where the data needs grouping. */
@@ -62,7 +62,7 @@
   --legacy-font-004: Estedad, Tahoma, sans-serif;
 }
 
-/* Hallmark · Almanac redesign · private analytics dashboard */
+/* Hallmark · Signal Studio redesign · private analytics dashboard */
 :root {
   --bg: oklch(84% 0.012 245);
   --surface: oklch(93.5% 0.008 245);
@@ -115,7 +115,7 @@ a { color: var(--soft); }
 a:hover { color: var(--accent); }
 @media (max-width: 680px) { .shell { width: min(100% - 32px, 1240px); } }
 
-/* Hallmark · Almanac redesign · dashboard information hierarchy */
+/* Hallmark · Signal Studio redesign · dashboard information hierarchy */
 .metric, .panel, .chart-panel, .table-panel, .source-panel, .realtime-panel,
 .google-section, .integration-message, .analytics-note, .attribution-chart,
 .funnel-stage, .status-pill {
