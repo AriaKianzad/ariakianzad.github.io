@@ -9,22 +9,22 @@ type Interaction = {
   selectedNode: THREE.Object3D | null;
 };
 type Motion = (time: number, delta: number, interaction: Interaction) => void;
-const plum = new THREE.Color("#782C44");
-const plumSoft = new THREE.Color("#A45A70");
-const brass = new THREE.Color("#E3B72F");
-const brassSoft = new THREE.Color("#F4D976");
-const ink = new THREE.Color("#5A4A51");
+const forest = new THREE.Color("#315B43");
+const forestSoft = new THREE.Color("#829A72");
+const signal = new THREE.Color("#C9E85A");
+const signalSoft = new THREE.Color("#D6EF68");
+const ink = new THREE.Color("#344D3F");
 
 function orbitScene(world: THREE.Group): Motion {
   const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.7, 1),
-    new THREE.MeshPhysicalMaterial({ color: "#4B1D2C", metalness: 0.48, roughness: 0.24, clearcoat: 1,
-      flatShading: true, emissive: "#251B20", emissiveIntensity: 0.34 }));
+    new THREE.MeshPhysicalMaterial({ color: "#1E382B", metalness: 0.48, roughness: 0.24, clearcoat: 1,
+      flatShading: true, emissive: "#17271E", emissiveIntensity: 0.34 }));
   world.add(core);
 
   const rings = [
-    [1.22, 0.009, plum, 0.88, 0.94, 0.18, -0.35],
+    [1.22, 0.009, forest, 0.88, 0.94, 0.18, -0.35],
     [1.55, 0.006, ink, 0.48, 0.28, 1.08, 0.16],
-    [1.04, 0.005, brass, 0.78, 1.42, -0.5, 0.82],
+    [1.04, 0.005, signal, 0.78, 1.42, -0.5, 0.82],
   ].map(([radius, tube, color, opacity, rx, ry, rz]) => {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(radius as number, tube as number, 8, 180),
       new THREE.MeshBasicMaterial({ color: color as THREE.Color, transparent: true, opacity: opacity as number }));
@@ -34,7 +34,7 @@ function orbitScene(world: THREE.Group): Motion {
   });
 
   const nodeGeo = new THREE.SphereGeometry(0.035, 12, 12);
-  const nodeMats = [new THREE.MeshBasicMaterial({ color: plumSoft }), new THREE.MeshBasicMaterial({ color: brass }), new THREE.MeshBasicMaterial({ color: ink })];
+  const nodeMats = [new THREE.MeshBasicMaterial({ color: forestSoft }), new THREE.MeshBasicMaterial({ color: signal }), new THREE.MeshBasicMaterial({ color: ink })];
   const nodes: THREE.Mesh[] = [];
   const pickTargets: THREE.Mesh[] = [];
   const pickGeometry = new THREE.SphereGeometry(0.16, 8, 8);
@@ -65,7 +65,7 @@ function orbitScene(world: THREE.Group): Motion {
   });
   const linkGeo = new THREE.BufferGeometry();
   linkGeo.setAttribute("position", new THREE.Float32BufferAttribute(linkPositions, 3));
-  world.add(new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: plum, transparent: true, opacity: 0.34 })));
+  world.add(new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: forest, transparent: true, opacity: 0.34 })));
 
   const stars: number[] = [];
   for (let i = 0; i < 112; i += 1) {
@@ -79,7 +79,7 @@ function orbitScene(world: THREE.Group): Motion {
   starGeo.setAttribute("position", new THREE.Float32BufferAttribute(stars, 3));
   world.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: ink, size: 0.018, transparent: true, opacity: 0.58 })));
 
-  const glow = new THREE.PointLight(brass, 18, 5, 2);
+  const glow = new THREE.PointLight(signal, 18, 5, 2);
   glow.position.set(0.5, 0.45, 1.3);
   world.add(glow);
 
@@ -110,7 +110,7 @@ function flowScene(world: THREE.Group, compact: boolean, viewportWidth: number):
   const plane = new THREE.PlaneGeometry(width, height, segmentsX, segmentsY);
   const positions = plane.attributes.position as THREE.BufferAttribute;
   const surface = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({
-    color: "#7D6D74",
+    color: "#849487",
     wireframe: true,
     transparent: true,
     opacity: compact ? 0.68 : 0.58,
@@ -122,7 +122,7 @@ function flowScene(world: THREE.Group, compact: boolean, viewportWidth: number):
   const dots = new Float32Array(positions.count * 3);
   dotsGeo.setAttribute("position", new THREE.BufferAttribute(dots, 3));
   world.add(new THREE.Points(dotsGeo, new THREE.PointsMaterial({
-    color: brassSoft,
+    color: signalSoft,
     size: compact ? 0.024 : 0.022,
     transparent: true,
     opacity: 0.72,
@@ -140,10 +140,10 @@ function flowScene(world: THREE.Group, compact: boolean, viewportWidth: number):
     new THREE.Vector3(halfWidth, 0.02, 0.18),
   ]);
   world.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 150, compact ? 0.014 : 0.011, 8, false),
-    new THREE.MeshBasicMaterial({ color: plum, transparent: true, opacity: 0.9 })));
+    new THREE.MeshBasicMaterial({ color: forest, transparent: true, opacity: 0.9 })));
 
   const beadGeo = new THREE.SphereGeometry(compact ? 0.09 : 0.075, 18, 18);
-  const beads = [brass, plumSoft, brassSoft].map(color => {
+  const beads = [signal, forestSoft, signalSoft].map(color => {
     const bead = new THREE.Mesh(beadGeo, new THREE.MeshBasicMaterial({ color }));
     world.add(bead);
     return bead;
@@ -213,7 +213,7 @@ function init(root: HTMLElement): (() => void) | undefined {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
   camera.position.z = 6.5;
-  scene.add(new THREE.HemisphereLight(0xfffbf7, 0x4b1d2c, 1.35));
+  scene.add(new THREE.HemisphereLight(0xfffbf7, 0x17271e, 1.35));
   const key = new THREE.DirectionalLight(0xfffbe9, 2.2);
   key.position.set(2.5, 3.5, 4);
   scene.add(key);

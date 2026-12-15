@@ -4,9 +4,9 @@ export function initSignalScene(host: HTMLElement) {
   // The same scene, palette and motion are used on the homepage and blog.
   // Only the blog's more compact frame receives additional camera breathing room.
   const isCompactBlogFrame = host.closest<HTMLElement>(".blog-intro-visual") !== null;
-  const accentColor = new THREE.Color("#782C44");
-  const accentSoftColor = accentColor.clone().lerp(new THREE.Color("#F4D976"), 0.42);
-  const secondaryColor = new THREE.Color("#E3B72F");
+  const accentColor = new THREE.Color("#315B43");
+  const accentSoftColor = accentColor.clone().lerp(new THREE.Color("#D6EF68"), 0.42);
+  const secondaryColor = new THREE.Color("#C9E85A");
   const canvas = host.querySelector<HTMLCanvasElement>("[data-signal-canvas]");
   if (!canvas) return;
 
@@ -41,11 +41,11 @@ export function initSignalScene(host: HTMLElement) {
   innerGlow.position.set(0.1, 0.05, 1.2);
   world.add(innerGlow);
 
-  const keyLight = new THREE.DirectionalLight(0xfff3df, 3.1);
+  const keyLight = new THREE.DirectionalLight(0xe9efd9, 3.1);
   keyLight.position.set(3.5, 4, 4);
   scene.add(keyLight);
 
-  scene.add(new THREE.AmbientLight(0x7d6d74, 0.82));
+  scene.add(new THREE.AmbientLight(0x849487, 0.82));
 
   const rimLight = new THREE.DirectionalLight(secondaryColor, 2.2);
   rimLight.position.set(-4, -2, -3);
@@ -71,13 +71,13 @@ export function initSignalScene(host: HTMLElement) {
   }
   coreGeometry.computeVertexNormals();
   const coreMaterial = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#4B1D2C"),
+    color: new THREE.Color("#1E382B"),
     metalness: 0.58,
     roughness: 0.27,
     flatShading: true,
     clearcoat: 0.92,
     clearcoatRoughness: 0.16,
-    emissive: 0x2b1d27,
+    emissive: 0x193126,
     emissiveIntensity: 0.32,
   });
   const core = new THREE.Mesh(coreGeometry, coreMaterial);
@@ -85,7 +85,7 @@ export function initSignalScene(host: HTMLElement) {
 
   const innerGeometry = new THREE.IcosahedronGeometry(0.51, 2);
   const innerMaterial = new THREE.MeshStandardMaterial({
-    color: 0x2d252e,
+    color: 0x18251e,
     metalness: 0.74,
     roughness: 0.22,
     wireframe: true,
@@ -195,7 +195,7 @@ export function initSignalScene(host: HTMLElement) {
     new THREE.Float32BufferAttribute(particlePositions, 3),
   );
   const particleMaterial = new THREE.PointsMaterial({
-    color: 0xA45A70,
+    color: 0x829A72,
     size: isCompactBlogFrame ? 0.06 : 0.012,
     transparent: true,
     opacity: isCompactBlogFrame ? 0.82 : 0.55,

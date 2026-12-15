@@ -4,20 +4,21 @@ import { getBlogSettings } from "@/lib/blog-data";
 import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
 import "./blog-redesign.css";
+import "./identity.css";
 
 export const metadata: Metadata = {
   icons: {
     icon: [
-      { url: "/favicon.svg?v=20261215-2", type: "image/svg+xml" },
-      { url: "/icon.png?v=20261128-1", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.svg?v=20261215-3", type: "image/svg+xml" },
+      { url: "/icon.png?v=20261215-1", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/favicon.svg?v=20261215-2"],
-    apple: [{ url: "/apple-icon.png?v=20261128-1", type: "image/png", sizes: "180x180" }],
+    shortcut: ["/favicon.svg?v=20261215-3"],
+    apple: [{ url: "/apple-icon.png?v=20261215-1", type: "image/png", sizes: "180x180" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#D1D8DF",
+  themeColor: "#E8EDE0",
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {

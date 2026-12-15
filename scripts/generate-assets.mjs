@@ -18,9 +18,10 @@ import wawoff2Module from "wawoff2";
 const wawoff2 = wawoff2Module.default ?? wawoff2Module;
 
 const ROOT = process.cwd();
-const ACCENT = "#842D55";
-const INK = "#17232B";
-const PAPER = "#D1D8DF";
+const ACCENT = "#315B43";
+const INK = "#17271E";
+const PAPER = "#F0F2E8";
+const SIGNAL = "#C9E85A";
 
 const toBufferSource = (data) =>
   data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
@@ -62,7 +63,7 @@ const iconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size
   <path d="M313 267 402 155"/>
   <path d="M313 267 404 356"/>
 </g>
-<circle cx="416" cy="110" r="26" fill="${INK}"/>
+<circle cx="416" cy="110" r="26" fill="${SIGNAL}"/>
 </svg>`;
 
 const vectorIcon = iconSvg(512);

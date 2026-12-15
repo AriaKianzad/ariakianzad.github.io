@@ -140,14 +140,14 @@ assert.ok(bookPage.includes('class="brand-mark" src="/brand-logo.png?v=20261128-
   !bookPage.includes('<svg class="brand-mark"') &&
   !bookPage.includes('>م</text>'),
   "the book header must use the original logo image with descriptive alt text instead of an SVG text monogram");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-1"') && metadata.includes('width: 1200') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-2"') && metadata.includes('width: 1200') &&
   metadata.includes('height: 630') && metadata.includes('type: "image/jpeg"'),
   "homepage must use its own 1200x630 JPEG social image");
 assert.ok(metadata.includes('card: "summary_large_image"'),
   "homepage must expose a large Twitter/X card");
 const bookOgImage = bookPage.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
 const bookTwitterImage = bookPage.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1] ?? "";
-assert.equal(bookOgImage, "https://ariakianzad.github.io/Mian-e-Ma/assets/mian-e-ma-social-preview.jpg?v=20261215-1",
+assert.equal(bookOgImage, "https://ariakianzad.github.io/Mian-e-Ma/assets/mian-e-ma-social-preview.jpg?v=20261215-2",
   "book page must use its own dedicated social image");
 assert.equal(bookTwitterImage, bookOgImage, "Open Graph and Twitter/X must use the same book preview image");
 assert.ok(bookPage.includes('<meta property="og:image:width" content="1200">') &&
@@ -216,25 +216,25 @@ assert.ok(socialGenerator.includes('join(root, "assets-src/Estedad-Regular.ttf")
   !socialGenerator.includes("data:font/ttf;base64"),
   "social previews must load the bundled Estedad faces directly instead of relying on unsupported embedded @font-face data");
 const homepageSvgSource = socialGenerator.split("const homepageSvg = `")[1]?.split("</svg>`")[0] ?? "";
-assert.ok(homepageSvgSource.includes('fill="#D1D8DF"') &&
-  homepageSvgSource.includes('fill="#842D55"') &&
-  homepageSvgSource.includes('fill="#17232B"'),
-  "homepage social preview must use the Almanac slate, magenta and ink palette");
+assert.ok(homepageSvgSource.includes('fill="#F0F2E8"') &&
+  homepageSvgSource.includes('fill="#315B43"') &&
+  homepageSvgSource.includes('fill="#17271E"'),
+  "homepage social preview must use the new mineral, forest and ink palette");
 assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(homepageSvgSource),
   "homepage social preview must not retain the previous dark-lime palette");
 
 
 
-assert.ok(!faviconSource.includes('fill="#f3f0e8"') &&
-  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#842D55"/>') &&
-  faviconSource.includes('stroke="#D1D8DF"') &&
-  faviconSource.includes('fill="#17232B"') &&
+assert.ok(!faviconSource.includes('fill="#FBFBF7"') &&
+  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#315B43"/>') &&
+  faviconSource.includes('stroke="#F0F2E8"') &&
+  faviconSource.includes('fill="#C9E85A"') &&
   faviconSource.includes('<path d="M108 356 181 155'),
-  "the shared favicon must have a transparent outer canvas, a full-bleed magenta tile and a slate monogram with an ink dot");
+  "the shared favicon must have a transparent outer canvas, a forest tile, a mineral monogram and a chartreuse signal dot");
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-1"') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-2"') &&
   !layout.includes('/og/og.png'),
   "JSON-LD and social metadata must reference the same current JPEG preview");
 for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
@@ -243,8 +243,8 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     html.includes('href="/apple-icon.png'),
     "the shared favicon set must be used in every standalone page");
 }
-assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-2"') &&
-  blogLayout.includes('url: "/favicon.svg?v=20261215-2"'),
+assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-3"') &&
+  blogLayout.includes('url: "/favicon.svg?v=20261215-3"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
 assert.ok(!blogLayout.includes("blog-favicon.svg") &&
   !layout.includes("blog-favicon.svg"),
@@ -273,10 +273,10 @@ assert.ok(blogLayout.includes('/blog-listing.js') &&
 
 
 const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</svg>`;")[0] ?? "";
-const bookPreviewColors = ["#D1D8DF", "#E5E9ED", "#17232B", "#842D55"];
+const bookPreviewColors = ["#F0F2E8", "#F8F9F1", "#17271E", "#315B43"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
   !bookSvgSource.includes("linearGradient") && !bookSvgSource.includes("filter id="),
-  "book social preview must use the current slate, sheet, ink and magenta palette");
+  "book social preview must use the current mineral, surface, ink and forest palette");
 assert.ok(!/(#36534f|#244241|#78958f)/i.test(bookSvgSource),
   "book social preview must not retain the previous teal palette");
 assert.equal(
@@ -341,8 +341,8 @@ assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
   heroScene.includes("const corePositions = coreGeometry.attributes.position") &&
   heroScene.includes("coreGeometry.computeVertexNormals()") &&
   heroScene.includes("flatShading: true") &&
-  heroScene.includes('new THREE.Color("#4B1D2C")') &&
-  heroScene.includes('new THREE.Color("#E3B72F")') &&
+  heroScene.includes('new THREE.Color("#1E382B")') &&
+  heroScene.includes('new THREE.Color("#C9E85A")') &&
   !/isBlog|blogTheme|blogAccent|0x718b86|#28483e|new THREE\.SphereGeometry\(0\.92/.test(heroScene),
   "homepage and blog must share the asymmetric signal crystal, materials, palette and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
@@ -356,12 +356,12 @@ const pointSizes = pointMaterialBlocks.flatMap((block) =>
 );
 assert.ok(pointSizes.length >= 3 && pointSizes.every((size) => size > 0 && size <= 0.05),
   "homepage point materials must not create oversized square overlays");
-assert.ok(globals.includes("--accent: #782C44;") &&
-  globals.includes("--signal: #E3B72F;") &&
+assert.ok(globals.includes("--accent: #315B43;") &&
+  globals.includes("--signal: #C9E85A;") &&
   globals.includes("color-scheme: light") &&
   sections.includes("var(--accent)") &&
-  homeScenes.includes('new THREE.Color("#782C44")'),
-  "the new plum-and-brass editorial palette must be used across the homepage");
+  homeScenes.includes('new THREE.Color("#315B43")'),
+  "the new forest-and-chartreuse editorial palette must be used across the homepage");
 assert.ok(!/(#c6e887|#7d83ff|#ff8a70|198,\s*232,\s*135|125,\s*131,\s*255)/i.test(globals + sections + homeScenes),
   "previous homepage palettes must be fully removed");
 assert.ok(page.includes('className="home-scene-slot home-scene-slot--orbit"') &&

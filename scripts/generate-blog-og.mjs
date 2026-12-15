@@ -22,7 +22,7 @@ function trustedMediaUrl(value){
 }
 await mkdir(outputDir,{recursive:true});
 for(const name of await readdir(outputDir)){if(/\.(jpe?g|png)$/i.test(name))await rm(resolve(outputDir,name),{force:true});}
-const accent="#842D55";
+const accent="#315B43";
 function xml(value){return String(value).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
 for(const post of data.posts||[]){
   const target=resolve(outputDir,post.slug+".jpg");
@@ -43,14 +43,14 @@ for(const post of data.posts||[]){
   const title=xml(String(post.title||"Aria Kianzad").slice(0,70));
   const svg=[
     '<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">',
-    '<rect width="1200" height="630" fill="#D1D8DF"/>',
-    '<rect x="36" y="36" width="1128" height="558" fill="#E5E9ED" stroke="#17232B" stroke-width="2"/>',
-    '<path d="M82 130H1118M82 510H1118" stroke="#A8B3BD" stroke-width="1"/>',
+    '<rect width="1200" height="630" fill="#F0F2E8"/>',
+    '<rect x="36" y="36" width="1128" height="558" fill="#F8F9F1" stroke="#17271E" stroke-width="2"/>',
+    '<path d="M82 130H1118M82 510H1118" stroke="#9EAF9A" stroke-width="1"/>',
     '<rect x="104" y="154" width="6" height="82" fill="'+accent+'"/>',
-    '<text x="1080" y="100" text-anchor="end" font-family="Arial,sans-serif" font-size="20" letter-spacing="1.2" fill="#17232B">ARIA KIANZAD / WRITING</text>',
-    '<text x="1080" y="336" text-anchor="end" direction="rtl" font-family="Estedad,sans-serif" font-size="62" font-weight="700" fill="#17232B">'+title+'</text>',
+    '<text x="1080" y="100" text-anchor="end" font-family="Arial,sans-serif" font-size="20" letter-spacing="1.2" fill="#17271E">ARIA KIANZAD / WRITING</text>',
+    '<text x="1080" y="336" text-anchor="end" direction="rtl" font-family="Estedad,sans-serif" font-size="62" font-weight="700" fill="#17271E">'+title+'</text>',
     '<path d="M120 510 H1080" stroke="'+accent+'" stroke-width="2"/>',
-    '<text x="1080" y="568" text-anchor="end" font-family="Arial,sans-serif" font-size="16" letter-spacing="1.2" fill="#56616B">BRAND STRATEGY · PERSONAL BRANDING</text></svg>'
+    '<text x="1080" y="568" text-anchor="end" font-family="Arial,sans-serif" font-size="16" letter-spacing="1.2" fill="#617766">BRAND STRATEGY · PERSONAL BRANDING</text></svg>'
   ].join("");
   await sharp(Buffer.from(svg)).jpeg({quality:88,mozjpeg:true}).toFile(target);
 }

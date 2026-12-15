@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: data-led dashboard header · job: inspect site analytics · signature: live GA4 and Search Console reporting · nav: application shell · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: data-led dashboard header · job: inspect site analytics · signature: live GA4 and Search Console reporting · nav: application shell · deal: manual */
 /* Hallmark · waived 85 · the email field is an authentication credential, not a newsletter signup. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve all reporting and authentication states */
 /* Hallmark · answered F7 · metrics are open ruled rows; panels are framed only where the data needs grouping. */
@@ -62,7 +62,7 @@
   --legacy-font-004: Estedad, Tahoma, sans-serif;
 }
 
-/* Hallmark · Almanac redesign · private analytics dashboard */
+/* Hallmark · Signal Studio redesign · private analytics dashboard */
 :root {
   --bg: oklch(84% 0.012 245);
   --surface: oklch(93.5% 0.008 245);
@@ -90,6 +90,7 @@ body { background: var(--bg); color: var(--text); }
   border: 1px solid var(--line);
   border-radius: 0;
   background: var(--surface);
+  color: var(--text);
   box-shadow: none;
 }
 .login-card { padding: clamp(1.5rem, 4vw, 2.5rem); }
@@ -106,7 +107,7 @@ button[type="submit"], .button-primary, .primary-button {
 button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--text);
   background: var(--ink);
-  color: var(--panel-ink);
+  color: var(--text);
 }
 input, select, textarea { border-color: var(--line); background: var(--raised); color: var(--text); }
 input::placeholder, textarea::placeholder { color: var(--muted); }
@@ -114,7 +115,7 @@ a { color: var(--soft); }
 a:hover { color: var(--accent); }
 @media (max-width: 680px) { .shell { width: min(100% - 32px, 1240px); } }
 
-/* Hallmark · Almanac redesign · dashboard information hierarchy */
+/* Hallmark · Signal Studio redesign · dashboard information hierarchy */
 .metric, .panel, .chart-panel, .table-panel, .source-panel, .realtime-panel,
 .google-section, .integration-message, .analytics-note, .attribution-chart,
 .funnel-stage, .status-pill {
@@ -134,7 +135,7 @@ a:hover { color: var(--accent); }
   text-transform: none;
 }
 .section-meta, .card-kicker { color: var(--muted); font-size: 12px; text-wrap: balance; }
-.panel { border: 1px solid var(--line); background: var(--surface); }
+.panel { border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .panel-heading { border-bottom: 1px solid var(--line); }
 .range-switch button, .actions button, .quiet, .secondary {
   border-radius: 0;
@@ -155,7 +156,7 @@ table td { border-bottom: 1px solid var(--line-soft); }
 a:active { color: var(--accent-dark); }
 button:active, .button:active {
   background: var(--accent-dark);
-  color: var(--panel-ink);
+  color: var(--text);
 }
 button:disabled, input:disabled, select:disabled, textarea:disabled {
   cursor: not-allowed;
@@ -207,3 +208,27 @@ small { font-size: 12px !important; }
 .integration-message, .release-link, .site-link {
   font-size: 12px;
 }
+
+/* Signal Studio identity · private analytics workspace */
+:root {
+  color-scheme: dark;
+  --bg: oklch(19% .035 155); --surface: oklch(24% .045 155); --raised: oklch(28% .05 155);
+  --text: oklch(94% .018 112); --soft: oklch(83% .025 130); --muted: oklch(70% .025 140);
+  --line: oklch(66% .035 150 / .82); --line-soft: oklch(88% .025 130 / .1);
+  --accent: oklch(86% .17 112); --ink: oklch(19% .035 155); --panel-ink: var(--text); --focus-ring: oklch(86% .17 112); --danger: oklch(72% .14 35);
+}
+html,body { background:var(--bg); color:var(--text); overflow-x:clip; }
+body { background:var(--bg); }
+.login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel {
+  border-radius:2px; border-color:var(--line); background:var(--surface); color:var(--text); box-shadow:none;
+}
+.brand-mark { border-radius:2px; border-color:var(--line); color:var(--accent); }
+.brand strong { color:var(--text) !important; }
+.brand small { color:var(--soft) !important; }
+.button.primary, button[type=submit] { border-radius:2px; background:var(--accent); border-color:var(--accent); color:var(--ink); }
+.button.primary:hover,button[type=submit]:hover { background:var(--text); border-color:var(--text); }
+input,select,textarea { border-radius:2px; border-color:var(--line); background:var(--bg); color:var(--text); }
+:focus-visible { outline:3px solid var(--focus-ring) !important; outline-offset:3px !important; box-shadow:0 0 0 1px var(--bg) !important; }
+.metric.featured { background:var(--raised); border-color:var(--accent); }
+.metric-top small,.eyebrow,.card-kicker { color:var(--muted); letter-spacing:0; text-transform:none; }
+.status-pill { border-radius:2px; }
