@@ -136,14 +136,14 @@ body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; 
 .skip-link { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: var(--radius-card); }
 .skip-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hero::before { display: none; }
-.hero-grid { min-height: clamp(560px, 68vh, 680px); }
-.hero-visual { min-height: clamp(520px, 64vh, 640px); }
+.hero-grid { min-height: clamp(560px, 68svh, 680px); }
+.hero-visual { min-height: clamp(520px, 64svh, 640px); }
 .art-frame {
-  width: min(100%, 520px); min-height: clamp(500px, 62vh, 620px);
+  width: min(100%, 520px); min-height: clamp(500px, 62svh, 620px);
   border: 0; border-radius: var(--radius-card); background: var(--surface);
 }
 .art-frame::before, .art-frame::after { display: none; }
-.hero-lineart { width: 92%; height: clamp(430px, 58vh, 560px); filter: saturate(.55); }
+.hero-lineart { width: 92%; height: clamp(430px, 58svh, 560px); filter: saturate(.55); }
 .visual-caption {
   inset-block-end: 20px; inset-inline-start: 20px; padding: 8px 12px;
   border: 0; border-inline-start: 2px solid var(--accent); border-radius: 0;
