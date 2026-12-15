@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#17271E">
+  <meta name="theme-color" content="#0b1118">
   <title>تحلیل عملکرد سایت و دانلودها | میانِ ما</title>
   <meta name="description" content="داشبورد خصوصی آمار دانلود کتاب میانِ ما.">
-  <link rel="icon" href="/favicon.svg?v=20261215-3" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=20261215-4" type="image/svg+xml">
   <link rel="alternate icon" href="/icon.png?v=20261215-1" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-icon.png?v=20261215-1">
-  <link rel="stylesheet" href="./admin.css?v=20261215-1">
-  <link rel="stylesheet" href="./redesign.css?v=20261215-2">
+  <link rel="stylesheet" href="./admin.css?v=20261215-3">
+  <link rel="stylesheet" href="./vantage.css?v=20261216-2">
   <script src="./config.js?v=20261121-2"></script>
   <script src="./app.js?v=20261122-6" defer></script>
 </head>
@@ -20,7 +23,7 @@
   <main class="shell">
     <header class="topbar">
       <a class="brand" href="../" aria-label="بازگشت به وب‌سایت">
-        <span class="brand-mark">م</span>
+        <img class="brand-mark" src="/brand-logo.png?v=20261128-2" alt="نشان میانِ ما" width="38" height="38">
         <span><strong>میانِ ما</strong><small>Site & book analytics</small></span>
       </a>
       <a class="site-link" href="../Mian-e-Ma/" target="_blank" rel="noopener noreferrer">صفحۀ کتاب <span>↗</span></a>
@@ -100,7 +103,7 @@
         <div id="chart-empty" class="chart-empty" hidden>هنوز دادهٔ کافی برای رسم روند وجود نداره. بعد از ثبت روزانۀ آمار، نمودار اینجا به‌روزرسانی می‌شه.</div>
         <div id="chart-wrap" class="chart-wrap">
           <svg id="download-chart" viewBox="0 0 920 260" role="img" aria-label="نمودار تعداد دانلودهای روزانه">
-            <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+            
             <g id="chart-grid"></g><path id="chart-area" class="chart-area" d=""></path><polyline id="chart-line" class="chart-line" points=""></polyline><g id="chart-points"></g>
           </svg>
           <div id="chart-labels" class="chart-labels"></div>

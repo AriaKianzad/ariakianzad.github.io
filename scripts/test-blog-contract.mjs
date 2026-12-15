@@ -68,6 +68,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogRedesignCss = await read("src/app/blog/blog-redesign.css");
 const blogChromeCss = await read("src/app/chrome.css");
+const blogVantageCss = await read("src/app/blog/vantage-blog.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
 const imageAltValidationSource = await read("scripts/image-alt-validation.mjs");
@@ -149,7 +150,7 @@ const readerScript = await read("public/blog-reading-tools.js");
 new Script(readerScript, { filename: "public/blog-reading-tools.js" });
 assert.ok(!readerComponent.includes('"use client"'), "reader controls must remain server-rendered because the static export strips Next.js hydration");
 assert.ok(articlePage.includes('<ArticleReadingTools language={language} />') &&
-  articlePage.includes('src="/blog-reading-tools.js?v=20261214-2"') &&
+  articlePage.includes('src="/blog-reading-tools.js?v=20261215-2"') &&
   articlePage.includes('data-reader-theme="light" data-reader-font-scale="1.00"'),
   "article pages must render reader controls and load their same-origin static controller");
 assert.ok(!readerComponent.includes("data-reader-progress-label") && !readerScript.includes("data-reader-progress-label"), "reading progress must be shown as a bar without a numeric percentage label");
@@ -237,8 +238,8 @@ readerClick.click({target:new ReaderElement(themeDark)});
 assert.equal(readerMain.dataset.readerTheme,"dark","the dark theme control must update the article theme");
 assert.equal(readerShell.dataset.readerTheme,"dark","the selected reading theme must also update the blog header shell");
 readerClick.click({target:new ReaderElement(reset)});
-assert.equal(readerMain.dataset.readerTheme,"light","reset must restore the light theme");
-assert.equal(readerShell.dataset.readerTheme,"light","reset must also restore the blog header theme");
+assert.equal(readerMain.dataset.readerTheme,"dark","reset must restore the default Vantage dark theme");
+assert.equal(readerShell.dataset.readerTheme,"dark","reset must also restore the blog header theme");
 assert.equal(readerMain.dataset.readerFontScale,"1.00","reset must restore the default font scale");
 
 const copyHandlers = {};
@@ -1036,8 +1037,8 @@ assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") &&
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
 assert.ok(heroVisualComponent.includes("showAnnotations = true") && heroVisualComponent.includes("{showAnnotations ? (") && listingPage.includes("showAnnotations={false}"), "the blog must suppress decorative English hero annotations without changing the homepage default");
 assert.ok(blogCss.includes("display: grid;") && blogCss.includes('grid-template-areas: "visual copy"') && blogCss.includes("min(44vw, 190px)") && blogCss.includes("direction: rtl;") && blogCss.includes("text-align: right;") && blogCss.includes(".blog-theme .blog-load-more button") && blogCss.includes("min-height: 46px"), "mobile blog hero must keep the H1 on the right, a responsive animation on the left and a centered touch-friendly load-more button");
-assert.ok(signalScene.includes("isCompactBlogFrame ? 0.016 : 0.005") && signalScene.includes("isCompactBlogFrame ? 0.06 : 0.035") && signalScene.includes("new THREE.TubeGeometry(connectorCurve, 180, 0.016, 7, true)") && signalScene.includes("isCompactBlogFrame ? 0.06 : 0.012"), "the blog hero must use thicker orbital lines, larger nodes and particles without changing the homepage scene");
-assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#315B43")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
+assert.ok(signalScene.includes("const columns = compact ? 96 : 180") && signalScene.includes("const rows = compact ? 60 : 120") && signalScene.includes('new THREE.Color("#3b5062")') && signalScene.includes('new THREE.Color("#86a3b3")') && signalScene.includes('new THREE.Color("#e4f6fa")') && signalScene.includes('new THREE.Color("#bcf053")'), "the blog hero must reuse the Vantage terrain scene with a lower-density compact point field");
+assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#bcf053")') && signalScene.includes('renderer.setClearColor(0x0b1118, 0)') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the Vantage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
 assert.ok(publicHeader.includes('src="/brand-logo.png?v=20261128-2"') &&
@@ -1048,7 +1049,8 @@ assert.ok(publicHeader.includes('src="/brand-logo.png?v=20261128-2"') &&
 assert.ok(blogCss.includes(".blog-theme .blog-header-blog-link {") && blogCss.includes('grid-template-areas:"visual copy"') && blogCss.includes("position:absolute;"), "blog header and hero must retain their desktop/mobile layout contracts");
 assert.ok(listingPage.includes("blog-intro-description") && listingPage.includes("settings.description"), "blog homepage must show the configured homepage description separately from its SEO description");
 assert.ok(blogCss.includes(".blog-theme .blog-intro > .blog-intro-description") && blogCss.includes("grid-column:1 / -1") && blogCss.includes("max-width:none"), "homepage description must have a full-width responsive row on mobile and desktop");
-assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261215-3"') && blogLayout.includes('themeColor: "#E8EDE0"'), "blog must use the shared favicon and the Almanac browser theme colour");
+assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261215-4"') && blogLayout.includes('themeColor: "#0b1118"'), "blog must use the shared favicon and the Vantage browser theme colour");
+assert.ok(blogVantageCss.includes(".blog-theme.theme-paper") && blogVantageCss.includes("--blog-ink-soft: var(--ink-soft)") && blogVantageCss.includes(".blog-theme[data-reader-theme=\"light\"]"), "Vantage must override legacy theme colours while preserving reader theme changes");
 assert.ok(blogLayout.includes('lang={language}') && blogLayout.includes('dir={direction}'), "the blog shell must declare its active language and direction for all nested content");
 assert.ok(publicHeader.includes('className="blog-skip-link" href="#main"') && blogChromeCss.includes(".blog-skip-link:focus-visible"), "blog header must provide keyboard-visible skip navigation");
 assert.ok((listingPage.match(/<main id="main"/g)||[]).length===1 && (articlePage.match(/<main id="main"/g)||[]).length===2 && (categoryPage.match(/<main id="main"/g)||[]).length===2 && contactPage.includes('<main id="main"') && blogNotFound.includes('<main id="main"') && notFoundContent.includes('<main id="main"'), "all public blog routes and blog 404 states must provide a main landmark target");
@@ -1078,18 +1080,20 @@ assert.ok(contactEdge.includes("GOOGLE_APPS_SCRIPT_URL") && contactEdge.includes
 assert.ok(googleContactScript.includes("MailApp.sendEmail") && googleContactScript.includes("BLOG_CONTACT_TOKEN") && googleContactScript.includes("BLOG_CONTACT_TO_EMAIL") && googleContactScript.includes("CacheService"), "Google Apps Script mail sender must protect its endpoint, use the owner's Gmail and deduplicate submissions");
 assert.ok(contactEdge.includes("consume_blog_contact_rate_limit") && contactEdge.includes("companyFax") && contactEdge.includes("SITE_ORIGIN"), "contact endpoint must enforce origin, honeypot and rate limits");
 assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && contactMigration.includes("SECURITY DEFINER") && contactMigration.includes("GRANT EXECUTE ON FUNCTION public.consume_blog_contact_rate_limit"), "contact rate limiting must use a private database function");
-assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
-  signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  signalScene.includes("coreGeometry.computeVertexNormals()") &&
-  signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") &&
-  signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.5 : 2.35') &&
-  signalScene.includes("visibleHalfHeight / Math.tan") &&
-  !signalScene.includes("new THREE.SphereGeometry(0.92"),
-  "shared asymmetric homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
-assert.ok(signalScene.includes("new THREE.MeshPhysicalMaterial({") && signalScene.includes("new THREE.MeshStandardMaterial({") && signalScene.includes("innerGeometry.dispose()") && signalScene.includes("renderer.dispose()"), "shared homepage hero meshes and WebGL resources must be disposed cleanly");
+assert.ok(signalScene.includes("const columns = compact ? 96 : 180") &&
+  signalScene.includes("const rows = compact ? 60 : 120") &&
+  signalScene.includes("new THREE.ShaderMaterial({") &&
+  signalScene.includes("gl_PointSize = clamp") &&
+  signalScene.includes("renderer.setClearColor(0x0b1118, 0)"),
+  "the shared Vantage point-cloud scene must scale its density and point size for the blog viewport");
+assert.ok(signalScene.includes("cloudGeometry.dispose()") &&
+  signalScene.includes("cloudMaterial.dispose()") &&
+  signalScene.includes("renderer.dispose()") &&
+  !signalScene.includes("new THREE.Mesh") &&
+  !signalScene.includes("new THREE.PlaneGeometry"), "the point-only Vantage scene must dispose its WebGL resources without adding a sweep mesh");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
-  rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
+  rootLayout.includes("style-src 'self' https://fonts.googleapis.com ${blogStyleHashes}") &&
   !rootLayout.includes("'unsafe-inline'") &&
   blogLayout.includes("getBlogThemeStyles(settings)") &&
   blogLayout.includes("<style>{themeStyles}</style>") &&
@@ -1211,7 +1215,7 @@ assert.ok(adminApp.includes('relation="follow"') && adminApp.includes('"data-lin
 assert.ok(!adminApp.slice(adminApp.indexOf("function clipboardHeadingLevel"),adminApp.indexOf("function cleanClipboardNode")).includes('querySelectorAll?.("[style]")'), "Google Docs heading detection must not promote an entire paragraph based on a single styled child run");
 
 assert.ok(adminApp.includes('explicitRelation==="follow"') && adminApp.includes('if(relation!=="follow"||explicitRelation==="follow")'), "an explicitly selected follow relation must survive Markdown serialization and subsequent editing");
-assert.ok(adminHtml.includes('app.js?v=20261209-2') && adminHtml.includes('blog.css?v=20261203-2') && adminHtml.includes('editor-core.js?v=20261203-1'), "the admin editor assets must use current cache keys after code-block list preservation and prompt typography updates");
+assert.ok(adminHtml.includes('app.js?v=20261209-2') && adminHtml.includes('blog.css?v=20261215-4') && adminHtml.includes('editor-core.js?v=20261203-1'), "the admin editor assets must use current cache keys after code-block list preservation and prompt typography updates");
 assert.ok(adminApp.includes("function handleNumberedHeadingEnter(event)") && adminApp.includes('$("#post-content").addEventListener("keydown",handleNumberedHeadingEnter)') && adminApp.includes('list?.tagName!=="OL"') && adminApp.includes("numberedListItemHasHeading(item)") && adminApp.includes("trailing.extractContents()") && adminApp.includes('const nextItem=document.createElement("li")'), "Enter inside a numbered heading item must create continuation paragraphs in the same LI and only create the next LI from an empty continuation");
 assert.ok(blogCss.includes(".blog-prose li>h3") && blogCss.includes("display:block") && blogCss.includes(".blog-prose li>h3 + p") && adminCss.includes(".editor-richtext li>h3") && adminCss.includes(".editor-richtext li>h3 + p") && adminCss.includes("display:block"), "numbered H3 headings and their descriptions must remain separate visual blocks inside one list item");
 assert.ok(adminHtml.includes("وقتی به خط خالی رسیدی، یک Enter دیگه شمارۀ بعدی رو می‌سازه"), "the editor must explain how to continue the current numbered item and start the next one");
@@ -1358,11 +1362,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#315B43"') &&
-  blogOgSource.includes('fill="#F0F2E8"') &&
-  blogOgSource.includes('fill="#F8F9F1"') &&
-  blogOgSource.includes('fill="#17271E"'),
-  "fallback blog social previews must use the same mineral, surface, ink and forest palette");
+assert.ok(blogOgSource.includes('const accent="#C7EF55"') &&
+  blogOgSource.includes('fill="#0B1118"') &&
+  blogOgSource.includes('fill="#121A22"') &&
+  blogOgSource.includes('fill="#DCE5EB"'),
+  "fallback blog social previews must use the same Vantage graphite, surface, steel and signal palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),

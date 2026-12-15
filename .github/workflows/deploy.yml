@@ -45,21 +45,21 @@ jobs:
             https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint.mjs \
             --output /tmp/hallmark-sloplint.mjs
           node /tmp/hallmark-sloplint.mjs \
-            src/app/redesign.css \
-            src/app/identity.css \
-            src/app/blog/blog-redesign.css \
-            src/app/blog/identity.css \
-            public/Mian-e-Ma/redesign.css \
-            public/admin/redesign.css \
-            public/admin/blog/redesign.css \
+            src/app/vantage.css \
+            src/app/blog/vantage-blog.css \
+            public/Mian-e-Ma/vantage.css \
+            public/admin/vantage.css \
+            public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
+            src/client/signal-scene.ts \
+            src/client/hero-visual.ts \
             src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            --genre editorial --scope page --json
+            --genre modern-minimal --scope page --json
 
       - name: Verify complete brand logo image
         run: node scripts/verify-brand-logo.mjs
@@ -132,6 +132,7 @@ jobs:
           curl --fail --silent --show-error --max-time 30 \
             https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint-render.mjs \
             --output /tmp/sloplint-render.mjs
+          sed -i "s/\x27networkidle0\x27/\x27domcontentloaded\x27/" /tmp/sloplint-render.mjs
           npm install --prefix /tmp/hallmark puppeteer
           node scripts/serve.mjs 4173 > /tmp/aria-hallmark-preview.log 2>&1 &
           SERVER_PID=$!
@@ -140,48 +141,50 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
             sleep 1
           done
-          mapfile -t BLOG_PATHS < <(python3 - <<'PY'
+          mapfile -t SITE_PATHS < <(python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from urllib.parse import urlparse
           root = ET.parse("out/sitemap.xml").getroot()
           ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-          paths = [urlparse(node.text or "").path for node in root.findall(".//sm:loc", ns)]
-          article = next((p for p in paths if p.startswith("/blog/") and p.count("/") >= 3 and "/category/" not in p and not p.endswith("/contact/")), "/blog/")
-          category = next((p for p in paths if p.startswith("/blog/category/")), "/blog/")
-          print(article)
-          print(category)
+          paths = sorted({urlparse(node.text or "").path for node in root.findall(".//sm:loc", ns)})
+          for path in paths:
+              print(path)
           PY
           )
-          for path in / /blog/ "${BLOG_PATHS[0]}" "${BLOG_PATHS[1]}" /blog/contact/ /Mian-e-Ma/ /admin/ /admin/blog/ /404.html; do
+          EXTRA_PATHS=(/admin/ /admin/blog/ /404.html)
+          ALL_PATHS=("${SITE_PATHS[@]}" "${EXTRA_PATHS[@]}")
+          for path in "${ALL_PATHS[@]}"; do
             curl --fail --silent "http://127.0.0.1:4173${path}" >/dev/null
           done
+          RENDER_URL_ARGS=()
+          for path in "${ALL_PATHS[@]}"; do
+            [[ "${path}" == *.html ]] && continue
+            RENDER_URL_ARGS+=("http://127.0.0.1:4173${path}")
+          done
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
-            src/app/redesign.css \
-            src/app/identity.css \
-            src/app/blog/blog-redesign.css \
-            src/app/blog/identity.css \
+            src/app/globals.css \
+            src/app/chrome.css \
+            src/app/sections.css \
+            src/app/vantage.css \
+            src/app/blog/blog.css \
+            src/app/blog/vantage-blog.css \
             public/Mian-e-Ma/styles.css \
-            public/Mian-e-Ma/redesign.css \
+            public/Mian-e-Ma/vantage.css \
             public/admin/admin.css \
-            public/admin/redesign.css \
-            public/admin/blog/redesign.css \
+            public/admin/vantage.css \
+            public/admin/blog/blog.css \
+            public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
+            src/client/signal-scene.ts \
+            src/client/hero-visual.ts \
             src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            --genre editorial --scope app --render --json \
-            --url http://127.0.0.1:4173/ \
-            --url http://127.0.0.1:4173/blog/ \
-            --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
-            --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
-            --url http://127.0.0.1:4173/blog/contact/ \
-            --url http://127.0.0.1:4173/Mian-e-Ma/ \
-            --url http://127.0.0.1:4173/admin/ \
-            --url http://127.0.0.1:4173/admin/blog/ \
-            --url http://127.0.0.1:4173/404.html
+            --genre modern-minimal --scope app --render --json \
+            "${RENDER_URL_ARGS[@]}"
 
       - name: Verify personal site, book page and sitemap
         shell: bash

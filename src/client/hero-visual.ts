@@ -40,7 +40,19 @@ function observeHero() {
   observer?.disconnect();
   observer = null;
 
-  if (reducedMotion.matches || roots.size === 0) return;
+  if (reducedMotion.matches) {
+    roots.forEach((root) => {
+      const dispose = disposers.get(root);
+      if (dispose) {
+        dispose();
+        disposers.delete(root);
+      }
+      root.classList.remove("is-live");
+      root.dataset.sceneLoaded = "";
+    });
+    return;
+  }
+  if (roots.size === 0) return;
 
   if (typeof IntersectionObserver === "undefined") {
     roots.forEach(loadScene);

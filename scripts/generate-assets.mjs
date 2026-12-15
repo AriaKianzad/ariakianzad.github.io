@@ -18,10 +18,10 @@ import wawoff2Module from "wawoff2";
 const wawoff2 = wawoff2Module.default ?? wawoff2Module;
 
 const ROOT = process.cwd();
-const ACCENT = "#315B43";
-const INK = "#17271E";
-const PAPER = "#F0F2E8";
-const SIGNAL = "#C9E85A";
+const ACCENT = "#0b1118";
+const INK = "#dce5eb";
+const PAPER = "#dce5eb";
+const SIGNAL = "#c7ef55";
 
 const toBufferSource = (data) =>
   data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);

@@ -1,29 +1,29 @@
 /* ==========================================================================
    Aria Kianzad / Design system
-   Mineral paper, forest ink and a restrained chartreuse signal.
+   Graphite, steel and a restrained chartreuse signal.
    ========================================================================== */
 
 :root {
-  --bg: #F0F2E8;
-  --bg-raised: #F8F9F1;
-  --bg-soft: #E2E9DE;
-  --ink: #17271E;
-  --ink-soft: #344D3F;
-  --muted: #617766;
-  --line: rgba(23, 39, 30, 0.13);
-  --line-strong: rgba(23, 39, 30, 0.27);
-  --accent: #315B43;
-  --accent-soft: #829A72;
-  --accent-dark: #1E382B;
-  --signal: #C9E85A;
-  --signal-soft: #D6EF68;
-  --signal-dark: #506B2D;
-  --panel-dark: #17271E;
-  --panel-dark-soft: #244734;
-  --panel-ink: #F0F2E8;
-  --panel-ink-soft: #DCE7D8;
-  --panel-muted: #9EAF9A;
-  --panel-line: rgba(240, 242, 232, 0.18);
+  --bg: oklch(13.5% 0.012 235);
+  --bg-raised: oklch(17% 0.014 235);
+  --bg-soft: oklch(21% 0.016 235);
+  --ink: oklch(95% 0.006 230);
+  --ink-soft: oklch(82% 0.012 230);
+  --muted: oklch(66% 0.016 230);
+  --line: oklch(27% 0.014 235);
+  --line-strong: oklch(34% 0.016 235);
+  --accent: oklch(89% 0.19 126);
+  --accent-soft: oklch(93% 0.17 126);
+  --accent-dark: oklch(78% 0.15 126);
+  --signal: oklch(89% 0.19 126);
+  --signal-soft: oklch(93% 0.17 126);
+  --signal-dark: oklch(72% 0.15 126);
+  --panel-dark: #091015;
+  --panel-dark-soft: #111A1F;
+  --panel-ink: #EBEFF2;
+  --panel-ink-soft: #BDC6CA;
+  --panel-muted: #89949A;
+  --panel-line: rgba(235, 239, 242, 0.18);
 
   --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -47,7 +47,7 @@
   --duration: 340ms;
   --duration-slow: 800ms;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -89,8 +89,8 @@ body::before {
   pointer-events: none;
   opacity: 0.22;
   background-image:
-    linear-gradient(rgba(49, 91, 67, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(49, 91, 67, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(52, 65, 76, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 65, 76, 0.22) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
@@ -164,7 +164,7 @@ ol {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(49, 91, 67, 0.1);
+  box-shadow: 0 0 0 4px rgba(199, 239, 85, 0.12);
   content: "";
 }
 
@@ -227,12 +227,12 @@ ol {
 .button--primary {
   background: var(--accent);
   color: var(--bg-raised);
-  box-shadow: 0 8px 28px rgba(49, 91, 67, 0.16);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
 }
 
 .button--primary:hover {
   background: var(--accent-dark);
-  box-shadow: 0 10px 24px rgba(75, 29, 44, 0.2);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
 }
 
 .button--text {

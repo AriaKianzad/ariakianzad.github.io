@@ -57,7 +57,6 @@ const [
   hero,
   heroEntry,
   heroScene,
-  homeScenes,
   globals,
   chrome,
   sections,
@@ -90,7 +89,6 @@ const [
   read("src/components/hero-visual.tsx"),
   read("src/client/hero-visual.ts"),
   read("src/client/signal-scene.ts"),
-  read("src/client/home-scenes.ts"),
   read("src/app/globals.css"),
   read("src/app/chrome.css"),
   read("src/app/sections.css"),
@@ -216,21 +214,21 @@ assert.ok(socialGenerator.includes('join(root, "assets-src/Estedad-Regular.ttf")
   !socialGenerator.includes("data:font/ttf;base64"),
   "social previews must load the bundled Estedad faces directly instead of relying on unsupported embedded @font-face data");
 const homepageSvgSource = socialGenerator.split("const homepageSvg = `")[1]?.split("</svg>`")[0] ?? "";
-assert.ok(homepageSvgSource.includes('fill="#F0F2E8"') &&
-  homepageSvgSource.includes('fill="#315B43"') &&
-  homepageSvgSource.includes('fill="#17271E"'),
-  "homepage social preview must use the new mineral, forest and ink palette");
+assert.ok(homepageSvgSource.includes('fill="#0B1118"') &&
+  homepageSvgSource.includes('fill="#C7EF55"') &&
+  homepageSvgSource.includes('fill="#DCE5EB"'),
+  "homepage social preview must use the Vantage graphite, steel and signal palette");
 assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(homepageSvgSource),
   "homepage social preview must not retain the previous dark-lime palette");
 
 
 
-assert.ok(!faviconSource.includes('fill="#FBFBF7"') &&
-  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#315B43"/>') &&
-  faviconSource.includes('stroke="#F0F2E8"') &&
-  faviconSource.includes('fill="#C9E85A"') &&
+assert.ok(
+  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#0b1118"/>') &&
+  faviconSource.includes('stroke="#dce5eb"') &&
+  faviconSource.includes('fill="#c7ef55"') &&
   faviconSource.includes('<path d="M108 356 181 155'),
-  "the shared favicon must have a transparent outer canvas, a forest tile, a mineral monogram and a chartreuse signal dot");
+  "the shared favicon must have a transparent outer canvas, a graphite tile, a steel monogram and a chartreuse signal dot");
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
@@ -243,8 +241,8 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     html.includes('href="/apple-icon.png'),
     "the shared favicon set must be used in every standalone page");
 }
-assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-3"') &&
-  blogLayout.includes('url: "/favicon.svg?v=20261215-3"'),
+assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-4"') &&
+  blogLayout.includes('url: "/favicon.svg?v=20261215-4"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
 assert.ok(!blogLayout.includes("blog-favicon.svg") &&
   !layout.includes("blog-favicon.svg"),
@@ -273,10 +271,10 @@ assert.ok(blogLayout.includes('/blog-listing.js') &&
 
 
 const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</svg>`;")[0] ?? "";
-const bookPreviewColors = ["#F0F2E8", "#F8F9F1", "#17271E", "#315B43"];
+const bookPreviewColors = ["#0B1118", "#121A22", "#DCE5EB", "#C7EF55"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
   !bookSvgSource.includes("linearGradient") && !bookSvgSource.includes("filter id="),
-  "book social preview must use the current mineral, surface, ink and forest palette");
+  "book social preview must use the Vantage graphite, steel and signal palette");
 assert.ok(!/(#36534f|#244241|#78958f)/i.test(bookSvgSource),
   "book social preview must not retain the previous teal palette");
 assert.equal(
@@ -294,6 +292,8 @@ assert.ok(socialGenerator.includes("mian-e-ma-cover-v2.webp") &&
 
 
 
+const vantageStyles = await read("src/app/vantage.css");
+
 // Accessibility and consent controls stay out of the normal page flow.
 assert.ok(siteChrome.includes('className="skip-link" href="#main"'), "keyboard skip navigation must remain available on portfolio routes");
 assert.ok(siteChrome.includes('<main id="main" tabIndex={-1} lang="en">'), "the portfolio skip-link target must accept keyboard focus");
@@ -302,7 +302,7 @@ assert.ok(chrome.includes(".skip-link:focus-visible"), "skip navigation must app
 assert.ok(notFoundContent.includes('<div className="not-found-page not-found-main"') && !notFoundContent.includes('<main className="not-found-page not-found-main"'), "root 404 content must not nest a main landmark inside SiteChrome's main");
 assert.ok(layout.includes('role="region"') && layout.includes('aria-labelledby="analytics-consent-title"') && !layout.includes('role="dialog"'), "portfolio privacy preferences must use non-modal labelled-region semantics");
 assert.ok(bookPage.includes('role="region"') && bookPage.includes('aria-labelledby="analytics-consent-title"') && !bookPage.includes('role="dialog"'), "book privacy preferences must use non-modal labelled-region semantics");
-assert.ok(chrome.includes(".analytics-consent {\n  position: fixed;"), "analytics consent panel must be viewport-fixed");
+assert.ok(chrome.includes(".analytics-consent {\n  position: fixed;") && vantageStyles.includes(".analytics-consent { position: fixed;"), "analytics consent panel must remain viewport-fixed in the active Vantage layer");
 assert.ok(chrome.includes(".analytics-preferences {\n  position: fixed;"), "analytics shortcut must be viewport-fixed");
 assert.ok(chrome.includes(".analytics-consent[hidden]") && chrome.includes("display: none !important"), "hidden consent controls must respect the hidden attribute");
 assert.ok(chrome.includes("@media (max-width: 560px)"), "consent controls need a narrow-screen layout");
@@ -337,52 +337,36 @@ assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a loc
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
 assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual showAnnotations={false} />'),
   "homepage and blog archive must mount the same reusable hero component");
-assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
-  heroScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  heroScene.includes("coreGeometry.computeVertexNormals()") &&
-  heroScene.includes("flatShading: true") &&
-  heroScene.includes('new THREE.Color("#1E382B")') &&
-  heroScene.includes('new THREE.Color("#C9E85A")') &&
-  !/isBlog|blogTheme|blogAccent|0x718b86|#28483e|new THREE\.SphereGeometry\(0\.92/.test(heroScene),
-  "homepage and blog must share the asymmetric signal crystal, materials, palette and motion configuration");
+assert.ok(heroScene.includes('const columns = compact ? 96 : 180') &&
+  heroScene.includes('const rows = compact ? 60 : 120') &&
+  heroScene.includes('new THREE.Color("#3b5062")') &&
+  heroScene.includes('new THREE.Color("#86a3b3")') &&
+  heroScene.includes('new THREE.Color("#e4f6fa")') &&
+  heroScene.includes('new THREE.Color("#bcf053")') &&
+  heroScene.includes('new THREE.ShaderMaterial') &&
+  heroScene.includes('renderer.setClearColor(0x0b1118, 0)') &&
+  heroScene.includes('const sweepPhase = (elapsed % 7.2) / 7.2') &&
+  heroScene.includes('Math.abs(x - sweepX) < activeRange') &&
+  !heroScene.includes('new THREE.Mesh') &&
+  !heroScene.includes('new THREE.PlaneGeometry') &&
+  !/isBlog|blogTheme|blogAccent|new THREE\.IcosahedronGeometry\(0\.92/.test(heroScene),
+  "homepage and blog must share the Vantage terrain point cloud, steel materials, signal accent and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
-assert.ok(homeScenes.includes('size: compact ? 0.024 : 0.022') &&
-  homeScenes.includes('size: compact ? 0.014 : 0.013'),
-  "homepage wave points and particles must stay within small world-space sizes");
-const pointMaterialBlocks = [...homeScenes.matchAll(/new THREE\.PointsMaterial\(\{([\s\S]*?)\}\)/g)].map(([, block]) => block);
-const pointSizes = pointMaterialBlocks.flatMap((block) =>
-  [...block.matchAll(/size:\s*(?:compact\s*\?\s*)?([0-9.]+)/g)].map(([, size]) => Number(size))
-);
-assert.ok(pointSizes.length >= 3 && pointSizes.every((size) => size > 0 && size <= 0.05),
-  "homepage point materials must not create oversized square overlays");
-assert.ok(globals.includes("--accent: #315B43;") &&
-  globals.includes("--signal: #C9E85A;") &&
-  globals.includes("color-scheme: light") &&
-  sections.includes("var(--accent)") &&
-  homeScenes.includes('new THREE.Color("#315B43")'),
-  "the new forest-and-chartreuse editorial palette must be used across the homepage");
-assert.ok(!/(#c6e887|#7d83ff|#ff8a70|198,\s*232,\s*135|125,\s*131,\s*255)/i.test(globals + sections + homeScenes),
+assert.ok(globals.includes("--bg: oklch(13.5% 0.012 235);") &&
+  globals.includes("--accent: oklch(89% 0.19 126);") &&
+  globals.includes("--signal: oklch(89% 0.19 126);") &&
+  globals.includes("color-scheme: dark") &&
+  sections.includes("var(--accent)"),
+  "the Vantage graphite, steel and chartreuse palette must be the global design foundation");
+assert.ok(!/(#315B43|#C9E85A|#F0F2E8|#17271E|#c6e887|#7d83ff|#ff8a70)/i.test(globals + sections),
   "previous homepage palettes must be fully removed");
-assert.ok(page.includes('className="home-scene-slot home-scene-slot--orbit"') &&
-  page.includes('className="home-scene-slot home-scene-slot--flow"'),
-  "each internal animation must live in its own inter-section slot");
-const manifestoEnd = page.indexOf("</section>", page.indexOf('className="manifesto section"'));
-const orbitSlot = page.indexOf('className="home-scene-slot home-scene-slot--orbit"');
-const expertiseStart = page.indexOf('<section className="expertise section"');
-const methodEnd = page.indexOf("</section>", page.indexOf('className="method section"'));
-const flowSlot = page.indexOf('className="home-scene-slot home-scene-slot--flow"');
-const rexoStart = page.indexOf('<section className="rexo-section"');
-assert.ok(orbitSlot > manifestoEnd && orbitSlot < expertiseStart,
-  "orbit scene must be centered between manifesto and expertise sections");
-assert.ok(flowSlot > methodEnd && flowSlot < rexoStart,
-  "flow scene must be centered between method and Rexo sections");
-const orbitSlotCss = sections.split(".home-scene-slot {")[1]?.split("}")[0] ?? "";
-assert.ok(orbitSlotCss.includes("padding-block") && !orbitSlotCss.includes("border"),
-  "floating scenes must use balanced vertical padding without a frame");
-assert.ok(sections.includes(".home-scene {") && sections.includes("overflow: visible;") &&
-  !sections.includes("border-block: 1px solid var(--line);"),
-  "floating scenes must not be enclosed by top or bottom rules");
+assert.ok(!page.includes("home-scene-slot") && !sections.includes(".home-scene-slot") &&
+  !packageJson.includes("src/client/home-scenes.ts") && packageJson.includes("src/client/hero-visual.ts"),
+  "the point-cloud hero must remain the single 3D signature; secondary scenes must not ship");
+assert.ok(heroScene.includes('uPointSize: { value: compact ? 0.25 : 0.28 }') &&
+  heroScene.includes('gl_PointSize = clamp(uPointSize * (72.0 / max(1.0, -mvPosition.z)), 1.0, 5.5)'),
+  "the terrain point cloud must use responsive, bounded point sizing");
 assert.ok(heroScene.includes("visibilitychange"), "scene animation must pause when the tab is hidden");
 assert.ok(heroScene.includes("renderer.dispose()"), "WebGL resources must be disposed during cleanup");
 assert.ok(heroEntry.includes("prefers-reduced-motion: reduce"), "entrypoint must enforce reduced-motion preference");
