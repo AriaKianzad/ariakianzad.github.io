@@ -46,7 +46,8 @@ body { font-family: var(--font-body); font-size: 17px; font-weight: 300; font-va
 .audience-list li { padding: 16px 0; color: var(--soft); }
 .card, .quote-card, .download-card, .credits-panel, .note-small { position: relative; border: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: none; color: var(--ink); }
 .card::after, .quote-card::after, .download-card::after, .credits-panel::after, .note-small::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
-.book-cover, .cover-frame, .art-frame { border-radius: var(--radius-card); background: var(--surface); box-shadow: none; }
+.book-cover, .cover-frame, .art-frame { position: relative; border: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: none; }
+.book-cover::after, .cover-frame::after, .art-frame::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .quick-facts { border-block: 1px solid var(--line); }
 .quote-card { padding: clamp(24px,4vw,44px); }
 .download-section { background: var(--surface); border-block: 1px solid var(--line); }
