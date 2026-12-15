@@ -122,9 +122,9 @@ export default function HomePage() {
           <div className="home-scene home-scene--orbit" data-home-scene="orbit" aria-hidden="true">
             <canvas className="home-scene__canvas" data-home-scene-canvas />
             <div className="home-scene__fallback" />
-            <span className="home-scene__label">01 / FIND THE SIGNAL</span>
-            <span className="home-scene__caption">INSIGHT · POSITION · EXPRESSION</span>
-            <span className="home-scene__hint">TAP TO DISTURB</span>
+            <span className="home-scene__label">01 / Find the signal</span>
+            <span className="home-scene__caption">Insight / Position / Expression</span>
+            <span className="home-scene__hint">Tap to disturb</span>
           </div>
         </div>
       </div>
@@ -206,9 +206,9 @@ export default function HomePage() {
           <div className="home-scene home-scene--flow" data-home-scene="flow" aria-hidden="true">
             <canvas className="home-scene__canvas" data-home-scene-canvas />
             <div className="home-scene__fallback" />
-            <span className="home-scene__label">02 / FOLLOW THE IDEA</span>
-            <span className="home-scene__caption">LISTEN · INVESTIGATE · POSITION · EXPRESS</span>
-            <span className="home-scene__hint">TAP TO TRACE</span>
+            <span className="home-scene__label">02 / Follow the idea</span>
+            <span className="home-scene__caption">Listen / Investigate / Position / Express</span>
+            <span className="home-scene__hint">Tap to trace</span>
           </div>
         </div>
       </div>
