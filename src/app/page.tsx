@@ -69,7 +69,7 @@ export default function HomePage() {
                   {hero.primaryCta.label}
                   <span className="button__arrow" aria-hidden="true">↗</span>
                 </a>
-                <a className="button button--text" href={hero.secondaryCta.href}>
+                <a className="hero__text-link" href={hero.secondaryCta.href}>
                   {hero.secondaryCta.label}
                   <span aria-hidden="true">↓</span>
                 </a>
