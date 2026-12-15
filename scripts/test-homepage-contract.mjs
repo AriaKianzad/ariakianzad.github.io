@@ -234,7 +234,7 @@ assert.ok(!faviconSource.includes('fill="#f3f0e8"') &&
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261128-1"') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-1"') &&
   !layout.includes('/og/og.png'),
   "JSON-LD and social metadata must reference the same current JPEG preview");
 for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
@@ -244,7 +244,7 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     "the shared favicon set must be used in every standalone page");
 }
 assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-2"') &&
-  blogLayout.includes('url: "/favicon.svg?v=20261128-1"'),
+  blogLayout.includes('url: "/favicon.svg?v=20261215-2"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
 assert.ok(!blogLayout.includes("blog-favicon.svg") &&
   !layout.includes("blog-favicon.svg"),
@@ -276,11 +276,11 @@ const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</sv
 const bookPreviewColors = ["#D1D8DF", "#E5E9ED", "#17232B", "#842D55"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
   !bookSvgSource.includes("linearGradient") && !bookSvgSource.includes("filter id="),
-  "book social preview must use the current paper, plum, brass and ink palette");
+  "book social preview must use the current slate, sheet, ink and magenta palette");
 assert.ok(!/(#36534f|#244241|#78958f)/i.test(bookSvgSource),
   "book social preview must not retain the previous teal palette");
 assert.equal(
-  [...bookSvgSource.matchAll(/<text class="fa"[^>]*text-anchor="end" direction="rtl"/g)].length,
+  [...bookSvgSource.matchAll(/<text[^>]*text-anchor="end" direction="rtl"/g)].length,
   6,
   "all six Persian book-preview text lines must be anchored away from the cover column",
 );
