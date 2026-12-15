@@ -89,7 +89,7 @@
 .blog-search input{width:100%;min-width:0;border:0;background:transparent;color:var(--blog-ink);outline:0;font-size:13px}
 .blog-search input::placeholder{color:#7D6D74}
 .blog-category-filters{display:flex;flex-wrap:wrap;gap:7px}
-.blog-category-filters button{border:1px solid var(--blog-line);background:transparent;color:var(--blog-ink-soft);padding:6px 12px;font-size:11px;cursor:pointer;transition:all .18s ease}
+.blog-category-filters button{border:1px solid var(--blog-line);background:transparent;color:var(--blog-ink-soft);padding:6px 12px;font-size:11px;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 .blog-category-filters button.active,.blog-category-filters button:hover{border-color:var(--blog-accent);background:var(--blog-accent);color:var(--blog-paper)}
 .blog-category-filters small{margin-inline-start:4px;opacity:.65}
 .blog-results-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:var(--blog-muted);font-size:10px}
@@ -99,7 +99,7 @@
 .blog-empty h2{margin:10px 0 4px;font-size:24px}
 .blog-empty p{margin:0;color:var(--blog-muted);font-size:12px}
 .blog-load-more{display:flex;justify-content:center;margin-top:36px}
-.blog-load-more button{min-width:190px;padding:12px 20px;border:1px solid var(--blog-accent);background:transparent;color:var(--blog-accent);font-size:12px;cursor:pointer;transition:all .2s ease}
+.blog-load-more button{min-width:190px;padding:12px 20px;border:1px solid var(--blog-accent);background:transparent;color:var(--blog-accent);font-size:12px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
 .blog-load-more button:hover{background:var(--blog-accent);color:var(--blog-paper)}
 .blog-category-heading{padding-block:80px 34px}
 .blog-category-heading h1{font-size:clamp(38px,6vw,64px)}
@@ -2649,7 +2649,7 @@ body:has(.blog-theme) .analytics-preferences:hover {
 .blog-reading-progress::-webkit-progress-bar {background:var(--blog-line)}
 .blog-reading-progress::-webkit-progress-value {
   background:var(--blog-accent);
-  transition:width 120ms linear;
+  
 }
 .blog-reading-progress::-moz-progress-bar {
   background:var(--blog-accent);
