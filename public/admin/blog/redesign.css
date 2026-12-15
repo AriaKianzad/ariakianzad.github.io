@@ -72,7 +72,7 @@
   --line: var(--legacy-color-050);
   --accent: var(--legacy-color-051);
   --danger: var(--legacy-color-052);
-  --green: var(--legacy-color-051);
+  --green: oklch(45% 0.110 150);
 }
 html, body { overflow-x: clip; background: var(--paper); color: var(--ink); }
 .login-screen { background: var(--paper); }
