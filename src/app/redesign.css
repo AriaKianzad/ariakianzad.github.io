@@ -27,6 +27,7 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --header-h: 76px;
   --section-space: clamp(6rem, 10vw, 10rem);
+  --column-gap: clamp(2rem, 4vw, 4rem);
   --duration-fast: 120ms;
   --duration: 220ms;
   --duration-slow: 420ms;
@@ -152,7 +153,7 @@ img, svg, canvas { max-width: 100%; }
 .hero__grid {
   min-height: min(660px, calc(100svh - var(--header-h) - 145px));
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(1rem, 3vw, 3.25rem);
+  gap: var(--column-gap);
 }
 .hero__copy { max-width: 720px; padding-block: 1rem; }
 .hero__descriptor { margin-bottom: 1.5rem; }
@@ -222,7 +223,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 /* Homepage sections: rules and type carry hierarchy, not decorative tiles */
 .manifesto__grid {
   grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.7fr);
-  gap: clamp(2rem, 7vw, 7rem);
+  gap: var(--column-gap);
 }
 .manifesto__heading { max-width: 13ch; }
 .manifesto__aside { max-width: 48ch; color: var(--ink-soft); }
@@ -246,7 +247,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.7fr);
   align-items: end;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: var(--column-gap);
 }
 .expertise__intro > p, .method__intro > p { max-width: 48ch; color: var(--ink-soft); }
 .expertise-grid {
@@ -289,7 +290,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr) minmax(180px, 0.55fr);
   align-items: start;
-  gap: clamp(1rem, 3vw, 3rem);
+  gap: var(--column-gap);
   padding-block: 2rem;
   border-bottom: 1px solid var(--line);
 }
@@ -381,7 +382,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 
 
 /* Editorial index, biography and contact: remove the remaining card surfaces */
-.notes__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr); gap: 2rem; align-items: end; }
+.notes__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr); gap: var(--column-gap); align-items: end; }
 .notes-grid { gap: 0 clamp(1.5rem, 3vw, 3rem); border-top: 1px solid var(--line-strong); }
 .note-card, .note-card:hover {
   min-height: 270px;
@@ -407,7 +408,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .note-card__description { max-width: 48ch; color: var(--ink-soft); font-size: 14px; }
 .note-card__action { margin-top: auto; padding-top: 1.2rem; color: var(--accent-dark); font-size: 13px; font-weight: 650; }
 .about { background: transparent; }
-.about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(2rem, 7vw, 7rem); }
+.about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: var(--column-gap); }
 .about__heading { font-size: clamp(2.4rem, 4.5vw, 4.2rem); }
 .about__copy p { color: var(--ink-soft); }
 .about__signature {
