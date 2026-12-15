@@ -58,10 +58,8 @@
   --legacy-color-052: oklch(48% 0.14 25);
   --legacy-font-001: Estedad,Tahoma,sans-serif;
   --field-edge: #4E5C69;
-}
-*{box-sizing:border-box}html,body{overflow-x:clip;margin:0;
   --legacy-font-002: Estedad, Tahoma, sans-serif;
-  --legacy-font-003: Estedad,Tahoma,sans-serif;
+  --legacy-font-003: Estedad, Tahoma, sans-serif;
 }
 
 /* Hallmark · Almanac redesign · private editorial CMS */
@@ -241,4 +239,23 @@ input, textarea, select, .search-input, .editor-richtext {
 .media-panel input, .media-panel textarea, .media-panel select {
   border: 1px solid var(--ink) !important;
   border-color: var(--ink) !important;
+}
+
+
+/* Hallmark responsive finish: CMS helper copy and controls remain legible at 320px and above. */
+small { font-size: 12px !important; }
+.workspace-crumb, .workspace-user, .side-label, .page-heading small,
+.editor-topbar-state, .status-badge, .block-label, .editor-word-count,
+.preview-label, .help-text, .login-footer, .link-settings-heading span,
+.link-manager-details small, .link-manager-controls label,
+.link-manager-controls select, .category-manager-slug small,
+.category-manager-count, .category-assignment > small, .remember-option,
+.remember-note, .editor-save-status, .format-tools button, .file-button,
+.paste-hint, .settings-save-row #settings-message, .link-manager-empty,
+.article-analytics-toolbar p, .article-analytics-sources > strong,
+.article-analytics-chart-labels, .ad-enabled-toggle, .ad-mobile-toggle,
+.ad-management-footer, .ad-management-media > small, .ad-click-stat > span,
+.ad-click-stat > small, .ad-reset-clicks, .editor-toolbar button,
+.editor-richtext pre code, .markdown-preview article pre code {
+  font-size: 12px;
 }
