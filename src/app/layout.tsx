@@ -13,7 +13,7 @@ import "./redesign.css";
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#FBFBF7",
+  themeColor: "#D1D8DF",
   colorScheme: "light",
 };
 
