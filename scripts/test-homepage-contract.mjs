@@ -57,7 +57,6 @@ const [
   hero,
   heroEntry,
   heroScene,
-  homeScenes,
   globals,
   chrome,
   sections,
@@ -90,7 +89,6 @@ const [
   read("src/components/hero-visual.tsx"),
   read("src/client/hero-visual.ts"),
   read("src/client/signal-scene.ts"),
-  read("src/client/home-scenes.ts"),
   read("src/app/globals.css"),
   read("src/app/chrome.css"),
   read("src/app/sections.css"),
@@ -349,42 +347,20 @@ assert.ok(heroScene.includes('const columns = compact ? 96 : 180') &&
   "homepage and blog must share the Vantage terrain point cloud, steel materials, signal accent and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
-assert.ok(homeScenes.includes('size: compact ? 0.024 : 0.022') &&
-  homeScenes.includes('size: compact ? 0.014 : 0.013'),
-  "homepage wave points and particles must stay within small world-space sizes");
-const pointMaterialBlocks = [...homeScenes.matchAll(/new THREE\.PointsMaterial\(\{([\s\S]*?)\}\)/g)].map(([, block]) => block);
-const pointSizes = pointMaterialBlocks.flatMap((block) =>
-  [...block.matchAll(/size:\s*(?:compact\s*\?\s*)?([0-9.]+)/g)].map(([, size]) => Number(size))
-);
-assert.ok(pointSizes.length >= 3 && pointSizes.every((size) => size > 0 && size <= 0.05),
-  "homepage point materials must not create oversized square overlays");
-assert.ok(globals.includes("--accent: #315B43;") &&
-  globals.includes("--signal: #C9E85A;") &&
-  globals.includes("color-scheme: light") &&
-  sections.includes("var(--accent)") &&
-  homeScenes.includes('new THREE.Color("#315B43")'),
-  "the new forest-and-chartreuse editorial palette must be used across the homepage");
-assert.ok(!/(#c6e887|#7d83ff|#ff8a70|198,\s*232,\s*135|125,\s*131,\s*255)/i.test(globals + sections + homeScenes),
+assert.ok(globals.includes("--bg: oklch(13.5% 0.012 235);") &&
+  globals.includes("--accent: oklch(89% 0.19 126);") &&
+  globals.includes("--signal: oklch(89% 0.19 126);") &&
+  globals.includes("color-scheme: dark") &&
+  sections.includes("var(--accent)"),
+  "the Vantage graphite, steel and chartreuse palette must be the global design foundation");
+assert.ok(!/(#315B43|#C9E85A|#F0F2E8|#17271E|#c6e887|#7d83ff|#ff8a70)/i.test(globals + sections),
   "previous homepage palettes must be fully removed");
-assert.ok(page.includes('className="home-scene-slot home-scene-slot--orbit"') &&
-  page.includes('className="home-scene-slot home-scene-slot--flow"'),
-  "each internal animation must live in its own inter-section slot");
-const manifestoEnd = page.indexOf("</section>", page.indexOf('className="manifesto section"'));
-const orbitSlot = page.indexOf('className="home-scene-slot home-scene-slot--orbit"');
-const expertiseStart = page.indexOf('<section className="expertise section"');
-const methodEnd = page.indexOf("</section>", page.indexOf('className="method section"'));
-const flowSlot = page.indexOf('className="home-scene-slot home-scene-slot--flow"');
-const rexoStart = page.indexOf('<section className="rexo-section"');
-assert.ok(orbitSlot > manifestoEnd && orbitSlot < expertiseStart,
-  "orbit scene must be centered between manifesto and expertise sections");
-assert.ok(flowSlot > methodEnd && flowSlot < rexoStart,
-  "flow scene must be centered between method and Rexo sections");
-const orbitSlotCss = sections.split(".home-scene-slot {")[1]?.split("}")[0] ?? "";
-assert.ok(orbitSlotCss.includes("padding-block") && !orbitSlotCss.includes("border"),
-  "floating scenes must use balanced vertical padding without a frame");
-assert.ok(sections.includes(".home-scene {") && sections.includes("overflow: visible;") &&
-  !sections.includes("border-block: 1px solid var(--line);"),
-  "floating scenes must not be enclosed by top or bottom rules");
+assert.ok(!page.includes("home-scene-slot") && !sections.includes(".home-scene-slot") &&
+  !packageJson.includes("src/client/home-scenes.ts") && packageJson.includes("src/client/hero-visual.ts"),
+  "the point-cloud hero must remain the single 3D signature; secondary scenes must not ship");
+assert.ok(heroScene.includes('uPointSize: { value: compact ? 0.25 : 0.28 }') &&
+  heroScene.includes('gl_PointSize = clamp(uPointSize * (72.0 / max(1.0, -mvPosition.z)), 1.0, 5.5)'),
+  "the terrain point cloud must use responsive, bounded point sizing");
 assert.ok(heroScene.includes("visibilitychange"), "scene animation must pause when the tab is hidden");
 assert.ok(heroScene.includes("renderer.dispose()"), "WebGL resources must be disposed during cleanup");
 assert.ok(heroEntry.includes("prefers-reduced-motion: reduce"), "entrypoint must enforce reduced-motion preference");
