@@ -15,7 +15,7 @@
   --font-display: Geologica, var(--font-estedad), Estedad, Tahoma, sans-serif;
   --font-body: Geologica, var(--font-estedad), Estedad, Tahoma, sans-serif;
   --font-code: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
   --blog-accent-soft: var(--accent-soft);
   --blog-accent-dark: var(--accent-dark);
   --blog-signal: var(--signal);
