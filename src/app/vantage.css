@@ -140,13 +140,13 @@ img, svg, canvas { max-width: 100%; }
 .hero-intro, html[data-js] .hero-intro { opacity: 1; transform: none; animation: none; }
 .hero-visual {
   position: relative; min-width: 0; height: clamp(390px, 43vw, 590px);
-  margin: 0; isolation: isolate; overflow: hidden; border: 1px solid var(--line);
-  border-radius: 4px; background: var(--panel-dark);
+  margin: 0; isolation: isolate; overflow: hidden; border: 0;
+  border-radius: var(--radius-card); background: var(--panel-dark);
 }
 .hero-visual::before {
   position: absolute; z-index: 4; inset: 0; content: ""; pointer-events: none;
   border: var(--rule-hair) solid var(--line-strong);
-  -webkit-mask: conic-gradient(at 12px 12px, transparent 75%, black 0) 0 0 / calc(100% - 12px) calc(100% - 12px);
+  -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
   mask: conic-gradient(at 12px 12px, transparent 75%, black 0) 0 0 / calc(100% - 12px) calc(100% - 12px);
 }
 .hero-visual__fallback { inset: 0; background: var(--panel-dark); opacity: 1; transition: opacity 420ms var(--ease-out); }
