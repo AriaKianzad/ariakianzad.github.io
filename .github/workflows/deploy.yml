@@ -51,6 +51,8 @@ jobs:
             public/admin/redesign.css \
             public/admin/blog/redesign.css \
             src/app/page.tsx \
+            src/components/hero-visual.tsx \
+            src/app/NotFoundContent.tsx \
             src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
@@ -159,6 +161,8 @@ jobs:
             public/admin/redesign.css \
             public/admin/blog/redesign.css \
             src/app/page.tsx \
+            src/components/hero-visual.tsx \
+            src/app/NotFoundContent.tsx \
             src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
