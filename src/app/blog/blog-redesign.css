@@ -933,3 +933,31 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
     overflow: visible;
   }
 }
+
+
+/* Hallmark · waive 49b · article headlines · editorial titles retain their full wording, two lines maximum */
+.blog-theme .blog-card h2, .blog-theme .blog-card h3 {
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.45;
+}
+.blog-theme .blog-toc a { font-size: 12px; line-height: 1.55; }
+.blog-theme .blog-toc-desktop {
+  max-height: calc(100svh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+.blog-theme .blog-toc-mobile { padding: 1rem; }
+.blog-theme .blog-toc li { font-size: 12px; line-height: 1.55; }
+.blog-theme .blog-card-bottom, .blog-theme .blog-results-line,
+.blog-theme .blog-breadcrumbs, .blog-theme .blog-article-meta,
+.blog-theme .blog-hero-image figcaption, .blog-theme .blog-tags,
+.blog-theme .blog-share, .blog-theme .blog-footer-inner p,
+.blog-theme .blog-brand-copy small, .blog-theme .blog-footer-kicker,
+.blog-theme .blog-footer-bottom, .blog-theme .blog-back-link,
+.blog-theme .blog-header-blog-link, .blog-theme .blog-section-label,
+.blog-theme .blog-ad-label, .blog-theme .blog-contact-policy,
+.blog-theme .blog-category-filters button, .blog-theme .blog-results-line button {
+  font-size: 12px;
+}
+.blog-theme small { font-size: 12px !important; }
