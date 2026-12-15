@@ -1086,9 +1086,9 @@ assert.ok(signalScene.includes("const columns = compact ? 96 : 180") &&
   "the shared Vantage point-cloud scene must scale its density and point size for the blog viewport");
 assert.ok(signalScene.includes("cloudGeometry.dispose()") &&
   signalScene.includes("cloudMaterial.dispose()") &&
-  signalScene.includes("sweepGeometry.dispose()") &&
-  signalScene.includes("sweepMaterial.dispose()") &&
-  signalScene.includes("renderer.dispose()"), "shared point-cloud and WebGL resources must be disposed cleanly");
+  signalScene.includes("renderer.dispose()") &&
+  !signalScene.includes("new THREE.Mesh") &&
+  !signalScene.includes("new THREE.PlaneGeometry"), "the point-only Vantage scene must dispose its WebGL resources without adding a sweep mesh");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
   rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
