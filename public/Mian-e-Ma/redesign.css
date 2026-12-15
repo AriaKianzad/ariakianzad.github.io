@@ -214,3 +214,18 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
   outline: 3px solid var(--panel-ink);
   outline-offset: 3px;
 }
+
+
+.hero { min-height: 75svh; padding-block: clamp(3.5rem, 6vw, 5rem) 3rem; }
+.hero-grid, .hero-content { align-items: center; }
+.button-primary, .analytics-consent__accept {
+  height: 48px;
+  min-height: 48px;
+  padding: 0.75rem 1.2rem;
+  box-sizing: border-box;
+}
+small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
+  font-size: 12px;
+}
+
+/* Hallmark · waived 77 · analytics consent is a compact utility panel, not editorial page content. */
