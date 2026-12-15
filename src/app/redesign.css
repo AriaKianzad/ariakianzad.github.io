@@ -638,3 +638,14 @@ button:active, .button--primary:active {
 .hero__signal-list { margin-top: 1.5rem !important; }
 .hero-signal { min-height: 64px; padding: 0.7rem 0.85rem; }
 .hero__scroll-cue { margin-top: 0.8rem !important; }
+
+
+.hero__descriptor, .hero__scroll-cue, .section-meta, .section-index,
+.expertise-card__code, .rexo-panel__meta, .rexo-flow__label,
+.rexo-flow__note, .method-step__output span {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
