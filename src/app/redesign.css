@@ -22,6 +22,7 @@
   --panel-ink-soft: oklch(84% 0.012 245);
   --panel-muted: oklch(73% 0.013 240);
   --panel-line: oklch(93.5% 0.008 245 / 0.18);
+  --panel-ghost: oklch(93.5% 0.008 245 / 0.04);
   --shell: 1360px;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --header-h: 76px;
@@ -313,7 +314,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   box-shadow: none;
 }
 .rexo-panel h2, .rexo-panel p, .rexo-panel .eyebrow { color: var(--panel-ink); }
-.rexo-panel__background { color: oklch(93.5% 0.008 245 / 0.04); }
+.rexo-panel__background { color: var(--panel-ghost); }
 .rexo-panel__top { border-bottom-color: var(--panel-line); }
 .rexo-panel__meta { color: var(--panel-muted); font-family: var(--font-sans); letter-spacing: 0; }
 .rexo-flow li { border-color: var(--panel-line); }
