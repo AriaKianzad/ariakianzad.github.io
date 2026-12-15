@@ -897,3 +897,10 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
 .blog-theme .blog-contact-intro h1,
 .blog-theme .blog-contact-layout h2,
 .blog-theme .blog-contact-layout h3 { font-weight: 700; }
+
+
+/* Hallmark finish: keep the contact page within three active weights and retain the mobile article lead. */
+.blog-theme strong, .blog-theme .blog-footer-main h2 { font-weight: 700; }
+@media (max-width: 760px) {
+  .blog-theme .blog-article-excerpt { display: block !important; }
+}
