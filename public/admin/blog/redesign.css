@@ -220,3 +220,12 @@ input, textarea, select, .search-input, .editor-richtext {
 input, textarea, select, .search-input, .editor-richtext {
   border-color: #4E5C69;
 }
+
+.button, .button-dark, .button-light, .text-button {
+  height: 44px;
+  min-height: 44px;
+}
+.sidebar a, .sidebar span, .workspace-header a, .workspace-header span,
+.editor-topbar span, .page-heading small {
+  font-size: 12px;
+}
