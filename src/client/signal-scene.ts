@@ -135,18 +135,6 @@ export function initSignalScene(host: HTMLElement) {
   const cloud = new THREE.Points(cloudGeometry, cloudMaterial);
   terrain.add(cloud);
 
-  const sweepGeometry = new THREE.PlaneGeometry(0.012, height + 0.18);
-  const sweepMaterial = new THREE.MeshBasicMaterial({
-    color: pointHi,
-    transparent: true,
-    opacity: 0.16,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-  const sweep = new THREE.Mesh(sweepGeometry, sweepMaterial);
-  sweep.position.z = 0.92;
-  terrain.add(sweep);
-
   let pointerX = 0;
   let pointerY = 0;
   let targetX = 0;
@@ -194,7 +182,6 @@ export function initSignalScene(host: HTMLElement) {
 
     const sweepPhase = (elapsed % 7.2) / 7.2;
     const sweepX = Math.cos(sweepPhase * Math.PI * 2) * width * 0.52;
-    sweep.position.x = sweepX;
 
     const colourAttribute = cloudGeometry.attributes.color as THREE.BufferAttribute;
     const colourArray = colourAttribute.array as Float32Array;
@@ -277,8 +264,6 @@ export function initSignalScene(host: HTMLElement) {
     canvas.removeEventListener("pointerleave", onPointerLeave);
     cloudGeometry.dispose();
     cloudMaterial.dispose();
-    sweepGeometry.dispose();
-    sweepMaterial.dispose();
     renderer.dispose();
     host.classList.remove("is-live");
   };
