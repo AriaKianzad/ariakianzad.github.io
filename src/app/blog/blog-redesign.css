@@ -913,3 +913,23 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
     max-width: 100%;
   }
 }
+
+
+/* Ensure the mobile article lead has intrinsic height inside the overlaid hero grid. */
+@media (max-width: 760px) {
+  .blog-theme .blog-article-header .blog-article-copy {
+    min-height: 250px;
+    height: auto;
+    overflow: visible;
+  }
+  .blog-theme .blog-article-header .blog-article-copy .blog-article-excerpt {
+    display: block !important;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 1px;
+    max-height: none;
+    visibility: visible;
+    opacity: 1;
+    overflow: visible;
+  }
+}
