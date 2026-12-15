@@ -6,7 +6,7 @@
   --ink: oklch(95% 0.006 230); --soft: oklch(82% 0.012 230); --muted: oklch(66% 0.016 230);
   --line: oklch(27% 0.014 235); --line-strong: oklch(34% 0.016 235);
   --accent: oklch(89% 0.19 126); --accent-ink: oklch(19% 0.04 126); --accent-soft: oklch(93% 0.17 126);
-  --font-body: Geologica, Estedad, Tahoma, sans-serif; --font-display: Geologica, Estedad, Tahoma, sans-serif; --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
+  --font-body: Geologica, Estedad, Tahoma, sans-serif; --font-display: Geologica, Estedad, Tahoma, sans-serif; --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none; --cover-thumb-shadow: 0 13px 24px rgba(0,0,0,.24);
 }
 html, body { background: var(--bg); color: var(--ink); overflow-x: clip; }
 body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; font-size: 17px; font-weight: 300; font-variation-settings: "SHRP" 0; line-height: 1.85; }
@@ -120,12 +120,12 @@ body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; 
 .fact span, .credit-label { color: var(--muted); font-size: 13px; font-weight: 400; }
 .fact strong { color: var(--ink); font-size: 14px; font-weight: 400; }
 .topics-grid { gap: 12px; }
-.cover-thumb { box-shadow: 0 13px 24px rgba(0,0,0,.24); }
+.cover-thumb { box-shadow: var(--cover-thumb-shadow); }
 .analytics-consent { border: 0; border-top: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--surface); color: var(--ink); box-shadow: none; }
 .analytics-consent__copy strong { color: var(--ink); font-size: 14px; font-weight: 400; }
 .analytics-consent__copy p { color: var(--soft); font-size: 13px; }
 .analytics-consent__actions { gap: 12px; }
-.analytics-consent__actions button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-card); font-size: 13px; font-weight: 400; }
+.analytics-consent__actions button { min-height: 44px; padding: 8px 16px; border-radius: var(--radius-card); font-size: 13px; font-weight: 400; }
 .analytics-consent__accept { border: 0 !important; background: var(--accent); color: var(--accent-ink); }
 .analytics-consent__accept:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .analytics-consent__reject { border: 1px solid var(--line-strong); background: transparent; color: var(--soft); }
