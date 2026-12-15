@@ -12,7 +12,7 @@
   --search-preview-muted: #5f6368;
   --search-preview-link: #1a0dab;
   --search-preview-body: #4d5156;
-  --search-preview-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+  --search-preview-shadow: none;
   --legacy-color-001: var(--bg); --legacy-color-002: var(--surface); --legacy-color-003: var(--raised);
   --legacy-color-004: var(--text); --legacy-color-005: var(--soft); --legacy-color-006: var(--muted);
   --legacy-color-007: var(--soft); --legacy-color-008: var(--accent); --legacy-color-009: var(--danger);
