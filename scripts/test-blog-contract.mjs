@@ -1091,7 +1091,7 @@ assert.ok(signalScene.includes("cloudGeometry.dispose()") &&
   !signalScene.includes("new THREE.PlaneGeometry"), "the point-only Vantage scene must dispose its WebGL resources without adding a sweep mesh");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
-  rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
+  rootLayout.includes("style-src 'self' https://fonts.googleapis.com ${blogStyleHashes}") &&
   !rootLayout.includes("'unsafe-inline'") &&
   blogLayout.includes("getBlogThemeStyles(settings)") &&
   blogLayout.includes("<style>{themeStyles}</style>") &&
