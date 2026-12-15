@@ -161,3 +161,5 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
   background: var(--raised);
   color: var(--muted);
 }
+
+h1, h2, h3 { text-wrap: balance; }
