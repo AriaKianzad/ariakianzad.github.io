@@ -204,3 +204,8 @@ h1, h2, h3 { text-wrap: balance; }
 .text-button { min-height: 36px; }
 
 small, .remember-note, .security-note, .side-label, .editor-word-count, .preview-label, .help-text { font-size: 12px; }
+
+.text-button { height: 36px; min-height: 36px; }
+.workspace-crumb, .workspace-user, .editor-topbar-state, .status-badge, .block-label {
+  font-size: 12px;
+}
