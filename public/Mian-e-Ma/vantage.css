@@ -106,3 +106,10 @@ body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; 
 .visual-caption { color: var(--soft); }
 .credits-panel .credit-item, .credits-panel .credit-item * { color: var(--soft); }
 .button-primary, .button-primary:hover, .button-primary:active { color: var(--accent-ink); }
+
+.quick-facts { background: transparent; }
+.check-mark { background: var(--accent); color: var(--accent-ink); }
+.about-aside { border: 0; border-inline-start: 2px solid var(--accent); border-radius: 0; background: var(--surface); box-shadow: none; }
+.about-aside::after { display: none; }
+.download-panel .button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.download-panel .button-primary:hover { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-ink); }
