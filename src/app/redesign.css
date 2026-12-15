@@ -163,7 +163,7 @@ img, svg, canvas { max-width: 100%; }
   line-height: 0.99;
   letter-spacing: -0.055em;
 }
-.hero__title-line em { color: var(--accent); font-weight: 650; font-style: normal; }
+.hero__title-line em { color: var(--ink); font-weight: 650; font-style: normal; }
 .hero__title-line em::after { display: none; }
 .hero__lede {
   max-width: 54ch;
