@@ -24,7 +24,8 @@ body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; 
 .hero h1 { color: var(--ink); font-size: clamp(42px,6vw,82px); font-weight: 300; font-variation-settings: "SHRP" 100; line-height: 1; letter-spacing: -.035em; }
 .hero-subtitle, .hero-description { color: var(--soft); }
 .hero-index, .hero-note, .hero-visual .visual-caption { color: var(--muted); }
-.hero-visual { border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--surface); }
+.hero-visual { position: relative; border: 0; border-radius: var(--radius-card); background: var(--surface); }
+.hero-visual::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .hero-lineart { border-color: var(--line-strong); opacity: .8; }
 .hero-note::before { background: var(--accent); box-shadow: none; }
 .button-primary, .hero .button-primary, .download-card .button-primary {
