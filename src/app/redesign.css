@@ -83,7 +83,7 @@ p { text-wrap: pretty; }
   gap: 0;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .section-meta::before { display: none; }
 .section-index { color: var(--muted); font-size: 13px; }
@@ -123,7 +123,7 @@ img, svg, canvas { max-width: 100%; }
 .site-nav__link {
   color: var(--ink-soft);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .site-nav__link::after { bottom: 4px; height: 2px; background: var(--accent); }
 .site-nav__link:hover, .site-nav__link.is-active { color: var(--ink); }
@@ -400,7 +400,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -516,7 +516,7 @@ button:active, .button--primary:active {
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.45;
   text-transform: none;
@@ -529,7 +529,7 @@ button:active, .button--primary:active {
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.4;
   text-transform: none;
@@ -645,7 +645,10 @@ button:active, .button--primary:active {
 .rexo-flow__note, .method-step__output span {
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
 }
+
+
+/* Hallmark finish: keep the portfolio's working type system to three weights. */
