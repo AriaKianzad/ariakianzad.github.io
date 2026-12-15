@@ -9,7 +9,7 @@
   --font-body: Geologica, Estedad, Tahoma, sans-serif; --font-display: Geologica, Estedad, Tahoma, sans-serif; --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
 }
 html, body { background: var(--bg); color: var(--ink); overflow-x: clip; }
-body { font-family: var(--font-body); font-size: 17px; font-weight: 300; line-height: 1.85; }
+body { font-family: var(--font-body); font-size: 17px; font-weight: 300; font-variation-settings: "SHRP" 0; line-height: 1.85; }
 .container { width: min(1440px, calc(100% - clamp(32px, 8vw, 128px))); }
 .site-header { position: relative; background: var(--bg); border-bottom: 1px solid var(--line); backdrop-filter: none; }
 .header-inner { min-height: 72px; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
@@ -35,7 +35,7 @@ body { font-family: var(--font-body); font-size: 17px; font-weight: 300; line-he
 .text-link, .text-link:hover { color: var(--ink); }
 .section { padding-block: clamp(64px, 8vw, 120px); }
 .section-kicker, .eyebrow { color: var(--muted); font-size: 12px; letter-spacing: 0; text-transform: none; }
-.section-heading { color: var(--ink); font-size: clamp(30px,4vw,54px); font-weight: 300; }
+.section-heading { color: var(--ink); font-family: var(--font-display); font-variation-settings: "SHRP" 100; font-size: clamp(30px,4vw,54px); font-weight: 300; }
 .section-lead { color: var(--soft); }
 .content-section { border-top: 1px solid var(--line); }
 .facts-grid, .topics-grid, .audience-grid { gap: 0; border-top: 1px solid var(--line-strong); }
