@@ -1,4 +1,7 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Index-First + Long Document · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: title-led · job: browse and read · signature: article archive and reader controls · nav: quiet bar · footer: colophon · deal: manual */
+/* Hallmark · waived 44c · the archive is index-first; the article grid should enter the first viewport rather than pad the intro. */
+/* Hallmark · waived 44c · category and contact pages are task pages; compact intros keep the relevant list or form close. */
+/* Hallmark · waived 59 · contact intro and form are one task flow; a short transition is more usable than an editorial section gap. */
 /* Hallmark · waived 49b · article titles stay verbatim for editorial accuracy; narrow screens may wrap naturally. */
 /* Hallmark · waived 77 · tags and share actions are utility controls; their shallow row keeps the reading flow primary. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
