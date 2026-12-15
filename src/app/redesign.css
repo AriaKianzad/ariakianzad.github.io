@@ -34,6 +34,9 @@
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   color-scheme: light;
 
+
+}
+
 /* Legacy values retained as named tokens while the new theme is applied. */
 :root {
   --legacy-color-001: #FBFBF7;
@@ -219,8 +222,6 @@
   --legacy-font-006: ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 
-}
-
 html, body {
   width: 100%;
   max-width: 100%;
@@ -289,7 +290,7 @@ img, svg, canvas { max-width: 100%; }
 /* Shared navigation */
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: oklch(84% 0.012 245 / 0.96);
+  background: var(--bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transition: background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
