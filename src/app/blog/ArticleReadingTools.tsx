@@ -25,9 +25,9 @@ export function ArticleReadingTools({ language = "fa" }: Props) {
           <button type="button" data-reader-font-step="1" aria-label={isFa ? "بزرگ‌تر کردن متن" : "Increase text size"}>A+</button>
         </div>
         <div className="blog-reading-themes" role="group" aria-label={isFa ? "حالت نمایش" : "Display theme"}>
-          <button type="button" data-reader-theme-choice="light" className="is-active" aria-pressed="true">{isFa ? "روشن" : "Light"}</button>
+          <button type="button" data-reader-theme-choice="light" aria-pressed="false">{isFa ? "روشن" : "Light"}</button>
           <button type="button" data-reader-theme-choice="paper" aria-pressed="false">{isFa ? "کاغذی" : "Paper"}</button>
-          <button type="button" data-reader-theme-choice="dark" aria-pressed="false">{isFa ? "تیره" : "Dark"}</button>
+          <button type="button" data-reader-theme-choice="dark" className="is-active" aria-pressed="true">{isFa ? "تیره" : "Dark"}</button>
         </div>
         <button type="button" className="blog-reading-reset" data-reader-reset>{isFa ? "بازنشانی" : "Reset"}</button>
       </section>
