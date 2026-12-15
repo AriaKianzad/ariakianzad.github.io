@@ -63,3 +63,28 @@ body { font-family: Estedad, Tahoma, sans-serif; font-weight: 300; line-height: 
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-content{max-width:760px}.main-nav{gap:14px}.hero-visual{max-height:520px}}
 @media(max-width:640px){.container{width:calc(100% - 32px)}.header-inner{display:flex;justify-content:space-between}.main-nav{display:none}.hero{min-height:auto}.hero h1{font-size:clamp(38px,11vw,58px)}.hero-visual{min-height:300px}.section{padding-block:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+:root {
+  --legacy-color-001: var(--bg); --legacy-color-002: var(--surface); --legacy-color-003: var(--deep);
+  --legacy-color-004: var(--ink); --legacy-color-005: var(--soft); --legacy-color-006: var(--muted);
+  --legacy-color-007: var(--line); --legacy-color-008: var(--line-strong); --legacy-color-009: var(--accent);
+  --legacy-color-010: var(--accent-soft); --legacy-color-011: var(--accent-ink); --legacy-color-012: var(--accent);
+  --legacy-color-013: var(--accent-soft); --legacy-color-014: var(--surface); --legacy-color-015: var(--deep);
+  --legacy-color-016: var(--soft); --legacy-color-017: var(--muted); --legacy-color-018: var(--muted);
+  --legacy-color-019: var(--line); --legacy-color-020: var(--line); --legacy-color-021: var(--ink);
+  --legacy-color-022: var(--line); --legacy-color-023: var(--line-strong); --legacy-color-024: var(--line);
+  --legacy-color-025: var(--surface); --legacy-color-026: var(--ink); --legacy-color-027: var(--muted);
+  --legacy-color-028: var(--surface); --legacy-color-029: var(--line); --legacy-color-030: var(--accent);
+  --legacy-color-031: var(--line); --legacy-color-032: var(--surface); --legacy-color-033: var(--line);
+  --legacy-color-034: var(--accent); --legacy-color-035: var(--panel-line, var(--line)); --legacy-color-036: var(--ink);
+  --legacy-color-037: var(--line); --legacy-color-038: var(--line); --legacy-color-039: var(--panel-ink, var(--ink));
+  --legacy-color-040: var(--muted); --legacy-color-041: var(--line); --legacy-color-042: var(--line);
+  --legacy-color-043: var(--ink); --legacy-color-044: var(--line); --legacy-color-045: var(--line-strong);
+  --legacy-color-046: var(--surface); --legacy-color-047: var(--line); --legacy-color-048: var(--ink);
+  --legacy-color-049: var(--bg); --legacy-color-050: var(--surface); --legacy-color-051: var(--deep);
+  --legacy-color-052: var(--ink); --legacy-color-053: var(--soft); --legacy-color-054: var(--muted);
+  --legacy-color-055: var(--line); --legacy-color-056: var(--line-strong); --legacy-color-057: var(--accent);
+  --legacy-color-058: var(--accent-soft); --legacy-color-059: var(--accent-ink); --legacy-color-060: var(--muted);
+  --legacy-color-061: var(--line);
+}
