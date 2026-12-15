@@ -1,22 +1,22 @@
 /* Signal Studio · Persian reading and archive surface */
 .blog-theme {
-  --blog-paper: oklch(95% .018 112);
-  --blog-surface: oklch(97% .012 112);
-  --blog-deep: oklch(91% .022 112);
-  --blog-ink: oklch(21% .026 155);
-  --blog-ink-soft: oklch(31% .025 155);
-  --blog-muted: oklch(43% .022 155);
-  --blog-line: oklch(77% .022 145 / .78);
-  --blog-line-strong: oklch(43% .025 155 / .62);
+  --blog-paper: var(--bg);
+  --blog-surface: var(--bg-raised);
+  --blog-deep: var(--bg-soft);
+  --blog-ink: var(--ink);
+  --blog-ink-soft: var(--ink-soft);
+  --blog-muted: var(--muted);
+  --blog-line: var(--line);
+  --blog-line-strong: var(--line-strong);
   --blog-accent: var(--reader-light-accent);
   --blog-accent-soft: var(--reader-light-accent-soft);
   --blog-accent-dark: var(--reader-light-accent-dark);
-  --blog-signal: oklch(86% .17 112);
-  --blog-signal-soft: oklch(91% .12 112);
-  --blog-signal-dark: oklch(65% .13 112);
-  --blog-panel-dark: oklch(24% .055 155);
-  --blog-panel-ink: oklch(95% .018 112);
-  --blog-panel-muted: oklch(78% .025 135);
+  --blog-signal: var(--signal);
+  --blog-signal-soft: var(--signal-soft);
+  --blog-signal-dark: var(--signal-dark);
+  --blog-panel-dark: var(--panel-dark);
+  --blog-panel-ink: var(--bg);
+  --blog-panel-muted: var(--panel-muted);
 }
 .blog-theme[data-reader-theme="dark"] {
   --blog-paper: var(--reader-dark-paper);
