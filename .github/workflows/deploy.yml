@@ -132,6 +132,7 @@ jobs:
           curl --fail --silent --show-error --max-time 30 \
             https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint-render.mjs \
             --output /tmp/sloplint-render.mjs
+          sed -i "s/\x27networkidle0\x27/\x27domcontentloaded\x27/" /tmp/sloplint-render.mjs
           npm install --prefix /tmp/hallmark puppeteer
           node scripts/serve.mjs 4173 > /tmp/aria-hallmark-preview.log 2>&1 &
           SERVER_PID=$!
