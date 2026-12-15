@@ -268,7 +268,7 @@ export default function HomePage() {
             <p data-reveal="up">{notes.body}</p>
           </div>
           <div className="notes-grid notes-grid--single">
-            {notes.items.map((item, index) => (
+            {notes.items.map((item) => (
               <a
                 className="note-card"
                 key={item.title}
@@ -276,7 +276,6 @@ export default function HomePage() {
                 data-reveal="up"
               >
                 <span className="note-card__type">{item.type}</span>
-                <span className="note-card__number">0{index + 1}</span>
                 <h3 className="note-card__title">{item.title}</h3>
                 <span className="note-card__description">{item.description}</span>
                 <span className="note-card__action">
