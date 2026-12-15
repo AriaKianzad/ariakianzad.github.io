@@ -25,7 +25,7 @@ const renderSvg = (svg) =>
     textRendering: 1,
   }).render().asPng();
 
-const homepageSvg = \`<svg xmlns="http://www.w3.org/2000/svg" width="\${width}" height="\${height}" viewBox="0 0 1200 630">
+const homepageSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#D1D8DF"/>
   <rect x="36" y="36" width="1128" height="558" fill="#E5E9ED" stroke="#17232B" stroke-width="2"/>
   <path d="M82 130H1118" stroke="#8997A3" stroke-width="1"/>
@@ -49,7 +49,7 @@ const homepageSvg = \`<svg xmlns="http://www.w3.org/2000/svg" width="\${width}" 
     <text x="804" y="368" font-family="monospace" font-size="12" fill="#842D55">03 / EXPRESSION</text>
     <text x="804" y="424" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#17232B">Expression</text>
   </g>
-</svg>\`;;
+</svg>`;
 
 const coverPath = join(root, "public/Mian-e-Ma/assets/mian-e-ma-cover-v2.webp");
 const coverMetadata = await sharp(coverPath).metadata();
@@ -68,7 +68,7 @@ const coverForCard = await sharp(coverPath)
   .toBuffer();
 
 const coverData = `data:image/png;base64,${coverForCard.toString("base64")}`;
-const bookSvg = \`<svg xmlns="http://www.w3.org/2000/svg" width="\${width}" height="\${height}" viewBox="0 0 1200 630">
+const bookSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#D1D8DF"/>
   <rect x="36" y="36" width="1128" height="558" fill="#E5E9ED" stroke="#17232B" stroke-width="2"/>
   <path d="M82 124H1118" stroke="#8997A3" stroke-width="1"/>
@@ -81,9 +81,9 @@ const bookSvg = \`<svg xmlns="http://www.w3.org/2000/svg" width="\${width}" heig
   <text x="770" y="398" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="24" fill="#35434F">برای فهم بهترِ گفت‌وگو، تعهد و آنچه</text>
   <text x="770" y="436" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="24" fill="#35434F">میان دو نفر شکل می‌گیرد.</text>
   <text x="82" y="558" font-family="monospace" font-size="12" letter-spacing=".5" fill="#56616B">MIAN-E-MA  /  BETWEEN US</text>
-  <image href="\${coverData}" x="850" y="76" width="285" height="382" preserveAspectRatio="xMidYMid meet"/>
+  <image href="${coverData}" x="850" y="76" width="285" height="382" preserveAspectRatio="xMidYMid meet"/>
   <rect x="850" y="76" width="285" height="382" fill="none" stroke="#17232B" stroke-width="1"/>
-</svg>\`;;
+</svg>`;
 
 await mkdir(join(outputRoot, "og"), { recursive: true });
 await mkdir(join(outputRoot, "Mian-e-Ma/assets"), { recursive: true });
