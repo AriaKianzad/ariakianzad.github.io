@@ -273,10 +273,10 @@ assert.ok(blogLayout.includes('/blog-listing.js') &&
 
 
 const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</svg>`;")[0] ?? "";
-const bookPreviewColors = ["#F0F2E8", "#F8F9F1", "#17271E", "#315B43"];
+const bookPreviewColors = ["#0B1118", "#121A22", "#DCE5EB", "#C7EF55"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
   !bookSvgSource.includes("linearGradient") && !bookSvgSource.includes("filter id="),
-  "book social preview must use the current mineral, surface, ink and forest palette");
+  "book social preview must use the Vantage graphite, steel and signal palette");
 assert.ok(!/(#36534f|#244241|#78958f)/i.test(bookSvgSource),
   "book social preview must not retain the previous teal palette");
 assert.equal(
