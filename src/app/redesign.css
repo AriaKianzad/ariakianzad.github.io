@@ -69,7 +69,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.035em;
 }
 p { text-wrap: pretty; }
-.eyebrow, .section-index, .wordmark__copy small,
+.section-meta, .section-index, .wordmark__copy small,
 .site-nav__link, .menu-btn__label, .hero-signal__number,
 .hero-signal__label, .hero-signal__note, .site-footer__base,
 .site-footer__links, .social-link {
@@ -77,13 +77,13 @@ p { text-wrap: pretty; }
   letter-spacing: 0;
   text-transform: none;
 }
-.eyebrow {
+.section-meta {
   gap: 0;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
 }
-.eyebrow::before { display: none; }
+.section-meta::before { display: none; }
 .section-index { color: var(--muted); font-size: 13px; }
 .section { padding-block: var(--section-space); }
 .section-topline {
@@ -155,7 +155,7 @@ img, svg, canvas { max-width: 100%; }
   gap: clamp(1rem, 3vw, 3.25rem);
 }
 .hero__copy { max-width: 720px; padding-block: 1rem; }
-.hero__eyebrow { margin-bottom: 1.5rem; }
+.hero__descriptor { margin-bottom: 1.5rem; }
 .hero__title {
   max-width: 11ch;
   font-size: clamp(3.6rem, 6.7vw, 7rem);
@@ -163,7 +163,7 @@ img, svg, canvas { max-width: 100%; }
   line-height: 0.99;
   letter-spacing: -0.055em;
 }
-.hero__title-line em { color: var(--accent); font-weight: 650; }
+.hero__title-line em { color: var(--accent); font-weight: 650; font-style: normal; }
 .hero__title-line em::after { display: none; }
 .hero__lede {
   max-width: 54ch;
@@ -316,7 +316,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   color: var(--panel-ink);
   box-shadow: none;
 }
-.rexo-panel h2, .rexo-panel p, .rexo-panel .eyebrow { color: var(--panel-ink); }
+.rexo-panel h2, .rexo-panel p, .rexo-panel .section-meta { color: var(--panel-ink); }
 .rexo-panel__background { color: var(--panel-ghost); }
 .rexo-panel__top { border-bottom-color: var(--panel-line); }
 .rexo-panel__meta { color: var(--panel-muted); font-family: var(--font-sans); letter-spacing: 0; }
@@ -464,3 +464,10 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .not-found-secondary { border-color: var(--line-strong); color: var(--ink); }
 .not-found-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
 .not-found-footer { border-top-color: var(--line); color: var(--muted); }
+
+.hero__descriptor {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
