@@ -237,8 +237,8 @@ readerClick.click({target:new ReaderElement(themeDark)});
 assert.equal(readerMain.dataset.readerTheme,"dark","the dark theme control must update the article theme");
 assert.equal(readerShell.dataset.readerTheme,"dark","the selected reading theme must also update the blog header shell");
 readerClick.click({target:new ReaderElement(reset)});
-assert.equal(readerMain.dataset.readerTheme,"light","reset must restore the light theme");
-assert.equal(readerShell.dataset.readerTheme,"light","reset must also restore the blog header theme");
+assert.equal(readerMain.dataset.readerTheme,"dark","reset must restore the default Vantage dark theme");
+assert.equal(readerShell.dataset.readerTheme,"dark","reset must also restore the blog header theme");
 assert.equal(readerMain.dataset.readerFontScale,"1.00","reset must restore the default font scale");
 
 const copyHandlers = {};
