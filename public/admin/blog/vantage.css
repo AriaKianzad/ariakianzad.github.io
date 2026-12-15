@@ -75,8 +75,8 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 .button-dark, .button-full, .button-primary { min-height: 48px; border: 0; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 400; }
 .button-dark:hover, .button-full:hover, .button-primary:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .button-light, .text-button, .back-button, .file-button { min-height: 40px; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
-.editor-tab { min-height: 40px; padding-inline: 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent; color: var(--muted); font-size: 13px; }
-.editor-tab.active { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.editor-tab { min-height: 40px; padding-inline: 16px; border: 0; border-radius: var(--radius-pill); background: var(--bg-raised); color: var(--muted); font-size: 13px; }
+.editor-tab.active { background: var(--accent); color: var(--accent-ink); }
 .media-preview { min-height: 140px; border: 1px dashed var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--muted); }
 .google-preview { border: 1px solid var(--search-preview-border); border-radius: 4px; background: var(--search-preview-paper); color: var(--search-preview-ink); }
 .google-preview span { color: var(--search-preview-muted); font-size: 12px; }
