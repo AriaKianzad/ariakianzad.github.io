@@ -118,18 +118,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="home-scene-slot home-scene-slot--orbit" aria-hidden="true">
-        <div className="shell">
-          <div className="home-scene home-scene--orbit" data-home-scene="orbit" aria-hidden="true">
-            <canvas className="home-scene__canvas" data-home-scene-canvas />
-            <div className="home-scene__fallback" />
-            <span className="home-scene__label">01 / Find the signal</span>
-            <span className="home-scene__caption">Insight / Position / Expression</span>
-            <span className="home-scene__hint">Tap to disturb</span>
-          </div>
-        </div>
-      </div>
-
       <section className="expertise section" id="expertise" aria-labelledby="expertise-title">
         <div className="shell">
           <div className="section-topline">
@@ -201,18 +189,6 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
-
-      <div className="home-scene-slot home-scene-slot--flow" aria-hidden="true">
-        <div className="shell">
-          <div className="home-scene home-scene--flow" data-home-scene="flow" aria-hidden="true">
-            <canvas className="home-scene__canvas" data-home-scene-canvas />
-            <div className="home-scene__fallback" />
-            <span className="home-scene__label">02 / Follow the idea</span>
-            <span className="home-scene__caption">Listen / Investigate / Position / Express</span>
-            <span className="home-scene__hint">Tap to trace</span>
-          </div>
-        </div>
-      </div>
 
       <section className="rexo-section" id="rexo" aria-labelledby="rexo-title">
         <div className="shell">
