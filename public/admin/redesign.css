@@ -134,7 +134,7 @@ a:hover { color: var(--accent); }
   text-transform: none;
 }
 .section-meta, .card-kicker { color: var(--muted); font-size: 12px; text-wrap: balance; }
-.panel { border: 1px solid var(--line); background: var(--surface); }
+.panel { border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .panel-heading { border-bottom: 1px solid var(--line); }
 .range-switch button, .actions button, .quiet, .secondary {
   border-radius: 0;
@@ -214,12 +214,12 @@ small { font-size: 12px !important; }
   --bg: oklch(19% .035 155); --surface: oklch(24% .045 155); --raised: oklch(28% .05 155);
   --text: oklch(94% .018 112); --soft: oklch(83% .025 130); --muted: oklch(70% .025 140);
   --line: oklch(48% .035 150 / .55); --line-soft: oklch(88% .025 130 / .1);
-  --accent: oklch(86% .17 112); --ink: oklch(19% .035 155); --danger: oklch(72% .14 35);
+  --accent: oklch(86% .17 112); --ink: oklch(19% .035 155); --panel-ink: var(--ink); --danger: oklch(72% .14 35);
 }
 html,body { background:var(--bg); color:var(--text); overflow-x:clip; }
 body { background:var(--bg); }
 .login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel {
-  border-radius:2px; border-color:var(--line); background:var(--surface); box-shadow:none;
+  border-radius:2px; border-color:var(--line); background:var(--surface); color:var(--text); box-shadow:none;
 }
 .brand-mark { border-radius:2px; border-color:var(--line); color:var(--accent); }
 .button.primary, button[type=submit] { border-radius:2px; background:var(--accent); border-color:var(--accent); color:var(--ink); }
