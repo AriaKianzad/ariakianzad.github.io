@@ -31,22 +31,22 @@ const homepageSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" he
   <path d="M82 130H1118" stroke="#8997A3" stroke-width="1"/>
   <path d="M82 510H1118" stroke="#8997A3" stroke-width="1"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="82" y="94" font-size="18" font-weight="700" letter-spacing="1.1" fill="#17232B">ARIA KIANZAD</text>
-    <text x="82" y="165" font-size="13" letter-spacing=".6" fill="#56616B">BRAND STRATEGY  /  CREATIVE COPYWRITING</text>
+    <text x="82" y="94" font-size="18" font-weight="700" letter-spacing="1.1" fill="#17232B">Aria Kianzad</text>
+    <text x="82" y="165" font-size="13" letter-spacing=".6" fill="#56616B">Brand strategy / Creative copywriting</text>
     <path d="M82 192V232" stroke="#842D55" stroke-width="3"/>
     <text x="82" y="310" font-size="60" font-weight="700" fill="#17232B">Find the difference.</text>
     <text x="82" y="382" font-size="58" font-weight="500" fill="#842D55">Make it matter.</text>
-    <text x="84" y="444" font-size="18" fill="#35434F">Research  ·  Positioning  ·  Identity  ·  Storytelling</text>
+    <text x="84" y="444" font-size="18" fill="#35434F">Research / Positioning / Identity / Storytelling</text>
     <text x="84" y="552" font-family="monospace" font-size="13" letter-spacing=".4" fill="#56616B">ariakianzad.github.io</text>
-    <text x="1118" y="94" text-anchor="end" font-family="monospace" font-size="12" fill="#842D55">01 / SIGNAL</text>
+    <text x="1118" y="94" text-anchor="end" font-family="monospace" font-size="12" fill="#842D55">01 / Signal</text>
   </g>
   <g>
     <path d="M804 178H1118M804 280H1118M804 382H1118" stroke="#A8B3BD" stroke-width="1"/>
-    <text x="804" y="164" font-family="monospace" font-size="12" fill="#56616B">METHOD / 01</text>
+    <text x="804" y="164" font-family="monospace" font-size="12" fill="#56616B">Method / 01</text>
     <text x="804" y="220" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#17232B">Research</text>
-    <text x="804" y="266" font-family="monospace" font-size="12" fill="#842D55">02 / POSITION</text>
+    <text x="804" y="266" font-family="monospace" font-size="12" fill="#842D55">02 / Position</text>
     <text x="804" y="322" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#17232B">Position</text>
-    <text x="804" y="368" font-family="monospace" font-size="12" fill="#842D55">03 / EXPRESSION</text>
+    <text x="804" y="368" font-family="monospace" font-size="12" fill="#842D55">03 / Expression</text>
     <text x="804" y="424" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#17232B">Expression</text>
   </g>
 </svg>`;
@@ -80,7 +80,7 @@ const bookSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height
   <text x="770" y="338" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="32" font-weight="700" fill="#17232B">مسئولیت‌پذیری عاطفی</text>
   <text x="770" y="398" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="24" fill="#35434F">برای فهم بهترِ گفت‌وگو، تعهد و آنچه</text>
   <text x="770" y="436" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="24" fill="#35434F">میان دو نفر شکل می‌گیرد.</text>
-  <text x="82" y="558" font-family="monospace" font-size="12" letter-spacing=".5" fill="#56616B">MIAN-E-MA  /  BETWEEN US</text>
+  <text x="82" y="558" font-family="monospace" font-size="12" letter-spacing=".5" fill="#56616B">Mian-e-Ma / Between us</text>
   <image href="${coverData}" x="850" y="76" width="285" height="382" preserveAspectRatio="xMidYMid meet"/>
   <rect x="850" y="76" width="285" height="382" fill="none" stroke="#17232B" stroke-width="1"/>
 </svg>`;
