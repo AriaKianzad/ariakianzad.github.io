@@ -1,27 +1,27 @@
 /* Personal blog — light editorial identity */
 .blog-theme{
-  --blog-paper:var(--legacy-color-001);
-  --blog-surface:var(--legacy-color-002);
-  --blog-deep:var(--legacy-color-003);
-  --blog-ink:var(--legacy-color-004);
-  --blog-ink-soft:var(--legacy-color-005);
-  --blog-muted:var(--legacy-color-006);
-  --blog-line:var(--legacy-color-078);
-  --blog-line-strong:var(--legacy-color-079);
-  --blog-accent:var(--legacy-color-009);
-  --blog-accent-soft:var(--legacy-color-010);
-  --blog-accent-dark:var(--legacy-color-011);
-  --blog-signal:var(--legacy-color-012);
-  --blog-signal-soft:var(--legacy-color-013);
-  --blog-signal-dark:var(--legacy-color-014);
-  --blog-panel-dark:var(--legacy-color-015);
-  --blog-panel-dark-soft:var(--legacy-color-016);
-  --blog-panel-ink:var(--legacy-color-001);
-  --blog-panel-ink-soft:var(--legacy-color-017);
-  --blog-panel-muted:var(--legacy-color-018);
-  --blog-panel-line:var(--legacy-color-080);
+  --blog-paper:#FBFBF7;
+  --blog-surface:#FFFFFF;
+  --blog-deep:#F0E8EB;
+  --blog-ink:#251B20;
+  --blog-ink-soft:#5A4A51;
+  --blog-muted:#7D6D74;
+  --blog-line:rgba(37, 27, 32,.14);
+  --blog-line-strong:rgba(37, 27, 32,.26);
+  --blog-accent:#782C44;
+  --blog-accent-soft:#A45A70;
+  --blog-accent-dark:#4B1D2C;
+  --blog-signal:#E3B72F;
+  --blog-signal-soft:#F4D976;
+  --blog-signal-dark:#72530B;
+  --blog-panel-dark:#2A1921;
+  --blog-panel-dark-soft:#3B222D;
+  --blog-panel-ink:#FBFBF7;
+  --blog-panel-ink-soft:#E9DFE3;
+  --blog-panel-muted:#C9B6BE;
+  --blog-panel-line:rgba(251, 251, 247,.18);
   position:relative;isolation:isolate;min-height:70vh;background:var(--blog-paper);color:var(--blog-ink);
-  font-family: var(--legacy-font-002);line-height:1.9;
+  font-family:var(--font-estedad),Estedad,Tahoma,sans-serif;line-height:1.9;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 .blog-theme *{box-sizing:border-box}
