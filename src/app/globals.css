@@ -4,26 +4,26 @@
    ========================================================================== */
 
 :root {
-  --bg: #FBFBF7;
-  --bg-raised: #FFFFFF;
-  --bg-soft: #F0E8EB;
-  --ink: #251B20;
-  --ink-soft: #5A4A51;
-  --muted: #7D6D74;
-  --line: rgba(37, 27, 32, 0.13);
-  --line-strong: rgba(37, 27, 32, 0.27);
-  --accent: #782C44;
-  --accent-soft: #A45A70;
-  --accent-dark: #4B1D2C;
-  --signal: #E3B72F;
-  --signal-soft: #F4D976;
-  --signal-dark: #72530B;
-  --panel-dark: #2A1921;
-  --panel-dark-soft: #3B222D;
-  --panel-ink: #FBFBF7;
-  --panel-ink-soft: #E9DFE3;
-  --panel-muted: #C9B6BE;
-  --panel-line: rgba(251, 251, 247, 0.18);
+  --bg: var(--legacy-color-001);
+  --bg-raised: var(--legacy-color-002);
+  --bg-soft: var(--legacy-color-003);
+  --ink: var(--legacy-color-004);
+  --ink-soft: var(--legacy-color-005);
+  --muted: var(--legacy-color-006);
+  --line: var(--legacy-color-007);
+  --line-strong: var(--legacy-color-008);
+  --accent: var(--legacy-color-009);
+  --accent-soft: var(--legacy-color-010);
+  --accent-dark: var(--legacy-color-011);
+  --signal: var(--legacy-color-012);
+  --signal-soft: var(--legacy-color-013);
+  --signal-dark: var(--legacy-color-014);
+  --panel-dark: var(--legacy-color-015);
+  --panel-dark-soft: var(--legacy-color-016);
+  --panel-ink: var(--legacy-color-001);
+  --panel-ink-soft: var(--legacy-color-017);
+  --panel-muted: var(--legacy-color-018);
+  --panel-line: var(--legacy-color-019);
 
   --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -89,8 +89,8 @@ body::before {
   pointer-events: none;
   opacity: 0.22;
   background-image:
-    linear-gradient(rgba(120, 44, 68, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 44, 68, 0.035) 1px, transparent 1px);
+    linear-gradient(var(--legacy-color-020) 1px, transparent 1px),
+    linear-gradient(90deg, var(--legacy-color-020) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
@@ -164,7 +164,7 @@ ol {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(120, 44, 68, 0.1);
+  box-shadow: 0 0 0 4px var(--legacy-color-021);
   content: "";
 }
 
@@ -227,12 +227,12 @@ ol {
 .button--primary {
   background: var(--accent);
   color: var(--bg-raised);
-  box-shadow: 0 8px 28px rgba(120, 44, 68, 0.16);
+  box-shadow: 0 8px 28px var(--legacy-color-022);
 }
 
 .button--primary:hover {
   background: var(--accent-dark);
-  box-shadow: 0 10px 24px rgba(75, 29, 44, 0.2);
+  box-shadow: 0 10px 24px var(--legacy-color-023);
 }
 
 .button--text {
