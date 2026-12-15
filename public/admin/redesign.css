@@ -193,7 +193,7 @@ button:focus, button:focus-visible, a:focus, a:focus-visible {
   outline-offset: 3px;
 }
 .page-footer span:last-child, .dashboard-footer span:last-child {
-  color: #D7DDE4;
+  color: var(--metadata-contrast);
 }
 
 small, span { font-size: 12px; }
