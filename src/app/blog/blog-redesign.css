@@ -775,3 +775,8 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 
 
 small, .blog-reading-time, .blog-ad-label, .blog-meta, .blog-date { font-size: 12px; }
+
+.blog-category-heading h2, .blog-contact-intro h2 {
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  text-wrap: balance;
+}
