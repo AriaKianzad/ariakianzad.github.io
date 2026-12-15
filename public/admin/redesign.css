@@ -63,17 +63,19 @@
 
 /* Hallmark · Almanac redesign · private analytics dashboard */
 :root {
-  --bg: var(--legacy-color-042);
-  --surface: var(--legacy-color-043);
-  --raised: var(--legacy-color-044);
-  --text: var(--legacy-color-045);
-  --soft: var(--legacy-color-046);
-  --muted: var(--legacy-color-047);
-  --line: var(--legacy-color-048);
-  --line-soft: var(--legacy-color-049);
+  --bg: oklch(84% 0.012 245);
+  --surface: oklch(93.5% 0.008 245);
+  --raised: oklch(80% 0.012 245);
+  --text: oklch(16% 0.020 245);
+  --soft: oklch(24% 0.018 245);
+  --muted: oklch(38% 0.016 245);
+  --line: oklch(73% 0.013 240 / 0.8);
+  --line-soft: oklch(73% 0.013 240 / 0.28);
   --accent: oklch(45% 0.180 350);
-  --ink: var(--legacy-color-042);
+  --ink: oklch(16% 0.020 245);
   --danger: oklch(48% 0.140 25);
+  --panel-ink: oklch(93.5% 0.008 245);
+  --accent-dark: oklch(37% 0.160 350);
 }
 html, body { overflow-x: clip; background: var(--bg); }
 body { background: var(--bg); color: var(--text); }
@@ -95,12 +97,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 button[type="submit"], .button-primary, .primary-button {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--ink);
+  color: var(--panel-ink);
 }
 button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--text);
-  background: var(--text);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--panel-ink);
 }
 input, select, textarea { border-color: var(--line); background: var(--raised); color: var(--text); }
 input::placeholder, textarea::placeholder { color: var(--muted); }
@@ -127,7 +129,7 @@ a:hover { color: var(--accent); }
   letter-spacing: 0;
   text-transform: none;
 }
-.section-meta, .card-kicker { color: var(--muted); font-size: 12px; }
+.section-meta, .card-kicker { color: var(--muted); font-size: 12px; text-wrap: balance; }
 .panel { border: 1px solid var(--line); background: var(--surface); }
 .panel-heading { border-bottom: 1px solid var(--line); }
 .range-switch button, .actions button, .quiet, .secondary {
