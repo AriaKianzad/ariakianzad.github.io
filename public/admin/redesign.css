@@ -138,7 +138,7 @@ a:hover { color: var(--accent); }
 .range-switch button[aria-pressed="true"], .actions .primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--ink);
+  color: var(--panel-ink);
 }
 .chart-line { stroke: var(--accent); }
 .status-pill { border: 1px solid var(--line); background: var(--raised); color: var(--soft); }
