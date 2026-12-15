@@ -197,3 +197,5 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 }
 
 h1, h2, h3 { text-wrap: balance; }
+
+:focus, :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
