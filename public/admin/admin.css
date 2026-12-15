@@ -40,8 +40,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .intro>p{max-width:410px;color:var(--soft);font-size:16px;line-height:2}
 .intro-note{display:flex;align-items:center;gap:12px;margin-top:62px;color:var(--muted);font-size:12px}
 .intro-note b{width:34px;height:1px;background:var(--accent)}
-.login-card,.panel,.metric{border:1px solid var(--line);border-radius:4px;background:rgba(23,39,30,.86)}
-.login-card{padding:34px;box-shadow:0 20px 70px rgba(23,39,30,.22)}
+.login-card,.panel,.metric{border:1px solid var(--line);border-radius:4px;background:rgba(18,26,34,.92)}
+.login-card{padding:34px;box-shadow:0 20px 70px rgba(0,0,0,.28)}
 .card-kicker{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;direction:ltr}
 .card-kicker span+span{color:#93A2AE}
 .login-card h2{margin:24px 0 2px;font-size:24px;font-weight:550}
@@ -58,20 +58,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .button{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:9px 16px;border:1px solid transparent;border-radius:3px;cursor:pointer;font-size:12px;font-weight:550;transition:background 160ms,border-color 160ms,color 160ms,opacity 160ms}
 .button:disabled{cursor:wait;opacity:.6}
 .primary{width:100%;margin-top:26px;background:var(--accent);color:var(--ink)}
-.primary:hover:not(:disabled){background:#D6EF68}
+.primary:hover:not(:disabled){background:#D2F56A}
 .secondary{background:var(--raised);border-color:#1C2630;color:var(--text)}
 .secondary:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .quiet{background:transparent;border-color:var(--line);color:var(--soft)}
 .quiet:hover:not(:disabled){border-color:#93A2AE;color:var(--text)}
 .message,.setup-message{min-height:19px;margin:12px 0 0;color:var(--danger);font-size:11px}
-.setup-message{color:#D6EF68;padding-top:6px;line-height:1.9}
+.setup-message{color:#D2F56A;padding-top:6px;line-height:1.9}
 .dashboard{padding-block:54px 26px}
 .dashboard-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
 .dashboard-heading h1{margin:13px 0 4px;font-size:clamp(30px,4vw,43px)}
 .dashboard-heading p{font-size:13px}
 .accent{color:var(--accent);padding-inline:5px}
 .actions{display:flex;gap:9px;align-items:center;padding-bottom:6px}
-.dashboard-message{margin-bottom:18px;padding:11px 14px;border:1px solid #506B2D;background:rgba(101,88,58,.12);color:#D6EF68;border-radius:3px;font-size:12px}
+.dashboard-message{margin-bottom:18px;padding:11px 14px;border:1px solid #B6D64A;background:rgba(199,239,85,.08);color:#D2F56A;border-radius:3px;font-size:12px}
 .dashboard-message.error{border-color:#121A22;background:rgba(112,66,63,.13);color:var(--danger)}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .metric{min-height:146px;padding:19px 20px;background:linear-gradient(145deg,rgba(22,26,33,.98),rgba(15,18,23,.92))}
@@ -130,9 +130,9 @@ td.positive{color:var(--accent)}
 .section-subtitle { color:var(--muted); font-size:11px; }
 .status-pill { flex:none; padding:6px 10px; border:1px solid var(--line); border-radius:3px; color:var(--muted); font-size:10px; }
 .status-pill.ok { border-color:rgba(201, 232, 90,.35); color:var(--accent); background:rgba(201, 232, 90,.06); }
-.status-pill.pending { border-color:#506B2D; color:#D6EF68; }
+.status-pill.pending { border-color:#B6D64A; color:#D2F56A; }
 .status-pill.error { border-color:#121A22; color:var(--danger); }
-.integration-message { margin-bottom:14px; padding:12px 14px; border:1px solid #506B2D; background:rgba(101,88,58,.12); color:#D6EF68; border-radius:3px; font-size:11px; line-height:1.9; }
+.integration-message { margin-bottom:14px; padding:12px 14px; border:1px solid #B6D64A; background:rgba(199,239,85,.08); color:#D2F56A; border-radius:3px; font-size:11px; line-height:1.9; }
 .integration-message.error { border-color:#121A22; background:rgba(112,66,63,.13); color:var(--danger); }
 .google-metrics { margin-bottom:14px; }
 .google-metrics .metric { min-height:124px; }
