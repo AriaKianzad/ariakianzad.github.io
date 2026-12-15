@@ -73,7 +73,7 @@
   --line-soft: var(--legacy-color-049);
   --accent: oklch(45% 0.180 350);
   --ink: var(--legacy-color-042);
-  --danger: var(--legacy-color-051);
+  --danger: oklch(48% 0.140 25);
 }
 html, body { overflow-x: clip; background: var(--bg); }
 body { background: var(--bg); color: var(--text); }
