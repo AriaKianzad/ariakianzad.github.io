@@ -780,3 +780,20 @@ small, .blog-reading-time, .blog-ad-label, .blog-meta, .blog-date { font-size: 1
   font-size: clamp(2rem, 3.5vw, 3.25rem);
   text-wrap: balance;
 }
+
+a:focus, a:focus-visible, button:focus, button:focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: 3px !important;
+}
+.blog-footer a:focus, .blog-footer a:focus-visible,
+.blog-footer button:focus, .blog-footer button:focus-visible {
+  outline: 3px solid var(--blog-panel-ink) !important;
+}
+.blog-skip-link:focus, .blog-skip-link:focus-visible {
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
