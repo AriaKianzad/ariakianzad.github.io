@@ -44,7 +44,7 @@ jobs:
           curl --fail --silent --show-error --max-time 30 \
             https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint.mjs \
             --output /tmp/hallmark-sloplint.mjs
-          node /tmp/sloplint-render.mjs \
+          node /tmp/hallmark-sloplint.mjs \
             src/app/redesign.css \
             src/app/identity.css \
             src/app/blog/blog-redesign.css \
