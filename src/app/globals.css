@@ -89,8 +89,8 @@ body::before {
   pointer-events: none;
   opacity: 0.22;
   background-image:
-    linear-gradient(var(--legacy-color-020) 1px, transparent 1px),
-    linear-gradient(90deg, var(--legacy-color-020) 1px, transparent 1px);
+    linear-gradient(rgba(120, 44, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 44, 68, 0.035) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
@@ -164,7 +164,7 @@ ol {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px var(--legacy-color-021);
+  box-shadow: 0 0 0 4px rgba(120, 44, 68, 0.1);
   content: "";
 }
 
@@ -227,12 +227,12 @@ ol {
 .button--primary {
   background: var(--accent);
   color: var(--bg-raised);
-  box-shadow: 0 8px 28px var(--legacy-color-022);
+  box-shadow: 0 8px 28px rgba(120, 44, 68, 0.16);
 }
 
 .button--primary:hover {
   background: var(--accent-dark);
-  box-shadow: 0 10px 24px var(--legacy-color-023);
+  box-shadow: 0 10px 24px rgba(75, 29, 44, 0.2);
 }
 
 .button--text {
