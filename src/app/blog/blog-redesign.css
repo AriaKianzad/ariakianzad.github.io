@@ -4,7 +4,7 @@
 html, body { overflow-x: clip; }
 
 /* Hallmark theme tokens for the Persian editorial experience. */
-.blog-theme {
+:root {
   --legacy-color-144: oklch(84% 0.012 245);
   --legacy-color-145: oklch(93.5% 0.008 245);
   --legacy-color-146: oklch(80% 0.012 245);
@@ -361,7 +361,7 @@ html, body { overflow-x: clip; }
   background: var(--blog-paper);
   color: var(--blog-ink);
 }
-.blog-contact-field input:focus, .blog-contact-field textarea:focus { border-color: var(--blog-accent); }
+.blog-contact-field :is(input, textarea, select):focus-visible { outline: 2px solid var(--blog-accent); outline-offset: 2px; }
 .blog-contact-submit {
   min-height: 50px;
   border: 1px solid var(--blog-accent);
