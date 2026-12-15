@@ -37,190 +37,6 @@
 
 }
 
-/* Legacy values retained as named tokens while the new theme is applied. */
-:root {
-  --legacy-color-001: #FBFBF7;
-  --legacy-color-002: #FFFFFF;
-  --legacy-color-003: #F0E8EB;
-  --legacy-color-004: #251B20;
-  --legacy-color-005: #5A4A51;
-  --legacy-color-006: #7D6D74;
-  --legacy-color-007: rgba(37, 27, 32, 0.13);
-  --legacy-color-008: rgba(37, 27, 32, 0.27);
-  --legacy-color-009: #782C44;
-  --legacy-color-010: #A45A70;
-  --legacy-color-011: #4B1D2C;
-  --legacy-color-012: #E3B72F;
-  --legacy-color-013: #F4D976;
-  --legacy-color-014: #72530B;
-  --legacy-color-015: #2A1921;
-  --legacy-color-016: #3B222D;
-  --legacy-color-017: #E9DFE3;
-  --legacy-color-018: #C9B6BE;
-  --legacy-color-019: rgba(251, 251, 247, 0.18);
-  --legacy-color-020: rgba(120, 44, 68, 0.035);
-  --legacy-color-021: rgba(120, 44, 68, 0.1);
-  --legacy-color-022: rgba(120, 44, 68, 0.16);
-  --legacy-color-023: rgba(75, 29, 44, 0.2);
-  --legacy-color-024: rgba(251, 251, 247, 0.82);
-  --legacy-color-025: rgba(251, 251, 247, 0.97);
-  --legacy-color-026: rgba(120, 44, 68, 0.07);
-  --legacy-color-027: rgba(227, 183, 47, 0.16);
-  --legacy-color-028: rgba(251, 251, 247, 0.99);
-  --legacy-color-029: rgba(37, 27, 32, 0.18);
-  --legacy-color-030: rgba(37, 27, 32,.24);
-  --legacy-color-031: rgba(255, 255, 255, 0.98);
-  --legacy-color-032: rgba(255, 255, 255, 0.96);
-  --legacy-color-033: rgba(37, 27, 32, 0.14);
-  --legacy-color-034: rgba(37, 27, 32, .08);
-  --legacy-color-035: rgba(120, 44, 68, 0.12);
-  --legacy-color-036: rgba(227, 183, 47, 0.1);
-  --legacy-color-037: rgba(227, 183, 47, 0.22);
-  --legacy-color-038: rgba(251, 251, 247, 0.62);
-  --legacy-color-039: rgba(251, 251, 247, 0.72);
-  --legacy-color-040: rgba(227, 183, 47, 0.3);
-  --legacy-color-041: rgba(120, 44, 68, 0.26);
-  --legacy-color-042: #8D3A56;
-  --legacy-color-043: rgba(37, 27, 32, 0.38);
-  --legacy-color-044: rgba(251, 251, 247, 0.16);
-  --legacy-color-045: rgba(227, 183, 47, 0.2);
-  --legacy-color-046: rgba(227, 183, 47, 0.54);
-  --legacy-color-047: rgba(233, 223, 227, 0.3);
-  --legacy-color-048: rgba(120, 44, 68, 0.28);
-  --legacy-color-049: rgba(227, 183, 47, 0.52);
-  --legacy-color-050: rgba(37, 27, 32, 0.68);
-  --legacy-color-051: rgba(37, 27, 32, 0.54);
-  --legacy-color-052: rgba(37, 27, 32, 0.42);
-  --legacy-color-053: rgba(120, 44, 68, 0.075);
-  --legacy-color-054: rgba(227, 183, 47, 0.055);
-  --legacy-color-055: rgba(120, 44, 68, 0.065);
-  --legacy-color-056: rgba(227, 183, 47, 0.13);
-  --legacy-color-057: rgba(120, 44, 68, 0.2);
-  --legacy-color-058: rgba(120, 44, 68, 0.34);
-  --legacy-color-059: rgba(227, 183, 47, 0.8);
-  --legacy-color-060: rgba(227, 183, 47, 0.58);
-  --legacy-color-061: rgba(227, 183, 47, 0.66);
-  --legacy-color-062: rgba(227, 183, 47, 0.9);
-  --legacy-color-063: rgba(251, 251, 247, 0.13);
-  --legacy-color-064: rgba(227, 183, 47, 0.12);
-  --legacy-color-065: rgba(240, 232, 235, 0.84);
-  --legacy-color-066: rgba(120, 44, 68, 0.14);
-  --legacy-color-067: rgba(227, 183, 47, 0.28);
-  --legacy-color-068: rgba(120, 44, 68, 0.55);
-  --legacy-color-069: rgba(227, 183, 47, 0.17);
-  --legacy-color-070: rgba(75, 29, 44, 0.1);
-  --legacy-color-071: rgba(120, 44, 68, 0.08);
-  --legacy-color-072: rgba(120, 44, 68, 0.4);
-  --legacy-color-073: rgba(227, 183, 47, 0.42);
-  --legacy-color-074: rgba(227, 183, 47, 0.11);
-  --legacy-color-075: rgba(120, 44, 68, 0.58);
-  --legacy-color-076: rgba(227, 183, 47, 0.48);
-  --legacy-color-077: rgba(37, 27, 32, 0.58);
-  --legacy-color-078: rgba(37, 27, 32,.14);
-  --legacy-color-079: rgba(37, 27, 32,.26);
-  --legacy-color-080: rgba(251, 251, 247,.18);
-  --legacy-color-081: rgba(37, 27, 32,.10);
-  --legacy-color-082: rgba(251, 251, 247,.9);
-  --legacy-color-083: rgba(120, 44, 68,.5);
-  --legacy-color-084: rgba(37, 27, 32,.08);
-  --legacy-color-085: rgba(251, 251, 247,.72);
-  --legacy-color-086: rgba(251, 251, 247,.55);
-  --legacy-color-087: rgba(251, 251, 247,.24);
-  --legacy-color-088: rgba(227, 183, 47,.12);
-  --legacy-color-089: rgba(251, 251, 247,.82);
-  --legacy-color-090: rgba(227, 183, 47,.09);
-  --legacy-color-091: rgba(120, 44, 68,.08);
-  --legacy-color-092: rgba(251, 251, 247,.12);
-  --legacy-color-093: rgba(37, 27, 32,.16);
-  --legacy-color-094: rgba(37, 27, 32,.13);
-  --legacy-color-095: rgba(37, 27, 32,.07);
-  --legacy-color-096: rgba(42, 25, 33,.04);
-  --legacy-color-097: rgba(42, 25, 33,.16);
-  --legacy-color-098: rgba(42, 25, 33,.52);
-  --legacy-color-099: rgba(255, 255, 255,.82);
-  --legacy-color-100: rgba(120, 44, 68,.42);
-  --legacy-color-101: rgba(255, 255, 255,.98);
-  --legacy-color-102: rgba(37, 27, 32,.3);
-  --legacy-color-103: rgba(255, 255, 255,.96);
-  --legacy-color-104: rgba(37, 27, 32,.12);
-  --legacy-color-105: rgba(37, 27, 32,.045);
-  --legacy-color-106: rgba(37, 27, 32,.04);
-  --legacy-color-107: rgba(255, 255, 255,.58);
-  --legacy-color-108: #5b3d49;
-  --legacy-color-109: rgba(38,20,29,.08);
-  --legacy-color-110: #382630;
-  --legacy-color-111: rgba(251,251,247,.12);
-  --legacy-color-112: #e8cbd5;
-  --legacy-color-113: rgba(251,251,247,.32);
-  --legacy-color-114: rgba(251,251,247,.09);
-  --legacy-color-115: #8f6878;
-  --legacy-color-116: #c8e5d7;
-  --legacy-color-117: #f0d7a8;
-  --legacy-color-118: rgba(251,251,247,.14);
-  --legacy-color-119: #f0e5e9;
-  --legacy-color-120: rgba(251,251,247,.25);
-  --legacy-color-121: #21151b;
-  --legacy-color-122: #d9c4cd;
-  --legacy-color-123: rgba(120, 44, 68, .09);
-  --legacy-color-124: #F2EBDD;
-  --legacy-color-125: #FAF5E9;
-  --legacy-color-126: #E7DDCA;
-  --legacy-color-127: #342B22;
-  --legacy-color-128: #574936;
-  --legacy-color-129: #776750;
-  --legacy-color-130: rgba(52,43,34,.16);
-  --legacy-color-131: rgba(52,43,34,.28);
-  --legacy-color-132: #754536;
-  --legacy-color-133: #191619;
-  --legacy-color-134: #241E22;
-  --legacy-color-135: #30272C;
-  --legacy-color-136: #F2E9ED;
-  --legacy-color-137: #D8C8D0;
-  --legacy-color-138: #B5A2AB;
-  --legacy-color-139: rgba(242,233,237,.15);
-  --legacy-color-140: rgba(242,233,237,.28);
-  --legacy-color-141: #E3A0B4;
-  --legacy-color-142: #E9B5C4;
-  --legacy-color-143: #F0C9D4;
-  --legacy-color-144: oklch(84% 0.012 245);
-  --legacy-color-145: oklch(93.5% 0.008 245);
-  --legacy-color-146: oklch(80% 0.012 245);
-  --legacy-color-147: oklch(16% 0.020 245);
-  --legacy-color-148: oklch(24% 0.018 245);
-  --legacy-color-149: oklch(38% 0.016 245);
-  --legacy-color-150: oklch(73% 0.013 240 / 0.8);
-  --legacy-color-151: oklch(32% 0.018 240 / 0.65);
-  --legacy-color-152: oklch(45% 0.180 350);
-  --legacy-color-153: oklch(55% 0.160 350);
-  --legacy-color-154: oklch(37% 0.160 350);
-  --legacy-color-155: oklch(73% 0.013 240);
-  --legacy-color-156: oklch(93.5% 0.008 245 / 0.18);
-  --legacy-color-157: oklch(21% 0.018 245);
-  --legacy-color-158: oklch(73% 0.013 240 / 0.28);
-  --legacy-color-159: oklch(73% 0.013 240 / 0.55);
-  --legacy-color-160: oklch(62% 0.17 350);
-  --legacy-color-161: oklch(68% 0.14 350);
-  --legacy-color-162: oklch(91% 0.018 80);
-  --legacy-color-163: oklch(95% 0.014 80);
-  --legacy-color-164: oklch(86% 0.018 80);
-  --legacy-color-165: oklch(23% 0.025 70);
-  --legacy-color-166: oklch(32% 0.022 70);
-  --legacy-color-167: oklch(43% 0.018 70);
-  --legacy-color-168: oklch(62% 0.018 70 / 0.35);
-  --legacy-color-169: oklch(35% 0.022 70 / 0.55);
-  --legacy-color-170: oklch(43% 0.13 350);
-  --legacy-color-171: oklch(36% 0.12 350);
-  --legacy-color-172: rgba(37, 27, 32,.25);
-  --legacy-color-173: rgba(37, 27, 32,.055);
-  --legacy-color-174: rgba(37, 27, 32,.2);
-  --legacy-color-175: rgba(37, 27, 32,.065);
-  --legacy-font-001: var(--font-estedad), Estedad, Tahoma, sans-serif;
-  --legacy-font-002: var(--font-estedad),Estedad,Tahoma,sans-serif;
-  --legacy-font-003: ui-monospace,monospace;
-  --legacy-font-004: ui-monospace,SFMono-Regular,Menlo,monospace;
-  --legacy-font-005: var(--font-estedad),Estedad,sans-serif;
-  --legacy-font-006: ui-monospace,SFMono-Regular,Consolas,monospace;
-}
 
 html, body {
   width: 100%;
@@ -621,3 +437,30 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   .notes-grid { grid-template-columns: minmax(0, 1fr); }
   .note-card { min-height: 0; }
 }
+
+/* Hallmark · Almanac redesign · 404 page */
+.not-found-page {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.not-found-brand { color: var(--ink); }
+.not-found-mark { border: 1px solid var(--line-strong); border-radius: 0; color: var(--accent); }
+.not-found-brand small, .not-found-back, .not-found-description { color: var(--muted); }
+.not-found-content { max-width: 920px; }
+.not-found-number { color: var(--bg-soft); }
+.not-found-eyebrow { color: var(--muted); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.not-found-eyebrow span { display: none; }
+.not-found-content h1 { max-width: 16ch; color: var(--ink); font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.15; }
+.not-found-description { max-width: 55ch; font-size: 16px; }
+.not-found-primary, .not-found-secondary {
+  min-height: 48px;
+  border-radius: 0;
+  font-size: 13px;
+  transition: color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
+}
+.not-found-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--panel-ink); }
+.not-found-primary:hover { background: var(--accent-dark); }
+.not-found-secondary { border-color: var(--line-strong); color: var(--ink); }
+.not-found-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+.not-found-footer { border-top-color: var(--line); color: var(--muted); }
