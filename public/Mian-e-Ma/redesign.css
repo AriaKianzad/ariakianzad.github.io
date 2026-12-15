@@ -156,7 +156,7 @@ h1, h2, h3 { text-wrap: balance; }
 .topic-number { display: inline-block; margin: 0 0 0 0.55rem; color: var(--accent); font-family: var(--legacy-font-001); font-size: 12px; letter-spacing: 0 !important; text-transform: none !important; vertical-align: baseline; }
 .audience-grid { border-top: 1px solid var(--line-strong); }
 .audience-list li { border-bottom: 1px solid var(--line); }
-.not-box { border-inline-start: 3px solid var(--accent); border-radius: 0; background: var(--paper-deep); }
+.not-box { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); }
 .credits-panel, .download-panel, .faq-list details {
   border: 0;
   border-top: 1px solid var(--line-strong);
