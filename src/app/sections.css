@@ -970,11 +970,9 @@ html[data-js] .hero-intro {
   grid-template-columns: 32px minmax(0, 1fr);
   padding-block: 1.2rem;
   border-bottom: 1px solid var(--panel-line);
-  transition: padding-left 500ms var(--ease-out);
 }
 
 .rexo-flow li:hover {
-  padding-left: 0.4rem;
 }
 
 .rexo-flow__number {
