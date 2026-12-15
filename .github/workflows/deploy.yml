@@ -155,7 +155,7 @@ jobs:
           for path in / /blog/ "${BLOG_PATHS[0]}" "${BLOG_PATHS[1]}" /blog/contact/ /Mian-e-Ma/ /admin/ /admin/blog/ /404.html; do
             curl --fail --silent "http://127.0.0.1:4173${path}" >/dev/null
           done
-          HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/hallmark-sloplint.mjs \
+          HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
             src/app/redesign.css \
             src/app/identity.css \
             src/app/blog/blog-redesign.css \
