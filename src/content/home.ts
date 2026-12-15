@@ -8,7 +8,7 @@ export const hero = {
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. helping businesses define a credible position and express it through identity, messaging and content.",
+    "I'm Aria Kianzad, a brand strategist and creative copywriter, helping businesses define a credible position and express it through identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
