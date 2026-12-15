@@ -284,3 +284,7 @@ small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
 
 /* Hallmark finish: keep display and body typography to three weights. */
 h1, h2, h3 { font-weight: 700 !important; }
+
+
+/* Hallmark finish: avoid a fourth display weight in the book's credits and footer. */
+strong, .footer-brand strong { font-weight: 700 !important; }
