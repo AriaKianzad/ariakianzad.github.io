@@ -1,5 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: editor workspace · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve editor, autosave, media and publishing workflows */
+/* Hallmark · answered F7 · shared flat panels form one editor workspace; tabs, headings and status rules carry hierarchy. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
 :root {
@@ -176,7 +177,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px
   letter-spacing: 0;
 }
 
-/* Hallmark · answered F7 · shared flat panels form one editor workspace; tabs, headings and status rules carry hierarchy. */
 
 
 :root {
