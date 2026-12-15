@@ -206,3 +206,51 @@ td.positive{color:var(--accent)}
   .brand small{font-size:8px;letter-spacing:.03em}
   .site-link{font-size:11px;white-space:nowrap}
 }
+
+
+/* Hallmark · Almanac redesign · private analytics dashboard */
+:root {
+  --bg: oklch(16% 0.020 245);
+  --surface: oklch(21% 0.018 245);
+  --raised: oklch(25% 0.018 245);
+  --text: oklch(93.5% 0.008 245);
+  --soft: oklch(84% 0.012 245);
+  --muted: oklch(73% 0.013 240);
+  --line: oklch(73% 0.013 240 / 0.28);
+  --line-soft: oklch(73% 0.013 240 / 0.16);
+  --accent: oklch(72% 0.17 350);
+  --ink: oklch(16% 0.020 245);
+  --danger: oklch(72% 0.14 25);
+}
+html, body { overflow-x: clip; background: var(--bg); }
+body { background: var(--bg); color: var(--text); }
+.shell { width: min(1240px, calc(100% - 56px)); }
+.topbar { min-height: 76px; border-bottom-color: var(--line); }
+.brand-mark { border-radius: 0; border-color: var(--line); }
+.login-card, .panel, .metric-card, .chart-card, .table-card, .google-card {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+.login-card { padding: clamp(1.5rem, 4vw, 2.5rem); }
+button, input, select, textarea { border-radius: 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button[type="submit"], .button-primary, .primary-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--ink);
+}
+input, select, textarea { border-color: var(--line); background: var(--raised); color: var(--text); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+a { color: var(--soft); }
+a:hover { color: var(--accent); }
+@media (max-width: 680px) { .shell { width: min(100% - 32px, 1240px); } }
