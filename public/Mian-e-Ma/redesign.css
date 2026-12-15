@@ -321,7 +321,11 @@ body { background:var(--paper); color:var(--ink); }
 .button-primary:hover { border-color:var(--accent-dark) !important; background:var(--accent-dark) !important; color:var(--panel-ink) !important; }
 .text-link { color:var(--accent); }
 .hero-visual, .art-frame { border-radius:2px; box-shadow:none; background:var(--panel-dark); color:var(--panel-ink); }
-.quick-facts, .fact, .topic-card, .credits-panel, .download-panel, .faq-list details { border-radius:2px; box-shadow:none; }
+.quick-facts, .credits-panel { border-radius:0; box-shadow:none; }
+.fact { border-radius:2px; box-shadow:none; }
+.topic-card { border-radius:0; box-shadow:none; }
+.download-panel { border-radius:2px; box-shadow:none; }
+.faq-list details { border-radius:0; box-shadow:none; }
 .quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); }
 .topic-number, .credit-label { color:var(--accent); }
 .not-box { border-color:var(--line-strong); background:var(--bg-soft); }
