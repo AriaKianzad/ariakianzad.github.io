@@ -66,6 +66,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 ]);
 
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
+const blogRedesignCss = await read("src/app/blog/blog-redesign.css");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -1339,17 +1340,17 @@ const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("scripts/generate-blog-og.mjs"),
 ]);
 for (const token of [
-  "--blog-paper:#FBFBF7",
-  "--blog-surface:#FFFFFF",
-  "--blog-deep:#F0E8EB",
-  "--blog-ink:#251B20",
-  "--blog-ink-soft:#5A4A51",
-  "--blog-muted:#7D6D74",
-  "--blog-accent:#782C44",
-  "--blog-signal:#E3B72F",
-  "--blog-panel-dark:#2A1921",
+  "--blog-paper: var(--bg)",
+  "--blog-surface: var(--bg-raised)",
+  "--blog-deep: var(--bg-soft)",
+  "--blog-ink: var(--ink)",
+  "--blog-ink-soft: var(--ink-soft)",
+  "--blog-muted: var(--muted)",
+  "--blog-accent: var(--accent)",
+  "--blog-panel-dark: var(--panel-dark)",
+  "--blog-panel-ink: var(--panel-ink)",
 ]) {
-  assert.ok(blogCss.includes(token), "blog CSS must include homepage palette token " + token);
+  assert.ok(blogRedesignCss.includes(token), "blog redesign must inherit the Almanac token " + token);
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
@@ -1357,10 +1358,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#782C44"') &&
-  blogOgSource.includes('fill="#E3B72F"') &&
-  blogOgSource.includes('fill="#FBFBF7"'),
-  "fallback blog social previews must use the same paper, aubergine and brass palette");
+assert.ok(blogOgSource.includes('const accent="#842D55"') &&
+  blogOgSource.includes('fill="#D1D8DF"') &&
+  blogOgSource.includes('fill="#E5E9ED"') &&
+  blogOgSource.includes('fill="#17232B"'),
+  "fallback blog social previews must use the same slate, sheet, ink and magenta palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
