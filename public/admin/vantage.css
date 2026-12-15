@@ -89,9 +89,9 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .chart-panel { padding: 16px; border: 0; border-radius: var(--radius-card); background: var(--bg-raised); color: var(--text); }
 .table-panel { padding: 16px; border: 0; border-block: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--text); }
 .chart-card { padding: 20px; border: 0; border-top: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
-.table-card { padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
+.table-card { padding: 16px; border: 0; border-bottom: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
 .google-card { padding: 16px; border: 0; border-inline-start: 2px solid var(--accent); border-radius: 0; background: var(--bg-raised); color: var(--text); }
-.source-panel { padding: 20px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
+.source-panel { padding: 20px 0; border: 0; border-inline-start: 2px solid var(--line-strong); border-radius: 0; background: var(--bg-raised); color: var(--text); }
 .panel-heading, .section-heading, .dashboard-heading { border-color: var(--line); }
 .panel-heading h2, .section-heading h2, .panel h2 { color: var(--text); font-weight: 400; }
 .chart-grid line, .chart-grid path { stroke: var(--line); }
@@ -112,13 +112,13 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .editor-main { min-width: 0; border: 0; background: transparent; color: var(--text); }
 .editor-sidebar { border: 0; background: var(--bg-raised); color: var(--text); }
 .editor-title-panel { padding: 24px; border: 0; border-top: 2px solid var(--accent); border-radius: 0; background: var(--surface); color: var(--text); }
-.settings-panel { padding: 20px; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
+.settings-panel { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
 .media-panel { padding: 16px; border: 1px dashed var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--text); }
 .post-panel { padding: 20px; border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--text); }
-.seo-checklist { padding: 16px 0; border: 0; border-top: 1px solid var(--accent); border-radius: 0; background: transparent; color: var(--text); }
+.seo-checklist { padding: 16px; border: 0; border-top: 2px solid var(--accent); border-radius: 0; background: var(--bg-raised); color: var(--text); }
 .link-settings { padding: 16px; border: 0; border-inline-start: 2px solid var(--line-strong); border-radius: 0; background: var(--bg-raised); color: var(--text); }
-.category-manager { padding: 16px; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
-.media-editor { padding: 16px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
+.category-manager { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
+.media-editor { padding: 16px 0; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: var(--bg-raised); color: var(--text); }
 .google-preview { padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--text); }
 .modal { position: relative; padding: 24px; border: 0; border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
 .modal::after { position: absolute; inset: 0; content: ""; pointer-events: none; border: var(--rule-hair) solid var(--line-strong); -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
