@@ -1,5 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Index-First + Long Document · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: title-led · job: browse and read · signature: article archive and reader controls · nav: quiet bar · footer: colophon · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
+/* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
 
 html, body { overflow-x: clip; }
 :root { --blog-column-gap: clamp(2rem, 4vw, 4rem); }
@@ -466,7 +467,7 @@ html, body { overflow-x: clip; }
 .blog-prose-content p, .blog-prose-content li { color: var(--blog-ink-soft); }
 .blog-prose-content a { color: var(--blog-accent-dark); }
 .blog-prose-content blockquote {
-  border-inline-start: 3px solid var(--blog-accent);
+  border-inline-start: 1px solid var(--blog-line-strong);
   border-radius: 0;
   background: var(--blog-deep);
   color: var(--blog-ink);
@@ -514,7 +515,6 @@ html, body { overflow-x: clip; }
   text-wrap: balance;
 }
 
-/* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
 
 
 a:active { color: var(--blog-accent-dark); }
