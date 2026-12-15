@@ -2,9 +2,10 @@
 /* Hallmark · waived 44c · the archive is index-first; the article grid should enter the first viewport rather than pad the intro. */
 /* Hallmark · waived 44c · category and contact pages are task pages; compact intros keep the relevant list or form close. */
 /* Hallmark · waived 59 · contact intro and form are one task flow; a short transition is more usable than an editorial section gap. */
-/* Hallmark · waived 49b · article titles stay verbatim for editorial accuracy; narrow screens may wrap naturally. */
 /* Hallmark · waived 77 · tags and share actions are utility controls; their shallow row keeps the reading flow primary. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
+/* Hallmark · waive 49b · two lines maximum · Persian article headlines remain verbatim at card width */
+/* Hallmark · dismissed F25 · the mobile table of contents stays collapsed until a reader opens the disclosure */
 /* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
 
 html, body { overflow-x: clip; }
@@ -935,7 +936,6 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
 }
 
 
-/* Hallmark · waive 49b · article headlines · editorial titles retain their full wording, two lines maximum */
 .blog-theme .blog-card h2, .blog-theme .blog-card h3 {
   font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.45;
