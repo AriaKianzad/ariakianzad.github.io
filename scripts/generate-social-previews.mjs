@@ -73,7 +73,7 @@ const bookSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height
   <rect x="36" y="36" width="1128" height="558" fill="#E5E9ED" stroke="#17232B" stroke-width="2"/>
   <path d="M82 124H1118" stroke="#8997A3" stroke-width="1"/>
   <path d="M82 520H1118" stroke="#8997A3" stroke-width="1"/>
-  <text x="770" y="104" text-anchor="end" font-family="Estedad, sans-serif" font-size="20" fill="#56616B">نسخۀ دیجیتال، برای مطالعۀ رایگان</text>
+  <text x="770" y="104" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="20" fill="#56616B">نسخۀ دیجیتال، برای مطالعۀ رایگان</text>
   <text x="770" y="202" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="68" font-weight="700" fill="#17232B">میان ما</text>
   <rect x="678" y="234" width="92" height="4" fill="#842D55"/>
   <text x="770" y="294" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="32" font-weight="700" fill="#17232B">شناخت رابطه، صمیمیت و</text>
