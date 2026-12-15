@@ -627,3 +627,19 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 @media (max-width: 760px) {
   .blog-reading-progress { top: 58px; }
 }
+
+.blog-theme :focus, .blog-theme :focus-visible { outline: 3px solid var(--blog-ink); outline-offset: 3px; }
+.blog-footer :focus, .blog-footer :focus-visible { outline: 3px solid var(--blog-panel-ink); outline-offset: 3px; }
+.blog-skip-link:focus, .blog-skip-link:focus-visible {
+  position: fixed;
+  z-index: 9999;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--blog-ink);
+  color: var(--blog-paper);
+  outline: 3px solid var(--blog-accent);
+  outline-offset: 3px;
+  opacity: 1;
+  transform: none;
+}
