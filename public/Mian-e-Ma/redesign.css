@@ -1,0 +1,173 @@
+/* Legacy values retained as named tokens while the new theme is applied. */
+:root {
+  --legacy-color-001: #FBFBF7;
+  --legacy-color-002: #FFFFFF;
+  --legacy-color-003: #F0E8EB;
+  --legacy-color-004: #251B20;
+  --legacy-color-005: #5A4A51;
+  --legacy-color-006: #7D6D74;
+  --legacy-color-007: rgba(37, 27, 32,.13);
+  --legacy-color-008: rgba(37, 27, 32,.27);
+  --legacy-color-009: #782C44;
+  --legacy-color-010: #A45A70;
+  --legacy-color-011: #4B1D2C;
+  --legacy-color-012: #E3B72F;
+  --legacy-color-013: #F4D976;
+  --legacy-color-014: #72530B;
+  --legacy-color-015: #2A1921;
+  --legacy-color-016: #3B222D;
+  --legacy-color-017: #E9DFE3;
+  --legacy-color-018: #C9B6BE;
+  --legacy-color-019: rgba(251, 251, 247,.18);
+  --legacy-color-020: rgba(37, 27, 32,.10);
+  --legacy-color-021: rgba(251, 251, 247,.88);
+  --legacy-color-022: rgba(37, 27, 32,.09);
+  --legacy-color-023: rgba(37, 27, 32,.15);
+  --legacy-color-024: rgba(37, 27, 32,.20);
+  --legacy-color-025: rgba(255, 255, 255,.88);
+  --legacy-color-026: rgba(251, 251, 247,.9);
+  --legacy-color-027: rgba(37, 27, 32,.62);
+  --legacy-color-028: rgba(255, 255, 255,.48);
+  --legacy-color-029: rgba(37, 27, 32,.17);
+  --legacy-color-030: rgba(120, 44, 68,.35);
+  --legacy-color-031: rgba(37, 27, 32,.14);
+  --legacy-color-032: rgba(255, 255, 255,.66);
+  --legacy-color-033: rgba(37, 27, 32,.07);
+  --legacy-color-034: rgba(120, 44, 68,.5);
+  --legacy-color-035: rgba(251, 251, 247,.12);
+  --legacy-color-036: rgba(251, 251, 247,.72);
+  --legacy-color-037: rgba(251, 251, 247,.16);
+  --legacy-color-038: rgba(251, 251, 247,.63);
+  --legacy-color-039: rgba(251, 251, 247,.86);
+  --legacy-color-040: rgba(251, 251, 247,.55);
+  --legacy-color-041: rgba(251, 251, 247,.8);
+  --legacy-color-042: rgba(37, 27, 32,.22);
+  --legacy-color-043: rgba(255, 255, 255,.98);
+  --legacy-color-044: rgba(37, 27, 32,.18);
+  --legacy-color-045: rgba(37, 27, 32,.3);
+  --legacy-color-046: rgba(255, 255, 255,.96);
+  --legacy-color-047: rgba(37, 27, 32,.12);
+  --legacy-color-048: rgba(251, 251, 247, .82);
+  --legacy-color-049: oklch(84% 0.012 245);
+  --legacy-color-050: oklch(93.5% 0.008 245);
+  --legacy-color-051: oklch(80% 0.012 245);
+  --legacy-color-052: oklch(16% 0.020 245);
+  --legacy-color-053: oklch(24% 0.018 245);
+  --legacy-color-054: oklch(38% 0.016 245);
+  --legacy-color-055: oklch(73% 0.013 240 / 0.8);
+  --legacy-color-056: oklch(32% 0.018 240 / 0.65);
+  --legacy-color-057: oklch(45% 0.180 350);
+  --legacy-color-058: oklch(55% 0.160 350);
+  --legacy-color-059: oklch(37% 0.160 350);
+  --legacy-color-060: oklch(73% 0.013 240);
+  --legacy-color-061: oklch(93.5% 0.008 245 / 0.18);
+  --legacy-font-001: Estedad, Tahoma, sans-serif;
+}
+
+/* Hallmark · Almanac redesign · Mian-e-Ma book landing */
+:root {
+  --bg: var(--legacy-color-049);
+  --bg-raised: var(--legacy-color-050);
+  --bg-soft: var(--legacy-color-051);
+  --ink: var(--legacy-color-052);
+  --ink-soft: var(--legacy-color-053);
+  --muted: var(--legacy-color-054);
+  --line: var(--legacy-color-055);
+  --line-strong: var(--legacy-color-056);
+  --accent: var(--legacy-color-057);
+  --accent-soft: var(--legacy-color-058);
+  --accent-dark: var(--legacy-color-059);
+  --signal: var(--legacy-color-057);
+  --signal-soft: var(--legacy-color-058);
+  --signal-dark: var(--legacy-color-059);
+  --panel-dark: var(--legacy-color-052);
+  --panel-dark-soft: var(--legacy-color-053);
+  --panel-ink: var(--legacy-color-050);
+  --panel-ink-soft: var(--legacy-color-049);
+  --panel-muted: var(--legacy-color-060);
+  --panel-line: var(--legacy-color-061);
+  --paper: var(--bg);
+  --paper-light: var(--bg-raised);
+  --paper-deep: var(--bg-soft);
+  --shadow: none;
+  --radius: 0px;
+}
+html, body { overflow-x: clip; background: var(--paper); color: var(--ink); }
+body { font-size: 16px; line-height: 1.8; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.container { width: min(var(--content), calc(100% - 56px)); }
+.site-header { border-bottom: 1px solid var(--line-strong); background: var(--paper); backdrop-filter: none; }
+.header-inner { min-height: 76px; }
+.brand-mark { border: 0; border-radius: 0; }
+.main-nav a { color: var(--ink-soft); }
+.main-nav a:hover { color: var(--accent-dark); }
+.hero { padding-block: clamp(4rem, 8vw, 7rem) 4rem; }
+.hero::before { display: none; }
+.hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr); gap: clamp(2rem, 6vw, 6rem); }
+.eyebrow { color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
+.hero-subtitle { color: var(--ink-soft); }
+.hero-description { color: var(--ink-soft); }
+.button-primary, .button-primary:hover {
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--panel-ink);
+}
+.button-primary:hover { background: var(--accent-dark); }
+.book-cover, .book-cover img, .cover-frame { border-radius: 0; box-shadow: none; }
+.section, .content-section { padding-block: clamp(4rem, 8vw, 7rem); }
+.section h2, .content-section h2 { color: var(--ink); font-size: clamp(2rem, 4vw, 3.5rem); }
+.card, .feature-card, .quote-card, .download-card {
+  border-radius: 0;
+  box-shadow: none;
+}
+.download-section, .book-cta, .site-footer { background: var(--panel-dark); color: var(--panel-ink); }
+.download-section h2, .book-cta h2, .site-footer h2 { color: var(--panel-ink); }
+.download-section p, .book-cta p, .site-footer p { color: var(--panel-ink-soft); }
+.site-footer { border-top: 1px solid var(--panel-line); }
+@media (max-width: 760px) {
+  .container { width: min(100% - 36px, var(--content)); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Hallmark · Almanac redesign · Mian-e-Ma page anatomy */
+.hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); box-shadow: none; }
+.art-frame { border-radius: 0; box-shadow: none; }
+.hero-index, .visual-caption, .hero-note, .fact, .section-kicker, .credit-label, .font-credit {
+  font-family: var(--legacy-font-001);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.quick-facts { border-block: 1px solid var(--line-strong); }
+.fact { border-inline-end: 1px solid var(--line); }
+.fact:last-child { border-inline-end: 0; }
+.section-kicker { color: var(--muted); font-size: 13px; }
+.section-heading { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; }
+.topics-grid { gap: 0; border-top: 1px solid var(--line-strong); }
+.topic-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.topic-number { color: var(--accent); }
+.audience-grid { border-top: 1px solid var(--line-strong); }
+.audience-list li { border-bottom: 1px solid var(--line); }
+.not-box { border-inline-start: 3px solid var(--accent); border-radius: 0; background: var(--paper-deep); }
+.credits-panel, .download-panel, .faq-list details {
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.download-section, .site-footer { background: var(--panel-dark); color: var(--panel-ink); }
+.download-section h2, .download-section h3, .site-footer h2, .site-footer strong { color: var(--panel-ink); }
+.download-section p, .site-footer p, .footer-bottom, .font-credit { color: var(--panel-muted); }
+.download-panel { border-block: 1px solid var(--panel-line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.footer-top, .footer-bottom { border-color: var(--panel-line); }
+@media (max-width: 700px) {
+  .quick-facts, .facts-grid { grid-template-columns: minmax(0, 1fr); }
+  .fact { border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  .fact:last-child { border-bottom: 0; }
+}
