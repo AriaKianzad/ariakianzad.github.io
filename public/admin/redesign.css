@@ -58,8 +58,7 @@
   --legacy-color-051: oklch(72% 0.14 25);
   --legacy-font-001: Estedad,"Segoe UI",Tahoma,sans-serif;
   --legacy-font-002: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --legacy-font-003: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.release-link{display:inline-flex;
+  --legacy-font-003: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --legacy-font-004: Estedad, Tahoma, sans-serif;
 }
 
@@ -197,3 +196,14 @@ button:focus, button:focus-visible, a:focus, a:focus-visible {
 }
 
 small, span { font-size: 12px; }
+
+
+/* Hallmark responsive finish: keep dashboard metadata readable without enlarging data labels indiscriminately. */
+small { font-size: 12px !important; }
+.metric-top small, .metric-foot, .card-kicker, .dashboard-footer, .page-footer,
+.chart-legend, table th, .source-panel dt, .source-note, .source-panel dd,
+.realtime-heading p, .realtime-note, .funnel-stage small, .funnel-stage-rate,
+.attribution-detail, .analytics-note, .section-subtitle, .status-pill,
+.integration-message, .release-link, .site-link {
+  font-size: 12px;
+}
