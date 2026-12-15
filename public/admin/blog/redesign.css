@@ -209,3 +209,8 @@ small, .remember-note, .security-note, .side-label, .editor-word-count, .preview
 .workspace-crumb, .workspace-user, .editor-topbar-state, .status-badge, .block-label {
   font-size: 12px;
 }
+
+input, textarea, select, .search-input, .editor-richtext {
+  border: 1px solid var(--soft) !important;
+  border-color: var(--soft) !important;
+}
