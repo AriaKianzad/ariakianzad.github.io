@@ -273,7 +273,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       </main>
       <BlogFooter />
       <script src="/blog-copy.js?v=20261202-1" defer />
-      <script src="/blog-reading-tools.js?v=20261214-2" defer />
+      <script src="/blog-reading-tools.js?v=20261215-2" defer />
     </>
   );
 }
