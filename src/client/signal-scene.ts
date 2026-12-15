@@ -195,7 +195,7 @@ export function initSignalScene(host: HTMLElement) {
     new THREE.Float32BufferAttribute(particlePositions, 3),
   );
   const particleMaterial = new THREE.PointsMaterial({
-    color: 0xA45A70,
+    color: #829A72,
     size: isCompactBlogFrame ? 0.06 : 0.012,
     transparent: true,
     opacity: isCompactBlogFrame ? 0.82 : 0.55,
