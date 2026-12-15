@@ -207,7 +207,8 @@ img, svg, canvas { max-width: 100%; }
 .method-step__output { align-self: center; color: var(--ink-soft); font-size: 13px; }
 .method-step__output span { display: block; margin-bottom: .25rem; color: var(--muted); font-size: 11px; }
 .rexo-section { padding-block: clamp(4rem, 7vw, 6.5rem); }
-.rexo-panel { position: relative; padding: clamp(1.5rem, 3.5vw, 3rem); border: 1px solid var(--line-strong); border-radius: 4px; background: var(--bg-raised); color: var(--ink); }
+.rexo-panel { position: relative; padding: clamp(1.5rem, 3.5vw, 3rem); border: 0; border-radius: var(--radius-card); background: var(--bg-raised); color: var(--ink); }
+.rexo-panel::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .rexo-panel__background { color: var(--muted); opacity: .08; }
 .rexo-panel h2 { color: var(--ink); font-size: clamp(2.1rem, 4vw, 4rem); line-height: 1.08; font-weight: 300; }
 .rexo-panel__copy p { color: var(--ink-soft); }
