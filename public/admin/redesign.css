@@ -1,5 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: data-led dashboard header · job: inspect site analytics · signature: live GA4 and Search Console reporting · nav: application shell · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve all reporting and authentication states */
+/* Hallmark · answered F7 · metrics are open ruled rows; panels are framed only where the data needs grouping. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
 :root {
@@ -147,7 +148,6 @@ a:hover { color: var(--accent); }
 table th { border-bottom: 2px solid var(--line); color: var(--muted); }
 table td { border-bottom: 1px solid var(--line-soft); }
 
-/* Hallmark · answered F7 · metrics are open ruled rows; panels are framed only where the data needs grouping. */
 
 
 a:active { color: var(--accent-dark); }
