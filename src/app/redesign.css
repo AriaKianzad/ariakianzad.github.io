@@ -661,3 +661,13 @@ button:active, .button--primary:active {
 /* Hallmark finish: align the global eyebrow with the three-weight portfolio system. */
 .eyebrow { font-weight: 400 !important; }
 .method-step__main h3 { font-weight: 700 !important; }
+
+
+/* Portfolio-only type scale: body 400, controls 600, display 700. */
+.home-page :where(*) { font-weight: 400 !important; }
+.home-page :where(h1, h2, h3, h4, strong, b) { font-weight: 700 !important; }
+.home-page :where(button, a, .copy-btn) { font-weight: 600 !important; }
+body:has(.home-page) .site-header :where(*) { font-weight: 400 !important; }
+body:has(.home-page) .site-footer :where(*) { font-weight: 400 !important; }
+body:has(.home-page) :where(.site-header, .site-footer) :where(h1, h2, h3, h4, strong, b) { font-weight: 700 !important; }
+body:has(.home-page) :where(.site-header, .site-footer) :where(button, a) { font-weight: 600 !important; }
