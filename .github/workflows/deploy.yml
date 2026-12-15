@@ -157,8 +157,12 @@ jobs:
           done
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/hallmark-sloplint.mjs \
             src/app/redesign.css \
+            src/app/identity.css \
             src/app/blog/blog-redesign.css \
+            src/app/blog/identity.css \
+            public/Mian-e-Ma/styles.css \
             public/Mian-e-Ma/redesign.css \
+            public/admin/admin.css \
             public/admin/redesign.css \
             public/admin/blog/redesign.css \
             src/app/page.tsx \
