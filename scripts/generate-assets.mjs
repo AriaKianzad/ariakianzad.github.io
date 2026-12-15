@@ -21,6 +21,7 @@ const ROOT = process.cwd();
 const ACCENT = "#315B43";
 const INK = "#17271E";
 const PAPER = "#F0F2E8";
+const SIGNAL = "#C9E85A";
 
 const toBufferSource = (data) =>
   data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
@@ -62,7 +63,7 @@ const iconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size
   <path d="M313 267 402 155"/>
   <path d="M313 267 404 356"/>
 </g>
-<circle cx="416" cy="110" r="26" fill="${INK}"/>
+<circle cx="416" cy="110" r="26" fill="${SIGNAL}"/>
 </svg>`;
 
 const vectorIcon = iconSvg(512);
