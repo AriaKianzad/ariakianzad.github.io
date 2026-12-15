@@ -103,7 +103,7 @@ a:hover { color: var(--accent); }
 :is(.login-card,.panel,.chart-card,.chart-panel,.content-panel,.metric,.metric-card,.stat-card,.google-card,.source-panel,.table-card,.table-panel,.editor-panel,.editor-main,.editor-sidebar,.editor-title-panel,.settings-panel,.media-panel,.post-panel,.seo-checklist,.link-settings,.category-manager,.media-editor,.google-preview,.modal) {
   position: relative; border-color: transparent; border-radius: var(--radius-card); box-shadow: none;
 }
-:is(.login-card,.panel,.chart-card,.chart-panel,.content-panel,.metric,.metric-card,.stat-card,.google-card,.source-panel,.table-card,.table-panel,.editor-panel,.editor-main,.editor-sidebar,.editor-title-panel,.settings-panel,.media-panel,.post-panel)::after {
+:is(.login-card,.panel,.chart-card,.chart-panel,.content-panel,.metric,.metric-card,.stat-card,.google-card,.source-panel,.table-card,.table-panel,.editor-panel,.editor-main,.editor-sidebar,.editor-title-panel,.settings-panel,.media-panel,.post-panel,.seo-checklist,.link-settings,.category-manager,.media-editor,.google-preview,.modal)::after {
   position: absolute; inset: 0; content: ""; pointer-events: none;
   border: var(--rule-hair) solid var(--line-strong);
   -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
