@@ -904,3 +904,12 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
 @media (max-width: 760px) {
   .blog-theme .blog-article-excerpt { display: block !important; }
 }
+
+
+/* Keep the article excerpt visible at phone widths, overriding legacy reader hiding rules. */
+@media (max-width: 760px) {
+  .blog-theme .blog-article-header .blog-article-copy .blog-article-excerpt {
+    display: block !important;
+    max-width: 100%;
+  }
+}
