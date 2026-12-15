@@ -51,7 +51,7 @@
   --font-display: Geologica, var(--font-estedad), Tahoma, sans-serif;
   --font-body: Geologica, var(--font-estedad), Tahoma, sans-serif;
   --font-code: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
   --tracking-display: -0.035em; --display-weight: 300;
   --shell: 1440px;
   --gutter: clamp(1rem, 4.45vw, 4rem);
@@ -214,7 +214,7 @@ img, svg, canvas { max-width: 100%; }
 .rexo-panel__background { color: var(--muted); opacity: .08; }
 .rexo-panel h2 { color: var(--ink); font-size: clamp(2.1rem, 4vw, 4rem); line-height: 1.08; font-weight: 300; }
 .rexo-panel__copy p { color: var(--ink-soft); }
-.rexo-panel__secondary { color: var(--accent) !important; } .rexo-flow__number { color: var(--muted) !important; }
+.rexo-panel__secondary { color: var(--muted) !important; } .rexo-flow__number { color: var(--muted) !important; }
 .rexo-flow li { border-color: var(--line); }
 .rexo-flow__label { color: var(--ink); }
 .rexo-flow__note { color: var(--muted); }
