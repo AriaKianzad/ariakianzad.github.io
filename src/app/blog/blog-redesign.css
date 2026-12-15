@@ -878,3 +878,8 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
   .blog-category-heading, .blog-contact-intro { padding-block: 3rem 1.5rem; }
   .blog-article-sidebar { position: static; max-height: none; overflow: visible; }
 }
+
+
+.blog-intro-copy p, .blog-category-heading p, .blog-contact-intro p {
+  max-width: 48ch;
+}
