@@ -592,3 +592,9 @@ button:active, .button--primary:active {
   .expertise__intro { margin-top: 2rem; }
   .expertise-grid { padding: 0.75rem; }
 }
+
+.home-scene__label, .home-scene__caption, .home-scene__hint { color: var(--panel-ink); }
+.button--primary:focus, .button--primary:focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: 3px !important;
+}
