@@ -480,3 +480,5 @@ button:disabled, .button:disabled, [role="button"][aria-disabled="true"] {
   color: var(--muted);
   opacity: 0.55;
 }
+
+/* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
