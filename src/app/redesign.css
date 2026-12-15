@@ -1,5 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Portfolio Grid · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: Stage · job: hire · signature: existing live 3D orbital visual · nav: edge-aligned · footer: colophon · imagery: existing visual retained · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, retain the live 3D signature while rebuilding the page system around it */
+/* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
 
 :root {
   --bg: oklch(84% 0.012 245);
@@ -481,7 +482,6 @@ button:disabled, .button:disabled, [role="button"][aria-disabled="true"] {
   opacity: 0.55;
 }
 
-/* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
 
 
 a:active { color: var(--accent-dark); }
