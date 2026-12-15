@@ -339,3 +339,8 @@ img, svg, canvas { max-width: 100%; }
   .hero-visual { order: initial; margin-block: 0; }
   .hero__copy { order: initial; }
 }
+
+.skip-link { background: var(--accent); color: var(--accent-ink); }
+.not-found-primary { background: var(--accent); color: var(--accent-ink); }
+.header-cta, .button--primary, .not-found-primary { color: var(--accent-ink); }
+.button--primary:active, .header-cta:active, .not-found-primary:active { background: var(--accent-soft); color: var(--accent-ink); }
