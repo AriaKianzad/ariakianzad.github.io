@@ -68,7 +68,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .button.quiet, .quiet, .text-button, .inline-link { color: var(--soft); }
 .button:disabled, button:disabled { opacity: .45; cursor: not-allowed; }
 .metric { padding: 20px; border: 0; border-top: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
-.metric-card { padding: 18px 20px; border: 0; border-inline-start: 1px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--text); }
+.metric-card { padding: 16px 20px; border: 0; border-inline-start: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
 .stat-card { padding: 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--bg-raised); color: var(--text); }
 .metric.featured, .stat-card.stat-accent { border-color: var(--accent); }
 .metric strong, .metric-card strong, .stat-card strong { color: var(--text); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 200; font-variant-numeric: tabular-nums; }
