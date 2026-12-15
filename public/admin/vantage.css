@@ -21,9 +21,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .brand strong, .brand-line strong, .side-brand strong { font-family: var(--font-ui); font-weight: 400; letter-spacing: 0; }
 .brand small, .brand-line small, .side-brand small, .eyebrow, .card-kicker, .metric-top small, .dashboard-footer, .page-footer, .kicker { font-family: var(--font-ui); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .login-layout, .login-screen { background: var(--bg); }
-.login-card { position: relative; border: 0; border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
-.panel, .content-panel, .chart-panel, .table-panel { border: 0; border-inline-start: 1px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--text); }
-.chart-card, .table-card, .google-card, .source-panel { position: relative; border: 0; border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
+.login-card { position: relative; border: 0; border-top: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
+.panel { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--text); }
+.content-panel { border: 0; border-inline-start: 1px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--text); }
+.chart-panel { border: 0; border-radius: 0; background: var(--bg-raised); color: var(--text); }
+.table-panel { border: 0; border-block: 1px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--text); }
+.chart-card { border: 0; border-top: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--surface); color: var(--text); }
+.table-card { border: 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
+.google-card { border: 0; border-inline-start: 2px solid var(--accent); border-radius: 0; background: var(--bg-raised); color: var(--text); }
+.source-panel { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); }
 .metric, .metric-card, .stat-card { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--text); }
 .editor-panel, .editor-main, .editor-sidebar, .editor-title-panel, .settings-panel, .media-panel, .post-panel { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--text); }
 .seo-checklist, .link-settings, .category-manager, .media-editor, .google-preview { border: 0; border-inline-start: 2px solid var(--line-strong); border-radius: 0; background: var(--bg-raised); color: var(--text); }
@@ -104,7 +110,7 @@ a:hover { color: var(--accent); }
 }
 
 /* Vantage instrument panels use corner ticks; only actual controls keep full borders. */
-.login-card::after, .chart-card::after, .table-card::after, .google-card::after, .source-panel::after, .modal::after {
+.login-card::after, .modal::after {
   position: absolute; inset: 0; content: ""; pointer-events: none;
   border: var(--rule-hair) solid var(--line-strong);
   -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
