@@ -174,3 +174,11 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
   .fact { border-inline-end: 0; border-bottom: 1px solid var(--line); }
   .fact:last-child { border-bottom: 0; }
 }
+
+/* Almanac motion: state is communicated through colour and rules, not movement. */
+.button-primary, .text-link span, .topic-card, .faq-list summary::after {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.button-primary:hover, .topic-card:hover, .text-link:hover span, .faq-list details[open] summary::after {
+  transform: none;
+}
