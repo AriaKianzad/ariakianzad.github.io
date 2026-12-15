@@ -163,7 +163,7 @@ img, svg, canvas { max-width: 100%; }
   line-height: 0.99;
   letter-spacing: -0.055em;
 }
-.hero__title-line span { color: var(--ink); font-weight: 650; font-style: normal; }
+
 
 .hero__lede {
   max-width: 54ch;
@@ -217,7 +217,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .hero-signal__label { color: var(--ink); font-size: 16px; font-weight: 650; }
 .hero-signal__note { color: var(--muted); font-size: 12px; line-height: 1.45; }
 .hero__scroll-cue { color: var(--muted); font-size: 12px; }
-.hero__scroll-line { background: var(--accent); }
+.hero__scroll-line { background: var(--line-strong); }
 
 /* Homepage sections: rules and type carry hierarchy, not decorative tiles */
 .manifesto__grid {
@@ -470,4 +470,12 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
+}
+
+button:disabled, .button:disabled, [role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+  border-color: var(--line);
+  background: var(--bg-soft);
+  color: var(--muted);
+  opacity: 0.55;
 }
