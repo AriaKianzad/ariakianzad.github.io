@@ -9,10 +9,10 @@
     try {
       const value = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}");
       const fontScale = SCALES.includes(value.fontScale) ? value.fontScale : 1;
-      const theme = THEMES.includes(value.theme) ? value.theme : "light";
+      const theme = THEMES.includes(value.theme) ? value.theme : "dark";
       return { fontScale, theme };
     } catch {
-      return { fontScale: 1, theme: "light" };
+      return { fontScale: 1, theme: "dark" };
     }
   }
 
@@ -91,7 +91,7 @@
         if (THEMES.includes(selected)) theme = selected;
       } else if (resetButton) {
         fontScale = 1;
-        theme = "light";
+        theme = "dark";
       } else {
         return;
       }
