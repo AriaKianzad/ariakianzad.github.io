@@ -288,3 +288,11 @@ h1, h2, h3 { font-weight: 700 !important; }
 
 /* Hallmark finish: avoid a fourth display weight in the book's credits and footer. */
 strong, .footer-brand strong { font-weight: 700 !important; }
+
+
+/* Hallmark responsive finish: all book metadata and supporting labels meet the 12px floor. */
+small, .hero-note, .hero-index, .visual-caption, .section-kicker,
+.fact span, .note-small, .credit-label, .footer-bottom, .font-credit,
+.footer-links a, .hero-note, .quick-facts span {
+  font-size: 12px !important;
+}
