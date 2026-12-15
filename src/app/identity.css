@@ -91,7 +91,7 @@ button, input, textarea, select { font: inherit; }
 .wordmark { gap: .7rem; }
 .wordmark__mark { width: 38px; height: 38px; }
 .wordmark__copy strong { color: var(--ink); font-size: 15px; font-weight: 680; letter-spacing: -.025em; }
-.wordmark__copy small { color: var(--muted); font-family: var(--font-sans); font-size: 10px; letter-spacing: 0; text-transform: none; }
+.wordmark__copy small { color: var(--muted); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
 .site-nav__list { gap: clamp(.85rem, 1.8vw, 1.7rem); }
 .site-nav__link { color: var(--ink-soft); font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; }
 .site-nav__link::after { height: 2px; background: var(--accent); }
@@ -372,6 +372,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .not-found-page, .not-found-main { background: var(--bg); color: var(--ink); }
 .not-found-mark { border-color: var(--line-strong); border-radius: 2px; }
 .not-found-brand small, .not-found-back, .not-found-description { color: var(--ink-soft); }
+.not-found-brand small { font-size:12px; }
 .not-found-back:hover, .not-found-secondary:hover { color: var(--accent); }
 .not-found-eyebrow { color: var(--accent); }
 .not-found-eyebrow span { background: var(--signal-dark); border-radius: 0; }
