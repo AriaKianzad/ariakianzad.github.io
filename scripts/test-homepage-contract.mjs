@@ -243,8 +243,8 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     html.includes('href="/apple-icon.png'),
     "the shared favicon set must be used in every standalone page");
 }
-assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-3"') &&
-  blogLayout.includes('url: "/favicon.svg?v=20261215-3"'),
+assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-4"') &&
+  blogLayout.includes('url: "/favicon.svg?v=20261215-4"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
 assert.ok(!blogLayout.includes("blog-favicon.svg") &&
   !layout.includes("blog-favicon.svg"),
