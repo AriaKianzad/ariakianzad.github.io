@@ -47,13 +47,20 @@ jobs:
           node /tmp/hallmark-sloplint.mjs \
             src/app/redesign.css \
             src/app/identity.css \
+            src/app/vantage.css \
             src/app/blog/blog-redesign.css \
             src/app/blog/identity.css \
+            src/app/blog/vantage-blog.css \
             public/Mian-e-Ma/redesign.css \
+            public/Mian-e-Ma/vantage.css \
             public/admin/redesign.css \
+            public/admin/vantage.css \
             public/admin/blog/redesign.css \
+            public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
+            src/client/signal-scene.ts \
+            src/client/hero-visual.ts \
             src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
@@ -162,9 +169,12 @@ jobs:
             src/app/blog/identity.css \
             public/Mian-e-Ma/styles.css \
             public/Mian-e-Ma/redesign.css \
+            public/Mian-e-Ma/vantage.css \
             public/admin/admin.css \
             public/admin/redesign.css \
+            public/admin/vantage.css \
             public/admin/blog/redesign.css \
+            public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
             src/content/home.ts \
