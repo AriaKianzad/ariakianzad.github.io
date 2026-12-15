@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Portfolio Grid · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: Stage · job: hire · signature: existing live 3D orbital visual · nav: edge-aligned · footer: colophon · imagery: existing visual retained · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Portfolio Grid · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: Stage · job: hire · signature: existing live 3D orbital visual · nav: edge-aligned · footer: colophon · imagery: existing visual retained · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, retain the live 3D signature while rebuilding the page system around it */
 /* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
 
@@ -440,7 +440,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   .note-card { min-height: 0; }
 }
 
-/* Hallmark · Almanac redesign · 404 page */
+/* Hallmark · Signal Studio redesign · 404 page */
 .not-found-page {
   background: var(--bg);
   color: var(--ink);
