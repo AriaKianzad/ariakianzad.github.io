@@ -18,12 +18,12 @@
   --signal: oklch(89% 0.19 126);
   --signal-soft: oklch(93% 0.17 126);
   --signal-dark: oklch(72% 0.15 126);
-  --panel-dark: oklch(17% 0.014 235);
-  --panel-dark-soft: oklch(21% 0.016 235);
-  --panel-ink: oklch(95% 0.006 230);
-  --panel-ink-soft: oklch(82% 0.012 230);
-  --panel-muted: oklch(66% 0.016 230);
-  --panel-line: oklch(34% 0.016 235);
+  --panel-dark: #091015;
+  --panel-dark-soft: #111A1F;
+  --panel-ink: #EBEFF2;
+  --panel-ink-soft: #BDC6CA;
+  --panel-muted: #89949A;
+  --panel-line: rgba(235, 239, 242, 0.18);
 
   --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
