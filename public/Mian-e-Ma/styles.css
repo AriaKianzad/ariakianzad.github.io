@@ -368,3 +368,41 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Hallmark · Almanac redesign · Mian-e-Ma page anatomy */
+.hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); box-shadow: none; }
+.art-frame { border-radius: 0; box-shadow: none; }
+.hero-index, .visual-caption, .hero-note, .fact, .section-kicker, .credit-label, .font-credit {
+  font-family: Estedad, Tahoma, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.quick-facts { border-block: 1px solid var(--line-strong); }
+.fact { border-inline-end: 1px solid var(--line); }
+.fact:last-child { border-inline-end: 0; }
+.section-kicker { color: var(--muted); font-size: 13px; }
+.section-heading { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; }
+.topics-grid { gap: 0; border-top: 1px solid var(--line-strong); }
+.topic-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.topic-number { color: var(--accent); }
+.audience-grid { border-top: 1px solid var(--line-strong); }
+.audience-list li { border-bottom: 1px solid var(--line); }
+.not-box { border-inline-start: 3px solid var(--accent); border-radius: 0; background: var(--paper-deep); }
+.credits-panel, .download-panel, .faq-list details {
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.download-section, .site-footer { background: var(--panel-dark); color: var(--panel-ink); }
+.download-section h2, .download-section h3, .site-footer h2, .site-footer strong { color: var(--panel-ink); }
+.download-section p, .site-footer p, .footer-bottom, .font-credit { color: var(--panel-muted); }
+.download-panel { border-block: 1px solid var(--panel-line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.footer-top, .footer-bottom { border-color: var(--panel-line); }
+@media (max-width: 700px) {
+  .quick-facts, .facts-grid { grid-template-columns: minmax(0, 1fr); }
+  .fact { border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  .fact:last-child { border-bottom: 0; }
+}
