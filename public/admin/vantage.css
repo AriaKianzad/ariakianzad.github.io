@@ -4,7 +4,7 @@
   --bg: oklch(13.5% 0.012 235); --surface: oklch(17% 0.014 235); --raised: oklch(21% 0.016 235);
   --text: oklch(95% 0.006 230); --soft: oklch(82% 0.012 230); --muted: oklch(66% 0.016 230);
   --line: oklch(27% 0.014 235); --line-soft: oklch(34% 0.016 235 / 0.55);
-  --accent: oklch(89% 0.19 126); --accent-ink: oklch(19% 0.04 126); --danger: oklch(72% 0.13 25);
+  --accent: oklch(89% 0.19 126); --accent-ink: var(--accent-ink); --accent-ink: var(--accent-ink); --danger: oklch(72% 0.13 25);
   font-family: Estedad, Tahoma, sans-serif;
 }
 html, body { background: var(--bg); color: var(--text); overflow-x: clip; }
