@@ -11,6 +11,7 @@
   --blog-line-strong: var(--line-strong);
   --blog-accent: var(--accent);
   --blog-accent-ink: var(--accent-ink);
+  --blog-danger: oklch(72% 0.13 25);
   --blog-accent-soft: var(--accent-soft);
   --blog-accent-dark: var(--accent-dark);
   --blog-signal: var(--signal);
@@ -221,4 +222,4 @@
 .blog-theme .blog-toc-bullet, .blog-theme .blog-toc-index { color: var(--blog-accent); }
 .blog-theme .blog-article-visual-empty, .blog-theme .blog-empty-mark { color: var(--blog-accent); border-color: var(--blog-line); }
 .blog-theme .blog-copy-toast, .blog-theme .blog-contact-status.success { background: var(--blog-accent); color: var(--blog-accent-ink); }
-.blog-theme .blog-contact-status.error { color: #e6a39a; }
+.blog-theme .blog-contact-status.error { color: var(--blog-danger); }
