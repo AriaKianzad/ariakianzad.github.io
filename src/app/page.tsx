@@ -58,7 +58,7 @@ export default function HomePage() {
                   {hero.titleLead}
                 </span>
                 <span className="hero__title-line hero-intro hero-intro--three">
-                  <span>{hero.titleAccent}</span>
+                  {hero.titleAccent}
                 </span>
               </h1>
               <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
