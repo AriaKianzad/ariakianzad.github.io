@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FBFBF7",
+  themeColor: "#D1D8DF",
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
