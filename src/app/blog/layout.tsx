@@ -9,10 +9,10 @@ import "./identity.css";
 export const metadata: Metadata = {
   icons: {
     icon: [
-      { url: "/favicon.svg?v=20261215-2", type: "image/svg+xml" },
+      { url: "/favicon.svg?v=20261215-3", type: "image/svg+xml" },
       { url: "/icon.png?v=20261128-1", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/favicon.svg?v=20261215-2"],
+    shortcut: ["/favicon.svg?v=20261215-3"],
     apple: [{ url: "/apple-icon.png?v=20261128-1", type: "image/png", sizes: "180x180" }],
   },
 };
