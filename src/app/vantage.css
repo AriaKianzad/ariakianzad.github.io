@@ -102,12 +102,12 @@ img, svg, canvas { max-width: 100%; }
 .site-nav__link:hover, .site-nav__link.is-active { color: var(--ink); }
 .site-nav__link .n { display: none; }
 .header-cta {
-  min-height: 48px; padding: .55rem 1.15rem; border: 1px solid var(--line-strong);
+  min-height: 48px; padding: .55rem 1.15rem; border: 0;
   border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink);
   font-size: 13px; font-weight: 400;
 }
 .header-cta svg { color: var(--accent-ink); }
-.header-cta:hover { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-ink); }
+.header-cta:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .menu-btn { border-color: var(--line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--ink); }
 .menu-btn__label { color: var(--ink-soft); font-family: var(--font-body); font-size: 12px; letter-spacing: 0; text-transform: none; }
 .skip-link { background: var(--accent); color: var(--accent-ink); }
@@ -254,7 +254,8 @@ img, svg, canvas { max-width: 100%; }
 .not-found-primary:hover { background: var(--accent-soft); }
 .not-found-secondary { border-color: var(--line-strong); color: var(--ink); border-radius: var(--radius-pill); }
 .not-found-footer { border-color: var(--line); color: var(--muted); }
-.analytics-consent { background: var(--bg-raised); color: var(--ink); border-color: var(--line-strong); }
+.analytics-consent { position: relative; border: 0; border-radius: var(--radius-card); background: var(--bg-raised); color: var(--ink); }
+.analytics-consent::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .analytics-consent p { color: var(--ink-soft); }
 .analytics-consent__accept { min-height: 48px; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-pill); }
 .analytics-consent__reject { border-color: var(--line-strong); color: var(--ink); border-radius: var(--radius-pill); }
