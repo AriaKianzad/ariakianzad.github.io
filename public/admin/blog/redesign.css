@@ -71,6 +71,7 @@
   --soft: var(--legacy-color-048);
   --muted: var(--legacy-color-049);
   --line: var(--legacy-color-050);
+  --line-strong: oklch(32% 0.018 245 / 0.72);
   --accent: var(--legacy-color-051);
   --danger: var(--legacy-color-052);
   --green: oklch(45% 0.110 150);
