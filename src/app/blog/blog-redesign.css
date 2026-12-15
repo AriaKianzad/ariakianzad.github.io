@@ -845,3 +845,33 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
 .blog-date, .blog-reading-time, .blog-tags span, .blog-share span {
   font-size: 12px;
 }
+
+
+.blog-category-heading, .blog-contact-intro {
+  min-height: 0;
+  padding-block: 3.5rem 2rem;
+  margin-bottom: 0;
+}
+.blog-category-heading + section, .blog-contact-intro + section,
+.blog-contact-main > section + section {
+  margin-top: 2rem;
+}
+.blog-toc-desktop {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100svh - 120px);
+  overflow-y: auto;
+}
+.blog-article-sidebar { position: static; max-height: none; overflow: visible; }
+.blog-article-header { padding-block: 2rem 1rem; }
+.blog-article-copy h1 { font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.16; }
+.blog-hero-image, .blog-article-visual-empty { max-height: 300px; }
+.blog-hero-image img { max-height: 300px; }
+.blog-prose-content h3 { margin-top: 5rem; }
+.blog-intro-visual .hero-visual { height: 300px; min-height: 300px; }
+.blog-intro-copy { align-self: center; }
+.blog-contact-layout { align-items: center; }
+@media (max-width: 760px) {
+  .blog-category-heading, .blog-contact-intro { padding-block: 3rem 1.5rem; }
+  .blog-article-sidebar { position: static; max-height: none; overflow: visible; }
+}
