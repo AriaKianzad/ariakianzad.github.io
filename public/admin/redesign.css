@@ -76,6 +76,7 @@
   --danger: oklch(48% 0.140 25);
   --panel-ink: oklch(93.5% 0.008 245);
   --accent-dark: oklch(37% 0.160 350);
+  --accent-soft: oklch(55% 0.160 350);
 }
 html, body { overflow-x: clip; background: var(--bg); }
 body { background: var(--bg); color: var(--text); }
