@@ -149,7 +149,7 @@ const readerScript = await read("public/blog-reading-tools.js");
 new Script(readerScript, { filename: "public/blog-reading-tools.js" });
 assert.ok(!readerComponent.includes('"use client"'), "reader controls must remain server-rendered because the static export strips Next.js hydration");
 assert.ok(articlePage.includes('<ArticleReadingTools language={language} />') &&
-  articlePage.includes('src="/blog-reading-tools.js?v=20261214-2"') &&
+  articlePage.includes('src="/blog-reading-tools.js?v=20261215-2"') &&
   articlePage.includes('data-reader-theme="light" data-reader-font-scale="1.00"'),
   "article pages must render reader controls and load their same-origin static controller");
 assert.ok(!readerComponent.includes("data-reader-progress-label") && !readerScript.includes("data-reader-progress-label"), "reading progress must be shown as a bar without a numeric percentage label");
