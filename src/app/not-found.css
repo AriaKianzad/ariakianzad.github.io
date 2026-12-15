@@ -133,3 +133,30 @@
   .not-found-description { font-size:13px; }
   .not-found-footer { flex-direction:column; }
 }
+
+/* Hallmark · Almanac redesign · 404 page */
+.not-found-page {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.not-found-brand { color: var(--ink); }
+.not-found-mark { border: 1px solid var(--line-strong); border-radius: 0; color: var(--accent); }
+.not-found-brand small, .not-found-back, .not-found-description { color: var(--muted); }
+.not-found-content { max-width: 920px; }
+.not-found-number { color: var(--bg-soft); }
+.not-found-eyebrow { color: var(--muted); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.not-found-eyebrow span { display: none; }
+.not-found-content h1 { max-width: 16ch; color: var(--ink); font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.15; }
+.not-found-description { max-width: 55ch; font-size: 16px; }
+.not-found-primary, .not-found-secondary {
+  min-height: 48px;
+  border-radius: 0;
+  font-size: 13px;
+  transition: color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
+}
+.not-found-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--panel-ink); }
+.not-found-primary:hover { background: var(--accent-dark); }
+.not-found-secondary { border-color: var(--line-strong); color: var(--ink); }
+.not-found-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+.not-found-footer { border-top-color: var(--line); color: var(--muted); }
