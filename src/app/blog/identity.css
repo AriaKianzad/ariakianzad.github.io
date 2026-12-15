@@ -67,3 +67,16 @@
 .blog-theme .blog-footer { background:var(--blog-panel-dark); color:var(--blog-panel-ink); }
 .blog-theme .blog-footer a { color:var(--blog-panel-ink); }
 .blog-theme .blog-footer a:hover { color:var(--blog-signal); }
+
+/* Mobile reading: keep the table of contents available instead of hiding the entire sidebar. */
+@media (max-width: 760px) {
+  .blog-theme .blog-article-sidebar {
+    display:block !important;
+    position:static;
+    max-height:none;
+    overflow:visible;
+    margin:0 0 1.25rem;
+  }
+  .blog-theme .blog-toc-desktop { display:none !important; }
+  .blog-theme .blog-toc-mobile { display:block !important; }
+}
