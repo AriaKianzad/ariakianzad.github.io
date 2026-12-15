@@ -183,3 +183,13 @@ button:focus, button:focus-visible, a:focus, a:focus-visible {
   outline: 3px solid var(--ink) !important;
   outline-offset: 3px !important;
 }
+
+
+/* Hallmark render gate fixes: keyboard focus and secondary dashboard metadata. */
+#login-button:focus, #login-button:focus-visible {
+  outline: 3px solid #F7F9FC;
+  outline-offset: 3px;
+}
+.page-footer span:last-child, .dashboard-footer span:last-child {
+  color: #D7DDE4;
+}
