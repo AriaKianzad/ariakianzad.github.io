@@ -1,0 +1,26 @@
+@import url("../vantage.css");
+/* Editorial CMS uses the same Vantage instrument palette with its own semantic aliases. */
+:root {
+  --paper: var(--bg);
+  --deep: var(--raised);
+  --ink: var(--text);
+  --green: var(--accent);
+  --legacy-color-001: var(--bg); --legacy-color-002: var(--surface); --legacy-color-003: var(--raised);
+  --legacy-color-004: var(--text); --legacy-color-005: var(--soft); --legacy-color-006: var(--muted);
+  --legacy-color-007: var(--soft); --legacy-color-008: var(--accent); --legacy-color-009: var(--danger);
+  --legacy-color-010: var(--accent); --legacy-color-011: var(--line); --legacy-color-012: var(--line);
+  --legacy-color-013: var(--line-strong); --legacy-color-014: var(--surface); --legacy-color-015: var(--raised);
+  --legacy-color-016: var(--muted); --legacy-color-017: var(--accent); --legacy-color-018: var(--raised);
+  --legacy-color-019: var(--muted); --legacy-color-020: var(--text); --legacy-color-021: var(--soft);
+  --legacy-color-022: var(--accent); --legacy-color-023: var(--surface); --legacy-color-024: var(--accent);
+  --legacy-color-025: var(--line); --legacy-color-026: var(--danger); --legacy-color-027: var(--line);
+  --legacy-color-028: var(--bg); --legacy-color-029: var(--line); --legacy-color-030: var(--line-strong);
+  --legacy-color-031: var(--muted); --legacy-color-032: var(--line); --legacy-color-033: var(--accent);
+  --legacy-color-034: var(--accent); --legacy-color-035: var(--accent); --legacy-color-036: var(--surface);
+  --legacy-color-037: var(--line); --legacy-color-038: var(--line); --legacy-color-039: var(--line-strong);
+  --legacy-color-040: var(--soft); --legacy-color-041: var(--bg); --legacy-color-042: var(--soft);
+  --legacy-color-043: var(--accent); --legacy-color-044: var(--bg); --legacy-color-045: var(--surface);
+  --legacy-color-046: var(--raised); --legacy-color-047: var(--text); --legacy-color-048: var(--soft);
+  --legacy-color-049: var(--muted); --legacy-color-050: var(--line); --legacy-color-051: var(--accent);
+  --legacy-color-052: var(--accent);
+}
