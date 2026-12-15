@@ -259,3 +259,27 @@ small { font-size: 12px !important; }
 .editor-richtext pre code, .markdown-preview article pre code {
   font-size: 12px;
 }
+
+/* Signal Studio identity · Persian editorial CMS */
+:root {
+  --paper: oklch(95% .018 112); --surface: oklch(97% .012 112); --deep: oklch(91% .022 112);
+  --ink: oklch(21% .026 155); --soft: oklch(31% .025 155); --muted: oklch(43% .022 155);
+  --line: oklch(77% .022 145 / .78); --line-strong: oklch(43% .025 155 / .62);
+  --accent: oklch(39% .105 155); --danger: oklch(55% .16 32); --green: oklch(48% .12 150);
+}
+html,body,.app-shell,.workspace { background:var(--paper); color:var(--ink); }
+.login-screen { background:var(--paper); }
+.login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.content-panel,.stat-card,.sticky-panel {
+  border-radius:2px; border-color:var(--line); background:var(--surface); box-shadow:none;
+}
+.sidebar { border-inline-end:1px solid var(--line); background:var(--paper); }
+.workspace-header { border-color:var(--line); background:var(--paper); }
+.side-link.active,.editor-tab[aria-selected=true] { border-radius:2px; background:var(--deep); color:var(--accent); }
+button,input,textarea,select { border-radius:2px; }
+.button-dark,.button-primary,.button-full { border-radius:2px; border-color:var(--accent); background:var(--accent); color:var(--surface); }
+.button-dark:hover,.button-primary:hover,.button-full:hover { background:var(--ink); border-color:var(--ink); color:var(--surface); }
+input,textarea,select { border-color:var(--line-strong); background:var(--paper); color:var(--ink); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker,.brand-line strong,.side-brand strong,.brand-line small,.side-brand small { letter-spacing:0; text-transform:none; }
+.kicker { color:var(--muted); }
+.status-badge,.toast { border-radius:2px; }
