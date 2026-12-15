@@ -34,7 +34,7 @@ export const expertise = {
   items: [
     {
       number: "01",
-      code: "DISCOVER",
+      code: "Discover",
       title: "Research & audience insight",
       body:
         "I look at customer behaviour, category expectations and competitors to understand what people need, what the market already offers and where a credible opportunity for difference exists.",
@@ -42,7 +42,7 @@ export const expertise = {
     },
     {
       number: "02",
-      code: "DEFINE",
+      code: "Define",
       title: "Positioning & brand identity",
       body:
         "I define the space a business or personal brand can credibly occupy, who it needs to matter to and what makes that position relevant. That direction guides the brand's identity, voice and place in the market.",
@@ -50,7 +50,7 @@ export const expertise = {
     },
     {
       number: "03",
-      code: "EXPRESS",
+      code: "Express",
       title: "Content & communication",
       body:
         "I translate the strategy into a coherent communication system: core messaging, storytelling, content planning and copy that carries the brand's position across its channels.",
