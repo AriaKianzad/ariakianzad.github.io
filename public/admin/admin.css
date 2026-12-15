@@ -254,3 +254,39 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 a { color: var(--soft); }
 a:hover { color: var(--accent); }
 @media (max-width: 680px) { .shell { width: min(100% - 32px, 1240px); } }
+
+/* Hallmark · Almanac redesign · dashboard information hierarchy */
+.metric, .panel, .chart-panel, .table-panel, .source-panel, .realtime-panel,
+.google-section, .integration-message, .analytics-note, .attribution-chart,
+.funnel-stage, .status-pill {
+  border-radius: 0;
+  box-shadow: none;
+}
+.metric {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.metric.featured { border-top: 2px solid var(--accent); background: transparent; }
+.metric-top small, .metric-foot, .dashboard-footer, .page-footer,
+.eyebrow, .card-kicker, .panel-count, .mono {
+  font-family: Estedad, Tahoma, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eyebrow, .card-kicker { color: var(--muted); font-size: 12px; }
+.panel { border: 1px solid var(--line); background: var(--surface); }
+.panel-heading { border-bottom: 1px solid var(--line); }
+.range-switch button, .actions button, .quiet, .secondary {
+  border-radius: 0;
+}
+.range-switch button[aria-pressed="true"], .actions .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+.chart-line { stroke: var(--accent); }
+.status-pill { border: 1px solid var(--line); background: var(--raised); color: var(--soft); }
+.table-scroll { border: 1px solid var(--line); }
+table th { border-bottom: 2px solid var(--line); color: var(--muted); }
+table td { border-bottom: 1px solid var(--line-soft); }
