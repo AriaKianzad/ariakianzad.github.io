@@ -835,3 +835,13 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
   }
   .blog-theme .blog-hero-image img { max-height: 300px; }
 }
+
+.blog-reading-tools button, .blog-search button, .blog-filter button {
+  height: 44px;
+  min-height: 44px;
+}
+.blog-search input { height: 44px; min-height: 44px; }
+.blog-section-label, .blog-article-meta span, .blog-card-meta span,
+.blog-date, .blog-reading-time, .blog-tags span, .blog-share span {
+  font-size: 12px;
+}
