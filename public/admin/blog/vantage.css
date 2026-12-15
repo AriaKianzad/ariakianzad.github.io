@@ -12,6 +12,7 @@
   --search-preview-muted: #5f6368;
   --search-preview-link: #1a0dab;
   --search-preview-body: #4d5156;
+  --search-preview-shadow: 0 1px 2px rgb(0 0 0 / 8%);
   --legacy-color-001: var(--bg); --legacy-color-002: var(--surface); --legacy-color-003: var(--raised);
   --legacy-color-004: var(--text); --legacy-color-005: var(--soft); --legacy-color-006: var(--muted);
   --legacy-color-007: var(--soft); --legacy-color-008: var(--accent); --legacy-color-009: var(--danger);
@@ -78,7 +79,7 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 .editor-tab { min-height: 40px; padding-inline: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--muted); font-size: 13px; }
 .editor-tab.active { border-color: var(--accent); background: var(--surface); color: var(--accent); }
 .media-preview { min-height: 140px; border: 1px dashed var(--line-strong); border-radius: 0; background: transparent; color: var(--muted); }
-.google-preview { border: 1px solid var(--search-preview-border); border-radius: 2px; background: var(--search-preview-paper); color: var(--search-preview-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 8%); }
+.google-preview { border: 1px solid var(--search-preview-border); border-radius: 2px; background: var(--search-preview-paper); color: var(--search-preview-ink); box-shadow: var(--search-preview-shadow); }
 .google-preview span { color: var(--search-preview-muted); font-size: 12px; }
 .google-preview strong { color: var(--search-preview-link); font: 500 17px/1.5 Arial, sans-serif; }
 .google-preview p { color: var(--search-preview-body); font-size: 13px; }
@@ -117,14 +118,7 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 .overview-note strong, .seo-checklist > strong { color: var(--text); font-size: 13px; font-weight: 400; }
 .theme-options label { color: var(--soft); font-size: 12px; }
 .settings-save-row #settings-message { color: var(--accent); font-size: 13px; }
-.field-label :is(input, textarea, select),
-.settings-section :is(input, textarea, select),
-.editor-main textarea, .search-input input, .list-toolbar select,
-.login-card input {
-  border: 1px solid var(--line-strong); border-radius: var(--radius-card);
-  background: var(--bg-raised); color: var(--text); caret-color: var(--accent);
-  accent-color: var(--accent); font-size: 14px;
-}
+:is(input, textarea, select) { font-size: 14px; }
 :is(.field-label, .settings-section) :is(input, textarea, select):focus-visible,
 .editor-main textarea:focus-visible, .search-input input:focus-visible,
 .list-toolbar select:focus-visible, .login-card input:focus-visible {
