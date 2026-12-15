@@ -122,6 +122,59 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://ariakianzad.github.io' }}
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '' }}
 
+      - name: Render redesigned pages with Hallmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 \
+            https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint-render.mjs \
+            --output /tmp/sloplint-render.mjs
+          npm install --prefix /tmp/hallmark puppeteer
+          node scripts/serve.mjs 4173 > /tmp/aria-hallmark-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          mapfile -t BLOG_PATHS < <(python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+          root = ET.parse("out/sitemap.xml").getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          paths = [urlparse(node.text or "").path for node in root.findall(".//sm:loc", ns)]
+          article = next((p for p in paths if p.startswith("/blog/") and p.count("/") >= 3 and "/category/" not in p and not p.endswith("/contact/")), "/blog/")
+          category = next((p for p in paths if p.startswith("/blog/category/")), "/blog/")
+          print(article)
+          print(category)
+          PY
+          )
+          for path in / /blog/ "${BLOG_PATHS[0]}" "${BLOG_PATHS[1]}" /blog/contact/ /Mian-e-Ma/ /admin/ /admin/blog/ /404.html; do
+            curl --fail --silent "http://127.0.0.1:4173${path}" >/dev/null
+          done
+          HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/hallmark-sloplint.mjs \
+            src/app/redesign.css \
+            src/app/blog/blog-redesign.css \
+            public/Mian-e-Ma/redesign.css \
+            public/admin/redesign.css \
+            public/admin/blog/redesign.css \
+            src/app/page.tsx \
+            src/content/home.ts \
+            src/app/blog/page.tsx \
+            "src/app/blog/[slug]/page.tsx" \
+            "src/app/blog/category/[category]/page.tsx" \
+            src/app/blog/contact/page.tsx \
+            --genre editorial --scope page --render --json \
+            --url http://127.0.0.1:4173/ \
+            --url http://127.0.0.1:4173/blog/ \
+            --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
+            --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
+            --url http://127.0.0.1:4173/blog/contact/ \
+            --url http://127.0.0.1:4173/Mian-e-Ma/ \
+            --url http://127.0.0.1:4173/admin/ \
+            --url http://127.0.0.1:4173/admin/blog/ \
+            --url http://127.0.0.1:4173/404.html
+
       - name: Verify personal site, book page and sitemap
         shell: bash
         env:
