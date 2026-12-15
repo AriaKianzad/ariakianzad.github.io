@@ -10,7 +10,7 @@
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
 }
 html, body { background: var(--bg); color: var(--text); overflow-x: clip; }
-body { background: var(--bg); font-family: var(--font-ui); font-synthesis: none; font-size: 16px; font-weight: 300; font-variation-settings: "SHRP" 0; }
+body { background: var(--bg); color: var(--soft); font-family: var(--font-ui); font-synthesis: none; font-size: 16px; font-weight: 300; font-variation-settings: "SHRP" 0; }
 button, input, textarea, select { font: inherit; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .shell, .admin-root { color: var(--text); }
@@ -41,7 +41,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .button:disabled, button:disabled { opacity: .45; cursor: not-allowed; }
 .metric, .metric-card, .stat-card { padding: 20px; }
 .metric.featured, .stat-card.stat-accent { border-color: var(--line-strong); background: var(--surface); }
-.metric strong, .metric-card strong, .stat-card strong { color: var(--text); font-weight: 300; font-variant-numeric: tabular-nums; }
+.metric strong, .metric-card strong, .stat-card strong { color: var(--text); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 200; font-variant-numeric: tabular-nums; }
+.metric strong small, .metric-card strong small, .stat-card strong small { color: var(--muted); font-size: .75em; font-weight: 400; }
 .metric-top, .panel-heading, .section-heading, .dashboard-heading { border-color: var(--line); }
 .metric-top small { color: var(--muted); }
 .accent { color: var(--accent); } .metric-foot strong { color: var(--muted); } .metric-top span { color: var(--muted); }
