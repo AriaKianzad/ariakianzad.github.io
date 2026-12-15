@@ -45,17 +45,10 @@ jobs:
             https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint.mjs \
             --output /tmp/hallmark-sloplint.mjs
           node /tmp/hallmark-sloplint.mjs \
-            src/app/redesign.css \
-            src/app/identity.css \
             src/app/vantage.css \
-            src/app/blog/blog-redesign.css \
-            src/app/blog/identity.css \
             src/app/blog/vantage-blog.css \
-            public/Mian-e-Ma/redesign.css \
             public/Mian-e-Ma/vantage.css \
-            public/admin/redesign.css \
             public/admin/vantage.css \
-            public/admin/blog/redesign.css \
             public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
