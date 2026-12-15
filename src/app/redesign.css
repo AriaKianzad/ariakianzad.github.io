@@ -598,3 +598,22 @@ button:active, .button--primary:active {
   outline: 3px solid var(--ink) !important;
   outline-offset: 3px !important;
 }
+
+
+/* Hallmark render gate fixes: preserve readable labels and visible focus on light surfaces. */
+.home-scene__label, .home-scene__caption, .home-scene__hint {
+  color: var(--panel-ink);
+  background: var(--panel-dark);
+  padding: 0.3rem 0.5rem;
+  line-height: 1.5;
+}
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.button--primary:focus, .button--primary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.rexo-panel :focus, .rexo-panel :focus-visible,
+.site-footer :focus, .site-footer :focus-visible {
+  outline: 3px solid var(--panel-ink);
+  outline-offset: 3px;
+}
