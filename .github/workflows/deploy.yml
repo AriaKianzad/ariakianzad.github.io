@@ -51,14 +51,11 @@ jobs:
             public/admin/redesign.css \
             public/admin/blog/redesign.css \
             src/app/page.tsx \
+            src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            src/app/not-found.tsx \
-            public/Mian-e-Ma/index.html \
-            public/admin/index.html \
-            public/admin/blog/index.html \
             --genre editorial --scope page --json
 
       - name: Verify complete brand logo image
