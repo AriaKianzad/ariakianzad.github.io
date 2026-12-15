@@ -202,17 +202,28 @@ export function initSignalScene(host: HTMLElement) {
     frame = 0;
   };
 
-  const intersection = new IntersectionObserver((entries) => {
-    visible = entries.some((entry) => entry.isIntersecting);
-    if (visible) start();
-    else stop();
-  }, { rootMargin: "120px" });
-  intersection.observe(host);
+  let intersection: IntersectionObserver | null = null;
+  if (typeof IntersectionObserver !== "undefined") {
+    intersection = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible) start();
+      else stop();
+    }, { rootMargin: "120px" });
+    intersection.observe(host);
+  } else {
+    visible = true;
+  }
 
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(host);
+  let resizeObserver: ResizeObserver | null = null;
+  if (typeof ResizeObserver !== "undefined") {
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(host);
+  } else {
+    window.addEventListener("resize", resize);
+  }
   resize();
   drawStill();
+  if (visible) start();
 
   const onVisibilityChange = () => {
     if (document.visibilityState === "hidden") stop();
@@ -226,8 +237,9 @@ export function initSignalScene(host: HTMLElement) {
 
   return () => {
     stop();
-    intersection.disconnect();
-    resizeObserver.disconnect();
+    intersection?.disconnect();
+    resizeObserver?.disconnect();
+    window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     canvas.removeEventListener("pointermove", onPointerMove);
     canvas.removeEventListener("pointerleave", onPointerLeave);
