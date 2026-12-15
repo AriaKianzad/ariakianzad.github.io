@@ -21,7 +21,6 @@ export const viewport: Viewport = {
 
 const blogSettings = getBlogSettings();
 const blogStyleHashes = getBlogInlineStyleHashes(blogSettings, getBlogPosts());
-const contentSecurityPolicy = `default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com ${blogStyleHashes}; frame-src https://challenges.cloudflare.com; img-src 'self' https://www.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`;
 
 const personId = site.url + "/#person";
 const rexoId = rexo.url.replace(/\/$/, "") + "/#organization";
@@ -82,13 +81,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={estedad.variable + " " + geistMono.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet" />
         <meta
           httpEquiv="Content-Security-Policy"
           content={contentSecurityPolicy}
         />
+const contentSecurityPolicy = `default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com ${blogStyleHashes}; frame-src https://challenges.cloudflare.com; img-src 'self' https://www.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`;
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet" />
       </head>
       <body>
         <script src="/boot.js" />
