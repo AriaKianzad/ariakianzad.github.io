@@ -845,3 +845,54 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 input, textarea, select { border-color: var(--line); background: var(--paper); color: var(--ink); }
 input::placeholder, textarea::placeholder { color: var(--muted); }
 @media (max-width: 700px) { .login-card { padding: 1.5rem; } }
+
+/* Hallmark · Almanac redesign · CMS workspace */
+.app-shell { background: var(--paper); }
+.sidebar { border-inline-end: 1px solid var(--line); background: var(--paper); }
+.workspace { background: var(--paper); }
+.workspace-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.side-label, .workspace-crumb, .workspace-user, .page-heading small,
+.stat-card small, .editor-topbar-state, .status-badge, .block-label,
+.editor-word-count, .preview-label, .help-text, .login-footer {
+  font-family: Estedad, Tahoma, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.side-label, .page-heading small, .preview-label { color: var(--muted); font-size: 12px; }
+.side-link { border-radius: 0; }
+.side-link.active { border-inline-start: 2px solid var(--accent); background: var(--deep); color: var(--ink); }
+.stat-card, .content-panel, .editor-title-panel, .editor-main, .editor-sidebar,
+.settings-section, .sticky-panel, .media-editor, .media-preview, .google-preview,
+.seo-score, .seo-checklist, .link-settings, .markdown-preview, .editor-workarea {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+.stat-card { border-top: 2px solid var(--line-strong); }
+.stat-card.stat-accent { border-top-color: var(--accent); }
+.panel-heading, .editor-topbar { border-bottom: 1px solid var(--line); }
+input, textarea, select, .search-input, .editor-richtext {
+  border-color: var(--line-strong);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+.button, .button-dark, .button-light, .text-button, .back-button, .editor-tab,
+.editor-toolbar button, .file-button {
+  border-radius: 0;
+}
+.button-dark, .button-full {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+.button-dark:hover, .button-full:hover { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.button-light, .text-button { border-color: var(--line); background: transparent; color: var(--ink); }
+.editor-richtext { line-height: 1.8; }
+.editor-toolbar { border-bottom: 1px solid var(--line); }
+.status-badge, .draft, .seo-score { border-radius: 0; }
+@media (max-width: 760px) {
+  .sidebar { border-inline-end: 0; border-bottom: 1px solid var(--line); }
+}
