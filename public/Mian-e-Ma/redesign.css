@@ -1,5 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: Stage · job: download the book · signature: existing cover and download panel · nav: edge-aligned · footer: colophon · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, keep the book's download and FAQ interactions intact */
+/* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
 :root {
@@ -185,7 +186,6 @@ h1, h2, h3 { text-wrap: balance; }
   transform: none;
 }
 
-/* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
 
 
 a:active { color: var(--accent-dark); }
