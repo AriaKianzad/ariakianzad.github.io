@@ -883,3 +883,17 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
 .blog-intro-copy p, .blog-category-heading p, .blog-contact-intro p {
   max-width: 48ch;
 }
+
+
+/* Hallmark finish: stable card rows, readable mobile leads, balanced Persian headings. */
+@media (min-width: 1200px) {
+  .blog-theme .blog-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .blog-theme .blog-article-excerpt { display: block; }
+}
+.blog-theme h2, .blog-theme h3 { text-wrap: balance; }
+.blog-theme p, .blog-theme li { text-wrap: pretty; }
+.blog-theme .blog-contact-intro h1,
+.blog-theme .blog-contact-layout h2,
+.blog-theme .blog-contact-layout h3 { font-weight: 700; }
