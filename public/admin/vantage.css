@@ -16,7 +16,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .shell, .admin-root { color: var(--text); }
 .topbar, .workspace-header { border-color: var(--line); background: var(--bg); }
 .brand, .side-brand, .brand-line { color: var(--text); }
-.brand-mark, .brand-seal { border: 1px solid var(--line-strong); border-radius: var(--radius-card); color: var(--accent); background: transparent; }
+.brand-mark, .brand-seal { border: 0; border-radius: var(--radius-card); color: var(--accent); background: transparent; }
 .brand-mark { display: block; width: 38px; height: 38px; object-fit: contain; }
 .brand strong, .brand-line strong, .side-brand strong { font-family: var(--font-ui); font-weight: 400; letter-spacing: 0; }
 .brand small, .brand-line small, .side-brand small, .eyebrow, .card-kicker, .metric-top small, .dashboard-footer, .page-footer, .kicker { font-family: var(--font-ui); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
@@ -29,14 +29,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .muted, .login-intro, .metric-foot, .source-note, .help-text, .setup-message, .remember-note { color: var(--muted); }
 .login-card label, .field-label, .settings-section label { color: var(--soft); font-weight: 400; }
 input, textarea, select, .login-card input, .field-label input, .field-label textarea, .field-label select {
-  border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--text); caret-color: var(--accent); accent-color: var(--accent);
 }
 input::placeholder, textarea::placeholder { color: var(--muted); }
 .button, .button.primary, .button-primary, .button-dark, .primary-button {
-  min-height: 44px; border: 1px solid var(--accent); border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); box-shadow: none; font-weight: 400;
+  min-height: 48px; border: 0; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); box-shadow: none; font-weight: 400;
 }
 .button:hover, .button.primary:hover, .button-dark:hover, .primary-button:hover { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-ink); box-shadow: none; }
-.button.secondary, .button-light, .secondary { border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text); box-shadow: none; }
+.button.secondary, .button-light, .secondary { min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text); box-shadow: none; }
 .button.quiet, .quiet, .text-button, .inline-link { color: var(--soft); }
 .button:disabled, button:disabled { opacity: .45; cursor: not-allowed; }
 .metric, .metric-card, .stat-card { padding: 20px; }
@@ -68,7 +68,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .editor-tab.active, .editor-tab[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
 .seo-checklist, .link-settings, .category-manager, .media-editor, .google-preview { border-color: var(--line); background: var(--bg-raised); color: var(--text); }
 .seo-score { color: var(--accent); }
-.toast { border: 1px solid var(--line-strong); background: var(--raised); color: var(--text); }
+.toast { position: relative; border: 0; border-radius: var(--radius-card); background: var(--raised); color: var(--text); }
+.toast::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .modal { background: var(--surface); color: var(--text); border-color: var(--line); }
 .login-footer, .page-footer, .dashboard-footer { color: var(--muted); border-color: var(--line); }
 a { color: inherit; }
