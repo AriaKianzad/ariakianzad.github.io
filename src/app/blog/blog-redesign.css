@@ -1,6 +1,8 @@
 /* Hallmark · v2.0.0 · redesign: full · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: Stage · deal: manual · surface: Persian blog */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
 
+html, body { overflow-x: clip; }
+
 /* Hallmark theme tokens for the Persian editorial experience. */
 .blog-theme {
   --legacy-color-144: oklch(84% 0.012 245);
@@ -149,8 +151,8 @@
   border: 1px solid var(--blog-line);
   background: var(--blog-deep);
 }
-.blog-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--ease-out); }
-.blog-card:hover .blog-card-image img { transform: scale(1.025); }
+.blog-card-image img { width: 100%; height: 100%; object-fit: cover; transition:none; }
+.blog-card:hover .blog-card-image img { transform: none; }
 .blog-featured-label {
   border-radius: 0;
   background: var(--blog-accent);
