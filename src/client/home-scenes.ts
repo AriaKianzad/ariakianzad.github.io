@@ -9,16 +9,16 @@ type Interaction = {
   selectedNode: THREE.Object3D | null;
 };
 type Motion = (time: number, delta: number, interaction: Interaction) => void;
-const plum = new THREE.Color("#782C44");
-const plumSoft = new THREE.Color("#A45A70");
-const brass = new THREE.Color("#E3B72F");
-const brassSoft = new THREE.Color("#F4D976");
-const ink = new THREE.Color("#5A4A51");
+const plum = new THREE.Color("#315B43");
+const plumSoft = new THREE.Color("#829A72");
+const brass = new THREE.Color("#C9E85A");
+const brassSoft = new THREE.Color("#D6EF68");
+const ink = new THREE.Color("#344D3F");
 
 function orbitScene(world: THREE.Group): Motion {
   const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.7, 1),
-    new THREE.MeshPhysicalMaterial({ color: "#4B1D2C", metalness: 0.48, roughness: 0.24, clearcoat: 1,
-      flatShading: true, emissive: "#251B20", emissiveIntensity: 0.34 }));
+    new THREE.MeshPhysicalMaterial({ color: "#1E382B", metalness: 0.48, roughness: 0.24, clearcoat: 1,
+      flatShading: true, emissive: "#17271E", emissiveIntensity: 0.34 }));
   world.add(core);
 
   const rings = [
@@ -110,7 +110,7 @@ function flowScene(world: THREE.Group, compact: boolean, viewportWidth: number):
   const plane = new THREE.PlaneGeometry(width, height, segmentsX, segmentsY);
   const positions = plane.attributes.position as THREE.BufferAttribute;
   const surface = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({
-    color: "#7D6D74",
+    color: "#849487",
     wireframe: true,
     transparent: true,
     opacity: compact ? 0.68 : 0.58,
