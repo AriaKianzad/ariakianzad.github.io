@@ -199,3 +199,10 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
   background: var(--paper-deep);
   color: var(--muted);
 }
+
+.note-small, .credit-item p { color: var(--ink-soft); font-size: 12px; }
+.hero-note, .credit-label, .font-credit { color: var(--muted); font-size: 12px; letter-spacing: 0; }
+.button-primary { min-height: 48px; padding: 0.75rem 1.2rem; }
+:focus-visible { outline-color: var(--ink); }
+.button-primary:focus-visible { outline-color: var(--panel-ink); }
+.download-section :focus-visible, .site-footer :focus-visible { outline-color: var(--panel-ink); }
