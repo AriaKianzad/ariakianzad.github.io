@@ -296,3 +296,41 @@ small, .hero-note, .hero-index, .visual-caption, .section-kicker,
 .footer-links a, .hero-note, .quick-facts span {
   font-size: 12px !important;
 }
+
+/* Signal Studio identity · book landing page */
+:root {
+  --bg: oklch(95% .018 112); --bg-raised: oklch(97% .012 112); --bg-soft: oklch(91% .022 112);
+  --ink: oklch(21% .026 155); --ink-soft: oklch(31% .025 155); --muted: oklch(43% .022 155);
+  --line: oklch(77% .022 145 / .78); --line-strong: oklch(43% .025 155 / .62);
+  --accent: oklch(39% .105 155); --accent-soft: oklch(49% .105 155); --accent-dark: oklch(28% .078 155);
+  --signal: oklch(86% .17 112); --signal-soft: oklch(91% .12 112); --signal-dark: oklch(65% .13 112);
+  --panel-dark: oklch(24% .055 155); --panel-dark-soft: oklch(30% .065 155);
+  --panel-ink: oklch(95% .018 112); --panel-ink-soft: oklch(88% .025 125); --panel-muted: oklch(78% .025 135);
+  --paper: var(--bg); --paper-light: var(--bg-raised); --paper-deep: var(--bg-soft);
+  --shadow: 0 18px 48px oklch(21% .026 155 / .08); --radius: 2px; --content: 1180px;
+}
+body { background:var(--paper); color:var(--ink); }
+.site-header { background:var(--paper); border-color:var(--line); backdrop-filter:none; }
+.main-nav a { color:var(--ink-soft); }
+.main-nav a:hover { color:var(--accent); }
+.hero::before { border-color:var(--line); }
+.hero-copy h1, .hero h1, .section-heading { color:var(--ink); }
+.hero-subtitle, .hero-description, .section-lead { color:var(--ink-soft); }
+.eyebrow { color:var(--accent); }
+.button-primary { border-color:var(--accent); background:var(--accent); color:var(--panel-ink); border-radius:2px; }
+.button-primary:hover { border-color:var(--accent-dark); background:var(--accent-dark); }
+.text-link { color:var(--accent); }
+.hero-visual, .art-frame { border-radius:2px; box-shadow:none; background:var(--panel-dark); }
+.quick-facts, .fact, .topic-card, .credits-panel, .download-panel, .faq-list details { border-radius:2px; box-shadow:none; }
+.quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); }
+.topic-number, .credit-label { color:var(--accent); }
+.not-box { border-color:var(--line-strong); background:var(--bg-soft); }
+.credits-panel, .download-panel { border-color:var(--panel-line); background:var(--panel-dark); color:var(--panel-ink); }
+.credits-panel :is(h2,h3,p,strong), .download-panel :is(h2,h3,p,strong) { color:inherit; }
+.download-panel .button-primary { background:var(--signal); border-color:var(--signal); color:var(--ink); }
+.download-panel .button-primary:hover { background:var(--signal-soft); border-color:var(--signal-soft); }
+.faq-list details { border-color:var(--line); }
+.site-footer { background:var(--panel-dark); color:var(--panel-ink); }
+.site-footer :is(a,p,small,strong) { color:inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
