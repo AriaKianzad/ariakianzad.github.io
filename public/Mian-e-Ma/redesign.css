@@ -259,3 +259,16 @@ small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
 .fact span, .quick-facts span, .site-footer span {
   font-size: 12px;
 }
+
+
+.hero { padding-bottom: 1rem; }
+.art-frame { min-height: 560px; }
+.hero-lineart { height: 520px; }
+.visual-caption {
+  border-radius: 0;
+  background: var(--bg-raised);
+  color: var(--ink);
+  backdrop-filter: none;
+  font-size: 12px;
+}
+.quick-facts { margin-top: 2rem; }
