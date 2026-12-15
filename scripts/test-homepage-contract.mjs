@@ -216,21 +216,21 @@ assert.ok(socialGenerator.includes('join(root, "assets-src/Estedad-Regular.ttf")
   !socialGenerator.includes("data:font/ttf;base64"),
   "social previews must load the bundled Estedad faces directly instead of relying on unsupported embedded @font-face data");
 const homepageSvgSource = socialGenerator.split("const homepageSvg = `")[1]?.split("</svg>`")[0] ?? "";
-assert.ok(homepageSvgSource.includes('fill="#F0F2E8"') &&
-  homepageSvgSource.includes('fill="#315B43"') &&
-  homepageSvgSource.includes('fill="#17271E"'),
-  "homepage social preview must use the new mineral, forest and ink palette");
+assert.ok(homepageSvgSource.includes('fill="#0B1118"') &&
+  homepageSvgSource.includes('fill="#C7EF55"') &&
+  homepageSvgSource.includes('fill="#DCE5EB"'),
+  "homepage social preview must use the Vantage graphite, steel and signal palette");
 assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(homepageSvgSource),
   "homepage social preview must not retain the previous dark-lime palette");
 
 
 
-assert.ok(!faviconSource.includes('fill="#FBFBF7"') &&
-  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#315B43"/>') &&
-  faviconSource.includes('stroke="#F0F2E8"') &&
-  faviconSource.includes('fill="#C9E85A"') &&
+assert.ok(
+  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#0b1118"/>') &&
+  faviconSource.includes('stroke="#dce5eb"') &&
+  faviconSource.includes('fill="#c7ef55"') &&
   faviconSource.includes('<path d="M108 356 181 155'),
-  "the shared favicon must have a transparent outer canvas, a forest tile, a mineral monogram and a chartreuse signal dot");
+  "the shared favicon must have a transparent outer canvas, a graphite tile, a steel monogram and a chartreuse signal dot");
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
