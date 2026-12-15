@@ -167,3 +167,10 @@ h1, h2, h3 { text-wrap: balance; }
 .page-footer span:first-child { color: var(--ink); font-weight: 650; }
 :focus-visible { outline-color: var(--ink); }
 button[type="submit"]:focus-visible, .actions .primary:focus-visible { outline-color: var(--panel-ink); }
+
+:focus, :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button[type="submit"]:focus, button[type="submit"]:focus-visible,
+.actions .primary:focus, .actions .primary:focus-visible {
+  outline: 3px solid var(--panel-ink);
+  outline-offset: 3px;
+}
