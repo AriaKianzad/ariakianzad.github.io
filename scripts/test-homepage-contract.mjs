@@ -337,14 +337,16 @@ assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a loc
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
 assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual showAnnotations={false} />'),
   "homepage and blog archive must mount the same reusable hero component");
-assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
-  heroScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  heroScene.includes("coreGeometry.computeVertexNormals()") &&
-  heroScene.includes("flatShading: true") &&
-  heroScene.includes('new THREE.Color("#1E382B")') &&
-  heroScene.includes('new THREE.Color("#C9E85A")') &&
-  !/isBlog|blogTheme|blogAccent|0x718b86|#28483e|new THREE\.SphereGeometry\(0\.92/.test(heroScene),
-  "homepage and blog must share the asymmetric signal crystal, materials, palette and motion configuration");
+assert.ok(heroScene.includes('const columns = compact ? 96 : 180') &&
+  heroScene.includes('const rows = compact ? 60 : 120') &&
+  heroScene.includes('new THREE.Color("#3b5062")') &&
+  heroScene.includes('new THREE.Color("#86a3b3")') &&
+  heroScene.includes('new THREE.Color("#e4f6fa")') &&
+  heroScene.includes('new THREE.Color("#bcf053")') &&
+  heroScene.includes('new THREE.ShaderMaterial') &&
+  heroScene.includes('renderer.setClearColor(0x0b1118, 0)') &&
+  !/isBlog|blogTheme|blogAccent|new THREE\.IcosahedronGeometry\(0\.92/.test(heroScene),
+  "homepage and blog must share the Vantage terrain point cloud, steel materials, signal accent and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
 assert.ok(homeScenes.includes('size: compact ? 0.024 : 0.022') &&
