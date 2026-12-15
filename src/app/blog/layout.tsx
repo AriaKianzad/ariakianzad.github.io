@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { getBlogSettings } from "@/lib/blog-data";
 import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
+import "./blog-redesign.css";
 
 export const metadata: Metadata = {
   icons: {
