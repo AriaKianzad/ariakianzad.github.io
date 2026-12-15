@@ -320,7 +320,7 @@ body { background:var(--paper); color:var(--ink); }
 .button-primary { border-color:var(--accent); background:var(--accent); color:var(--panel-ink); border-radius:2px; }
 .button-primary:hover { border-color:var(--accent-dark); background:var(--accent-dark); }
 .text-link { color:var(--accent); }
-.hero-visual, .art-frame { border-radius:2px; box-shadow:none; background:var(--panel-dark); }
+.hero-visual, .art-frame { border-radius:2px; box-shadow:none; background:var(--panel-dark); color:var(--panel-ink); }
 .quick-facts, .fact, .topic-card, .credits-panel, .download-panel, .faq-list details { border-radius:2px; box-shadow:none; }
 .quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); }
 .topic-number, .credit-label { color:var(--accent); }
