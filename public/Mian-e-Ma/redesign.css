@@ -280,3 +280,7 @@ small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
   .art-frame { min-height: min(460px, 118vw); }
   .hero-lineart { height: min(420px, 108vw); }
 }
+
+
+/* Hallmark finish: keep display and body typography to three weights. */
+h1, h2, h3 { font-weight: 700 !important; }
