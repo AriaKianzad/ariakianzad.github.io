@@ -122,12 +122,12 @@ a:hover { color: var(--accent); }
 }
 .metric.featured { border-top: 2px solid var(--accent); background: transparent; }
 .metric-top small, .metric-foot, .dashboard-footer, .page-footer,
-.eyebrow, .card-kicker, .panel-count, .mono {
+.section-meta, .card-kicker, .panel-count, .mono {
   font-family: var(--legacy-font-004);
   letter-spacing: 0;
   text-transform: none;
 }
-.eyebrow, .card-kicker { color: var(--muted); font-size: 12px; }
+.section-meta, .card-kicker { color: var(--muted); font-size: 12px; }
 .panel { border: 1px solid var(--line); background: var(--surface); }
 .panel-heading { border-bottom: 1px solid var(--line); }
 .range-switch button, .actions button, .quiet, .secondary {
