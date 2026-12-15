@@ -192,7 +192,7 @@ export default function HomePage() {
                   <p>{step.body}</p>
                 </div>
                 <p className="method-step__output">
-                  <span>THE OUTPUT</span>
+                  <span>The output</span>
                   {step.output}
                 </p>
               </li>
