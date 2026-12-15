@@ -9,11 +9,12 @@ import "./globals.css";
 import "./chrome.css";
 import "./sections.css";
 import "./redesign.css";
+import "./identity.css";
 
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#D1D8DF",
+  themeColor: "#E8EDE0",
   colorScheme: "light",
 };
 
