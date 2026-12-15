@@ -482,3 +482,10 @@ button:disabled, .button:disabled, [role="button"][aria-disabled="true"] {
 }
 
 /* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
+
+
+a:active { color: var(--accent-dark); }
+button:active, .button--primary:active {
+  background: var(--accent-dark);
+  color: var(--panel-ink);
+}
