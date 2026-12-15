@@ -1,13 +1,15 @@
-/* Hallmark · Vantage · Mian-e-Ma book landing page · restrained steel colourway */
+/* Hallmark · Vantage · vantage: terrain/steel · Mian-e-Ma book landing page · restrained steel colourway */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V5 · weakest: E, let the actual book cover remain the page physical signature. */
 :root {
   color-scheme: dark;
   --bg: oklch(13.5% 0.012 235); --surface: oklch(17% 0.014 235); --deep: oklch(21% 0.016 235);
   --ink: oklch(95% 0.006 230); --soft: oklch(82% 0.012 230); --muted: oklch(66% 0.016 230);
   --line: oklch(27% 0.014 235); --line-strong: oklch(34% 0.016 235);
   --accent: oklch(89% 0.19 126); --accent-ink: oklch(19% 0.04 126); --accent-soft: oklch(93% 0.17 126);
+  --font-body: Geologica, Estedad, Tahoma, sans-serif; --font-display: Geologica, Estedad, Tahoma, sans-serif; --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
 }
 html, body { background: var(--bg); color: var(--ink); overflow-x: clip; }
-body { font-family: Estedad, Tahoma, sans-serif; font-weight: 300; line-height: 1.85; }
+body { font-family: var(--font-body); font-size: 17px; font-weight: 300; line-height: 1.85; }
 .container { width: min(1440px, calc(100% - clamp(32px, 8vw, 128px))); }
 .site-header { position: relative; background: var(--bg); border-bottom: 1px solid var(--line); backdrop-filter: none; }
 .header-inner { min-height: 72px; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
@@ -19,14 +21,14 @@ body { font-family: Estedad, Tahoma, sans-serif; font-weight: 300; line-height: 
 .hero { min-height: min(820px, calc(100svh - 72px)); padding-block: clamp(40px, 6vw, 88px); background: var(--bg); }
 .hero-grid { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: clamp(32px,5vw,80px); }
 .hero-content { max-width: 620px; }
-.hero h1 { color: var(--ink); font-size: clamp(42px,6vw,82px); font-weight: 300; line-height: 1.18; letter-spacing: -.04em; }
+.hero h1 { color: var(--ink); font-size: clamp(42px,6vw,82px); font-weight: 300; font-variation-settings: "SHRP" 100; line-height: 1; letter-spacing: -.035em; }
 .hero-subtitle, .hero-description { color: var(--soft); }
 .hero-index, .hero-note, .hero-visual .visual-caption { color: var(--muted); }
-.hero-visual { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
+.hero-visual { border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--surface); }
 .hero-lineart { border-color: var(--line-strong); opacity: .8; }
 .hero-note::before { background: var(--accent); box-shadow: none; }
 .button-primary, .hero .button-primary, .download-card .button-primary {
-  min-height: 48px; padding: .75rem 1.35rem; border: 0; border-radius: 999px;
+  min-height: 48px; padding: .75rem 1.35rem; border: 0; border-radius: var(--radius-pill);
   background: var(--accent); color: var(--accent-ink); font-weight: 400; box-shadow: none;
 }
 .button-primary:hover { background: var(--accent-soft); color: var(--accent-ink); box-shadow: none; }
@@ -42,8 +44,9 @@ body { font-family: Estedad, Tahoma, sans-serif; font-weight: 300; line-height: 
 .topic-card, .feature-card { padding: 24px 0; }
 .topic-number, .credit-label { color: var(--accent); }
 .audience-list li { padding: 16px 0; color: var(--soft); }
-.card, .quote-card, .download-card, .credits-panel, .note-small { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); box-shadow: none; color: var(--ink); }
-.book-cover, .cover-frame, .art-frame { border-radius: 4px; background: var(--surface); box-shadow: none; }
+.card, .quote-card, .download-card, .credits-panel, .note-small { position: relative; border: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: none; color: var(--ink); }
+.card::after, .quote-card::after, .download-card::after, .credits-panel::after, .note-small::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
+.book-cover, .cover-frame, .art-frame { border-radius: var(--radius-card); background: var(--surface); box-shadow: none; }
 .quick-facts { border-block: 1px solid var(--line); }
 .quote-card { padding: clamp(24px,4vw,44px); }
 .download-section { background: var(--surface); border-block: 1px solid var(--line); }
@@ -57,8 +60,8 @@ body { font-family: Estedad, Tahoma, sans-serif; font-weight: 300; line-height: 
 .site-footer a { color: var(--ink); }
 .site-footer a:hover { color: var(--accent); }
 .analytics-consent { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
-.analytics-consent__accept { background: var(--accent); color: var(--accent-ink); border-radius: 999px; }
-.analytics-consent__reject { border-color: var(--line-strong); color: var(--ink); border-radius: 999px; }
+.analytics-consent__accept { background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-pill); }
+.analytics-consent__reject { border-color: var(--line-strong); color: var(--ink); border-radius: var(--radius-pill); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-content{max-width:760px}.main-nav{gap:14px}.hero-visual{max-height:520px}}
 @media(max-width:640px){.container{width:calc(100% - 32px)}.header-inner{display:flex;justify-content:space-between}.main-nav{display:none}.hero{min-height:auto}.hero h1{font-size:clamp(38px,11vw,58px)}.hero-visual{min-height:300px}.section{padding-block:56px}}
