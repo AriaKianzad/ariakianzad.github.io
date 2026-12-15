@@ -164,7 +164,7 @@ img, svg, canvas { max-width: 100%; }
 }
 .hero-visual::before {
   position: absolute; z-index: 4; inset: 0; content: ""; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(199,239,85,.055), transparent 72%); filter: none;
+  background: radial-gradient(ellipse at 50% 50%, var(--hero-signal-glow), transparent 72%); filter: none;
   border: var(--rule-hair) solid var(--line-strong);
   -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
   mask: conic-gradient(at 12px 12px, transparent 75%, black 0) 0 0 / calc(100% - 12px) calc(100% - 12px);
@@ -220,7 +220,7 @@ img, svg, canvas { max-width: 100%; }
 .expertise-card__tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .85rem; }
 .expertise-card__tags li { color: var(--muted); font-size: 12px; }
 .expertise__footnote { margin-top: 1.5rem; color: var(--muted); font-size: 14px; }
-.method { background: var(--bg); background-image: linear-gradient(90deg, rgba(52,65,76,.22) 1px, transparent 1px); background-size: 25% 100%; }
+.method { background: var(--bg); background-image: linear-gradient(90deg, var(--method-grid-line) 1px, transparent 1px); background-size: 25% 100%; }
 .method-list { margin-top: 2.6rem; border-top: 1px solid var(--line-strong); }
 .method-step { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(180px, .42fr); gap: 24px; padding: 1.55rem 0; border-bottom: 1px solid var(--line); }
 .method-step__rail { color: var(--muted); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
