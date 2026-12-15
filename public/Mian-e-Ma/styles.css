@@ -297,3 +297,74 @@
     transform: none;
   }
 }
+
+
+/* Hallmark · Almanac redesign · Mian-e-Ma book landing */
+:root {
+  --bg: oklch(84% 0.012 245);
+  --bg-raised: oklch(93.5% 0.008 245);
+  --bg-soft: oklch(80% 0.012 245);
+  --ink: oklch(16% 0.020 245);
+  --ink-soft: oklch(24% 0.018 245);
+  --muted: oklch(38% 0.016 245);
+  --line: oklch(73% 0.013 240 / 0.8);
+  --line-strong: oklch(32% 0.018 240 / 0.65);
+  --accent: oklch(45% 0.180 350);
+  --accent-soft: oklch(55% 0.160 350);
+  --accent-dark: oklch(37% 0.160 350);
+  --signal: oklch(45% 0.180 350);
+  --signal-soft: oklch(55% 0.160 350);
+  --signal-dark: oklch(37% 0.160 350);
+  --panel-dark: oklch(16% 0.020 245);
+  --panel-dark-soft: oklch(24% 0.018 245);
+  --panel-ink: oklch(93.5% 0.008 245);
+  --panel-ink-soft: oklch(84% 0.012 245);
+  --panel-muted: oklch(73% 0.013 240);
+  --panel-line: oklch(93.5% 0.008 245 / 0.18);
+  --paper: var(--bg);
+  --paper-light: var(--bg-raised);
+  --paper-deep: var(--bg-soft);
+  --shadow: none;
+  --radius: 0px;
+}
+html, body { overflow-x: clip; background: var(--paper); color: var(--ink); }
+body { font-size: 16px; line-height: 1.8; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.container { width: min(var(--content), calc(100% - 56px)); }
+.site-header { border-bottom: 1px solid var(--line-strong); background: var(--paper); backdrop-filter: none; }
+.header-inner { min-height: 76px; }
+.brand-mark { border: 0; border-radius: 0; }
+.main-nav a { color: var(--ink-soft); }
+.main-nav a:hover { color: var(--accent-dark); }
+.hero { padding-block: clamp(4rem, 8vw, 7rem) 4rem; }
+.hero::before { display: none; }
+.hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr); gap: clamp(2rem, 6vw, 6rem); }
+.eyebrow { color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
+.hero-subtitle { color: var(--ink-soft); }
+.hero-description { color: var(--ink-soft); }
+.button-primary, .button-primary:hover {
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--panel-ink);
+}
+.button-primary:hover { background: var(--accent-dark); }
+.book-cover, .book-cover img, .cover-frame { border-radius: 0; box-shadow: none; }
+.section, .content-section { padding-block: clamp(4rem, 8vw, 7rem); }
+.section h2, .content-section h2 { color: var(--ink); font-size: clamp(2rem, 4vw, 3.5rem); }
+.card, .feature-card, .quote-card, .download-card {
+  border-radius: 0;
+  box-shadow: none;
+}
+.download-section, .book-cta, .site-footer { background: var(--panel-dark); color: var(--panel-ink); }
+.download-section h2, .book-cta h2, .site-footer h2 { color: var(--panel-ink); }
+.download-section p, .book-cta p, .site-footer p { color: var(--panel-ink-soft); }
+.site-footer { border-top: 1px solid var(--panel-line); }
+@media (max-width: 760px) {
+  .container { width: min(100% - 36px, var(--content)); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
