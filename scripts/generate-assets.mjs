@@ -18,9 +18,9 @@ import wawoff2Module from "wawoff2";
 const wawoff2 = wawoff2Module.default ?? wawoff2Module;
 
 const ROOT = process.cwd();
-const PLUM = "#782C44";
-const BRASS = "#E3B72F";
-const MARK = "#FBFBF7";
+const PLUM = "#842D55";
+const BRASS = "#17232B";
+const MARK = "#D1D8DF";
 
 const toBufferSource = (data) =>
   data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
