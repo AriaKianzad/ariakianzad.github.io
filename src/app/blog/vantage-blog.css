@@ -174,3 +174,51 @@
 @media (prefers-reduced-motion: reduce) {
   .blog-theme *, .blog-theme *::before, .blog-theme *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Legacy article/archive aliases are redirected so no older component keeps the previous palette. */
+.blog-theme {
+  --legacy-color-144: var(--blog-ink-soft);
+  --legacy-color-145: var(--blog-ink);
+  --legacy-color-146: var(--blog-deep);
+  --legacy-color-147: var(--blog-paper);
+  --legacy-color-148: var(--blog-deep);
+  --legacy-color-149: var(--blog-muted);
+  --legacy-color-150: var(--blog-line);
+  --legacy-color-151: var(--blog-line-strong);
+  --legacy-color-152: var(--blog-accent);
+  --legacy-color-153: var(--blog-accent-soft);
+  --legacy-color-154: var(--blog-accent-dark);
+  --legacy-color-155: var(--blog-muted);
+  --legacy-color-156: var(--blog-line);
+  --legacy-color-157: var(--blog-surface);
+  --legacy-color-158: var(--blog-line);
+  --legacy-color-159: var(--blog-line-strong);
+  --legacy-color-160: var(--blog-accent);
+  --legacy-color-161: var(--blog-accent-soft);
+  --legacy-color-162: var(--blog-paper);
+  --legacy-color-163: var(--blog-surface);
+  --legacy-color-164: var(--blog-deep);
+  --legacy-color-165: var(--blog-ink);
+  --legacy-color-166: var(--blog-ink-soft);
+  --legacy-color-167: var(--blog-muted);
+  --legacy-color-168: var(--blog-line);
+  --legacy-color-169: var(--blog-line-strong);
+  --legacy-color-170: var(--blog-accent);
+  --legacy-color-171: var(--blog-accent-dark);
+}
+.blog-theme .blog-prose-content strong, .blog-theme .blog-prose-content b { color: var(--blog-ink); font-weight: 600; }
+.blog-theme .blog-prose-content hr { border: 0; border-top: 1px solid var(--blog-line); }
+.blog-theme .blog-faq, .blog-theme .blog-ad-card, .blog-theme .blog-in-article-ad,
+.blog-theme .blog-code-block, .blog-theme .blog-table-scroll {
+  border-color: var(--blog-line); background: var(--blog-surface); color: var(--blog-ink);
+}
+.blog-theme .blog-faq summary, .blog-theme .blog-code-header, .blog-theme .blog-table th { color: var(--blog-ink); }
+.blog-theme .blog-faq p, .blog-theme .blog-ad-label, .blog-theme .blog-code-language,
+.blog-theme .blog-code-manual, .blog-theme .blog-contact-detail { color: var(--blog-muted); }
+.blog-theme .blog-code-copy, .blog-theme .blog-share-copy, .blog-theme .blog-contact-submit,
+.blog-theme .blog-load-more button { border-radius: 999px; }
+.blog-theme .blog-toc-summary, .blog-theme .blog-toc-heading { color: var(--blog-ink); }
+.blog-theme .blog-toc-bullet, .blog-theme .blog-toc-index { color: var(--blog-accent); }
+.blog-theme .blog-article-visual-empty, .blog-theme .blog-empty-mark { color: var(--blog-accent); border-color: var(--blog-line); }
+.blog-theme .blog-copy-toast, .blog-theme .blog-contact-status.success { background: var(--blog-accent); color: var(--blog-accent-ink); }
+.blog-theme .blog-contact-status.error { color: #e6a39a; }
