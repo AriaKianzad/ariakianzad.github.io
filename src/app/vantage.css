@@ -71,6 +71,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
+  font-variation-settings: "SHRP" 0;
   line-height: 1.65;
   font-weight: 300;
 }
@@ -78,7 +79,7 @@ body::before { display: none; }
 ::selection { color: var(--accent-ink); background: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .shell { width: min(calc(100% - var(--gutter) * 2), var(--shell)); margin-inline: auto; }
-h1, h2, h3, h4 { color: var(--ink); font-weight: 300; letter-spacing: -0.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1, h2, h3, h4 { color: var(--ink); font-family: var(--font-display); font-variation-settings: "SHRP" 100; font-weight: 300; letter-spacing: -0.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 p { color: var(--ink-soft); text-wrap: pretty; }
 button, input, textarea, select { font: inherit; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
