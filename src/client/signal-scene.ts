@@ -113,8 +113,6 @@ export function initSignalScene(host: HTMLElement) {
   sweep.position.z = 0.92;
   terrain.add(sweep);
 
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
   let pointerX = 0;
   let pointerY = 0;
   let targetX = 0;
@@ -136,11 +134,8 @@ export function initSignalScene(host: HTMLElement) {
 
   const onPointerMove = (event: PointerEvent) => {
     const bounds = canvas.getBoundingClientRect();
-    pointer.x = ((event.clientX - bounds.left) / Math.max(1, bounds.width)) * 2 - 1;
-    pointer.y = -(((event.clientY - bounds.top) / Math.max(1, bounds.height)) * 2 - 1);
-    targetX = THREE.MathUtils.clamp(pointer.x, -1, 1);
-    targetY = THREE.MathUtils.clamp(pointer.y, -1, 1);
-    raycaster.setFromCamera(pointer, camera);
+    targetX = THREE.MathUtils.clamp(((event.clientX - bounds.left) / Math.max(1, bounds.width)) * 2 - 1, -1, 1);
+    targetY = THREE.MathUtils.clamp(-(((event.clientY - bounds.top) / Math.max(1, bounds.height)) * 2 - 1), -1, 1);
   };
   const onPointerLeave = () => {
     targetX = 0;
