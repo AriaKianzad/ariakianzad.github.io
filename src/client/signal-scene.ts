@@ -7,13 +7,13 @@ export function initSignalScene(host: HTMLElement) {
   const compact = host.closest<HTMLElement>(".blog-intro-visual") !== null;
   const width = 4.8;
   const height = 3.2;
-  const columns = compact ? 76 : 108;
-  const rows = compact ? 48 : 72;
+  const columns = compact ? 96 : 180;
+  const rows = compact ? 60 : 120;
   const pointCount = columns * rows;
-  const pointLo = new THREE.Color("#566b79");
-  const pointMid = new THREE.Color("#9eafbc");
-  const pointHi = new THREE.Color("#e5edf2");
-  const foundColor = new THREE.Color("#c7ef55");
+  const pointLo = new THREE.Color("#3b5062");
+  const pointMid = new THREE.Color("#86a3b3");
+  const pointHi = new THREE.Color("#e4f6fa");
+  const foundColor = new THREE.Color("#bcf053");
 
   let renderer: THREE.WebGLRenderer;
   try {
@@ -43,14 +43,17 @@ export function initSignalScene(host: HTMLElement) {
   const positions = new Float32Array(pointCount * 3);
   const colours = new Float32Array(pointCount * 3);
   const baseColours = new Float32Array(pointCount * 3);
+  const alphas = new Float32Array(pointCount);
   const found = new Uint8Array(pointCount);
   const temporary = new THREE.Color();
 
   let pointIndex = 0;
   for (let row = 0; row < rows; row += 1) {
-    const y = (row / (rows - 1) - 0.5) * height;
+    const depth = row / (rows - 1);
+    const y = (depth - 0.5) * height;
     for (let column = 0; column < columns; column += 1) {
-      const x = (column / (columns - 1) - 0.5) * width;
+      const xRatio = column / (columns - 1);
+      const x = (xRatio - 0.5) * width;
       const ridgeA = Math.exp(-Math.pow((x + 0.78) * 0.82, 2)) * 0.52;
       const ridgeB = Math.exp(-Math.pow((x - 0.92) * 1.2, 2)) * 0.32;
       const basin = Math.exp(-Math.pow((x * 0.72 + y * 0.9) * 1.15, 2)) * 0.22;
@@ -59,16 +62,17 @@ export function initSignalScene(host: HTMLElement) {
         + Math.sin(x * 4.4 + y * 2.2) * 0.035;
       const z = ridgeA + ridgeB - basin + folds;
 
-      positions[pointIndex * 3] = x;
-      positions[pointIndex * 3 + 1] = y;
-      positions[pointIndex * 3 + 2] = z;
+      const offset = pointIndex * 3;
+      positions[offset] = x;
+      positions[offset + 1] = y;
+      positions[offset + 2] = z;
 
       const normalizedHeight = THREE.MathUtils.clamp((z + 0.22) / 0.9, 0, 1);
-      temporary.copy(pointLo).lerp(pointMid, Math.min(1, normalizedHeight * 1.5));
-      if (normalizedHeight > 0.58) {
-        temporary.copy(pointMid).lerp(pointHi, (normalizedHeight - 0.58) / 0.42);
+      if (normalizedHeight < 0.5) {
+        temporary.copy(pointLo).lerp(pointMid, normalizedHeight * 2);
+      } else {
+        temporary.copy(pointMid).lerp(pointHi, (normalizedHeight - 0.5) * 2);
       }
-      const offset = pointIndex * 3;
       baseColours[offset] = temporary.r;
       baseColours[offset + 1] = temporary.g;
       baseColours[offset + 2] = temporary.b;
@@ -76,7 +80,11 @@ export function initSignalScene(host: HTMLElement) {
       colours[offset + 1] = temporary.g;
       colours[offset + 2] = temporary.b;
 
-      // A small, fixed group of points is the measured signal.
+      const edgeX = THREE.MathUtils.clamp((0.5 - Math.abs(xRatio - 0.5)) * 7, 0, 1);
+      const edgeY = THREE.MathUtils.clamp((0.5 - Math.abs(depth - 0.5)) * 5, 0, 1);
+      alphas[pointIndex] = Math.min(edgeX, edgeY) * (0.52 + depth * 0.48);
+
+      // This fixed cluster is a visual signal, not a claim about a real-world scan.
       if (x > 0.48 && x < 1.2 && z > 0.36 && row % 5 === 0 && column % 3 === 0) {
         found[pointIndex] = 1;
         colours[offset] = foundColor.r;
@@ -90,13 +98,39 @@ export function initSignalScene(host: HTMLElement) {
   const cloudGeometry = new THREE.BufferGeometry();
   cloudGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   cloudGeometry.setAttribute("color", new THREE.BufferAttribute(colours, 3));
-  const cloudMaterial = new THREE.PointsMaterial({
-    size: compact ? 0.026 : 0.021,
-    sizeAttenuation: true,
-    vertexColors: true,
+  cloudGeometry.setAttribute("alpha", new THREE.BufferAttribute(alphas, 1));
+
+  const cloudMaterial = new THREE.ShaderMaterial({
+    uniforms: { uPointSize: { value: compact ? 0.25 : 0.28 } },
+    vertexShader: [
+      "attribute vec3 color;",
+      "attribute float alpha;",
+      "uniform float uPointSize;",
+      "varying vec3 vColor;",
+      "varying float vAlpha;",
+      "void main() {",
+      "  vColor = color;",
+      "  vAlpha = alpha;",
+      "  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);",
+      "  gl_Position = projectionMatrix * mvPosition;",
+      "  gl_PointSize = clamp(uPointSize * (72.0 / max(1.0, -mvPosition.z)), 1.0, 5.5);",
+      "}",
+    ].join("\n"),
+    fragmentShader: [
+      "varying vec3 vColor;",
+      "varying float vAlpha;",
+      "void main() {",
+      "  float radial = length(gl_PointCoord - vec2(0.5));",
+      "  if (radial > 0.5) discard;",
+      "  float softEdge = 1.0 - smoothstep(0.34, 0.5, radial);",
+      "  gl_FragColor = vec4(vColor, vAlpha * softEdge);",
+      "  #include <tonemapping_fragment>",
+      "  #include <colorspace_fragment>",
+      "}",
+    ].join("\n"),
     transparent: true,
-    opacity: 0.92,
     depthWrite: false,
+    toneMapped: false,
   });
   const cloud = new THREE.Points(cloudGeometry, cloudMaterial);
   terrain.add(cloud);
@@ -142,9 +176,7 @@ export function initSignalScene(host: HTMLElement) {
     targetY = 0;
   };
 
-  const drawStill = () => {
-    renderer.render(scene, camera);
-  };
+  const drawStill = () => renderer.render(scene, camera);
 
   const animate = (now: number) => {
     if (!running) return;
