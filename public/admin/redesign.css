@@ -163,3 +163,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 }
 
 h1, h2, h3 { text-wrap: balance; }
+
+.page-footer span:first-child { color: var(--ink); font-weight: 650; }
+:focus-visible { outline-color: var(--ink); }
+button[type="submit"]:focus-visible, .actions .primary:focus-visible { outline-color: var(--panel-ink); }
