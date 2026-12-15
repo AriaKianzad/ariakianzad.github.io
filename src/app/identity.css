@@ -22,6 +22,28 @@
   --panel-ink-soft: oklch(88% 0.025 125);
   --panel-muted: oklch(78% 0.025 135);
   --panel-line: oklch(90% 0.025 125 / 0.22);
+  --reader-dark-paper: oklch(22% .035 155);
+  --reader-dark-surface: oklch(27% .045 155);
+  --reader-dark-deep: oklch(31% .05 155);
+  --reader-dark-ink: oklch(94% .018 112);
+  --reader-dark-ink-soft: oklch(85% .025 125);
+  --reader-dark-muted: oklch(75% .025 135);
+  --reader-dark-line: oklch(82% .025 135 / .22);
+  --reader-dark-line-strong: oklch(82% .025 135 / .4);
+  --reader-dark-accent: oklch(78% .14 112);
+  --reader-dark-accent-soft: oklch(85% .12 112);
+  --reader-dark-panel: oklch(17% .03 155);
+  --reader-light-paper: oklch(96% .014 92);
+  --reader-light-surface: oklch(98% .009 92);
+  --reader-light-deep: oklch(91% .02 92);
+  --reader-light-ink: oklch(23% .025 155);
+  --reader-light-ink-soft: oklch(33% .025 155);
+  --reader-light-muted: oklch(46% .022 155);
+  --reader-light-line: oklch(68% .025 130 / .25);
+  --reader-light-line-strong: oklch(45% .025 155 / .5);
+  --reader-light-accent: oklch(39% .105 155);
+  --reader-light-accent-soft: oklch(49% .105 155);
+  --reader-light-accent-dark: oklch(28% .078 155);
   --shell: 1320px;
   --gutter: clamp(1.2rem, 5vw, 5.2rem);
   --header-h: 74px;
@@ -106,7 +128,7 @@ button, input, textarea, select { font: inherit; }
   letter-spacing: -.045em;
 }
 .hero__title-line { display: block; }
-.hero__title-line em { color: var(--accent); font-style: normal; }
+.hero__title-line em { color: inherit; font-style: normal; }
 .hero__lede {
   max-width: 54ch; margin-top: 1.35rem;
   color: var(--ink-soft); font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.8;
@@ -121,7 +143,7 @@ button, input, textarea, select { font: inherit; }
 }
 .button--primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
 .button--primary .button__arrow { color: var(--signal); }
-.button--text { color: var(--ink); font-size: 14px; }
+.button--text { color: var(--ink); font-size: 14px; border: 0; background: transparent; box-shadow: none; padding-inline: 0; }
 .button--text:hover { color: var(--accent); }
 .hero-intro { opacity: 1; transform: none; }
 html[data-js] .hero-intro { opacity: 1; animation: none; }
@@ -133,7 +155,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   background: var(--panel-dark);
 }
 .hero-visual::before { display: none; }
-.hero-visual__fallback { inset: 0; background: var(--panel-dark); }
+.hero-visual__fallback { inset: 0; background: var(--panel-dark); color: var(--panel-ink); }
 .hero-visual__fallback-art { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
 .hero-visual__label {
   color: var(--panel-ink-soft);
@@ -285,33 +307,33 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   background: var(--blog-paper); color: var(--blog-ink);
 }
 .blog-theme[data-reader-theme="dark"] {
-  --blog-paper: oklch(22% .035 155);
-  --blog-surface: oklch(27% .045 155);
-  --blog-deep: oklch(31% .05 155);
-  --blog-ink: oklch(94% .018 112);
-  --blog-ink-soft: oklch(85% .025 125);
-  --blog-muted: oklch(75% .025 135);
-  --blog-line: oklch(82% .025 135 / .22);
-  --blog-line-strong: oklch(82% .025 135 / .4);
-  --blog-accent: oklch(78% .14 112);
-  --blog-accent-soft: oklch(85% .12 112);
-  --blog-accent-dark: oklch(85% .12 112);
-  --blog-panel-dark: oklch(17% .03 155);
-  --blog-panel-ink: oklch(94% .018 112);
-  --blog-panel-muted: oklch(75% .025 135);
+  --blog-paper: var(--reader-dark-paper);
+  --blog-surface: var(--reader-dark-surface);
+  --blog-deep: var(--reader-dark-deep);
+  --blog-ink: var(--reader-dark-ink);
+  --blog-ink-soft: var(--reader-dark-ink-soft);
+  --blog-muted: var(--reader-dark-muted);
+  --blog-line: var(--reader-dark-line);
+  --blog-line-strong: var(--reader-dark-line-strong);
+  --blog-accent: var(--reader-dark-accent);
+  --blog-accent-soft: var(--reader-dark-accent-soft);
+  --blog-accent-dark: var(--reader-dark-accent-soft);
+  --blog-panel-dark: var(--reader-dark-panel);
+  --blog-panel-ink: var(--reader-dark-ink);
+  --blog-panel-muted: var(--reader-dark-muted);
 }
 .blog-theme[data-reader-theme="paper"] {
-  --blog-paper: oklch(96% .014 92);
-  --blog-surface: oklch(98% .009 92);
-  --blog-deep: oklch(91% .02 92);
-  --blog-ink: oklch(23% .025 155);
-  --blog-ink-soft: oklch(33% .025 155);
-  --blog-muted: oklch(46% .022 155);
-  --blog-line: oklch(68% .025 130 / .25);
-  --blog-line-strong: oklch(45% .025 155 / .5);
-  --blog-accent: oklch(39% .105 155);
-  --blog-accent-soft: oklch(49% .105 155);
-  --blog-accent-dark: oklch(28% .078 155);
+  --blog-paper: var(--reader-light-paper);
+  --blog-surface: var(--reader-light-surface);
+  --blog-deep: var(--reader-light-deep);
+  --blog-ink: var(--reader-light-ink);
+  --blog-ink-soft: var(--reader-light-ink-soft);
+  --blog-muted: var(--reader-light-muted);
+  --blog-line: var(--reader-light-line);
+  --blog-line-strong: var(--reader-light-line-strong);
+  --blog-accent: var(--reader-light-accent);
+  --blog-accent-soft: var(--reader-light-accent-soft);
+  --blog-accent-dark: var(--reader-light-accent-dark);
 }
 .blog-theme .blog-header { background: var(--blog-paper); border-color: var(--blog-line); backdrop-filter: none; }
 .blog-theme .blog-header-blog-link, .blog-theme .blog-header-nav a { color: var(--blog-ink); }
@@ -327,8 +349,8 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 }
 .blog-theme .blog-card-grid { gap: clamp(1.5rem, 3vw, 3rem); }
 .blog-theme .blog-card-image { border: 1px solid var(--blog-line); border-radius: 2px; background: var(--blog-deep); }
-.blog-theme .blog-card-image img { transition: transform 420ms var(--ease-out); }
-.blog-theme .blog-card:hover .blog-card-image img { transform: scale(1.025); }
+.blog-theme .blog-card-image { transition: border-color 220ms var(--ease-out); }
+.blog-theme .blog-card:hover .blog-card-image { border-color: var(--blog-accent); }
 .blog-theme .blog-card h2, .blog-theme .blog-card h3 { color: var(--blog-ink); font-weight: 680; }
 .blog-theme .blog-card-copy > p { color: var(--blog-ink-soft); }
 .blog-theme .blog-card-meta, .blog-theme .blog-reading-time { color: var(--blog-muted); }
