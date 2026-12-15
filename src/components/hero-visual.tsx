@@ -8,15 +8,9 @@ export default function HeroVisual({ showAnnotations = true }: { showAnnotations
       {showAnnotations ? (
         <>
           <span className="hero-visual__label hero-visual__label--top">
-            Terrain study / 01
-          </span>
-          <span className="hero-visual__label hero-visual__label--side">
-            Research<br />Position<br />Meaning
+            Conceptual terrain / 01
           </span>
           <span className="hero-visual__label hero-visual__label--bottom">
-            Conceptual terrain / signal study
-          </span>
-          <span className="hero-visual__label hero-visual__label--touch">
             Move to inspect
           </span>
         </>
