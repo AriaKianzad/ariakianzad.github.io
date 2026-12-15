@@ -797,3 +797,41 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
   opacity: 1 !important;
   transform: none !important;
 }
+
+
+/* Hallmark render gate fixes: skip-link contrast and context-specific focus rings. */
+.blog-skip-link {
+  color: var(--blog-paper);
+  background: var(--blog-ink);
+  opacity: 0;
+}
+.blog-skip-link:focus, .blog-skip-link:focus-visible {
+  color: var(--blog-paper);
+  background: var(--blog-ink);
+  outline: 3px solid var(--blog-ink);
+  outline-offset: 3px;
+}
+.blog-theme :focus, .blog-theme :focus-visible {
+  outline: 3px solid var(--blog-ink);
+  outline-offset: 3px;
+}
+.blog-theme .blog-footer a:focus, .blog-theme .blog-footer a:focus-visible,
+.blog-theme .blog-footer button:focus, .blog-theme .blog-footer button:focus-visible {
+  outline: 3px solid var(--blog-panel-ink);
+  outline-offset: 3px;
+}
+@media (min-width: 1200px) {
+  .blog-theme .blog-article-header {
+    min-height: 0;
+    padding-block: 2rem;
+  }
+  .blog-theme .blog-article-header-grid {
+    padding-block: 0;
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+  .blog-theme .blog-hero-image,
+  .blog-theme .blog-article-visual-empty {
+    max-height: 300px;
+  }
+  .blog-theme .blog-hero-image img { max-height: 300px; }
+}
