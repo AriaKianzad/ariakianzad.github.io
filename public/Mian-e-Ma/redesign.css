@@ -229,3 +229,10 @@ small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
   font-size: 12px;
 }
 
+
+.font-credit { color: var(--ink); }
+.download-section .font-credit, .site-footer .font-credit { color: var(--panel-ink); }
+.button-primary:focus, .button-primary:focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: 3px !important;
+}
