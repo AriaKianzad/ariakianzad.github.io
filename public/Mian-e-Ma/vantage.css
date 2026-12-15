@@ -95,3 +95,9 @@ body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; 
   --legacy-color-058: var(--accent-soft); --legacy-color-059: var(--accent-ink); --legacy-color-060: var(--muted);
   --legacy-color-061: var(--line);
 }
+
+.hero { color: var(--ink); }
+.download-section, .download-panel, .download-card { color: var(--ink); }
+.visual-caption { color: var(--soft); }
+.credits-panel .credit-item, .credits-panel .credit-item * { color: var(--soft); }
+.button-primary, .button-primary:hover, .button-primary:active { color: var(--accent-ink); }
