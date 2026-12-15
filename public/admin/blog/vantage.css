@@ -56,7 +56,7 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 .side-link { min-height: 44px; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--soft); }
 .side-link.active, .side-link[aria-current="page"] { border-inline-start: 2px solid var(--accent); background: var(--bg-raised); color: var(--text); }
 .workspace-header { background: var(--bg); border-bottom: 1px solid var(--line); }
-.sticky-panel { color: var(--text); background: var(--surface); }
+.sticky-panel { color: var(--text); background: var(--surface); border-inline-start: 2px solid var(--accent); }
 .editor-toolbar { border: 0; border-bottom: 1px solid var(--line); background: var(--bg-raised); }
 .editor-toolbar-title { color: var(--text); font-family: var(--font-ui); font-size: 13px; font-weight: 400; letter-spacing: 0; }
 .format-tools button, .editor-toolbar button { min-width: 36px; min-height: 36px; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--soft); }
@@ -77,8 +77,8 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 .button-light, .text-button, .back-button, .file-button { min-height: 40px; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
 .editor-tab { min-height: 40px; padding-inline: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--muted); font-size: 13px; }
 .editor-tab.active { border-color: var(--accent); background: var(--surface); color: var(--accent); }
-.media-preview { min-height: 140px; border: 1px dashed var(--line-strong); border-radius: var(--radius-card); background: var(--bg-raised); color: var(--muted); }
-.google-preview { border: 1px solid var(--search-preview-border); border-radius: 4px; background: var(--search-preview-paper); color: var(--search-preview-ink); }
+.media-preview { min-height: 140px; border: 1px dashed var(--line-strong); border-radius: 0; background: transparent; color: var(--muted); }
+.google-preview { border: 1px solid var(--search-preview-border); border-radius: 2px; background: var(--search-preview-paper); color: var(--search-preview-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 8%); }
 .google-preview span { color: var(--search-preview-muted); font-size: 12px; }
 .google-preview strong { color: var(--search-preview-link); font: 500 17px/1.5 Arial, sans-serif; }
 .google-preview p { color: var(--search-preview-body); font-size: 13px; }
@@ -110,9 +110,9 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 .stat-card span { color: var(--muted); font-size: 13px; font-weight: 400; }
 .side-link small { color: var(--muted); font-size: 12px; }
 .workspace-crumb strong { color: var(--text); font-size: 13px; font-weight: 400; }
-.workspace-user button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
+.workspace-user button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
 .workspace-user button:hover { border-color: var(--accent); color: var(--accent); }
-.post-row-actions button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
+.post-row-actions button { min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
 .post-row-actions button:hover { border-color: var(--accent); color: var(--accent); }
 .overview-note strong, .seo-checklist > strong { color: var(--text); font-size: 13px; font-weight: 400; }
 .theme-options label { color: var(--soft); font-size: 12px; }
