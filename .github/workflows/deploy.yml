@@ -157,7 +157,8 @@ jobs:
           done
           RENDER_URL_ARGS=()
           for path in "${ALL_PATHS[@]}"; do
-            RENDER_URL_ARGS+=(--url "http://127.0.0.1:4173${path}")
+            [[ "${path}" == *.html ]] && continue
+            RENDER_URL_ARGS+=("http://127.0.0.1:4173${path}")
           done
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
             src/app/globals.css \

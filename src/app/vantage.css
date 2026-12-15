@@ -69,7 +69,7 @@
   --shell: 1440px;
   --gutter: clamp(1rem, 4.45vw, 4rem);
   --header-h: 76px;
-  --section-space: clamp(5rem, 8.5vw, 8.5rem);
+  --section-space: clamp(6rem, 9vw, 9rem);
   --column-gap: clamp(1.5rem, 3.2vw, 3rem);
   --duration-fast: 120ms;
   --duration: 220ms;
@@ -138,13 +138,12 @@ img, svg, canvas { max-width: 100%; }
 }
 .hero__copy { max-width: 650px; padding-block: .4rem; }
 .hero__title {
-  max-width: 11ch; font-size: clamp(3.2rem, 6.1vw, 6.2rem);
+  max-width: 16ch; font-size: clamp(3.2rem, 6.1vw, 6.2rem);
   font-weight: var(--display-weight); font-variation-settings: "SHRP" 100; line-height: 1; letter-spacing: var(--tracking-display);
 }
-.hero__title-line { display: block; }
+.hero__title-line { display: inline; }
 .hero__title-line em { color: inherit; font-style: normal; font-weight: inherit; }
 .hero__lede { max-width: 52ch; margin-top: 1.2rem; color: var(--ink-soft); font-size: clamp(1rem, 1.1vw, 1.12rem); line-height: 1.8; }
-.hero__descriptor { margin-top: .9rem; color: var(--muted); font-size: 13px; font-weight: 400; }
 .hero__actions { gap: .8rem 1.25rem; margin-top: 1.65rem; }
 .button--primary {
   min-height: 48px; padding: .8rem 1.35rem; border: 0; border-radius: var(--radius-pill);
@@ -200,7 +199,7 @@ img, svg, canvas { max-width: 100%; }
 .manifesto__axis-line i { background: var(--accent); }
 .expertise__intro, .method__intro, .notes__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: var(--column-gap); align-items: end; }
 .expertise__intro > p, .method__intro > p, .notes__intro > p { max-width: 54ch; color: var(--ink-soft); }
-.expertise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--column-gap); margin-top: 2.7rem; border-top: 1px solid var(--line-strong); }
+.expertise-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 2.7rem; border-top: 1px solid var(--line-strong); }
 .expertise-card {
   position: relative; display: grid; grid-template-columns: 1fr auto; align-content: start;
   min-width: 0; padding: 1.3rem 0 1.5rem; border-bottom: 1px solid var(--line);
@@ -241,7 +240,7 @@ img, svg, canvas { max-width: 100%; }
 .rexo-panel__links a, .rexo-panel__home { color: var(--ink); }
 .rexo-panel__links a svg, .rexo-panel__home svg { color: var(--muted); }
 .notes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 2.3rem; border-top: 1px solid var(--line-strong); }
-.note-card { display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.note-card { display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem; padding: 1.5rem .5rem; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
 .note-card::before, .note-card::after { display: none; }
 .note-card:hover { transform: none; border-color: var(--line-strong); background: var(--bg-raised); box-shadow: none; }
 .note-card__type { color: var(--muted); font-size: 13px; font-weight: 400; }
@@ -276,7 +275,7 @@ img, svg, canvas { max-width: 100%; }
 .not-found-primary:hover { background: var(--accent-soft); }
 .not-found-secondary { border-color: var(--line-strong); color: var(--ink); border-radius: var(--radius-card); }
 .not-found-footer { border-color: var(--line); color: var(--muted); }
-.analytics-consent { position: relative; border: 0; border-radius: var(--radius-card); background: var(--bg-raised); color: var(--ink); }
+.analytics-consent { position: fixed; border: 0; border-radius: var(--radius-card); background: var(--bg-raised); color: var(--ink); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .analytics-consent::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .analytics-consent p { color: var(--ink-soft); }
 .analytics-consent__accept { min-height: 48px; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-card); }

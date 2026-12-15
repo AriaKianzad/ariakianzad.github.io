@@ -8,7 +8,7 @@ export const hero = {
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
+    "I'm Aria Kianzad, a brand strategist and creative copywriter. helping businesses define a credible position and express it through identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
@@ -137,8 +137,8 @@ export const about = {
   heading: "Interested in how people make sense of things.",
   paragraphs: [
     "I'm Aria Kianzad, a brand strategist and creative copywriter. My work connects research, positioning and language: understanding how people see a business, deciding what it should stand for and making that direction clear in the way it communicates.",
-    "I also work on personal brands, helping people clarify what they want to be known for and make their public communication consistent with that direction.",
-    "I started out in technology and programming. That experience shaped how I approach problems: I look for patterns, question assumptions and try to understand the system before changing one of its parts. I bring the same habit of investigation to brand work.",
+    "I also work with personal brands, helping people clarify what they want to be known for and communicate it consistently.",
+    "My background in programming taught me to look for patterns, question assumptions and understand the system before changing it—a habit I still bring to brand strategy.",
   ],
 } as const;
 

@@ -57,13 +57,12 @@ export default function HomePage() {
               <h1 className="hero__title" id="hero-title">
                 <span className="hero__title-line hero-intro hero-intro--two">
                   {hero.titleLead}
-                </span>
+                </span>{" "}
                 <span className="hero__title-line hero-intro hero-intro--three">
                   {hero.titleAccent}
                 </span>
               </h1>
               <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
-              <p className="hero__descriptor">{hero.eyebrow}</p>
               <div className="hero__actions hero-intro hero-intro--five">
                 <a className="button button--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}

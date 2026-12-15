@@ -68,6 +68,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogRedesignCss = await read("src/app/blog/blog-redesign.css");
 const blogChromeCss = await read("src/app/chrome.css");
+const blogVantageCss = await read("src/app/blog/vantage-blog.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
 const imageAltValidationSource = await read("scripts/image-alt-validation.mjs");
@@ -1049,6 +1050,7 @@ assert.ok(blogCss.includes(".blog-theme .blog-header-blog-link {") && blogCss.in
 assert.ok(listingPage.includes("blog-intro-description") && listingPage.includes("settings.description"), "blog homepage must show the configured homepage description separately from its SEO description");
 assert.ok(blogCss.includes(".blog-theme .blog-intro > .blog-intro-description") && blogCss.includes("grid-column:1 / -1") && blogCss.includes("max-width:none"), "homepage description must have a full-width responsive row on mobile and desktop");
 assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261215-4"') && blogLayout.includes('themeColor: "#0b1118"'), "blog must use the shared favicon and the Vantage browser theme colour");
+assert.ok(blogVantageCss.includes(".blog-theme.theme-paper") && blogVantageCss.includes("--blog-ink-soft: var(--ink-soft)") && blogVantageCss.includes(".blog-theme[data-reader-theme=\"light\"]"), "Vantage must override legacy theme colours while preserving reader theme changes");
 assert.ok(blogLayout.includes('lang={language}') && blogLayout.includes('dir={direction}'), "the blog shell must declare its active language and direction for all nested content");
 assert.ok(publicHeader.includes('className="blog-skip-link" href="#main"') && blogChromeCss.includes(".blog-skip-link:focus-visible"), "blog header must provide keyboard-visible skip navigation");
 assert.ok((listingPage.match(/<main id="main"/g)||[]).length===1 && (articlePage.match(/<main id="main"/g)||[]).length===2 && (categoryPage.match(/<main id="main"/g)||[]).length===2 && contactPage.includes('<main id="main"') && blogNotFound.includes('<main id="main"') && notFoundContent.includes('<main id="main"'), "all public blog routes and blog 404 states must provide a main landmark target");

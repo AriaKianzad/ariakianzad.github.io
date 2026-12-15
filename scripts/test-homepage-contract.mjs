@@ -292,6 +292,8 @@ assert.ok(socialGenerator.includes("mian-e-ma-cover-v2.webp") &&
 
 
 
+const vantageStyles = await read("src/app/vantage.css");
+
 // Accessibility and consent controls stay out of the normal page flow.
 assert.ok(siteChrome.includes('className="skip-link" href="#main"'), "keyboard skip navigation must remain available on portfolio routes");
 assert.ok(siteChrome.includes('<main id="main" tabIndex={-1} lang="en">'), "the portfolio skip-link target must accept keyboard focus");
