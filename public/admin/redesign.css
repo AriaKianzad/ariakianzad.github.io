@@ -80,7 +80,7 @@
   --accent-dark: oklch(37% 0.160 350);
   --accent-soft: oklch(55% 0.160 350);
   --focus-ring: #F7F9FC;
-  --metadata-contrast: #D7DDE4;
+  --metadata-contrast: var(--ink);
 }
 html, body { overflow-x: clip; background: var(--bg); }
 body { background: var(--bg); color: var(--text); }
