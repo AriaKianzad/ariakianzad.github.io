@@ -343,6 +343,10 @@ assert.ok(heroScene.includes('const columns = compact ? 96 : 180') &&
   heroScene.includes('new THREE.Color("#bcf053")') &&
   heroScene.includes('new THREE.ShaderMaterial') &&
   heroScene.includes('renderer.setClearColor(0x0b1118, 0)') &&
+  heroScene.includes('const sweepPhase = (elapsed % 7.2) / 7.2') &&
+  heroScene.includes('Math.abs(x - sweepX) < activeRange') &&
+  !heroScene.includes('new THREE.Mesh') &&
+  !heroScene.includes('new THREE.PlaneGeometry') &&
   !/isBlog|blogTheme|blogAccent|new THREE\.IcosahedronGeometry\(0\.92/.test(heroScene),
   "homepage and blog must share the Vantage terrain point cloud, steel materials, signal accent and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
