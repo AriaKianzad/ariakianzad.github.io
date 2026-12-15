@@ -489,3 +489,59 @@ button:active, .button--primary:active {
   background: var(--accent-dark);
   color: var(--panel-ink);
 }
+
+
+/* Compact the Stage hero without changing the existing canvas animation. */
+.hero {
+  min-height: min(800px, calc(100svh - var(--header-h)));
+  padding-block: clamp(2rem, 3vw, 3rem) 1rem;
+}
+.hero__grid {
+  min-height: min(520px, calc(100svh - var(--header-h) - 120px));
+}
+.hero__copy { padding-block: 0; }
+.hero__descriptor { margin-bottom: 0.75rem; }
+.hero__title { font-size: clamp(3.2rem, 6.2vw, 6.2rem); }
+.hero__lede { margin-top: 1rem; }
+.hero__actions { margin-top: 1.25rem; }
+.hero-visual { height: clamp(360px, 36vw, 520px); }
+.hero-visual__fallback-art {
+  display: block;
+  width: min(94%, 560px);
+  height: auto;
+  object-fit: contain;
+}
+.hero-visual__fallback-ring, .hero-visual__fallback-cross, .hero-visual__fallback-core { display: none; }
+.hero-visual__label, .hero-visual__coordinate {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+.hero-visual__label--side { border-left-color: var(--line-strong); }
+.hero-visual__label--touch { color: var(--accent-dark); }
+.hero-visual__label--top { gap: 0; }
+.hero-visual__label--top i { display: none; }
+.home-scene__label, .home-scene__caption, .home-scene__hint {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+@media (max-width: 760px) {
+  .hero { padding-block: 2rem 0.75rem; }
+  .hero__grid { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .hero__title { font-size: clamp(2.8rem, 11vw, 4.2rem); }
+  .hero-visual { height: min(70vw, 420px); }
+  .hero__actions { margin-top: 1.2rem; }
+  .home-scene--flow .home-scene__fallback { inset: 0; transform: none; }
+  .home-scene__fallback::before { width: 78%; }
+  .home-scene__fallback::after { width: 88%; }
+  .home-scene__label, .home-scene__caption, .home-scene__hint { font-size: 11px; }
+}
