@@ -40,7 +40,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .button.quiet, .quiet, .text-button, .inline-link { color: var(--soft); }
 .button:disabled, button:disabled { opacity: .45; cursor: not-allowed; }
 .metric, .metric-card, .stat-card { padding: 20px; }
-.metric.featured, .stat-card.stat-accent { border-color: var(--line-strong); background: var(--surface); }
+.metric.featured, .stat-card.stat-accent { border-color: var(--line-strong); background: var(--surface); color: var(--text); }
 .metric strong, .metric-card strong, .stat-card strong { color: var(--text); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 200; font-variant-numeric: tabular-nums; }
 .metric strong small, .metric-card strong small, .stat-card strong small { color: var(--muted); font-size: .75em; font-weight: 400; }
 .metric-top, .panel-heading, .section-heading, .dashboard-heading { border-color: var(--line); }
@@ -101,7 +101,7 @@ a:hover { color: var(--accent); }
 
 /* Vantage instrument panels use corner ticks; only actual controls keep full borders. */
 :is(.login-card,.panel,.chart-card,.chart-panel,.content-panel,.metric,.metric-card,.stat-card,.google-card,.source-panel,.table-card,.table-panel,.editor-panel,.editor-main,.editor-sidebar,.editor-title-panel,.settings-panel,.media-panel,.post-panel,.seo-checklist,.link-settings,.category-manager,.media-editor,.google-preview,.modal) {
-  position: relative; border-color: transparent; border-radius: var(--radius-card); box-shadow: none;
+  position: relative; border-color: transparent; border-radius: var(--radius-card); box-shadow: none; color: var(--text);
 }
 :is(.login-card,.panel,.chart-card,.chart-panel,.content-panel,.metric,.metric-card,.stat-card,.google-card,.source-panel,.table-card,.table-panel,.editor-panel,.editor-main,.editor-sidebar,.editor-title-panel,.settings-panel,.media-panel,.post-panel,.seo-checklist,.link-settings,.category-manager,.media-editor,.google-preview,.modal)::after {
   position: absolute; inset: 0; content: ""; pointer-events: none;
