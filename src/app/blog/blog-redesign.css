@@ -515,3 +515,16 @@ html, body { overflow-x: clip; }
 }
 
 /* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
+
+
+a:active { color: var(--blog-accent-dark); }
+button:active {
+  background: var(--blog-accent-dark);
+  color: var(--blog-panel-ink);
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+  border-color: var(--blog-line);
+  background: var(--blog-deep);
+  color: var(--blog-muted);
+}
