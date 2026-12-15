@@ -1,0 +1,142 @@
+/* Legacy values retained as named tokens while the new theme is applied. */
+:root {
+  --legacy-color-001: #0a0b0d;
+  --legacy-color-002: #111419;
+  --legacy-color-003: #161a21;
+  --legacy-color-004: #f2f0ea;
+  --legacy-color-005: #c9cbd1;
+  --legacy-color-006: #9297a1;
+  --legacy-color-007: #292d34;
+  --legacy-color-008: rgba(242,240,234,.09);
+  --legacy-color-009: #E3B72F;
+  --legacy-color-010: #ff9b91;
+  --legacy-color-011: rgba(227, 183, 47,.055);
+  --legacy-color-012: #40464f;
+  --legacy-color-013: rgba(227, 183, 47,.35);
+  --legacy-color-014: rgba(17,20,25,.86);
+  --legacy-color-015: rgba(0,0,0,.22);
+  --legacy-color-016: #626873;
+  --legacy-color-017: #343a44;
+  --legacy-color-018: #0d1014;
+  --legacy-color-019: #5c626d;
+  --legacy-color-020: rgba(227, 183, 47,.09);
+  --legacy-color-021: #F4D976;
+  --legacy-color-022: #383e48;
+  --legacy-color-023: #6c737e;
+  --legacy-color-024: #72530B;
+  --legacy-color-025: rgba(101,88,58,.12);
+  --legacy-color-026: #4B1D2C;
+  --legacy-color-027: rgba(112,66,63,.13);
+  --legacy-color-028: rgba(22,26,33,.98);
+  --legacy-color-029: rgba(15,18,23,.92);
+  --legacy-color-030: rgba(227, 183, 47,.42);
+  --legacy-color-031: rgba(227, 183, 47,.1);
+  --legacy-color-032: rgba(17,20,25,.95);
+  --legacy-color-033: #59616d;
+  --legacy-color-034: #0c0e12;
+  --legacy-color-035: #101319;
+  --legacy-color-036: #777e89;
+  --legacy-color-037: #606771;
+  --legacy-color-038: #59606a;
+  --legacy-color-039: rgba(227, 183, 47,.06);
+  --legacy-color-040: #829d48;
+  --legacy-color-041: rgba(12,14,18,.55);
+  --legacy-color-042: oklch(16% 0.020 245);
+  --legacy-color-043: oklch(21% 0.018 245);
+  --legacy-color-044: oklch(25% 0.018 245);
+  --legacy-color-045: oklch(93.5% 0.008 245);
+  --legacy-color-046: oklch(84% 0.012 245);
+  --legacy-color-047: oklch(73% 0.013 240);
+  --legacy-color-048: oklch(73% 0.013 240 / 0.28);
+  --legacy-color-049: oklch(73% 0.013 240 / 0.16);
+  --legacy-color-050: oklch(72% 0.17 350);
+  --legacy-color-051: oklch(72% 0.14 25);
+  --legacy-font-001: Estedad,"Segoe UI",Tahoma,sans-serif;
+  --legacy-font-002: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --legacy-font-003: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.release-link{display:inline-flex;
+  --legacy-font-004: Estedad, Tahoma, sans-serif;
+}
+
+/* Hallmark · Almanac redesign · private analytics dashboard */
+:root {
+  --bg: var(--legacy-color-042);
+  --surface: var(--legacy-color-043);
+  --raised: var(--legacy-color-044);
+  --text: var(--legacy-color-045);
+  --soft: var(--legacy-color-046);
+  --muted: var(--legacy-color-047);
+  --line: var(--legacy-color-048);
+  --line-soft: var(--legacy-color-049);
+  --accent: var(--legacy-color-050);
+  --ink: var(--legacy-color-042);
+  --danger: var(--legacy-color-051);
+}
+html, body { overflow-x: clip; background: var(--bg); }
+body { background: var(--bg); color: var(--text); }
+.shell { width: min(1240px, calc(100% - 56px)); }
+.topbar { min-height: 76px; border-bottom-color: var(--line); }
+.brand-mark { border-radius: 0; border-color: var(--line); }
+.login-card, .panel, .metric-card, .chart-card, .table-card, .google-card {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+.login-card { padding: clamp(1.5rem, 4vw, 2.5rem); }
+button, input, select, textarea { border-radius: 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button[type="submit"], .button-primary, .primary-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--ink);
+}
+input, select, textarea { border-color: var(--line); background: var(--raised); color: var(--text); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+a { color: var(--soft); }
+a:hover { color: var(--accent); }
+@media (max-width: 680px) { .shell { width: min(100% - 32px, 1240px); } }
+
+/* Hallmark · Almanac redesign · dashboard information hierarchy */
+.metric, .panel, .chart-panel, .table-panel, .source-panel, .realtime-panel,
+.google-section, .integration-message, .analytics-note, .attribution-chart,
+.funnel-stage, .status-pill {
+  border-radius: 0;
+  box-shadow: none;
+}
+.metric {
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.metric.featured { border-top: 2px solid var(--accent); background: transparent; }
+.metric-top small, .metric-foot, .dashboard-footer, .page-footer,
+.eyebrow, .card-kicker, .panel-count, .mono {
+  font-family: var(--legacy-font-004);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eyebrow, .card-kicker { color: var(--muted); font-size: 12px; }
+.panel { border: 1px solid var(--line); background: var(--surface); }
+.panel-heading { border-bottom: 1px solid var(--line); }
+.range-switch button, .actions button, .quiet, .secondary {
+  border-radius: 0;
+}
+.range-switch button[aria-pressed="true"], .actions .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+.chart-line { stroke: var(--accent); }
+.status-pill { border: 1px solid var(--line); background: var(--raised); color: var(--soft); }
+.table-scroll { border: 1px solid var(--line); }
+table th { border-bottom: 2px solid var(--line); color: var(--muted); }
+table td { border-bottom: 1px solid var(--line-soft); }
