@@ -31,7 +31,7 @@ export default function BlogContactPage() {
       <main id="main" tabIndex={-1} className="blog-main" dir="rtl">
         <section className="blog-container blog-contact-intro">
           <div className="blog-contact-intro-copy">
-            <p className="blog-contact-kicker">ارتباط و همکاری</p>
+            
             <h1>برای شروع یک گفت‌وگوی خوب، از همین‌جا شروع کنیم.</h1>
             <p>
               برای پیشنهاد همکاری، انتشار محتوای تبلیغاتی، سفارش بنر تبلیغاتی، اسپانسری دوره‌ای یا هر موضوع مرتبط با این وبلاگ، جزئیات اولیه رو از طریق فرم بفرستید.
