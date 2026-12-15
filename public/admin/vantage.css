@@ -73,3 +73,24 @@ a:hover { color: var(--accent); }
 @media (max-width: 900px) { .sidebar { border-inline-end: 0; border-bottom: 1px solid var(--line); } }
 @media (max-width: 640px) { .shell { width: calc(100% - 32px); } .login-card { padding: 22px 18px; } .panel, .content-panel, .chart-panel { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+
+:root {
+  --legacy-color-001: var(--bg); --legacy-color-002: var(--surface); --legacy-color-003: var(--raised);
+  --legacy-color-004: var(--text); --legacy-color-005: var(--soft); --legacy-color-006: var(--muted);
+  --legacy-color-007: var(--line); --legacy-color-008: var(--line-soft); --legacy-color-009: var(--accent);
+  --legacy-color-010: var(--danger); --legacy-color-011: var(--surface); --legacy-color-012: var(--line);
+  --legacy-color-013: var(--accent); --legacy-color-014: var(--surface); --legacy-color-015: var(--bg);
+  --legacy-color-016: var(--muted); --legacy-color-017: var(--line-strong); --legacy-color-018: var(--bg);
+  --legacy-color-019: var(--muted); --legacy-color-020: var(--line); --legacy-color-021: var(--accent);
+  --legacy-color-022: var(--line-strong); --legacy-color-023: var(--muted); --legacy-color-024: var(--accent);
+  --legacy-color-025: var(--line); --legacy-color-026: var(--accent); --legacy-color-027: var(--line);
+  --legacy-color-028: var(--surface); --legacy-color-029: var(--bg); --legacy-color-030: var(--accent);
+  --legacy-color-031: var(--line); --legacy-color-032: var(--surface); --legacy-color-033: var(--muted);
+  --legacy-color-034: var(--bg); --legacy-color-035: var(--bg); --legacy-color-036: var(--muted);
+  --legacy-color-037: var(--muted); --legacy-color-038: var(--muted); --legacy-color-039: var(--line);
+  --legacy-color-040: var(--accent); --legacy-color-041: var(--bg); --legacy-color-042: var(--bg);
+  --legacy-color-043: var(--surface); --legacy-color-044: var(--raised); --legacy-color-045: var(--text);
+  --legacy-color-046: var(--soft); --legacy-color-047: var(--muted); --legacy-color-048: var(--line);
+  --legacy-color-049: var(--line-strong); --legacy-color-050: var(--accent); --legacy-color-051: var(--danger);
+}
