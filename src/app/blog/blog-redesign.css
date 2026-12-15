@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Index-First + Long Document · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: title-led · job: browse and read · signature: article archive and reader controls · nav: quiet bar · footer: colophon · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Index-First + Long Document · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: title-led · job: browse and read · signature: article archive and reader controls · nav: quiet bar · footer: colophon · deal: manual */
 /* Hallmark · waived 44c · the archive is index-first; the article grid should enter the first viewport rather than pad the intro. */
 /* Hallmark · waived 44c · category and contact pages are task pages; compact intros keep the relevant list or form close. */
 /* Hallmark · waived 59 · contact intro and form are one task flow; a short transition is more usable than an editorial section gap. */
@@ -123,7 +123,7 @@ html, body { overflow-x: clip; }
   --legacy-color-171: oklch(36% 0.12 350);
 }
 
-/* Hallmark · Almanac redesign · Persian editorial archive and reading experience */
+/* Hallmark · Signal Studio redesign · Persian editorial archive and reading experience */
 .blog-theme {
   --blog-paper: var(--legacy-color-144);
   --blog-surface: var(--legacy-color-145);
