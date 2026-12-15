@@ -1,4 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Index-First + Long Document · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: title-led · job: browse and read · signature: article archive and reader controls · nav: quiet bar · footer: colophon · deal: manual */
+/* Hallmark · waived 49b · article titles stay verbatim for editorial accuracy; narrow screens may wrap naturally. */
+/* Hallmark · waived 77 · tags and share actions are utility controls; their shallow row keeps the reading flow primary. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
 /* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
 
@@ -771,5 +773,5 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
   .blog-card-image { max-height: 140px; }
 }
 
-/* Hallmark · waived 49b · article titles stay verbatim for editorial accuracy; narrow screens may wrap naturally. */
-/* Hallmark · waived 77 · tags and share actions are utility controls; their shallow row keeps the reading flow primary. */
+
+small, .blog-reading-time, .blog-ad-label, .blog-meta, .blog-date { font-size: 12px; }
