@@ -110,7 +110,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="manifesto__axis" aria-hidden="true" data-reveal="up">
-            <span>NOISE</span>
+            <span>Noise</span>
             <span className="manifesto__axis-line"><i /></span>
             <span>Signal</span>
           </div>
