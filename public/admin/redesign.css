@@ -148,3 +148,16 @@ table th { border-bottom: 2px solid var(--line); color: var(--muted); }
 table td { border-bottom: 1px solid var(--line-soft); }
 
 /* Hallmark · answered F7 · metrics are open ruled rows; panels are framed only where the data needs grouping. */
+
+
+a:active { color: var(--accent-dark); }
+button:active, .button:active {
+  background: var(--accent-dark);
+  color: var(--panel-ink);
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+  border-color: var(--line);
+  background: var(--raised);
+  color: var(--muted);
+}
