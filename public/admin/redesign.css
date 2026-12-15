@@ -146,3 +146,5 @@ a:hover { color: var(--accent); }
 .table-scroll { border: 1px solid var(--line); }
 table th { border-bottom: 2px solid var(--line); color: var(--muted); }
 table td { border-bottom: 1px solid var(--line-soft); }
+
+/* Hallmark · answered F7 · metrics are open ruled rows; panels are framed only where the data needs grouping. */
