@@ -54,7 +54,7 @@
   --legacy-color-051: oklch(45% 0.180 350);
   --legacy-color-052: oklch(48% 0.14 25);
   --legacy-font-001: Estedad,Tahoma,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;
+*{box-sizing:border-box}html,body{overflow-x:clip;margin:0;
   --legacy-font-002: Estedad, Tahoma, sans-serif;
   --legacy-font-003: Estedad,Tahoma,sans-serif;
 }
