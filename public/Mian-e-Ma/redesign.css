@@ -1,75 +1,75 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: Stage · job: download the book · signature: existing cover and download panel · nav: edge-aligned · footer: colophon · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: Stage · job: download the book · signature: existing cover and download panel · nav: edge-aligned · footer: colophon · deal: manual */
 /* Hallmark · waived 77 · analytics consent is a compact utility panel, not editorial page content. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, keep the book's download and FAQ interactions intact */
 /* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
 :root {
-  --legacy-color-001: #FBFBF7;
-  --legacy-color-002: #FFFFFF;
-  --legacy-color-003: #F0E8EB;
-  --legacy-color-004: #251B20;
-  --legacy-color-005: #5A4A51;
-  --legacy-color-006: #7D6D74;
-  --legacy-color-007: rgba(37, 27, 32,.13);
-  --legacy-color-008: rgba(37, 27, 32,.27);
-  --legacy-color-009: #782C44;
-  --legacy-color-010: #A45A70;
-  --legacy-color-011: #4B1D2C;
-  --legacy-color-012: #E3B72F;
-  --legacy-color-013: #F4D976;
-  --legacy-color-014: #72530B;
-  --legacy-color-015: #2A1921;
-  --legacy-color-016: #3B222D;
-  --legacy-color-017: #E9DFE3;
-  --legacy-color-018: #C9B6BE;
-  --legacy-color-019: rgba(251, 251, 247,.18);
-  --legacy-color-020: rgba(37, 27, 32,.10);
-  --legacy-color-021: rgba(251, 251, 247,.88);
-  --legacy-color-022: rgba(37, 27, 32,.09);
-  --legacy-color-023: rgba(37, 27, 32,.15);
-  --legacy-color-024: rgba(37, 27, 32,.20);
-  --legacy-color-025: rgba(255, 255, 255,.88);
-  --legacy-color-026: rgba(251, 251, 247,.9);
-  --legacy-color-027: rgba(37, 27, 32,.62);
-  --legacy-color-028: rgba(255, 255, 255,.48);
-  --legacy-color-029: rgba(37, 27, 32,.17);
-  --legacy-color-030: rgba(120, 44, 68,.35);
-  --legacy-color-031: rgba(37, 27, 32,.14);
-  --legacy-color-032: rgba(255, 255, 255,.66);
-  --legacy-color-033: rgba(37, 27, 32,.07);
-  --legacy-color-034: rgba(120, 44, 68,.5);
-  --legacy-color-035: rgba(251, 251, 247,.12);
-  --legacy-color-036: rgba(251, 251, 247,.72);
-  --legacy-color-037: rgba(251, 251, 247,.16);
-  --legacy-color-038: rgba(251, 251, 247,.63);
-  --legacy-color-039: rgba(251, 251, 247,.86);
-  --legacy-color-040: rgba(251, 251, 247,.55);
-  --legacy-color-041: rgba(251, 251, 247,.8);
-  --legacy-color-042: rgba(37, 27, 32,.22);
-  --legacy-color-043: rgba(255, 255, 255,.98);
-  --legacy-color-044: rgba(37, 27, 32,.18);
-  --legacy-color-045: rgba(37, 27, 32,.3);
-  --legacy-color-046: rgba(255, 255, 255,.96);
-  --legacy-color-047: rgba(37, 27, 32,.12);
-  --legacy-color-048: rgba(251, 251, 247, .82);
-  --legacy-color-049: oklch(84% 0.012 245);
-  --legacy-color-050: oklch(93.5% 0.008 245);
-  --legacy-color-051: oklch(80% 0.012 245);
-  --legacy-color-052: oklch(16% 0.020 245);
-  --legacy-color-053: oklch(24% 0.018 245);
-  --legacy-color-054: oklch(38% 0.016 245);
-  --legacy-color-055: oklch(73% 0.013 240 / 0.8);
-  --legacy-color-056: oklch(32% 0.018 240 / 0.65);
-  --legacy-color-057: oklch(45% 0.180 350);
-  --legacy-color-058: oklch(55% 0.160 350);
-  --legacy-color-059: oklch(37% 0.160 350);
-  --legacy-color-060: oklch(73% 0.013 240);
-  --legacy-color-061: oklch(93.5% 0.008 245 / 0.18);
+  --legacy-color-001: #F0F2E8;
+  --legacy-color-002: #F8F9F1;
+  --legacy-color-003: #E2E9DE;
+  --legacy-color-004: #17271E;
+  --legacy-color-005: #344D3F;
+  --legacy-color-006: #617766;
+  --legacy-color-007: rgba(23, 39, 30,.13);
+  --legacy-color-008: rgba(23, 39, 30,.27);
+  --legacy-color-009: #315B43;
+  --legacy-color-010: #829A72;
+  --legacy-color-011: #1E382B;
+  --legacy-color-012: #C9E85A;
+  --legacy-color-013: #D6EF68;
+  --legacy-color-014: #506B2D;
+  --legacy-color-015: #17271E;
+  --legacy-color-016: #244734;
+  --legacy-color-017: #DCE7D8;
+  --legacy-color-018: #9EAF9A;
+  --legacy-color-019: rgba(240, 242, 232,.18);
+  --legacy-color-020: rgba(23, 39, 30,.10);
+  --legacy-color-021: rgba(240, 242, 232,.88);
+  --legacy-color-022: rgba(23, 39, 30,.09);
+  --legacy-color-023: rgba(23, 39, 30,.15);
+  --legacy-color-024: rgba(23, 39, 30,.20);
+  --legacy-color-025: rgba(248, 249, 241,.88);
+  --legacy-color-026: rgba(240, 242, 232,.9);
+  --legacy-color-027: rgba(23, 39, 30,.62);
+  --legacy-color-028: rgba(248, 249, 241,.48);
+  --legacy-color-029: rgba(23, 39, 30,.17);
+  --legacy-color-030: rgba(49, 91, 67,.35);
+  --legacy-color-031: rgba(23, 39, 30,.14);
+  --legacy-color-032: rgba(248, 249, 241,.66);
+  --legacy-color-033: rgba(23, 39, 30,.07);
+  --legacy-color-034: rgba(49, 91, 67,.5);
+  --legacy-color-035: rgba(240, 242, 232,.12);
+  --legacy-color-036: rgba(240, 242, 232,.72);
+  --legacy-color-037: rgba(240, 242, 232,.16);
+  --legacy-color-038: rgba(240, 242, 232,.63);
+  --legacy-color-039: rgba(240, 242, 232,.86);
+  --legacy-color-040: rgba(240, 242, 232,.55);
+  --legacy-color-041: rgba(240, 242, 232,.8);
+  --legacy-color-042: rgba(23, 39, 30,.22);
+  --legacy-color-043: rgba(248, 249, 241,.98);
+  --legacy-color-044: rgba(23, 39, 30,.18);
+  --legacy-color-045: rgba(23, 39, 30,.3);
+  --legacy-color-046: rgba(248, 249, 241,.96);
+  --legacy-color-047: rgba(23, 39, 30,.12);
+  --legacy-color-048: rgba(240, 242, 232, .82);
+  --legacy-color-049: oklch(95% .018 112);
+  --legacy-color-050: oklch(97% .012 112);
+  --legacy-color-051: oklch(91% .022 112);
+  --legacy-color-052: oklch(21% .026 155);
+  --legacy-color-053: oklch(31% .025 155);
+  --legacy-color-054: oklch(43% .022 155);
+  --legacy-color-055: oklch(77% .022 145 / .78);
+  --legacy-color-056: oklch(43% .025 155 / .62);
+  --legacy-color-057: oklch(39% .105 155);
+  --legacy-color-058: oklch(49% .105 155);
+  --legacy-color-059: oklch(28% .078 155);
+  --legacy-color-060: oklch(78% .025 135);
+  --legacy-color-061: oklch(90% .025 125 / .22);
   --legacy-font-001: Estedad, Tahoma, sans-serif;
 }
 
-/* Hallmark · Almanac redesign · Mian-e-Ma book landing */
+/* Hallmark · Signal Studio redesign · Mian-e-Ma book landing */
 :root {
   --bg: var(--legacy-color-049);
   --bg-raised: var(--legacy-color-050);
@@ -140,7 +140,7 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Hallmark · Almanac redesign · Mian-e-Ma page anatomy */
+/* Hallmark · Signal Studio redesign · Mian-e-Ma page anatomy */
 .hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); box-shadow: none; }
 .art-frame { border-radius: 0; box-shadow: none; }
 .hero-index, .visual-caption, .hero-note, .fact, .section-kicker, .credit-label, .font-credit {
