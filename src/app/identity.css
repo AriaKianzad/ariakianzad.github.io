@@ -44,8 +44,8 @@
   --reader-light-accent: oklch(39% .105 155);
   --reader-light-accent-soft: oklch(49% .105 155);
   --reader-light-accent-dark: oklch(28% .078 155);
-  --visual-border: var(--visual-border);
-  --rexo-watermark: var(--rexo-watermark);
+  --visual-border: oklch(48% .07 155 / .45);
+  --rexo-watermark: oklch(90% .03 120 / .055);
   --shell: 1320px;
   --gutter: clamp(1.2rem, 5vw, 5.2rem);
   --header-h: 74px;
