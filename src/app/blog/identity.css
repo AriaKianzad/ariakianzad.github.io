@@ -1,0 +1,69 @@
+/* Signal Studio · Persian reading and archive surface */
+.blog-theme {
+  --blog-paper: oklch(95% .018 112);
+  --blog-surface: oklch(97% .012 112);
+  --blog-deep: oklch(91% .022 112);
+  --blog-ink: oklch(21% .026 155);
+  --blog-ink-soft: oklch(31% .025 155);
+  --blog-muted: oklch(43% .022 155);
+  --blog-line: oklch(77% .022 145 / .78);
+  --blog-line-strong: oklch(43% .025 155 / .62);
+  --blog-accent: oklch(39% .105 155);
+  --blog-accent-soft: oklch(49% .105 155);
+  --blog-accent-dark: oklch(28% .078 155);
+  --blog-signal: oklch(86% .17 112);
+  --blog-signal-soft: oklch(91% .12 112);
+  --blog-signal-dark: oklch(65% .13 112);
+  --blog-panel-dark: oklch(24% .055 155);
+  --blog-panel-ink: oklch(95% .018 112);
+  --blog-panel-muted: oklch(78% .025 135);
+}
+.blog-theme[data-reader-theme="dark"] {
+  --blog-paper: oklch(22% .035 155);
+  --blog-surface: oklch(27% .045 155);
+  --blog-deep: oklch(31% .05 155);
+  --blog-ink: oklch(94% .018 112);
+  --blog-ink-soft: oklch(85% .025 125);
+  --blog-muted: oklch(75% .025 135);
+  --blog-line: oklch(82% .025 135 / .22);
+  --blog-line-strong: oklch(82% .025 135 / .4);
+  --blog-accent: oklch(78% .14 112);
+  --blog-accent-soft: oklch(85% .12 112);
+  --blog-accent-dark: oklch(85% .12 112);
+  --blog-panel-dark: oklch(17% .03 155);
+  --blog-panel-ink: oklch(94% .018 112);
+}
+.blog-theme[data-reader-theme="paper"] {
+  --blog-paper: oklch(96% .014 92);
+  --blog-surface: oklch(98% .009 92);
+  --blog-deep: oklch(91% .02 92);
+  --blog-ink: oklch(23% .025 155);
+  --blog-ink-soft: oklch(33% .025 155);
+  --blog-muted: oklch(46% .022 155);
+  --blog-line: oklch(68% .025 130 / .25);
+  --blog-line-strong: oklch(45% .025 155 / .5);
+  --blog-accent: oklch(39% .105 155);
+  --blog-accent-soft: oklch(49% .105 155);
+  --blog-accent-dark: oklch(28% .078 155);
+}
+.blog-theme { background:var(--blog-paper); color:var(--blog-ink); }
+.blog-theme .blog-header { background:var(--blog-paper); border-color:var(--blog-line); backdrop-filter:none; }
+.blog-theme .blog-header-blog-link,.blog-theme .blog-header-nav a { color:var(--blog-ink); }
+.blog-theme .blog-back-link { border-radius:2px; border-color:var(--blog-line-strong); }
+.blog-theme .blog-intro h1,.blog-theme .blog-category-heading h1 { color:var(--blog-ink); font-weight:730; letter-spacing:-.035em; }
+.blog-theme .blog-intro-lede,.blog-theme .blog-intro-description { color:var(--blog-ink-soft); }
+.blog-theme .blog-section-meta { color:var(--blog-accent); font-family:var(--font-estedad),Estedad,Tahoma,sans-serif; font-size:12px; letter-spacing:0; text-transform:none; }
+.blog-theme .blog-featured-card,.blog-theme .blog-card { border:0; border-top:1px solid var(--blog-line-strong); border-radius:0; background:transparent; box-shadow:none; }
+.blog-theme .blog-card-image { border:1px solid var(--blog-line); border-radius:2px; background:var(--blog-deep); }
+.blog-theme .blog-card h2,.blog-theme .blog-card h3 { color:var(--blog-ink); font-weight:680; }
+.blog-theme .blog-card-copy>p { color:var(--blog-ink-soft); }
+.blog-theme .blog-card-meta,.blog-theme .blog-reading-time { color:var(--blog-muted); }
+.blog-theme .blog-card-bottom { border-color:var(--blog-line); }
+.blog-theme .blog-card-bottom>a,.blog-theme .blog-load-more button { border-radius:2px; background:var(--blog-accent); border-color:var(--blog-accent); color:var(--blog-paper); }
+.blog-theme .blog-category-filters button { border-radius:2px; border-color:var(--blog-line); background:transparent; color:var(--blog-ink-soft); }
+.blog-theme .blog-category-filters button.active,.blog-theme .blog-category-filters button[aria-pressed="true"] { background:var(--blog-accent); color:var(--blog-paper); border-color:var(--blog-accent); }
+.blog-theme .blog-search { border-radius:2px; border-color:var(--blog-line-strong); background:var(--blog-surface); }
+.blog-theme :is(a,button,input,textarea,select,summary):focus-visible { outline:2px solid var(--blog-accent); outline-offset:3px; }
+.blog-theme .blog-footer { background:var(--blog-panel-dark); color:var(--blog-panel-ink); }
+.blog-theme .blog-footer a { color:var(--blog-panel-ink); }
+.blog-theme .blog-footer a:hover { color:var(--blog-signal); }
