@@ -250,3 +250,12 @@ small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
   outline: 3px solid var(--panel-ink);
   outline-offset: 3px;
 }
+
+.analytics-consent__accept, .analytics-consent__reject {
+  height: 48px;
+  min-height: 48px;
+}
+.hero-index, .visual-caption, .hero-note, .credit-label, .font-credit,
+.fact span, .quick-facts span, .site-footer span {
+  font-size: 12px;
+}
