@@ -210,6 +210,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 
 :focus, :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .button-primary:focus, .button-primary:focus-visible,
+ .download-section .button-primary:focus, .download-section .button-primary:focus-visible,
 .download-section :focus, .download-section :focus-visible,
 .site-footer :focus, .site-footer :focus-visible {
   outline: 3px solid var(--panel-ink);
@@ -233,13 +234,13 @@ small, .hero-index, .visual-caption, .hero-note, .credit-label, .font-credit {
 .font-credit { color: var(--ink); }
 .download-section .font-credit, .site-footer .font-credit { color: var(--panel-ink); }
 .button-primary:focus, .button-primary:focus-visible {
-  outline: 3px solid var(--ink) !important;
-  outline-offset: 3px !important;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 
 /* Hallmark render gate fixes: readable footer credit and focus on the light hero surface. */
-.hero-note, .credit-label { color: var(--panel-muted); }
+.hero-note, .credit-label { color: var(--muted); }
 .font-credit { color: var(--panel-ink); }
 .button-primary:focus, .button-primary:focus-visible {
   outline: 3px solid var(--ink);
