@@ -66,6 +66,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 ]);
 
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
+const blogRedesignCss = await read("src/app/blog/blog-redesign.css");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -1047,7 +1048,7 @@ assert.ok(publicHeader.includes('src="/brand-logo.png?v=20261128-2"') &&
 assert.ok(blogCss.includes(".blog-theme .blog-header-blog-link {") && blogCss.includes('grid-template-areas:"visual copy"') && blogCss.includes("position:absolute;"), "blog header and hero must retain their desktop/mobile layout contracts");
 assert.ok(listingPage.includes("blog-intro-description") && listingPage.includes("settings.description"), "blog homepage must show the configured homepage description separately from its SEO description");
 assert.ok(blogCss.includes(".blog-theme .blog-intro > .blog-intro-description") && blogCss.includes("grid-column:1 / -1") && blogCss.includes("max-width:none"), "homepage description must have a full-width responsive row on mobile and desktop");
-assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261128-1"') && blogLayout.includes('themeColor: "#FBFBF7"'), "blog must use the shared favicon and current browser theme colour");
+assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261215-2"') && blogLayout.includes('themeColor: "#D1D8DF"'), "blog must use the shared favicon and the Almanac browser theme colour");
 assert.ok(blogLayout.includes('lang={language}') && blogLayout.includes('dir={direction}'), "the blog shell must declare its active language and direction for all nested content");
 assert.ok(publicHeader.includes('className="blog-skip-link" href="#main"') && blogChromeCss.includes(".blog-skip-link:focus-visible"), "blog header must provide keyboard-visible skip navigation");
 assert.ok((listingPage.match(/<main id="main"/g)||[]).length===1 && (articlePage.match(/<main id="main"/g)||[]).length===2 && (categoryPage.match(/<main id="main"/g)||[]).length===2 && contactPage.includes('<main id="main"') && blogNotFound.includes('<main id="main"') && notFoundContent.includes('<main id="main"'), "all public blog routes and blog 404 states must provide a main landmark target");
@@ -1339,17 +1340,17 @@ const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("scripts/generate-blog-og.mjs"),
 ]);
 for (const token of [
-  "--blog-paper:#FBFBF7",
-  "--blog-surface:#FFFFFF",
-  "--blog-deep:#F0E8EB",
-  "--blog-ink:#251B20",
-  "--blog-ink-soft:#5A4A51",
-  "--blog-muted:#7D6D74",
-  "--blog-accent:#782C44",
-  "--blog-signal:#E3B72F",
-  "--blog-panel-dark:#2A1921",
+  "--blog-paper: var(--bg)",
+  "--blog-surface: var(--bg-raised)",
+  "--blog-deep: var(--bg-soft)",
+  "--blog-ink: var(--ink)",
+  "--blog-ink-soft: var(--ink-soft)",
+  "--blog-muted: var(--muted)",
+  "--blog-accent: var(--accent)",
+  "--blog-panel-dark: var(--panel-dark)",
+  "--blog-panel-ink: var(--panel-ink)",
 ]) {
-  assert.ok(blogCss.includes(token), "blog CSS must include homepage palette token " + token);
+  assert.ok(blogRedesignCss.includes(token), "blog redesign must inherit the Almanac token " + token);
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
@@ -1357,10 +1358,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#782C44"') &&
-  blogOgSource.includes('fill="#E3B72F"') &&
-  blogOgSource.includes('fill="#FBFBF7"'),
-  "fallback blog social previews must use the same paper, aubergine and brass palette");
+assert.ok(blogOgSource.includes('const accent="#842D55"') &&
+  blogOgSource.includes('fill="#D1D8DF"') &&
+  blogOgSource.includes('fill="#E5E9ED"') &&
+  blogOgSource.includes('fill="#17232B"'),
+  "fallback blog social previews must use the same slate, sheet, ink and magenta palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),

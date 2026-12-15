@@ -175,7 +175,7 @@ td.positive{color:var(--accent)}
 .attribution-detail{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
 .attribution-value{flex:none;color:var(--text);font:500 11px/1.7 Estedad,"Segoe UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums;direction:ltr}
 .attribution-track{height:9px;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:#0c0e12}
-.attribution-fill{display:block;height:100%;min-width:0;border-radius:2px;background:linear-gradient(90deg,#829d48,var(--accent));transition:width 220ms ease}
+.attribution-fill{display:block;height:100%;min-width:0;border-radius:2px;background:var(--accent);transition:none}
 .analytics-note{margin:16px 0 0;color:var(--muted);font-size:10px;line-height:1.9;overflow-wrap:anywhere}
 .funnel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-width:0}
 .funnel-stage{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:3px;background:rgba(12,14,18,.55)}

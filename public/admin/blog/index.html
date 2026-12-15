@@ -2,11 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#FBFBF7">
-<link rel="icon" href="/favicon.svg?v=20261128-1" type="image/svg+xml"><link rel="alternate icon" href="/icon.png?v=20261128-1" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="/apple-icon.png?v=20261128-1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#D1D8DF">
+<link rel="icon" href="/favicon.svg?v=20261215-2" type="image/svg+xml"><link rel="alternate icon" href="/icon.png?v=20261128-1" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="/apple-icon.png?v=20261128-1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self'; connect-src 'self' https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>مدیریت بلاگ | آریا کیانزاد</title>
+<meta name="description" content="پنل خصوصی مدیریت وبلاگ برای نگارش، ویرایش، انتشار و بررسی عملکرد مقاله‌ها.">
 <link rel="stylesheet" href="./blog.css?v=20261203-2">
+<link rel="stylesheet" href="./redesign.css?v=20261215-1">
 <script src="../config.js?v=20261121-2"></script><script src="./editor-core.js?v=20261203-1" defer></script><script src="./app.js?v=20261209-2" defer></script>
 </head>
 <body>
@@ -14,8 +16,8 @@
 <section id="login-screen" class="login-screen" aria-labelledby="login-title">
 <a class="login-back" href="/blog/">بازگشت به وبلاگ ↗</a>
 <div class="login-card">
-<div class="brand-line"><span class="brand-seal">آ</span><span><strong>آریا کیانزاد</strong><small>پنل مدیریت نوشته‌ها</small></span></div>
-<span class="kicker">فضای خصوصی</span><h1 id="login-title">ورود به فضای نوشته‌ها</h1>
+<div class="brand-line"><img class="brand-seal" src="/brand-logo.png?v=20261128-2" alt="نشان برند آریا کیانزاد" width="38" height="38"><span><strong>آریا کیانزاد</strong><small>پنل مدیریت نوشته‌ها</small></span></div>
+<h1 id="login-title">ورود به فضای نوشته‌ها</h1>
 <p class="login-intro">برای نوشتن، ویرایش و انتشار مقاله‌ها وارد حساب مدیریتی شو.</p>
 <form id="login-form" autocomplete="on">
 <label for="login-email">ایمیل</label><input id="login-email" name="username" type="email" autocomplete="username" inputmode="email" placeholder="ایمیل حساب" required>
@@ -33,14 +35,14 @@
 
 <div id="app" class="app-shell" hidden>
 <aside class="sidebar">
-<a href="/blog/" class="side-brand"><span class="brand-seal">آ</span><span><strong>نوشته‌ها</strong><small>میز تحریریه</small></span></a>
+<a href="/blog/" class="side-brand"><img class="brand-seal" src="/brand-logo.png?v=20261128-2" alt="نشان برند آریا کیانزاد" width="38" height="38"><span><strong>نوشته‌ها</strong><small>میز تحریریه</small></span></a>
 <div class="side-label">فضای کار</div>
 <nav class="side-nav" aria-label="بخش‌های مدیریت">
-<button class="side-link active" type="button" data-view="overview" aria-controls="view-overview" aria-current="page"><span aria-hidden="true">▦</span> نمای کلی</button>
-<button class="side-link" type="button" data-view="posts" aria-controls="view-posts"><span aria-hidden="true">▤</span> مقاله‌ها <small id="nav-post-count">۰</small></button>
-<button class="side-link" type="button" data-view="settings" aria-controls="view-settings"><span aria-hidden="true">⚙</span> تنظیمات بلاگ</button>
-<button class="side-link" type="button" data-view="analytics" aria-controls="view-analytics"><span aria-hidden="true">▥</span> آمار بازدید</button>
-<button class="side-link" type="button" data-view="ads" aria-controls="view-ads"><span aria-hidden="true">▧</span> بنرهای تبلیغاتی</button>
+<button class="side-link active" type="button" data-view="overview" aria-controls="view-overview" aria-current="page">نمای کلی</button>
+<button class="side-link" type="button" data-view="posts" aria-controls="view-posts">مقاله‌ها <small id="nav-post-count">۰</small></button>
+<button class="side-link" type="button" data-view="settings" aria-controls="view-settings">تنظیمات بلاگ</button>
+<button class="side-link" type="button" data-view="analytics" aria-controls="view-analytics">آمار بازدید</button>
+<button class="side-link" type="button" data-view="ads" aria-controls="view-ads">بنرهای تبلیغاتی</button>
 </nav>
 <div class="sidebar-bottom"><a href="/blog/" target="_blank" rel="noopener noreferrer">مشاهدۀ وبلاگ ↗</a><button id="logout-button" type="button">خروج از حساب</button><small>پنل خصوصی مدیریت</small></div>
 </aside>
@@ -48,19 +50,19 @@
 <header class="workspace-header"><div class="workspace-crumb"><span>آریا کیانزاد</span><i>/</i><strong id="workspace-title">نمای کلی</strong></div><div class="workspace-user"><span class="online-dot"></span><span id="admin-email">مدیر</span><button id="header-logout-button" type="button">خروج</button></div></header>
 
 <section id="view-overview" class="view active">
-<div class="page-heading"><div><span class="kicker">نمای کلی</span><h1>اتاق نوشته‌ها</h1><p>پیش‌نویس‌ها، مقاله‌های منتشرشده و وضعیت انتشار.</p></div><button class="button button-dark" type="button" data-new-post>+ نوشتۀ تازه</button></div>
+<div class="page-heading"><div><h1>اتاق نوشته‌ها</h1><p>پیش‌نویس‌ها، مقاله‌های منتشرشده و وضعیت انتشار.</p></div><button class="button button-dark" type="button" data-new-post>+ نوشتۀ تازه</button></div>
 <div class="overview-stats">
 <article class="stat-card stat-accent"><span>همۀ مقاله‌ها</span><strong id="stat-total">۰</strong><small>تمام وضعیت‌ها</small></article>
 <article class="stat-card"><span>منتشرشده</span><strong id="stat-published">۰</strong><small>در وبلاگ عمومی</small></article>
 <article class="stat-card"><span>پیش‌نویس</span><strong id="stat-drafts">۰</strong><small>فقط در پنل مدیریت</small></article>
 <article class="stat-card"><span>تغییرات منتشرنشده</span><strong id="stat-changes">۰</strong><small>نیازمند انتشار مجدد</small></article>
 </div>
-<div class="content-panel"><div class="panel-heading"><div><span class="kicker">آخرین فعالیت‌ها</span><h2>آخرین نوشته‌ها</h2></div><button class="inline-link" type="button" data-view="posts">مشاهدۀ همه ←</button></div><div id="recent-posts" class="post-list"></div></div>
-<div class="overview-note"><span>✳</span><div><strong>یک نکته درباره انتشار</strong><p>ذخیرۀ پیش‌نویس، نسخۀ عمومی مقاله رو تغییر نمی‌ده. برای اعمال تغییرات روی سایت باید «انتشار» رو بزنی تا سایت دوباره ساخته بشه.</p></div></div>
+<div class="content-panel"><div class="panel-heading"><div><h2>آخرین نوشته‌ها</h2></div><button class="inline-link" type="button" data-view="posts">مشاهدۀ همه ←</button></div><div id="recent-posts" class="post-list"></div></div>
+<div class="overview-note"><div><strong>یک نکته درباره انتشار</strong><p>ذخیرۀ پیش‌نویس، نسخۀ عمومی مقاله رو تغییر نمی‌ده. برای اعمال تغییرات روی سایت باید «انتشار» رو بزنی تا سایت دوباره ساخته بشه.</p></div></div>
 </section>
 
 <section id="view-posts" class="view" hidden>
-<div class="page-heading"><div><span class="kicker">آرشیو محتوا</span><h1>مقاله‌ها</h1><p>همۀ نوشته‌ها، پیش‌نویس‌ها و آرشیو.</p></div><button class="button button-dark" type="button" data-new-post>+ نوشتۀ تازه</button></div>
+<div class="page-heading"><div><h1>مقاله‌ها</h1><p>همۀ نوشته‌ها، پیش‌نویس‌ها و آرشیو.</p></div><button class="button button-dark" type="button" data-new-post>+ نوشتۀ تازه</button></div>
 <div class="list-toolbar"><label class="search-input"><span>⌕</span><input id="posts-search" type="search" placeholder="جست‌وجوی عنوان یا نامک"></label>
 <select id="posts-filter" aria-label="فیلتر وضعیت"><option value="all">همۀ وضعیت‌ها</option><option value="draft">پیش‌نویس</option><option value="published">منتشرشده</option><option value="archived">بایگانی</option></select></div>
 <div id="posts-grid" class="post-list content-panel"></div><p id="posts-empty" class="empty-state" hidden>مقاله‌ای با این مشخصات پیدا نشد.</p>
@@ -87,7 +89,7 @@
 <label class="field-label block-label">خلاصۀ مقاله<textarea id="post-excerpt" data-field="excerpt" dir="auto" rows="2" maxlength="700" placeholder="خلاصه‌ای کوتاه برای کارت مقاله و توضیحات صفحه…"></textarea></label>
 </div>
 <div class="editor-toolbar">
-<div class="editor-toolbar-heading"><span class="kicker">متن مقاله</span><span id="editor-word-count" class="editor-word-count">۰ واژه</span></div>
+<div class="editor-toolbar-heading"><strong class="editor-toolbar-title">متن مقاله</strong><span id="editor-word-count" class="editor-word-count">۰ واژه</span></div>
 <div class="format-tools" role="toolbar" aria-label="ابزارهای ویرایش متن">
 <div class="toolbar-group" aria-label="تاریخچۀ ویرایش">
 <button type="button" data-command="undo" title="واگرد (Ctrl+Z)" aria-label="واگرد" disabled>↶</button>
@@ -137,7 +139,7 @@
 <button id="editor-tab-faq" class="editor-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-faq" tabindex="-1" data-tab="faq">پرسش‌های متداول</button>
 </div>
 <section class="tab-panel active" id="tab-seo" role="tabpanel" aria-labelledby="editor-tab-seo" tabindex="0"><div class="content-panel">
-<div class="panel-heading"><div><span class="kicker">پیش‌نمایش جست‌وجو</span><h2>نمایش در گوگل</h2></div><span id="seo-score" class="seo-score">۰ / ۱۰۰</span></div>
+<div class="panel-heading"><div><h2>نمایش در گوگل</h2></div><span id="seo-score" class="seo-score">۰ / ۱۰۰</span></div>
 <div id="google-preview" class="google-preview" dir="rtl"><span id="seo-preview-url">https://ariakianzad.github.io/blog/</span><strong id="seo-preview-title">عنوان مقاله</strong><p id="seo-preview-description">توضیحات مقاله در نتایج جست‌وجو اینجا نمایش داده می‌شه.</p></div>
 <label class="field-label">عنوان سئو؛ مستقل از تیتر داخل مقاله <small id="seo-title-count" dir="ltr">۰ / ۷۵</small><input id="post-seo-title" data-field="seo_title" dir="auto" maxlength="75" autocomplete="off" placeholder="عنوان مناسب برای نمایش در نتایج جست‌وجو"></label>
 <label class="field-label">توضیحات متا <small id="seo-description-count" dir="ltr">۰ / ۱۶۰</small><textarea id="post-meta-description" data-field="meta_description" dir="auto" rows="3" maxlength="320" placeholder="توضیح دقیق و مفید درباره محتوای مقاله"></textarea></label>
@@ -151,48 +153,48 @@
 </div></section>
 
 <section class="tab-panel" id="tab-appearance" role="tabpanel" aria-labelledby="editor-tab-appearance" tabindex="0" hidden><div class="content-panel">
-<div class="panel-heading"><div><span class="kicker">طراحی مقاله</span><h2>ظاهر و چیدمان</h2></div></div>
+<div class="panel-heading"><div><h2>ظاهر و چیدمان</h2></div></div>
 <label class="field-label">عرض متن<select id="post-width" data-field="content_width"><option value="reading">خواندن / استاندارد</option><option value="wide">عریض</option></select></label>
 <div class="check-row"><label><input id="post-featured" data-field="featured" type="checkbox"> نوشتۀ منتخب</label><label><input id="post-toc" data-field="toc_enabled" type="checkbox" checked> فهرست مطالب</label><label><input id="post-dropcap" data-field="drop_cap" type="checkbox"> حرف اول بزرگ</label></div>
-<div class="media-editor"><div class="panel-heading"><div><span class="kicker">تصویر اصلی</span><h2>تصویر اصلی مقاله</h2></div></div>
+<div class="media-editor"><div class="panel-heading"><div><h2>تصویر اصلی مقاله</h2></div></div>
 <div id="hero-image-preview" class="media-preview"><span>تصویر مقاله هنوز انتخاب نشده.</span></div><input id="post-hero-url" data-field="hero_image_url" type="hidden">
 <label class="file-button">انتخاب تصویر<input id="hero-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label class="field-label">متن جایگزین تصویر<input id="post-hero-alt" data-field="hero_image_alt" dir="auto" maxlength="240" placeholder="شرح دقیق تصویر برای دسترس‌پذیری و سئو"></label>
 <label class="field-label">زیرنویس تصویر<input id="post-hero-caption" data-field="hero_image_caption" dir="auto" maxlength="400"></label></div>
-<div class="media-editor"><div class="panel-heading"><div><span class="kicker">پیش‌نمایش شبکه‌های اجتماعی</span><h2>تصویر اشتراک‌گذاری</h2></div></div>
+<div class="media-editor"><div class="panel-heading"><div><h2>تصویر اشتراک‌گذاری</h2></div></div>
 <div id="og-image-preview" class="media-preview media-preview-small"><span>تصویر اجتماعی جداگانه اختیاریه.</span></div><input id="post-og-url" data-field="og_image_url" type="hidden">
 <label class="file-button">انتخاب تصویر اشتراک‌گذاری<input id="og-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
 </div></section>
 
 <section class="tab-panel" id="tab-faq" role="tabpanel" aria-labelledby="editor-tab-faq" tabindex="0" hidden><div class="content-panel">
-<div class="panel-heading"><div><span class="kicker">محتوای ساختاریافته</span><h2>پرسش‌های متداول</h2></div></div>
+<div class="panel-heading"><div><h2>پرسش‌های متداول</h2></div></div>
 <p class="help-text">هر پرسش و پاسخ رو در یک بلوک جدا وارد کن. ساختار: یک خط با «پرسش:» و خط بعد با «پاسخ:».</p>
 <textarea id="post-faqs" dir="auto" rows="9" placeholder="پرسش: استراتژی برند یعنی چی؟&#10;پاسخ: استراتژی برند چارچوب تصمیم‌هایی است که..."></textarea>
 </div></section>
 </div>
 
 <aside class="editor-sidebar">
-<div class="content-panel sticky-panel"><div class="panel-heading"><div><span class="kicker">انتشار</span><h2>وضعیت انتشار</h2></div></div>
-<p id="publish-status-text" class="help-text">این نوشته هنوز منتشر نشده.</p><div class="publish-meta"><span>آخرین ذخیره</span><strong id="post-updated">—</strong></div>
+<div class="content-panel sticky-panel"><div class="panel-heading"><div><h2>وضعیت انتشار</h2></div></div>
+<p id="publish-status-text" class="help-text">این نوشته هنوز منتشر نشده.</p><div class="publish-meta"><span>آخرین ذخیره</span><strong id="post-updated">…</strong></div>
 <button id="sidebar-save" class="button button-light button-full" type="button">ذخیرۀ پیش‌نویس</button><button id="sidebar-publish" class="button button-dark button-full" type="button">انتشار مقاله ↗</button>
 <button id="unpublish-post" class="text-button" type="button" hidden>خارج‌کردن از انتشار</button><button id="archive-post" class="text-button danger-text" type="button" hidden>انتقال به بایگانی</button>
 </div>
-<div class="content-panel"><span class="kicker">بررسی پیش از انتشار</span><h3>پیش از انتشار</h3><ul class="editor-checks"><li>عنوان و نامک دقیق</li><li>خلاصۀ اختصاصی</li><li>ساختار تیترها</li><li>متن جایگزین تصویر</li><li>عنوان و توضیحات متا</li><li>پیش‌نمایش موبایل</li></ul></div>
+<div class="content-panel"><h3>پیش از انتشار</h3><ul class="editor-checks"><li>عنوان و نامک دقیق</li><li>خلاصۀ اختصاصی</li><li>ساختار تیترها</li><li>متن جایگزین تصویر</li><li>عنوان و توضیحات متا</li><li>پیش‌نمایش موبایل</li></ul></div>
 </aside>
 </form>
 </section>
 
 <section id="view-settings" class="view" hidden>
-<div class="page-heading"><div><span class="kicker">هویت وبلاگ</span><h1>تنظیمات بلاگ</h1><p>هویت بصری، ساختار و پیش‌فرض‌های سئو رو مدیریت کن.</p></div></div>
+<div class="page-heading"><div><h1>تنظیمات بلاگ</h1><p>هویت بصری، ساختار و پیش‌فرض‌های سئو رو مدیریت کن.</p></div></div>
 <form id="settings-form" class="settings-layout">
-<section class="content-panel settings-section"><span class="kicker">اطلاعات اصلی</span><h2>اطلاعات اصلی</h2>
+<section class="content-panel settings-section"><h2>اطلاعات اصلی</h2>
 <label class="field-label">عنوان بلاگ<input id="setting-title" maxlength="100"></label>
 <label class="field-label">زیرعنوان<input id="setting-tagline" maxlength="180"></label>
 <label class="field-label">توضیح نمایشی صفحه اصلی<textarea id="setting-description" rows="4" maxlength="500"></textarea></label>
 <label class="field-label">عنوان معرفی صفحه اصلی<input id="setting-intro-title" maxlength="180"></label>
 <label class="field-label">متن معرفی<textarea id="setting-intro-body" rows="3" maxlength="600"></textarea></label>
 <label class="field-label">متن پایین صفحه<input id="setting-footer" maxlength="200"></label></section>
-<section class="content-panel settings-section"><span class="kicker">سیستم بصری</span><h2>هویت بصری</h2>
+<section class="content-panel settings-section"><h2>هویت بصری</h2>
 <div class="theme-options"><label><input name="setting-theme" type="radio" value="paper" checked><span class="theme-swatch theme-paper"></span><b>کاغذی</b></label><label><input name="setting-theme" type="radio" value="white"><span class="theme-swatch theme-white"></span><b>سفید</b></label><label><input name="setting-theme" type="radio" value="warm"><span class="theme-swatch theme-warm"></span><b>گرم</b></label></div>
 <div class="two-fields">
 <label class="field-label">رنگ تأکیدی<input id="setting-accent" type="color" value="#782C44"></label>
@@ -209,7 +211,7 @@
 <label><input id="setting-toc" type="checkbox" checked> فهرست مطالب</label><label><input id="setting-related" type="checkbox" checked> نوشته‌های مرتبط</label>
 <label><input id="setting-share" type="checkbox" checked> اشتراک‌گذاری</label><label><input id="setting-rss" type="checkbox" checked> فید وبلاگ</label>
 </div></section>
-<section class="content-panel settings-section"><span class="kicker">سئوی صفحه اصلی</span><h2>عنوان، توضیحات و نشانی معیار</h2>
+<section class="content-panel settings-section"><h2>عنوان، توضیحات و نشانی معیار</h2>
 <label class="field-label">عنوان سئو<input id="setting-meta-title" maxlength="75"></label>
 <label class="field-label">توضیحات متا<textarea id="setting-meta-description" maxlength="320" rows="3"></textarea></label>
 <label class="field-label">نشانی معیار صفحه اصلی<input id="setting-canonical-url" type="url" inputmode="url" maxlength="500" dir="ltr" placeholder="https://ariakianzad.github.io/blog/"></label>
@@ -231,14 +233,14 @@
 <label><input id="setting-open-graph" type="checkbox" checked> فعال‌بودن داده‌های اشتراک‌گذاری</label>
 </div>
 <div class="media-editor">
-<div class="panel-heading"><div><span class="kicker">تصویر پیش‌فرض اشتراک‌گذاری</span><h2>تصویر پیش‌فرض وبلاگ</h2></div></div>
+<div class="panel-heading"><div><h2>تصویر پیش‌فرض وبلاگ</h2></div></div>
 <div id="setting-og-preview" class="media-preview media-preview-small"><span>تصویر پیش‌فرض اشتراک‌گذاری اختیاریه.</span></div>
 <label class="file-button">انتخاب تصویر پیش‌فرض <input id="setting-og-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <p class="help-text">برای صفحۀ اصلی بلاگ استفاده می‌شه؛ تصویر اختصاصی مقاله اولویت داره.</p>
 </div>
 </section>
 <section class="content-panel settings-section settings-category-manager">
-<span class="kicker">مدیریت دسته‌بندی‌ها</span><h2>دسته‌بندی‌های وبلاگ</h2>
+<h2>دسته‌بندی‌های وبلاگ</h2>
 <p class="help-text">نام نمایشی در عنوان اصلی (H1)، مسیر راهنما و برچسب‌های وبلاگ دیده می‌شه. نامک انگلیسی، آدرس دسته‌بندی رو تعیین می‌کنه و با تغییر نام نمایشی عوض نمی‌شه. با ذخیرۀ تنظیمات، سایت‌مپ هم خودکار بازسازی می‌شه؛ آرشیو خالی تا زمان انتشار اولین مقاله در سایت‌مپ قرار نمی‌گیره.</p>
 <div id="category-manager-list" class="category-manager-list"></div>
 <div class="category-create-grid">
@@ -248,7 +250,7 @@
 <div class="category-manager-actions"><button id="add-category-button" class="button button-light" type="button">افزودن دسته‌بندی</button><span id="category-manager-message" role="status"></span></div>
 </section>
 <section class="content-panel settings-section settings-category-seo">
-<span class="kicker">سئوی دسته‌بندی‌ها</span><h2>تنظیمات جداگانۀ هر دسته‌بندی</h2>
+<h2>تنظیمات جداگانۀ هر دسته‌بندی</h2>
 <p class="help-text">«عنوان SEO»، توضیحات متا و عنوان/توضیح اشتراک‌گذاری در اطلاعات Head صفحه استفاده می‌شن و جای H1 قابل‌مشاهده رو نمی‌گیرن. برای تغییر H1 از «نام نمایشی» در بخش بالا استفاده کن؛ «توضیح نمایشی دسته‌بندی» هم زیر H1 نمایش داده می‌شه. تغییرات این بخش همراه تنظیمات وبلاگ منتشر می‌شن.</p>
 <div id="category-seo-list" class="category-seo-list"></div>
 </section>
@@ -258,7 +260,7 @@
 
 
 <section id="view-ads" class="view" hidden>
-<div class="page-heading"><div><span class="kicker">جایگاه‌های سراسری وبلاگ</span><h1>بنرهای تبلیغاتی</h1><p>هر بنر از همین بخش مدیریت می‌شه و می‌تونی نمایش اون رو در نسخۀ موبایل برای هر جایگاه جداگانه کنترل کنی.</p></div></div>
+<div class="page-heading"><div><h1>بنرهای تبلیغاتی</h1><p>هر بنر از همین بخش مدیریت می‌شه و می‌تونی نمایش اون رو در نسخۀ موبایل برای هر جایگاه جداگانه کنترل کنی.</p></div></div>
 <div class="ad-settings-intro content-panel">
 <strong>آمار کلیک هر جایگاه جداگانه نگه‌داری می‌شه.</strong>
 <p>جایگاه‌های ۱ و ۲ کنار فهرست مقاله قرار می‌گیرن. جایگاه ۳ بلافاصله بعد از پایان متن مقاله و داخل همون ستون محتوا نمایش داده می‌شه.</p>
@@ -283,14 +285,14 @@
 </section>
 
 <section id="view-analytics" class="view" hidden>
-<div class="page-heading"><div><span class="kicker">تحلیل محتوا</span><h1>آمار بازدید مقاله‌ها</h1><p>آمار هر نوشته از Google Analytics و Search Console، همراه با منابع ورودی. بعد از اولین دریافت، گزارش در طول نشست مدیریت هر ساعت به‌صورت خودکار تازه می‌شه.</p></div><button id="refresh-article-analytics" class="button button-dark" type="button">به‌روزرسانی آمار ↻</button></div>
+<div class="page-heading"><div><h1>آمار بازدید مقاله‌ها</h1><p>آمار هر نوشته از Google Analytics و Search Console، همراه با منابع ورودی. بعد از اولین دریافت، گزارش در طول نشست مدیریت هر ساعت به‌صورت خودکار تازه می‌شه.</p></div><button id="refresh-article-analytics" class="button button-dark" type="button">به‌روزرسانی آمار ↻</button></div>
 <div class="article-analytics-toolbar">
 <label class="search-input"><span>⌕</span><input id="article-analytics-search" type="search" placeholder="جست‌وجوی عنوان یا نامک مقاله" autocomplete="off"></label>
 <p id="article-analytics-status" role="status" aria-live="polite">برای دریافت گزارش، روی «به‌روزرسانی آمار» بزن.</p>
 </div>
 <div id="article-analytics-summary" class="article-analytics-summary"></div>
 <section class="article-analytics-chart-panel" aria-labelledby="article-analytics-chart-title">
-  <div class="panel-heading"><div><span class="kicker">GA4 / PAGE VIEWS</span><h2 id="article-analytics-chart-title">روند بازدید مقاله‌ها</h2><p class="help-text">بازدید صفحه‌های مقاله در ۳۰ روز اخیر</p></div></div>
+  <div class="panel-heading"><div><h2 id="article-analytics-chart-title">روند بازدید مقاله‌ها</h2><p class="help-text">بازدید صفحه‌های مقاله در ۳۰ روز اخیر</p></div></div>
   <div id="article-analytics-chart-wrap" class="article-analytics-chart-wrap" hidden>
     <svg id="article-analytics-chart" viewBox="0 0 900 220" role="img" aria-label="نمودار بازدید روزانۀ مقاله‌ها">
       <g id="article-analytics-chart-grid" class="article-analytics-chart-grid"></g>
@@ -311,8 +313,8 @@
 
 <dialog id="inline-image-dialog" class="image-insert-dialog" aria-labelledby="inline-image-dialog-title">
 <form id="inline-image-form" class="image-insert-dialog-form">
-<div class="image-insert-dialog-heading"><span class="kicker">رسانه در متن مقاله</span><h2 id="inline-image-dialog-title">افزودن تصویر</h2><p>متن جایگزین، عنوان و زیرنویس رو تنظیم کن. متن جایگزین برای دسترس‌پذیری و درک تصویر توسط موتورهای جست‌وجو استفاده می‌شه.</p></div>
-<div class="image-insert-dialog-preview"><img id="inline-image-dialog-preview" alt="پیش‌نمایش تصویر برای ثبت متن جایگزین توصیفی"></div>
+<div class="image-insert-dialog-heading"><h2 id="inline-image-dialog-title">افزودن تصویر</h2><p>متن جایگزین، عنوان و زیرنویس رو تنظیم کن. متن جایگزین برای دسترس‌پذیری و درک تصویر توسط موتورهای جست‌وجو استفاده می‌شه.</p></div>
+<div class="image-insert-dialog-preview"><img id="inline-image-dialog-preview" src="/admin/image-placeholder.svg" alt="پیش‌نمایش تصویر برای ثبت متن جایگزین توصیفی" width="320" height="180"></div>
 <label class="field-label">متن جایگزین تصویر (Alt) *<input id="inline-image-alt" maxlength="240" required placeholder="تصویر چه چیزی رو نشون می‌ده؟"></label>
 <label class="field-label">عنوان تصویر<input id="inline-image-title" maxlength="160" placeholder="عنوان کوتاه و توصیفی (اختیاری)"></label>
 <label class="field-label">زیرنویس تصویر<textarea id="inline-image-caption" maxlength="400" rows="2" placeholder="توضیحی که زیر تصویر در مقاله نمایش داده می‌شه (اختیاری)"></textarea></label>
