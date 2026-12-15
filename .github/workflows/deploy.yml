@@ -37,6 +37,30 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Run Hallmark static design gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 \
+            https://raw.githubusercontent.com/nutlope/hallmark/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint.mjs \
+            --output /tmp/hallmark-sloplint.mjs
+          node /tmp/hallmark-sloplint.mjs \
+            src/app/redesign.css \
+            src/app/blog/blog-redesign.css \
+            public/Mian-e-Ma/redesign.css \
+            public/admin/redesign.css \
+            public/admin/blog/redesign.css \
+            src/app/page.tsx \
+            src/app/blog/page.tsx \
+            "src/app/blog/[slug]/page.tsx" \
+            "src/app/blog/category/[category]/page.tsx" \
+            src/app/blog/contact/page.tsx \
+            src/app/not-found.tsx \
+            public/Mian-e-Ma/index.html \
+            public/admin/index.html \
+            public/admin/blog/index.html \
+            --genre editorial --scope page --json
+
       - name: Verify complete brand logo image
         run: node scripts/verify-brand-logo.mjs
 
