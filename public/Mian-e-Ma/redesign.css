@@ -99,6 +99,7 @@ html, body { overflow-x: clip; background: var(--paper); color: var(--ink); }
 body { font-size: 16px; line-height: 1.8; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .container { width: min(var(--content), calc(100% - 56px)); }
+ .site-header { backdrop-filter: none; background: var(--bg); }
 .site-header { border-bottom: 1px solid var(--line-strong); background: var(--paper); backdrop-filter: none; }
 .header-inner { min-height: 76px; }
 .brand-mark { border: 0; border-radius: 0; }
@@ -183,3 +184,5 @@ h1, h2, h3 { text-wrap: balance; }
 .button-primary:hover, .topic-card:hover, .text-link:hover span, .faq-list details[open] summary::after {
   transform: none;
 }
+
+/* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
