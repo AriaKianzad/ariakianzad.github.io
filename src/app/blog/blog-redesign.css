@@ -6,6 +6,60 @@ html, body { overflow-x: clip; }
 :root { --blog-column-gap: clamp(2rem, 4vw, 4rem); }
 
 /* Hallmark theme tokens for the Persian editorial experience. */
+
+/* The archive and masthead share the same Almanac palette as the portfolio. */
+.blog-theme {
+  --blog-paper: var(--bg);
+  --blog-surface: var(--bg-raised);
+  --blog-deep: var(--bg-soft);
+  --blog-ink: var(--ink);
+  --blog-ink-soft: var(--ink-soft);
+  --blog-muted: var(--muted);
+  --blog-line: var(--line);
+  --blog-line-strong: var(--line-strong);
+  --blog-accent: var(--accent);
+  --blog-accent-soft: var(--accent-soft);
+  --blog-accent-dark: var(--accent-dark);
+  --blog-panel-dark: var(--panel-dark);
+  --blog-panel-ink: var(--panel-ink);
+  --blog-panel-muted: var(--panel-muted);
+  --blog-panel-line: var(--panel-line);
+}
+.blog-theme[data-reader-theme="dark"] {
+  --blog-paper: oklch(16% 0.020 245);
+  --blog-surface: oklch(21% 0.018 245);
+  --blog-deep: oklch(24% 0.018 245);
+  --blog-ink: oklch(93.5% 0.008 245);
+  --blog-ink-soft: oklch(84% 0.012 245);
+  --blog-muted: oklch(73% 0.013 240);
+  --blog-line: oklch(73% 0.013 240 / 0.22);
+  --blog-line-strong: oklch(73% 0.013 240 / 0.42);
+  --blog-accent: oklch(62% 0.170 350);
+  --blog-accent-soft: oklch(72% 0.140 350);
+  --blog-accent-dark: oklch(72% 0.140 350);
+  --blog-panel-dark: oklch(12% 0.018 245);
+  --blog-panel-ink: oklch(93.5% 0.008 245);
+  --blog-panel-muted: oklch(73% 0.013 240);
+  --blog-panel-line: oklch(93.5% 0.008 245 / 0.18);
+}
+.blog-theme[data-reader-theme="paper"] {
+  --blog-paper: oklch(91% 0.018 80);
+  --blog-surface: oklch(95% 0.010 80);
+  --blog-deep: oklch(86% 0.022 80);
+  --blog-ink: oklch(20% 0.018 245);
+  --blog-ink-soft: oklch(29% 0.018 245);
+  --blog-muted: oklch(43% 0.016 245);
+  --blog-line: oklch(52% 0.018 80 / 0.22);
+  --blog-line-strong: oklch(36% 0.018 80 / 0.48);
+  --blog-accent: oklch(45% 0.180 350);
+  --blog-accent-soft: oklch(55% 0.160 350);
+  --blog-accent-dark: oklch(37% 0.160 350);
+  --blog-panel-dark: oklch(16% 0.020 245);
+  --blog-panel-ink: oklch(93.5% 0.008 245);
+  --blog-panel-muted: oklch(73% 0.013 240);
+  --blog-panel-line: oklch(93.5% 0.008 245 / 0.18);
+}
+
 :root {
   --legacy-color-144: oklch(84% 0.012 245);
   --legacy-color-145: oklch(93.5% 0.008 245);
