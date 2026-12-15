@@ -44,6 +44,8 @@
   --reader-light-accent: oklch(39% .105 155);
   --reader-light-accent-soft: oklch(49% .105 155);
   --reader-light-accent-dark: oklch(28% .078 155);
+  --visual-border: var(--visual-border);
+  --rexo-watermark: var(--rexo-watermark);
   --shell: 1320px;
   --gutter: clamp(1.2rem, 5vw, 5.2rem);
   --header-h: 74px;
@@ -150,7 +152,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .hero-visual {
   min-width: 0; height: clamp(390px, 43vw, 590px);
   margin-inline: 0; overflow: hidden;
-  border: 1px solid oklch(48% .07 155 / .45);
+  border: 1px solid var(--visual-border);
   border-radius: 2px;
   background: var(--panel-dark);
 }
@@ -229,7 +231,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .home-scene-slot { padding-block: 1.5rem; }
 .home-scene {
   min-height: clamp(180px, 22vw, 290px); overflow: hidden;
-  border: 1px solid oklch(48% .07 155 / .42); border-radius: 2px;
+  border: 1px solid var(--visual-border); border-radius: 2px;
   background: var(--panel-dark);
 }
 .home-scene__label, .home-scene__caption, .home-scene__hint { color: var(--panel-ink-soft); font-family: var(--font-sans); font-size: 11px; letter-spacing: 0; }
