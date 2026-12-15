@@ -10,7 +10,7 @@
   --line: oklch(27% 0.014 235);
   --line-strong: oklch(34% 0.016 235);
   --accent: oklch(89% 0.19 126);
-  --accent-ink: var(--accent-ink);
+  --accent-ink: oklch(19% 0.04 126);
   --accent-soft: oklch(93% 0.17 126);
   --accent-dark: oklch(78% 0.15 126);
   --signal: oklch(89% 0.19 126);
@@ -67,7 +67,7 @@ body {
   font-weight: 300;
 }
 body::before { display: none; }
-::selection { color: var(--accent-ink, var(--accent-ink)); background: var(--accent); }
+::selection { color: var(--accent-ink); background: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .shell { width: min(calc(100% - var(--gutter) * 2), var(--shell)); margin-inline: auto; }
 h1, h2, h3, h4 { color: var(--ink); font-weight: 300; letter-spacing: -0.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
