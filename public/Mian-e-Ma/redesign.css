@@ -206,3 +206,11 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 :focus-visible { outline-color: var(--ink); }
 .button-primary:focus-visible { outline-color: var(--panel-ink); }
 .download-section :focus-visible, .site-footer :focus-visible { outline-color: var(--panel-ink); }
+
+:focus, :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.button-primary:focus, .button-primary:focus-visible,
+.download-section :focus, .download-section :focus-visible,
+.site-footer :focus, .site-footer :focus-visible {
+  outline: 3px solid var(--panel-ink);
+  outline-offset: 3px;
+}
