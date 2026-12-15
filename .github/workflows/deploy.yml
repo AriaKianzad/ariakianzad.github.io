@@ -166,7 +166,7 @@ jobs:
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            --genre editorial --scope page --render --json \
+            --genre editorial --scope app --render --json \
             --url http://127.0.0.1:4173/ \
             --url http://127.0.0.1:4173/blog/ \
             --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
