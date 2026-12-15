@@ -100,3 +100,39 @@ body { font-family: var(--font-ui); font-size: 16px; font-weight: 300; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+
+/* CMS-only details not shared by the dashboard shell */
+.overview-note { border: 0; border-inline-start: 2px solid var(--accent); background: var(--bg-raised); color: var(--text); }
+.overview-note > span { color: var(--accent); }
+.overview-note p { color: var(--muted); font-size: 13px; }
+.stat-accent { border-top: 2px solid var(--accent); background: transparent; }
+.stat-card span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.side-link small { color: var(--muted); font-size: 12px; }
+.workspace-crumb strong { color: var(--text); font-size: 13px; font-weight: 400; }
+.workspace-user button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
+.workspace-user button:hover { border-color: var(--accent); color: var(--accent); }
+.post-row-actions button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
+.post-row-actions button:hover { border-color: var(--accent); color: var(--accent); }
+.overview-note strong, .seo-checklist > strong { color: var(--text); font-size: 13px; font-weight: 400; }
+.theme-options label { color: var(--soft); font-size: 12px; }
+.settings-save-row #settings-message { color: var(--accent); font-size: 13px; }
+.field-label :is(input, textarea, select),
+.settings-section :is(input, textarea, select),
+.editor-main textarea, .search-input input, .list-toolbar select,
+.login-card input {
+  border: 1px solid var(--line-strong); border-radius: var(--radius-card);
+  background: var(--bg-raised); color: var(--text); caret-color: var(--accent);
+  accent-color: var(--accent); font-size: 14px;
+}
+:is(.field-label, .settings-section) :is(input, textarea, select):focus-visible,
+.editor-main textarea:focus-visible, .search-input input:focus-visible,
+.list-toolbar select:focus-visible, .login-card input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-color: var(--accent);
+}
+.login-card input::placeholder, .field-label input::placeholder, .field-label textarea::placeholder { color: var(--muted); }
+.editor-richtext:empty::before { color: var(--muted); }
+.editor-richtext:focus { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
+.paste-hint { border: 0; border-inline-start: 2px solid var(--accent); background: var(--bg-raised); color: var(--soft); font-size: 13px; }
+.file-button { min-height: 40px; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: transparent; color: var(--soft); font-size: 13px; }
+.media-preview { font-size: 13px; }
