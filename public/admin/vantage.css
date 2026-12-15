@@ -74,7 +74,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .seo-score { color: var(--soft); }
 .toast { position: relative; border: 0; border-radius: var(--radius-card); background: var(--raised); color: var(--text); }
 .toast::after { position:absolute; inset:0; content:""; pointer-events:none; border:var(--rule-hair) solid var(--line-strong); -webkit-mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick), transparent 75%, black 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
-.modal { background: var(--surface); color: var(--text); border-color: var(--line); }
+.modal { position: relative; background: var(--surface); color: var(--text); border: 0; }
 .login-footer, .page-footer, .dashboard-footer { color: var(--muted); border-color: var(--line); }
 a { color: inherit; }
 a:hover { color: var(--accent); }
@@ -113,4 +113,4 @@ a:hover { color: var(--accent); }
 .metric strong, .metric-card strong, .stat-card strong { font-variant-numeric: tabular-nums; }
 .mono, .mono * { font-family: var(--font-ui); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 
-h1, h2, h3, h4 { font-family: var(--font-display); font-variation-settings: "SHRP" 100; font-weight: 300; }
+h1, h2, h3, h4 { text-wrap: balance; font-family: var(--font-display); font-variation-settings: "SHRP" 100; font-weight: 300; }
