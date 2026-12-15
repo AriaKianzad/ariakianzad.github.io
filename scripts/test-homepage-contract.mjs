@@ -140,14 +140,14 @@ assert.ok(bookPage.includes('class="brand-mark" src="/brand-logo.png?v=20261128-
   !bookPage.includes('<svg class="brand-mark"') &&
   !bookPage.includes('>م</text>'),
   "the book header must use the original logo image with descriptive alt text instead of an SVG text monogram");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-1"') && metadata.includes('width: 1200') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-2"') && metadata.includes('width: 1200') &&
   metadata.includes('height: 630') && metadata.includes('type: "image/jpeg"'),
   "homepage must use its own 1200x630 JPEG social image");
 assert.ok(metadata.includes('card: "summary_large_image"'),
   "homepage must expose a large Twitter/X card");
 const bookOgImage = bookPage.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
 const bookTwitterImage = bookPage.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1] ?? "";
-assert.equal(bookOgImage, "https://ariakianzad.github.io/Mian-e-Ma/assets/mian-e-ma-social-preview.jpg?v=20261215-1",
+assert.equal(bookOgImage, "https://ariakianzad.github.io/Mian-e-Ma/assets/mian-e-ma-social-preview.jpg?v=20261215-2",
   "book page must use its own dedicated social image");
 assert.equal(bookTwitterImage, bookOgImage, "Open Graph and Twitter/X must use the same book preview image");
 assert.ok(bookPage.includes('<meta property="og:image:width" content="1200">') &&
@@ -234,7 +234,7 @@ assert.ok(!faviconSource.includes('fill="#FBFBF7"') &&
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-1"') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261215-2"') &&
   !layout.includes('/og/og.png'),
   "JSON-LD and social metadata must reference the same current JPEG preview");
 for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
@@ -243,8 +243,8 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     html.includes('href="/apple-icon.png'),
     "the shared favicon set must be used in every standalone page");
 }
-assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-2"') &&
-  blogLayout.includes('url: "/favicon.svg?v=20261215-2"'),
+assert.ok(metadata.includes('url: "/favicon.svg?v=20261215-3"') &&
+  blogLayout.includes('url: "/favicon.svg?v=20261215-3"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
 assert.ok(!blogLayout.includes("blog-favicon.svg") &&
   !layout.includes("blog-favicon.svg"),
