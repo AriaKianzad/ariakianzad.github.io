@@ -652,3 +652,7 @@ button:active, .button--primary:active {
 
 
 /* Hallmark finish: keep the portfolio's working type system to three weights. */
+
+
+/* Hallmark finish: the method subheads use the same three-weight type system. */
+.method-step__main h3 { font-weight: 700; }
