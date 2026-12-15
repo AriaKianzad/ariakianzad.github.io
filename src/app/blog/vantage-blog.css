@@ -44,7 +44,7 @@
 .blog-theme .blog-header-blog-link { display: inline-flex; align-items: center; gap: .7rem; color: var(--blog-ink); font-size: 14px; font-weight: 400; text-decoration: none; }
 .blog-theme .blog-brand-mark { width: 34px; height: 34px; }
 .blog-theme .blog-back-link { border: 1px solid var(--blog-line-strong); border-radius: var(--radius-pill); color: var(--blog-ink); padding: .55rem 1rem; }
-.blog-theme .blog-back-link span { color: var(--blog-accent); }
+.blog-theme .blog-back-link span { color: var(--blog-muted); }
 .blog-theme .blog-skip-link { background: var(--blog-accent); color: var(--blog-accent-ink); }
 .blog-theme .blog-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(3.5rem, 6vw, 5.5rem) 3rem; }
 .blog-theme .blog-intro-copy { max-width: 54ch; }
@@ -67,7 +67,7 @@
 .blog-theme .blog-featured-label { top: .8rem; inset-inline-start: .8rem; border-radius: var(--radius-pill); background: var(--blog-paper); color: var(--blog-accent); }
 .blog-theme .blog-card-copy { min-height: 0; padding: 1.1rem 0 .4rem; }
 .blog-theme .blog-card-meta { color: var(--blog-muted); font-size: 12px; }
-.blog-theme .blog-card-meta span { color: var(--blog-accent); font-weight: 400; }
+.blog-theme .blog-card-meta span { color: var(--blog-muted); font-weight: 400; }
 .blog-theme .blog-card-copy h2, .blog-theme .blog-card-copy h3 { margin: .55rem 0 .4rem; color: var(--blog-ink); font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 400; line-height: 1.55; }
 .blog-theme .blog-card-copy h2 a, .blog-theme .blog-card-copy h3 a { text-decoration: none; }
 .blog-theme .blog-card-copy h2 a:hover, .blog-theme .blog-card-copy h3 a:hover { color: var(--blog-accent); }
@@ -228,7 +228,7 @@
 .blog-theme .blog-code-copy, .blog-theme .blog-share-copy, .blog-theme .blog-contact-submit,
 .blog-theme .blog-load-more button { border-radius: var(--radius-pill); }
 .blog-theme .blog-toc-summary, .blog-theme .blog-toc-heading { color: var(--blog-ink); }
-.blog-theme .blog-toc-bullet, .blog-theme .blog-toc-index { color: var(--blog-accent); }
+.blog-theme .blog-toc-bullet, .blog-theme .blog-toc-index { color: var(--blog-muted); }
 .blog-theme .blog-article-visual-empty, .blog-theme .blog-empty-mark { color: var(--blog-accent); border-color: var(--blog-line); }
 .blog-theme .blog-copy-toast, .blog-theme .blog-contact-status.success { background: var(--blog-accent); color: var(--blog-accent-ink); }
 .blog-theme .blog-contact-status.error { color: var(--blog-danger); }
