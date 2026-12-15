@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    <main className="home-page">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero__shell">
           <div className="hero__grid">
@@ -333,8 +333,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+    </main>
       <script type="module" src="/_hero/hero-visual.js" />
       <script type="module" src="/_hero/home-scenes.js" />
-    </>
   );
 }
