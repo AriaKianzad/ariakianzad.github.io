@@ -671,3 +671,13 @@ body:has(.home-page) .site-header :where(*) { font-weight: 400 !important; }
 body:has(.home-page) .site-footer :where(*) { font-weight: 400 !important; }
 body:has(.home-page) :where(.site-header, .site-footer) :where(h1, h2, h3, h4, strong, b) { font-weight: 700 !important; }
 body:has(.home-page) :where(.site-header, .site-footer) :where(button, a) { font-weight: 600 !important; }
+
+
+/* Hallmark render finish: align the method introduction before its ruled process list. */
+.home-page .method__intro {
+  align-items: flex-start;
+  padding-block: 2.5rem 2rem;
+}
+.home-page .method__intro .section-heading {
+  margin-block: 0;
+}
