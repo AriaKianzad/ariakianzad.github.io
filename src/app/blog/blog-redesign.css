@@ -607,3 +607,23 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
   background: var(--blog-deep);
   color: var(--blog-muted);
 }
+
+.blog-theme :focus-visible { outline-color: var(--blog-ink); }
+.blog-footer :focus-visible { outline-color: var(--blog-panel-ink); }
+.blog-skip-link:focus-visible {
+  position: fixed;
+  z-index: 9999;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--blog-ink);
+  color: var(--blog-paper);
+  outline: 2px solid var(--blog-accent);
+  outline-offset: 3px;
+  opacity: 1;
+  transform: none;
+}
+.blog-reading-progress { top: 68px; }
+@media (max-width: 760px) {
+  .blog-reading-progress { top: 58px; }
+}
