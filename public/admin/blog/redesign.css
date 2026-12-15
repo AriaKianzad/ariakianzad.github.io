@@ -1,68 +1,68 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Almanac (manual) · genre: editorial · posture: restrained · hero: editor workspace · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: editor workspace · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve editor, autosave, media and publishing workflows */
 /* Hallmark · answered F7 · shared flat panels form one editor workspace; tabs, headings and status rules carry hierarchy. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
 :root {
-  --legacy-color-001: #FBFBF7;
-  --legacy-color-002: #FFFFFF;
-  --legacy-color-003: #F0E8EB;
-  --legacy-color-004: #251B20;
-  --legacy-color-005: #5A4A51;
-  --legacy-color-006: #7D6D74;
-  --legacy-color-007: #E9DFE3;
-  --legacy-color-008: #782C44;
-  --legacy-color-009: #a7463b;
-  --legacy-color-010: #72530B;
-  --legacy-color-011: rgba(120, 44, 68,.1);
-  --legacy-color-012: rgba(37, 27, 32,.08);
-  --legacy-color-013: rgba(37, 27, 32,.25);
-  --legacy-color-014: #4B1D2C;
-  --legacy-color-015: #eeeadf;
-  --legacy-color-016: #b6b4a9;
-  --legacy-color-017: rgba(120, 44, 68,.42);
-  --legacy-color-018: #F6EEF1;
-  --legacy-color-019: #87683f;
-  --legacy-color-020: #eee;
-  --legacy-color-021: #d8b99f;
-  --legacy-color-022: #995b38;
-  --legacy-color-023: #fff;
-  --legacy-color-024: #2869b2;
-  --legacy-color-025: rgba(37, 27, 32,.18);
-  --legacy-color-026: #873f35;
-  --legacy-color-027: rgba(120, 44, 68,.18);
-  --legacy-color-028: #f1eee6;
-  --legacy-color-029: rgba(120, 44, 68,.14);
-  --legacy-color-030: rgba(37, 27, 32,.24);
-  --legacy-color-031: rgba(18,26,22,.54);
-  --legacy-color-032: rgba(120, 44, 68,.13);
-  --legacy-color-033: #a18b61;
-  --legacy-color-034: #66836a;
-  --legacy-color-035: #b18a35;
-  --legacy-color-036: rgba(240,232,235,.97);
-  --legacy-color-037: rgba(37,27,32,.12);
-  --legacy-color-038: rgba(120,44,68,.1);
-  --legacy-color-039: rgba(120,44,68,.2);
-  --legacy-color-040: #5b3d49;
-  --legacy-color-041: #2A1921;
-  --legacy-color-042: #e8cbd5;
-  --legacy-color-043: rgba(120,44,68,.4);
-  --legacy-color-044: oklch(84% 0.012 245);
-  --legacy-color-045: oklch(93.5% 0.008 245);
-  --legacy-color-046: oklch(80% 0.012 245);
-  --legacy-color-047: oklch(16% 0.020 245);
-  --legacy-color-048: oklch(24% 0.018 245);
-  --legacy-color-049: oklch(38% 0.016 245);
-  --legacy-color-050: oklch(73% 0.013 240 / 0.8);
-  --legacy-color-051: oklch(45% 0.180 350);
+  --legacy-color-001: #F0F2E8;
+  --legacy-color-002: #F8F9F1;
+  --legacy-color-003: #E2E9DE;
+  --legacy-color-004: #17271E;
+  --legacy-color-005: #344D3F;
+  --legacy-color-006: #617766;
+  --legacy-color-007: #DCE7D8;
+  --legacy-color-008: #315B43;
+  --legacy-color-009: #A44C42;
+  --legacy-color-010: #506B2D;
+  --legacy-color-011: rgba(49, 91, 67,.1);
+  --legacy-color-012: rgba(23, 39, 30,.08);
+  --legacy-color-013: rgba(23, 39, 30,.25);
+  --legacy-color-014: #1E382B;
+  --legacy-color-015: #E2E9DE;
+  --legacy-color-016: #9EAF9A;
+  --legacy-color-017: rgba(49, 91, 67,.42);
+  --legacy-color-018: #E2E9DE;
+  --legacy-color-019: #617766;
+  --legacy-color-020: #F0F2E8;
+  --legacy-color-021: #C3D0B9;
+  --legacy-color-022: #506B2D;
+  --legacy-color-023: #F8F9F1;
+  --legacy-color-024: #315B43;
+  --legacy-color-025: rgba(23, 39, 30,.18);
+  --legacy-color-026: #A44C42;
+  --legacy-color-027: rgba(49, 91, 67,.18);
+  --legacy-color-028: #F0F2E8;
+  --legacy-color-029: rgba(49, 91, 67,.14);
+  --legacy-color-030: rgba(23, 39, 30,.24);
+  --legacy-color-031: rgba(23,39,30,.54);
+  --legacy-color-032: rgba(49, 91, 67,.13);
+  --legacy-color-033: #829A72;
+  --legacy-color-034: #315B43;
+  --legacy-color-035: #C9E85A;
+  --legacy-color-036: rgba(226,233,222,.97);
+  --legacy-color-037: rgba(23,39,30,.12);
+  --legacy-color-038: rgba(49,91,67,.1);
+  --legacy-color-039: rgba(49,91,67,.2);
+  --legacy-color-040: #344D3F;
+  --legacy-color-041: #17271E;
+  --legacy-color-042: #DCE7D8;
+  --legacy-color-043: rgba(49,91,67,.4);
+  --legacy-color-044: oklch(95% .018 112);
+  --legacy-color-045: oklch(97% .012 112);
+  --legacy-color-046: oklch(91% .022 112);
+  --legacy-color-047: oklch(21% .026 155);
+  --legacy-color-048: oklch(31% .025 155);
+  --legacy-color-049: oklch(43% .022 155);
+  --legacy-color-050: oklch(77% .022 145 / .78);
+  --legacy-color-051: oklch(39% .105 155);
   --legacy-color-052: oklch(48% 0.14 25);
   --legacy-font-001: Estedad,Tahoma,sans-serif;
-  --field-edge: #4E5C69;
+  --field-edge: #344D3F;
   --legacy-font-002: Estedad, Tahoma, sans-serif;
   --legacy-font-003: Estedad, Tahoma, sans-serif;
 }
 
-/* Hallmark · Almanac redesign · private editorial CMS */
+/* Hallmark · Signal Studio redesign · private editorial CMS */
 :root {
   --paper: var(--legacy-color-044);
   --surface: var(--legacy-color-045);
@@ -71,10 +71,10 @@
   --soft: var(--legacy-color-048);
   --muted: var(--legacy-color-049);
   --line: var(--legacy-color-050);
-  --line-strong: oklch(32% 0.018 245 / 0.72);
+  --line-strong: oklch(43% .025 155 / .62);
   --accent: var(--legacy-color-051);
   --danger: var(--legacy-color-052);
-  --green: oklch(45% 0.110 150);
+  --green: oklch(39% .105 155);
 }
 html, body { overflow-x: clip; background: var(--paper); color: var(--ink); }
 .login-screen { background: var(--paper); }
@@ -110,7 +110,7 @@ input, textarea, select { border-color: var(--line); background: var(--paper); c
 input::placeholder, textarea::placeholder { color: var(--muted); }
 @media (max-width: 700px) { .login-card { padding: 1.5rem; } }
 
-/* Hallmark · Almanac redesign · CMS workspace */
+/* Hallmark · Signal Studio redesign · CMS workspace */
 .app-shell { background: var(--paper); }
 .sidebar { border-inline-end: 1px solid var(--line); background: var(--paper); }
 .workspace { background: var(--paper); }
@@ -181,8 +181,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px
 
 
 :root {
-  --accent-dark: oklch(37% 0.160 350);
-  --panel-ink: oklch(93.5% 0.008 245);
+  --accent-dark: oklch(28% .078 155);
+  --panel-ink: oklch(97% .012 112);
 }
 a:active { color: var(--accent-dark); }
 button:active, .button-dark:active, .button-full:active {
