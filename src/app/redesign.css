@@ -659,4 +659,5 @@ button:active, .button--primary:active {
 
 
 /* Hallmark finish: align the global eyebrow with the three-weight portfolio system. */
-.eyebrow { font-weight: 400; }
+.eyebrow { font-weight: 400 !important; }
+.method-step__main h3 { font-weight: 700 !important; }
