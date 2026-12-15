@@ -186,3 +186,16 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
+
+
+a:active { color: var(--accent-dark); }
+button:active, .button-primary:active {
+  background: var(--accent-dark);
+  color: var(--panel-ink);
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+  border-color: var(--line);
+  background: var(--paper-deep);
+  color: var(--muted);
+}
