@@ -375,9 +375,9 @@ html, body { overflow-x: clip; }
   border-bottom: 1px solid var(--blog-line);
   background: var(--blog-paper);
 }
- .blog-reading-tools button { min-height: 40px; }
+ .blog-reading-tools button { height: 40px; min-height: 40px; }
 .blog-search { min-height: 44px; padding-block: 0.45rem; }
-.blog-search input { min-height: 28px; }
+.blog-search input { height: 44px; min-height: 44px; }
 .blog-reading-tools button {
   border-radius: 0;
   border-color: var(--blog-line);
