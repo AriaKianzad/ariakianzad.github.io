@@ -214,8 +214,8 @@ small { font-size: 12px !important; }
   color-scheme: dark;
   --bg: oklch(19% .035 155); --surface: oklch(24% .045 155); --raised: oklch(28% .05 155);
   --text: oklch(94% .018 112); --soft: oklch(83% .025 130); --muted: oklch(70% .025 140);
-  --line: oklch(48% .035 150 / .55); --line-soft: oklch(88% .025 130 / .1);
-  --accent: oklch(86% .17 112); --ink: oklch(19% .035 155); --panel-ink: var(--ink); --danger: oklch(72% .14 35);
+  --line: oklch(66% .035 150 / .82); --line-soft: oklch(88% .025 130 / .1);
+  --accent: oklch(86% .17 112); --ink: oklch(19% .035 155); --panel-ink: var(--text); --focus-ring: oklch(86% .17 112); --danger: oklch(72% .14 35);
 }
 html,body { background:var(--bg); color:var(--text); overflow-x:clip; }
 body { background:var(--bg); }
@@ -223,10 +223,12 @@ body { background:var(--bg); }
   border-radius:2px; border-color:var(--line); background:var(--surface); color:var(--text); box-shadow:none;
 }
 .brand-mark { border-radius:2px; border-color:var(--line); color:var(--accent); }
+.brand strong { color:var(--text) !important; }
+.brand small { color:var(--soft) !important; }
 .button.primary, button[type=submit] { border-radius:2px; background:var(--accent); border-color:var(--accent); color:var(--ink); }
 .button.primary:hover,button[type=submit]:hover { background:var(--text); border-color:var(--text); }
 input,select,textarea { border-radius:2px; border-color:var(--line); background:var(--bg); color:var(--text); }
-:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+:focus-visible { outline:3px solid var(--focus-ring) !important; outline-offset:3px !important; box-shadow:0 0 0 1px var(--bg) !important; }
 .metric.featured { background:var(--raised); border-color:var(--accent); }
 .metric-top small,.eyebrow,.card-kicker { color:var(--muted); letter-spacing:0; text-transform:none; }
 .status-pill { border-radius:2px; }
