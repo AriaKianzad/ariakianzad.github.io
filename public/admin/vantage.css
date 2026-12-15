@@ -10,7 +10,7 @@
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
 }
 html, body { background: var(--bg); color: var(--text); overflow-x: clip; }
-body { background: var(--bg); color: var(--soft); font-family: var(--font-ui); font-synthesis: none; font-size: 16px; font-weight: 300; font-variation-settings: "SHRP" 0; }
+body { background: var(--bg); color: var(--soft); font-family: var(--font-ui); font-synthesis: none; font-size: 17px; font-weight: 300; font-variation-settings: "SHRP" 0; }
 button, input, textarea, select { font: inherit; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .shell, .admin-root { color: var(--text); }
