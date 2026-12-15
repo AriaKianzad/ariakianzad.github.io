@@ -177,3 +177,9 @@ button[type="submit"]:focus, button[type="submit"]:focus-visible,
 }
 
 small { font-size: 12px; }
+
+.page-footer span { color: var(--ink); }
+button:focus, button:focus-visible, a:focus, a:focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: 3px !important;
+}
