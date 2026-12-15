@@ -9,7 +9,7 @@
   --font-body: Geologica, Estedad, Tahoma, sans-serif; --font-display: Geologica, Estedad, Tahoma, sans-serif; --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
 }
 html, body { background: var(--bg); color: var(--ink); overflow-x: clip; }
-body { font-family: var(--font-body); font-synthesis: none; font-size: 17px; font-weight: 300; font-variation-settings: "SHRP" 0; line-height: 1.85; }
+body { color: var(--soft); font-family: var(--font-body); font-synthesis: none; font-size: 17px; font-weight: 300; font-variation-settings: "SHRP" 0; line-height: 1.85; }
 .container { width: min(1440px, calc(100% - clamp(32px, 8vw, 128px))); }
 .site-header { position: relative; background: var(--bg); border-bottom: 1px solid var(--line); backdrop-filter: none; }
 .header-inner { min-height: 72px; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
@@ -32,7 +32,8 @@ body { font-family: var(--font-body); font-synthesis: none; font-size: 17px; fon
   background: var(--accent); color: var(--accent-ink); font-weight: 400; box-shadow: none;
 }
 .button-primary:hover { background: var(--accent-soft); color: var(--accent-ink); box-shadow: none; }
-.text-link, .text-link:hover { color: var(--ink); }
+.text-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7rem 1.15rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); }
+.text-link:hover { border-color: var(--accent); color: var(--accent); }
 .section { padding-block: clamp(64px, 8vw, 120px); }
 .section-kicker, .eyebrow { color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .section-heading { color: var(--ink); font-family: var(--font-display); font-variation-settings: "SHRP" 100; font-size: clamp(30px,4vw,54px); font-weight: 300; }
