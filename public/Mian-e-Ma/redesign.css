@@ -153,7 +153,7 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
 h1, h2, h3 { text-wrap: balance; }
 .topics-grid { gap: 0; border-top: 1px solid var(--line-strong); }
 .topic-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
-.topic-number { color: var(--accent); font-family: var(--legacy-font-001); font-size: 12px; letter-spacing: 0 !important; text-transform: none !important; }
+.topic-number { display: inline-block; margin: 0 0 0 0.55rem; color: var(--accent); font-family: var(--legacy-font-001); font-size: 12px; letter-spacing: 0 !important; text-transform: none !important; vertical-align: baseline; }
 .audience-grid { border-top: 1px solid var(--line-strong); }
 .audience-list li { border-bottom: 1px solid var(--line); }
 .not-box { border-inline-start: 3px solid var(--accent); border-radius: 0; background: var(--paper-deep); }
