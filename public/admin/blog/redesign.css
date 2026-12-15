@@ -231,3 +231,14 @@ input, textarea, select, .search-input, .editor-richtext {
 .editor-topbar span, .page-heading small {
   font-size: 12px;
 }
+
+
+.login-card input, .login-card textarea, .login-card select,
+.editor-panel input, .editor-panel textarea, .editor-panel select,
+.settings-panel input, .settings-panel textarea, .settings-panel select,
+.post-panel input, .post-panel textarea, .post-panel select,
+.modal input, .modal textarea, .modal select,
+.media-panel input, .media-panel textarea, .media-panel select {
+  border: 1px solid var(--ink) !important;
+  border-color: var(--ink) !important;
+}
