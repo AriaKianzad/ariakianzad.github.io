@@ -63,7 +63,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <BlogHeader />
         <main id="main" tabIndex={-1} className="blog-article-main" dir="rtl">
           <section className="blog-container blog-category-heading">
-            <div className="blog-section-meta"><span /> آرشیو نوشته‌ها</div>
+            <div className="blog-section-meta">آرشیو نوشته‌ها</div>
             <h1>هنوز مقاله‌ای برای نمایش وجود نداره.</h1>
             <p>بعد از انتشار اولین نوشته، صفحه‌های مقاله اینجا ساخته می‌شن.</p>
             <Link href="/blog/">بازگشت به همۀ یادداشت‌ها</Link>
