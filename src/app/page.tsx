@@ -335,7 +335,6 @@ export default function HomePage() {
       </section>
     </div>
       <script type="module" src="/_hero/hero-visual.js" />
-      <script type="module" src="/_hero/home-scenes.js" />
     </>
   );
 }
