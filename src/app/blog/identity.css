@@ -8,14 +8,14 @@
   --blog-muted: var(--muted);
   --blog-line: var(--line);
   --blog-line-strong: var(--line-strong);
-  --blog-accent: var(--reader-light-accent);
-  --blog-accent-soft: var(--reader-light-accent-soft);
-  --blog-accent-dark: var(--reader-light-accent-dark);
+  --blog-accent: var(--accent);
+  --blog-accent-soft: var(--accent-soft);
+  --blog-accent-dark: var(--accent-dark);
   --blog-signal: var(--signal);
   --blog-signal-soft: var(--signal-soft);
   --blog-signal-dark: var(--signal-dark);
   --blog-panel-dark: var(--panel-dark);
-  --blog-panel-ink: var(--bg);
+  --blog-panel-ink: var(--panel-ink);
   --blog-panel-muted: var(--panel-muted);
 }
 .blog-theme[data-reader-theme="dark"] {
