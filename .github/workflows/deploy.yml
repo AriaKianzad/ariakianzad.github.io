@@ -66,7 +66,7 @@ jobs:
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            --genre editorial --scope page --json
+            --genre modern-minimal --scope page --json
 
       - name: Verify complete brand logo image
         run: node scripts/verify-brand-logo.mjs
@@ -165,8 +165,10 @@ jobs:
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
             src/app/redesign.css \
             src/app/identity.css \
+            src/app/vantage.css \
             src/app/blog/blog-redesign.css \
             src/app/blog/identity.css \
+            src/app/blog/vantage-blog.css \
             public/Mian-e-Ma/styles.css \
             public/Mian-e-Ma/redesign.css \
             public/Mian-e-Ma/vantage.css \
@@ -177,12 +179,14 @@ jobs:
             public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
+            src/client/signal-scene.ts \
+            src/client/hero-visual.ts \
             src/content/home.ts \
             src/app/blog/page.tsx \
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            --genre editorial --scope app --render --json \
+            --genre modern-minimal --scope app --render --json \
             --url http://127.0.0.1:4173/ \
             --url http://127.0.0.1:4173/blog/ \
             --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
