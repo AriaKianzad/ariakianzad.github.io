@@ -243,7 +243,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   border: 1px solid var(--panel-line); border-radius: 2px;
   background: var(--panel-dark); color: var(--panel-ink);
 }
-.rexo-panel__background { color: oklch(90% .03 120 / .055); }
+.rexo-panel__background { color: var(--rexo-watermark); }
 .rexo-panel h2 { color: var(--panel-ink); font-size: clamp(2.3rem, 4.5vw, 4.5rem); line-height: 1.08; }
 .rexo-panel__copy p { color: var(--panel-ink-soft); }
 .rexo-panel__secondary { color: var(--signal) !important; }
