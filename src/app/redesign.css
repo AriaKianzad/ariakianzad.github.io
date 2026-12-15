@@ -675,9 +675,14 @@ body:has(.home-page) :where(.site-header, .site-footer) :where(button, a) { font
 
 /* Hallmark render finish: align the method introduction before its ruled process list. */
 .home-page .method__intro {
-  align-items: flex-start;
-  padding-block: 2.5rem 2rem;
+  display: block;
+  padding-block: 2.5rem 0;
 }
 .home-page .method__intro .section-heading {
-  margin-block: 0;
+  margin: 0;
 }
+.home-page .method__intro > p {
+  max-width: 62ch;
+  margin-top: 1.2rem;
+}
+.home-page .method-list { margin-top: 2rem; }
