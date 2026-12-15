@@ -395,7 +395,7 @@ nav[data-open] .menu-btn__icon::after { transform: rotate(-45deg); }
     overscroll-behavior: contain;
     padding: clamp(1rem, 4vh, 2.5rem) var(--gutter) max(2rem, env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
-    background: rgba(251, 251, 247, 0.99);
+    background: rgba(11, 17, 24, 0.99);
   }
 
   html[data-js] nav[data-open] .site-nav__list {
