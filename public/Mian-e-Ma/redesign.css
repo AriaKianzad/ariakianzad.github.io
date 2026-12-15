@@ -317,17 +317,21 @@ body { background:var(--paper); color:var(--ink); }
 .hero-copy h1, .hero h1, .section-heading { color:var(--ink); }
 .hero-subtitle, .hero-description, .section-lead { color:var(--ink-soft); }
 .eyebrow { color:var(--accent); }
-.button-primary { border-color:var(--accent); background:var(--accent); color:var(--panel-ink); border-radius:2px; }
-.button-primary:hover { border-color:var(--accent-dark); background:var(--accent-dark); }
+.button-primary { border-color:var(--accent) !important; background:var(--accent) !important; color:var(--panel-ink) !important; border-radius:2px; }
+.button-primary:hover { border-color:var(--accent-dark) !important; background:var(--accent-dark) !important; color:var(--panel-ink) !important; }
 .text-link { color:var(--accent); }
 .hero-visual, .art-frame { border-radius:2px; box-shadow:none; background:var(--panel-dark); color:var(--panel-ink); }
 .quick-facts, .fact, .topic-card, .credits-panel, .download-panel, .faq-list details { border-radius:2px; box-shadow:none; }
 .quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); }
 .topic-number, .credit-label { color:var(--accent); }
 .not-box { border-color:var(--line-strong); background:var(--bg-soft); }
-.credits-panel, .download-panel { border-color:var(--panel-line); background:var(--panel-dark); color:var(--panel-ink); }
-.credits-panel :is(h2,h3,p,strong), .download-panel :is(h2,h3,p,strong) { color:inherit; }
-.download-panel .button-primary { background:var(--signal); border-color:var(--signal); color:var(--ink); }
+.credits-panel { border-color:var(--line); background:var(--line); color:var(--ink); }
+.credits-panel .credit-item { background:var(--bg-raised); color:var(--ink); }
+.credits-panel :is(h2,h3,p,strong,a) { color:var(--ink) !important; }
+.credits-panel .credit-label { color:var(--accent) !important; }
+.download-panel { border-color:var(--panel-line); background:var(--panel-dark); color:var(--panel-ink); }
+.download-panel :is(h2,h3,p,strong) { color:inherit; }
+.download-panel .button-primary { background:var(--signal) !important; border-color:var(--signal) !important; color:var(--ink) !important; }
 .download-panel .button-primary:hover { background:var(--signal-soft); border-color:var(--signal-soft); }
 .faq-list details { border-color:var(--line); }
 .site-footer { background:var(--panel-dark); color:var(--panel-ink); }
