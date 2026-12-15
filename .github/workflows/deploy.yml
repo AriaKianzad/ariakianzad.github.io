@@ -156,19 +156,17 @@ jobs:
             curl --fail --silent "http://127.0.0.1:4173${path}" >/dev/null
           done
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
-            src/app/redesign.css \
-            src/app/identity.css \
+            src/app/globals.css \
+            src/app/chrome.css \
+            src/app/sections.css \
             src/app/vantage.css \
-            src/app/blog/blog-redesign.css \
-            src/app/blog/identity.css \
+            src/app/blog/blog.css \
             src/app/blog/vantage-blog.css \
             public/Mian-e-Ma/styles.css \
-            public/Mian-e-Ma/redesign.css \
             public/Mian-e-Ma/vantage.css \
             public/admin/admin.css \
-            public/admin/redesign.css \
             public/admin/vantage.css \
-            public/admin/blog/redesign.css \
+            public/admin/blog/blog.css \
             public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
