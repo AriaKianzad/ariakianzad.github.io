@@ -14,7 +14,7 @@ import "./identity.css";
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#10171D",
+  themeColor: "#04090C",
   colorScheme: "dark",
 };
 
