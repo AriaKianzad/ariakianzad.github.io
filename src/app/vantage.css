@@ -22,8 +22,8 @@
   --line: var(--color-rule); --line-strong: var(--color-rule-2);
   --accent: var(--color-accent); --accent-soft: var(--color-accent-hi); --accent-dark: var(--color-accent-ink);
   --signal: var(--color-accent); --signal-soft: var(--color-accent); --signal-dark: var(--color-accent);
-  --panel-dark: var(--color-paper-2); --panel-dark-soft: var(--color-paper-3);
-  --panel-ink: var(--color-ink); --panel-ink-soft: var(--color-ink-2); --panel-muted: var(--color-muted); --panel-line: var(--color-rule);
+  --panel-dark: #17232B; --panel-dark-soft: #202D37;
+  --panel-ink: #E6EDF1; --panel-ink-soft: #C2CDD5; --panel-muted: #A5B2BC; --panel-line: #465663;
   --panel-ghost: color-mix(in oklch, var(--color-ink) 4%, transparent);
   --font-sans: var(--font-body); --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --step-xs: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
