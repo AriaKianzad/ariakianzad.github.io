@@ -5,7 +5,7 @@
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
   --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
   --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
-  --color-slot: oklch(21% .016 235); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
+  --color-slot: oklch(21% 0.016 268); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --bg:var(--color-paper); --surface:var(--color-paper-2); --raised:var(--color-paper-3);
   --text:var(--color-ink); --soft:var(--color-ink-2); --muted:var(--color-muted);
   --line:var(--color-rule); --line-strong:var(--color-rule-2); --accent:var(--color-accent); --accent-hi:var(--color-accent-hi); --accent-ink:var(--color-accent-ink); --focus-ring:var(--color-focus);
@@ -108,7 +108,7 @@ th,td,td.number { font-size:12px; }
 .range-switch button { min-height:40px; font-size:12px; }
 :where(button,a,input):focus-visible { outline-offset:3px; }
 
-:root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+:root { --color-control-border:oklch(49% 0.016 266); --color-control-border-hover:oklch(58% 0.018 266); }
 :where(input,select,textarea,.login-card input,.button.secondary,.button.quiet,.range-switch,.range-switch button,.status-pill) { border-color:var(--color-control-border); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button.secondary,.button.quiet,.range-switch button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
 
