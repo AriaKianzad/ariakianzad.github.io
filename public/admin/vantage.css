@@ -125,7 +125,7 @@ button[type="submit"],
 
 
 /* Dusk system refinement · standalone workspace */
-:where(.topbar,.workspace-header,.editor-topbar,.site-header) {
+.topbar,.workspace-header,.editor-topbar,.site-header,.site-header.is-scrolled {
   background:var(--glass, oklch(22% 0.018 268 / 0.68));
   -webkit-backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
   backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
@@ -141,3 +141,6 @@ button[type="submit"],
   border-radius:999px;
 }
 :where(.metric.featured,.status-pill.pending) { border-color:var(--color-accent-2); }
+
+/* Dusk display hierarchy and surfaces. */
+:where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
