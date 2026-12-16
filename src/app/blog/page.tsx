@@ -58,7 +58,7 @@ export default function BlogIndexPage() {
         </section>
         {settings.description ? (
           <section className="blog-container blog-archive-description" aria-label="دربارۀ وبلاگ">
-            <p>{settings.description}</p>
+            <p className="blog-intro-description">{settings.description}</p>
           </section>
         ) : null}
         {featured ? (
