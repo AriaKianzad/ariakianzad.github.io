@@ -19,6 +19,7 @@
   --section-space: clamp(4rem, 8vw, 6rem);
   --dur-micro: 140ms; --dur-short: 240ms; --dur-long: 520ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  color-scheme: dark;
   --visual-border: oklch(42% 0.016 266); --rexo-watermark: color-mix(in srgb, var(--color-ink) 5%, transparent);
   --color-control-border: oklch(49% 0.016 266); --color-control-border-hover: oklch(58% 0.018 266);
   --reader-dark-paper: oklch(17.5% 0.014 268);
