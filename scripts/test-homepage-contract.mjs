@@ -337,19 +337,21 @@ assert.ok(heroEntry.includes('window.addEventListener("pageshow"'), "the scene m
 assert.ok(hero.includes("hero-visual__fallback"), "hero must provide a CSS visual fallback");
 assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a local dependency");
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
-assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual showAnnotations={false} />'),
-  "homepage and blog archive must mount the same reusable hero component");
-assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
-  heroScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  heroScene.includes("coreGeometry.computeVertexNormals()") &&
-  heroScene.includes("flatShading: true as const") &&
-  heroScene.includes('new THREE.Color("#465663")') &&
+assert.ok(page.includes("<HeroVisual />") && blogPage.includes("<HeroVisual />") && !blogPage.includes("showAnnotations"),
+  "homepage and blog archive must mount the same unannotated reusable hero component");
+assert.ok(heroScene.includes("const around = 300") &&
+  heroScene.includes("const across = 38") &&
+  heroScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
+  heroScene.includes('new THREE.Color("#40515E")') &&
   heroScene.includes('new THREE.Color("#D6F55C")') &&
-  heroScene.includes("new THREE.Points(pointGeometry, pointMaterial)") &&
-  !/new THREE\.Mesh|LineSegments|LineBasicMaterial|isBlog|blogTheme|blogAccent/.test(heroScene),
-  "homepage and blog must share the asymmetric point-cloud crystal, steel materials, signal color and motion configuration");
-assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
-  "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
+  heroScene.includes("new THREE.Points(geometry, material)") &&
+  heroScene.includes("isBlog ? -0.85 : 1.05") &&
+  !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
+  "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
+assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visual") &&
+  blogVantageStyles.includes("background: transparent") &&
+  blogVantageStyles.includes("mask-image: radial-gradient"),
+  "blog hero artwork must sit unframed as a transparent background layer");
 assert.ok(vantageStyles.includes("--color-accent: #D6F55C") &&
   vantageStyles.includes("--color-paper: #10171D") &&
   vantageStyles.includes("--color-control-border: #7B8B91") &&

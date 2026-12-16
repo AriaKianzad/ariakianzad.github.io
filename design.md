@@ -7,7 +7,7 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Shape: portfolio Stage hero, long-document book page, editorial index and article reader, application shells for analytics and CMS.
 - Theme: Vantage (by request), object/steel.
 - Posture: restrained.
-- Signature: a measured point-cloud object with one lime scan signal.
+- Signature: a folded signal ribbon sampled as a quiet point cloud, with one lime scan pass.
 - Typography: locally hosted Estedad for Persian and Latin content; Geist Mono is not used as decorative UI typography.
 - Architecture: Next.js static export, GitHub Pages and existing standalone HTML workspaces remain unchanged.
 
@@ -36,15 +36,15 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Labels: sentence case, no tracking, no all-caps eyebrows.
 
 ## Page variants
-- Homepage: Stage hero with point-cloud scan, then manifesto, expertise, method, Rexo, notes, about and contact. The two interstitial scenes (Find the signal / Follow the idea) are removed; the hero scan remains.
-- Blog: editorial archive, article index and long-form reading measure; reader controls and progress remain functional. The dark steel, neutral paper and warm paper variants update the header and native control scheme together.
+- Homepage: Stage hero with an unframed signal-ribbon point cloud behind the headline; expertise cards form one desktop row; sections use open spacing rather than repeated divider lines. The two interstitial scenes (Find the signal / Follow the idea) remain removed.
+- Blog: editorial archive with a free-standing signal-ribbon hero, wider article titles and a broader reading surface; reader controls and progress remain functional. The dark steel, neutral paper and warm paper variants update the header and native control scheme together.
 - Book: long-document anatomy; existing cover and download action remain the focal content.
 - Analytics: data-dense application shell with one coherent table/chart language.
 - CMS: editor-first application shell; writing, media, SEO, settings and publishing controls retain their existing behavior.
 
 ## Motion
 - Character: restrained. The 3D hero remains the only continuous signature motion; other sections rely on static composition and brief interaction feedback.
-- Point cloud: slow rotation, scan sweep every seven seconds, pointer influence kept subtle; pause when off-screen.
+- Signal ribbon: slow rotation, restrained scan sweep, subtle pointer influence; pause when off-screen and show a static frame for reduced motion.
 - UI: color changes for hover, instant focus rings, no generic scroll choreography.
 - Reduced motion: static scan frame; all functional states remain available.
 

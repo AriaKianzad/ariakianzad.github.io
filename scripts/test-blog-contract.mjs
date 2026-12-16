@@ -1031,12 +1031,12 @@ assert.ok(adminCss.includes(".editor-richtext strong") && adminCss.includes(".ed
 
 assert.ok(siteChrome.includes("usePathname") && siteChrome.includes("isBlog"), "blog routes must not inherit the portfolio chrome");
 assert.ok(listingPage.includes('settings.tagline || "یادداشت‌هایی درباره برند، معنا و ارتباط"'), "blog archive H1 must use the descriptive tagline");
-assert.ok(listingPage.includes('import HeroVisual from "@/components/hero-visual"') && listingPage.includes('<HeroVisual showAnnotations={false} />'), "blog archive must reuse the homepage signal animation");
+assert.ok(listingPage.includes('import HeroVisual from "@/components/hero-visual"') && listingPage.includes("<HeroVisual />"), "blog archive must reuse the unannotated homepage signal animation");
 assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") && !listingPage.includes("ایده‌ها، تحقیق و نگاه شخصی") && !listingPage.includes("آرشیو نوشته‌ها"), "blog archive must remove the three redundant microcopy labels");
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
-assert.ok(heroVisualComponent.includes("showAnnotations = true") && heroVisualComponent.includes("{showAnnotations ? (") && listingPage.includes("showAnnotations={false}"), "the blog must suppress decorative English hero annotations without changing the homepage default");
+assert.ok(heroVisualComponent.includes("data-hero-visual") && !heroVisualComponent.includes("hero-visual__label") && !listingPage.includes("showAnnotations"), "both hero instances must omit decorative labels and use the same visual component");
 assert.ok(blogCss.includes("display: grid;") && blogCss.includes('grid-template-areas: "visual copy"') && blogCss.includes("min(44vw, 190px)") && blogCss.includes("direction: rtl;") && blogCss.includes("text-align: right;") && blogCss.includes(".blog-theme .blog-load-more button") && blogCss.includes("min-height: 46px"), "mobile blog hero must keep the H1 on the right, a responsive animation on the left and a centered touch-friendly load-more button");
-assert.ok(signalScene.includes("isCompactBlogFrame ? 3.2 : 2.45") && signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") && signalScene.includes("flatShading: true as const") && signalScene.includes('new THREE.Color("#465663")') && signalScene.includes('new THREE.Color("#D6F55C")') && signalScene.includes("new THREE.Points(pointGeometry, pointMaterial)") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same Vantage point-cloud crystal without blog-only orbit geometry");
+assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#40515E")') && signalScene.includes('new THREE.Color("#D6F55C")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("isBlog ? -0.85 : 1.05") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#D6F55C")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
@@ -1078,16 +1078,14 @@ assert.ok(contactEdge.includes("GOOGLE_APPS_SCRIPT_URL") && contactEdge.includes
 assert.ok(googleContactScript.includes("MailApp.sendEmail") && googleContactScript.includes("BLOG_CONTACT_TOKEN") && googleContactScript.includes("BLOG_CONTACT_TO_EMAIL") && googleContactScript.includes("CacheService"), "Google Apps Script mail sender must protect its endpoint, use the owner's Gmail and deduplicate submissions");
 assert.ok(contactEdge.includes("consume_blog_contact_rate_limit") && contactEdge.includes("companyFax") && contactEdge.includes("SITE_ORIGIN"), "contact endpoint must enforce origin, honeypot and rate limits");
 assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && contactMigration.includes("SECURITY DEFINER") && contactMigration.includes("GRANT EXECUTE ON FUNCTION public.consume_blog_contact_rate_limit"), "contact rate limiting must use a private database function");
-assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
-  signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  signalScene.includes("coreGeometry.computeVertexNormals()") &&
-  signalScene.includes("const isCompactBlogFrame = host.closest<HTMLElement>(\".blog-intro-visual\") !== null") &&
-  signalScene.includes("isCompactBlogFrame ? 3.2 : 2.45") &&
-  signalScene.includes("camera.position.set(0, 0, 7.2)") &&
+assert.ok(signalScene.includes("const around = 300") &&
+  signalScene.includes("const across = 38") &&
+  signalScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
+  signalScene.includes("isBlog ? -0.85 : 1.05") &&
   signalScene.includes("camera.aspect = width / height") &&
-  !/new THREE\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry|new THREE\.SphereGeometry\(0\.92/.test(signalScene),
-  "shared asymmetric point-cloud geometry must fit the blog frame responsively without adding a separate orbit system");
-assert.ok(signalScene.includes("new THREE.ShaderMaterial(") && signalScene.includes("coreGeometry.dispose()") && signalScene.includes("pointGeometry.dispose()") && signalScene.includes("pointMaterial.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersectionObserver?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared point-cloud shader geometry, observers and WebGL resources must be disposed cleanly");
+  !/new THREE\\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry/.test(signalScene),
+  "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");
+assert.ok(signalScene.includes("new THREE.ShaderMaterial(") && signalScene.includes("geometry.dispose()") && signalScene.includes("material.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersection?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared point-cloud shader geometry, observers and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
   rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
