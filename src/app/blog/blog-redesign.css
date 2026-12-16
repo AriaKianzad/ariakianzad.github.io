@@ -218,6 +218,7 @@ html, body { overflow-x: clip; }
 }
 .blog-section-heading h2 { color: var(--blog-ink); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 650; }
 .blog-section-heading small { color: var(--blog-muted); font-size: 13px; }
+/* Hallmark · answered F7 · featured and standard archive cards share open editorial framing; the featured card is differentiated by its media/copy split and scale. */
 .blog-featured-card, .blog-card {
   border: 0;
   border-top: 1px solid var(--blog-line-strong);
