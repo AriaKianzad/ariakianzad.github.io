@@ -3,38 +3,38 @@
 /* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
 
 :root {
-  --bg: oklch(84% 0.012 245);
-  --bg-raised: oklch(93.5% 0.008 245);
-  --bg-soft: oklch(80% 0.012 245);
-  --ink: oklch(16% 0.020 245);
-  --ink-soft: oklch(24% 0.018 245);
-  --muted: oklch(38% 0.016 245);
-  --line: oklch(73% 0.013 240 / 0.8);
-  --line-strong: oklch(32% 0.018 240 / 0.65);
-  --accent: oklch(45% 0.180 350);
-  --accent-soft: oklch(55% 0.160 350);
-  --accent-dark: oklch(37% 0.160 350);
-  --signal: oklch(45% 0.180 350);
-  --signal-soft: oklch(55% 0.160 350);
-  --signal-dark: oklch(37% 0.160 350);
-  --panel-dark: oklch(16% 0.020 245);
-  --panel-dark-soft: oklch(24% 0.018 245);
-  --panel-ink: oklch(93.5% 0.008 245);
-  --panel-ink-soft: oklch(84% 0.012 245);
-  --panel-muted: oklch(73% 0.013 240);
-  --panel-line: oklch(93.5% 0.008 245 / 0.18);
-  --panel-ghost: oklch(93.5% 0.008 245 / 0.04);
-  --shell: 1360px;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --bg: oklch(13.5% 0.012 235);
+  --bg-raised: oklch(17% 0.014 235);
+  --bg-soft: oklch(21% 0.016 235);
+  --ink: oklch(95% 0.006 230);
+  --ink-soft: oklch(82% 0.012 230);
+  --muted: oklch(66% 0.016 230);
+  --line: oklch(27% 0.014 235);
+  --line-strong: oklch(34% 0.016 235);
+  --accent: oklch(89% 0.19 126);
+  --accent-soft: oklch(93% 0.17 126);
+  --accent-dark: oklch(19% 0.04 126);
+  --signal: oklch(89% 0.19 126);
+  --signal-soft: oklch(93% 0.17 126);
+  --signal-dark: oklch(19% 0.04 126);
+  --panel-dark: oklch(17% 0.014 235);
+  --panel-dark-soft: oklch(21% 0.016 235);
+  --panel-ink: oklch(95% 0.006 230);
+  --panel-ink-soft: oklch(82% 0.012 230);
+  --panel-muted: oklch(66% 0.016 230);
+  --panel-line: oklch(34% 0.016 235);
+  --panel-ghost: oklch(95% 0.006 230 / 0.04);
+  --shell: 1420px;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --header-h: 76px;
-  --section-space: clamp(6rem, 10vw, 10rem);
+  --section-space: clamp(5rem, 9vw, 9rem);
   --column-gap: clamp(2rem, 4vw, 4rem);
   --duration-fast: 120ms;
   --duration: 220ms;
   --duration-slow: 420ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  color-scheme: light;
+  color-scheme: dark;
 
 
 }
@@ -140,7 +140,7 @@ img, svg, canvas { max-width: 100%; }
 .header-cta:hover svg { color: var(--accent-dark); }
 .menu-btn { border-color: var(--line-strong); background: transparent; }
 .skip-link {
-  background: var(--ink);
+  background: var(--panel-dark);
   color: var(--panel-ink);
 }
 
@@ -182,11 +182,11 @@ img, svg, canvas { max-width: 100%; }
   border: 1px solid var(--accent);
   border-radius: 0;
   background: var(--accent);
-  color: var(--panel-ink);
+  color: var(--accent-dark);
   font-size: 14px;
   font-weight: 600;
 }
-.button--primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+.button--primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--panel-ink); }
 .button--text { color: var(--ink); font-size: 14px; }
 .hero-intro { opacity: 1; transform: none; }
 html[data-js] .hero-intro { opacity: 1; animation: none; }
@@ -329,7 +329,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .rexo-flow__label { color: var(--panel-ink); }
 .rexo-flow__note { color: var(--panel-muted); }
 .rexo-panel__links a { border-color: var(--panel-line); color: var(--panel-ink); }
-.rexo-panel__links a:hover { border-color: var(--accent); background: var(--accent); color: var(--panel-ink); }
+.rexo-panel__links a:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-dark); }
 .notes, .about { background: var(--bg); }
 .site-footer {
   padding-block: clamp(3.5rem, 6vw, 6rem) 1.5rem;
@@ -425,7 +425,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .contact__content > p { color: var(--ink-soft); font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
 .contact__actions { border-top-color: var(--line-strong); }
 .contact__email { color: var(--accent-dark); font-weight: 650; }
-.contact__email:hover { color: var(--accent); }
+ .contact__email:hover { color: var(--accent-dark); }
 .contact__address { color: var(--muted); font-family: var(--font-sans); font-size: 12px; }
 .copy-btn {
   border-radius: 0;
@@ -463,8 +463,8 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   font-size: 13px;
   transition: color var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
 }
-.not-found-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--panel-ink); }
-.not-found-primary:hover { background: var(--accent-dark); }
+.not-found-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-dark); }
+.not-found-primary:hover { background: var(--accent-dark); color: var(--panel-ink); }
 .not-found-secondary { border-color: var(--line-strong); color: var(--ink); }
 .not-found-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
 .not-found-footer { border-top-color: var(--line); color: var(--muted); }
