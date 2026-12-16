@@ -91,7 +91,7 @@
   --vantage-blog-deep-dark: oklch(21% 0.016 235);
   --vantage-blog-ink-dark: oklch(95% 0.006 230);
   --vantage-blog-ink-soft-dark: oklch(82% 0.012 230);
-  --vantage-blog-muted-dark: oklch(72% 0.012 230);
+  --vantage-blog-muted-dark: oklch(66% 0.016 230);
   --vantage-blog-line-dark: oklch(27% 0.014 235);
   --vantage-blog-line-strong-dark: oklch(34% 0.016 235);
   --vantage-blog-lime: oklch(89% 0.19 126);
@@ -455,4 +455,32 @@
 .blog-theme .blog-footer :is(a, button):focus,
 .blog-theme .blog-footer :is(a, button):focus-visible {
   outline-color: var(--blog-panel-ink) !important;
+}
+
+
+/* The archive follows the configured surface; the point cloud stays unframed. */
+.blog-theme .blog-intro-visual .hero-visual {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.blog-theme .blog-intro-visual .hero-visual__fallback-art { filter: none; }
+.blog-theme .blog-section-meta,
+.blog-theme .blog-section-label > span,
+.blog-theme .blog-card-meta span,
+.blog-theme .blog-toc > strong {
+  color: var(--blog-muted);
+}
+.blog-theme .blog-section-meta > span { background: var(--blog-line-strong); }
+.blog-theme .blog-card-bottom > a {
+  background: transparent;
+  border-color: transparent;
+  color: var(--blog-muted);
+}
+.blog-theme .blog-card-bottom > a:hover { color: var(--blog-accent); }
+.blog-theme .blog-featured-label {
+  background: var(--blog-surface);
+  border: 1px solid var(--blog-line);
+  color: var(--blog-muted);
 }
