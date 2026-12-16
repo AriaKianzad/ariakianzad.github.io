@@ -591,7 +591,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .hero__lede { order: 2; }
 .hero__actions { order: 3; }
 .hero__descriptor { order: 4; margin-top: 1.25rem; }
-.expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.expertise-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
 :is(.manifesto, .expertise, .method, .notes, .about, .rexo-section) {
   padding-block: var(--section-space);
 }
@@ -607,9 +607,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
   background: var(--accent-soft);
   color: var(--accent-dark);
 }
-@media (max-width: 780px) {
-  .expertise-grid { grid-template-columns: minmax(0, 1fr); }
-}
+
 
 
 /* Vantage labels: plain Estedad, no tracked capitals or mono utility text. */
@@ -641,3 +639,25 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .hero-visual__label--top i { box-shadow: none; animation: none; }
 .home-scene__label { color: var(--panel-ink); background: var(--panel-dark); }
 .rexo-flow__number { color: var(--accent); }
+
+
+/* Expertise as a Vantage feature ledger, not a three-card word wall. */
+.expertise-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.expertise-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-content: start;
+  min-height: 260px;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.expertise-card__top { grid-column: 1; grid-row: 1; }
+.expertise-card h3 { grid-column: 2; grid-row: 1; margin: 0; }
+.expertise-card__body { grid-column: 2; grid-row: 2; max-width: 55ch; margin-top: .8rem; }
+.expertise-card__tags { display: none; }
+@media (max-width: 600px) {
+  .expertise-card { grid-template-columns: 58px minmax(0, 1fr); min-height: 220px; }
+}
