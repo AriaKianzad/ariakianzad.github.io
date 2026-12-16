@@ -82,6 +82,7 @@ html, body { overflow-x: clip; background: var(--paper); color: var(--ink); }
   border-radius: 0;
   border-color: var(--line-strong, var(--line));
   background: var(--surface);
+  color: var(--ink);
   box-shadow: none;
 }
 .brand-seal { border-radius: 0; border-color: var(--line); }
@@ -131,6 +132,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   border: 1px solid var(--line);
   border-radius: 0;
   background: var(--surface);
+  color: var(--ink);
   box-shadow: none;
 }
 .stat-card { border-top: 2px solid var(--line-strong); }
