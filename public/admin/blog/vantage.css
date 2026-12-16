@@ -160,3 +160,6 @@ td { color:var(--color-ink-2); }
 .editor-dirty-indicator { color:var(--color-accent); }
 .editor-toolbar-heading { color:var(--color-ink); font-weight:400; }
 .editor-word-count { color:var(--color-muted); font-variant-numeric:tabular-nums; }
+
+:where(h1,h2,h3,h4) { text-wrap:balance; }
+:where(a,button,[role="button"]):active { transform:translateY(1px); }
