@@ -168,6 +168,12 @@ button[type="submit"],
   outline-offset:3px !important;
   box-shadow:0 0 0 1px var(--color-paper) !important;
 }
+.login-card button.button.primary:focus-visible,
+.login-card button[type="submit"]:focus-visible {
+  outline:3px solid var(--color-accent-ink) !important;
+  outline-offset:1px !important;
+  box-shadow:0 0 0 5px var(--color-ink) !important;
+}
 .page-footer span,
 .dashboard-footer span,
 .source-panel dd { color:var(--color-ink) !important; }
