@@ -484,7 +484,8 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .hero::before, .hero-visual::before { display: none; }
 .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); }
 .hero__title { color: var(--ink); font-weight: 350; letter-spacing: -0.045em; line-height: 1.03; }
-.hero__title-line em { font-style: normal; font-weight: inherit; }
+.hero__title-line em { color: inherit; font-style: normal; font-weight: inherit; }
+.hero__title-line em::after { display: none; }
 .hero__title-line em::after { display: none; }
 .hero__lede { color: var(--ink-soft); }
 .hero__descriptor, .hero-signal__label, .hero-signal__note, .hero-signal__number, .section-meta, .section-index { color: var(--muted); font-family: var(--font-estedad), Estedad, sans-serif; letter-spacing: 0; text-transform: none; }
@@ -609,3 +610,34 @@ html[data-js] .site-nav__list { background: var(--bg); }
 @media (max-width: 780px) {
   .expertise-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Vantage labels: plain Estedad, no tracked capitals or mono utility text. */
+.hero-visual__label,
+.hero-visual__coordinate,
+.hero__scroll-cue,
+.manifesto__axis,
+.expertise-card__code,
+.rexo-panel__meta,
+.rexo-flow__number,
+.home-scene__label,
+.home-scene__caption,
+.home-scene__hint {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hero-visual__label,
+.hero-visual__coordinate,
+.hero__scroll-cue,
+.manifesto__axis,
+.expertise-card__code,
+.rexo-panel__meta,
+.home-scene__caption,
+.home-scene__hint { color: var(--muted); }
+.hero-visual__label--touch { color: var(--accent); }
+.hero-visual__label--side { border-left-color: var(--line); }
+.hero-visual__label--top i { box-shadow: none; animation: none; }
+.home-scene__label { color: var(--panel-ink); background: var(--panel-dark); }
+.rexo-flow__number { color: var(--accent); }
