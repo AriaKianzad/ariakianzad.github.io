@@ -564,6 +564,7 @@ assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !importan
   adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
   adminVantageStyles.includes("outline:3px solid var(--color-ink) !important;"),
   "admin login fields and its primary action must retain high-contrast boundaries and a dual-band focus indicator");
-assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-3") &&
-  adminDashboard.includes("vantage.css?v=20261216-dusk-4"),
-  "standalone book and admin pages must cache-bust their final Dusk stylesheet revisions");
+assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-4") &&
+  adminDashboard.includes("vantage.css?v=20261216-dusk-5") &&
+  adminBlogDashboard.includes("vantage.css?v=20261216-dusk-2"),
+  "standalone book, admin dashboard and admin editor must cache-bust their final Dusk stylesheet revisions");
