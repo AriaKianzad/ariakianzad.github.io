@@ -542,7 +542,7 @@ body :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button) { font-weight:500 !impo
 .home-page .hero__grid {
   position:static;
   display:grid;
-  min-height:inherit;
+  min-height:min(850px,calc(100svh - var(--header-h)));
   grid-template-columns:minmax(0,1fr);
   align-items:center;
   gap:0;
