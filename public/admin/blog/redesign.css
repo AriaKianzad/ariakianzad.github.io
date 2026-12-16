@@ -186,7 +186,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px
   --accent-dark: oklch(28% .078 155);
   --panel-ink: oklch(97% .012 112);
 }
-a:active { color: var(--accent-dark); }
+a:active { color: var(--accent); }
 button:active, .button-dark:active, .button-full:active {
   background: var(--accent-dark);
   color: var(--panel-ink);
