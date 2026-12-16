@@ -178,3 +178,17 @@ button[type="submit"],
 .dashboard-footer span,
 .source-panel dd { color:var(--color-ink) !important; }
 
+
+
+/* Dusk control states: dark ink on the accent fill, outline for selected range controls. */
+button[type="submit"],.button-primary,.primary-button,.button.primary,.actions .primary {
+  color:var(--color-accent-ink) !important;
+}
+.range-switch button[aria-pressed="true"],
+.range-switch button.active {
+  background:transparent !important;
+  color:var(--color-accent) !important;
+  border:1px solid var(--color-accent) !important;
+}
+.metric-top,.metric-foot,.section-subtitle { font-variant-numeric:tabular-nums; }
+
