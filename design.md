@@ -47,6 +47,10 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - UI: color changes for hover, instant focus rings, no generic scroll choreography.
 - Reduced motion: static scan frame; all functional states remain available.
 
+## Exports
+- Canonical tokens are declared in src/app/vantage.css; the standalone book, analytics and CMS stylesheets mirror the same values because those surfaces are independent static documents.
+- Blog reader variants are derived from the same token family and keep the header synchronized with the active reading theme.
+
 ## Responsive
 - Layout breakpoint: 60rem.
 - Type breakpoint: 40rem.
