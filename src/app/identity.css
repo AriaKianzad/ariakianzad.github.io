@@ -212,7 +212,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .expertise-card__graphic { grid-column: 1 / -1; width: 100%; height: 64px; margin-block: 1rem; overflow: hidden; background: var(--bg-soft); }
 .expertise-card__graphic-ring { border-color: var(--accent); opacity: .75; }
 .expertise-card__graphic-dot { background: var(--signal-dark); }
-.expertise-card__graphic-line { background: var(--line-strong); }
+.expertise-card__graphic-line { background: var(--line-strong); color: var(--ink); }
 .expertise-card h3 { grid-column: 1 / -1; font-size: clamp(1.35rem, 2.1vw, 1.8rem); font-weight: 680; }
 .expertise-card__body { grid-column: 1 / -1; max-width: 54ch; margin-top: .5rem; color: var(--ink-soft); font-size: 14px; }
 .expertise-card__tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: 1rem; }
@@ -482,7 +482,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .hero::before, .hero-visual::before { display: none; }
 .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); }
 .hero__title { color: var(--ink); font-weight: 350; letter-spacing: -0.045em; line-height: 1.03; }
-.hero__title-line em { color: inherit; font-style: normal; font-weight: inherit; }
+.hero__title-line em { font-style: normal; font-weight: inherit; }
 .hero__title-line em::after { display: none; }
 .hero__lede { color: var(--ink-soft); }
 .hero__descriptor, .hero-signal__label, .hero-signal__note, .hero-signal__number, .section-meta, .section-index { color: var(--muted); font-family: var(--font-estedad), Estedad, sans-serif; letter-spacing: 0; text-transform: none; }
@@ -495,7 +495,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .button--primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .hero__text-link, .button--text { color: var(--ink-soft); }
 .hero__text-link:hover, .button--text:hover { color: var(--accent); }
-.section, .manifesto, .method, .notes, .about { background: var(--bg); }
+.section, .manifesto, .method, .notes, .about { background: var(--bg); color: var(--ink); }
 .section-topline { border-color: var(--line-strong); }
 .section-heading, .manifesto__heading { color: var(--ink); font-weight: 350; }
 .manifesto__aside, .expertise__intro > p, .method__intro > p, .notes__intro > p, .about__copy { color: var(--ink-soft); }
@@ -507,7 +507,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .expertise-card, .method-step, .note-card { border-color: var(--line); background: transparent; box-shadow: none; border-radius: 0; }
 .expertise-card__graphic { background: var(--bg-raised); }
 .expertise-card__graphic-ring { border-color: var(--line-strong); }
-.expertise-card__graphic-dot { background: var(--accent); }
+.expertise-card__graphic-dot { background: var(--accent); color: var(--accent-dark); }
 .expertise-card h3, .method-step__main h3, .note-card__title { color: var(--ink); }
 .expertise-card__body, .method-step__main p, .expertise__footnote, .about__copy p { color: var(--ink-soft); }
 .expertise-card__tags li { border: 0; background: transparent; color: var(--muted); }
