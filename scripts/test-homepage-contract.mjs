@@ -353,7 +353,7 @@ assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visua
   blogVantageStyles.includes("mask-image: radial-gradient"),
   "blog hero artwork must sit unframed as a transparent background layer");
 const bookVantageStyles = await read("public/Mian-e-Ma/vantage.css");
-assert.ok(vantageStyles.includes(".home-page .hero__title { font-weight:500;") && vantageStyles.includes(".rexo-section { background:var(--color-paper);") && vantageStyles.includes(".site-footer { background:var(--color-paper);"), "homepage Dusk headings, Rexo band and footer must share the same slate hierarchy");
+assert.ok(vantageStyles.includes("body :is(h1) { font-weight:600 !important; }") && vantageStyles.includes("body :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button) { font-weight:500 !important; }") && vantageStyles.includes(".rexo-section { background:var(--color-paper);") && vantageStyles.includes(".site-footer { background:var(--color-paper);"), "homepage Dusk headings, Rexo band and footer must share the same slate hierarchy");
 assert.ok(bookVantageStyles.includes("--color-well-muted: oklch(47% 0.016 265)") && bookVantageStyles.includes(".credits-panel .credit-item :is(h3,a) { color:var(--color-well-ink)"), "book credit wells must use accessible Dusk bone and ink pairs");
 assert.ok(vantageStyles.includes("--color-accent: oklch(77% 0.10 274)") &&
   vantageStyles.includes("--color-paper: oklch(17.5% 0.014 268)") &&
