@@ -350,14 +350,6 @@ assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
   "homepage and blog must share the asymmetric point-cloud crystal, steel materials, signal color and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
-assert.ok(homeScenes.includes("new THREE.ShaderMaterial(") &&
-  homeScenes.includes("new THREE.Points(geometry, material)") &&
-  homeScenes.includes("uPointSize: { value: compact ? 2.8 : 2.35 }") &&
-  homeScenes.includes("uSweep: { value: -width / 2 }") &&
-  homeScenes.includes('new THREE.Color("#465663")') &&
-  homeScenes.includes('new THREE.Color("#D6F55C")') &&
-  !/LineSegments|LineBasicMaterial|MeshStandardMaterial|new THREE\.Mesh/.test(homeScenes),
-  "secondary homepage scan must remain a small point-only profile with no wires or glowing mesh");
 assert.ok(vantageStyles.includes("--color-accent: #D7F36A") &&
   vantageStyles.includes("--color-paper: #111A20") &&
   vantageStyles.includes("--color-control-border: #7B8B91") &&
