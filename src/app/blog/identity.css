@@ -639,3 +639,12 @@
 .blog-theme .blog-contact-layout h2 {
   font-size: clamp(2rem, 3vw, 2.5rem);
 }
+
+
+.blog-theme .blog-listing-heading {
+  margin: 0 0 2rem;
+  color: var(--blog-ink);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
