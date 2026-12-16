@@ -100,7 +100,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .button-dark, .button-primary, .button-full {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--legacy-color-045);
+  color: var(--accent-dark);
 }
 .button-dark:hover, .button-primary:hover, .button-full:hover {
   border-color: var(--ink);
@@ -292,8 +292,15 @@ input,textarea,select { border-color:var(--line-strong); background:var(--paper)
  --paper: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --deep: oklch(21% .016 235);
  --ink: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
  --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
- --accent: oklch(89% .19 126); --danger: oklch(68% .14 25); --green: oklch(89% .19 126);
- --field-edge: oklch(34% .016 235); color-scheme: dark;
+ --accent: oklch(89% .19 126); --accent-dark: oklch(19% .04 126); --danger: oklch(68% .14 25); --green: oklch(89% .19 126);
+ --field-edge: oklch(34% .016 235);
+  --theme-swatch-dark: oklch(13.5% .012 235);
+  --theme-swatch-dark-border: oklch(34% .016 235);
+  --theme-swatch-white: oklch(94% .008 235);
+  --theme-swatch-white-border: oklch(76% .012 235);
+  --theme-swatch-warm: oklch(95% .018 82);
+  --theme-swatch-warm-border: oklch(77% .018 82);
+  color-scheme: dark;
 }
 html,body,.admin-root,.login-screen,.app-shell { background: var(--paper); color: var(--ink); }
 body { font-family: var(--font-ui); }
@@ -348,8 +355,8 @@ input, textarea, select { border-radius: 4px; }
 
 
 /* CMS theme swatches reflect the actual archive surfaces. */
-.theme-swatch.theme-dark { background: oklch(13.5% .012 235); border-color: oklch(34% .016 235); }
-.theme-swatch.theme-white { background: oklch(94% .008 235); border-color: oklch(76% .012 235); }
-.theme-swatch.theme-warm { background: oklch(95% .018 82); border-color: oklch(77% .018 82); }
+.theme-swatch.theme-dark { background: var(--theme-swatch-dark); border-color: var(--theme-swatch-dark-border); color: var(--ink); }
+.theme-swatch.theme-white { background: var(--theme-swatch-white); border-color: var(--theme-swatch-white-border); color: var(--ink); }
+.theme-swatch.theme-warm { background: var(--theme-swatch-warm); border-color: var(--theme-swatch-warm-border); color: var(--ink); }
 .theme-options input:checked + .theme-swatch { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme-options b { color: var(--soft); font-weight: 400; }
