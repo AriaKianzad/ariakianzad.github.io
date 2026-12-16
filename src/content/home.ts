@@ -4,11 +4,11 @@
  */
 
 export const hero = {
-  eyebrow: "Brand strategy / Brand positioning / Creative copywriting",
+  eyebrow: "Brand strategist & creative copywriter",
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I help businesses find a credible difference, claim a clear position and express it through identity, messaging and content.",
+    "I help businesses find a credible difference and express it through positioning, identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
@@ -22,7 +22,7 @@ export const manifesto = {
   eyebrow: "A point of view",
   heading: "A brand needs a clear reason to be remembered.",
   body:
-    "It starts with the audience, the category and the alternatives a brand must be meaningfully different from.",
+    "It starts with the audience, the category and the alternatives a brand needs to stand apart from.",
   closing: "Brands grow when they communicate with intention, not volume.",
 } as const;
 
@@ -30,7 +30,7 @@ export const expertise = {
   eyebrow: "Where I work",
   heading: "Strategy first. Everything else follows.",
   intro:
-    "I connect audience insight, positioning, identity and content around one clear strategic idea.",
+    "I connect audience insight, positioning, identity and content through one clear strategy.",
   items: [
     {
       number: "01",
