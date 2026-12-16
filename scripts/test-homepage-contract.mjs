@@ -562,8 +562,11 @@ assert.ok(page.includes('<details className="expertise-card__details">') &&
 const adminVantageStyles = await read("public/admin/vantage.css");
 assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !important;") &&
   adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
-  adminVantageStyles.includes("outline:3px solid var(--color-ink) !important;"),
-  "admin login fields and its primary action must retain high-contrast boundaries and a dual-band focus indicator");
+  adminVantageStyles.includes("outline:3px solid var(--color-ink) !important;") &&
+  adminVantageStyles.includes("color:var(--color-accent-ink) !important;") &&
+  adminVantageStyles.includes("background:transparent !important;") &&
+  adminVantageStyles.includes("font-variant-numeric:tabular-nums;"),
+  "admin fields, filled actions, selected ranges, numeric metrics and keyboard focus must meet Dusk contrast and alignment rules");
 assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-4") &&
   adminDashboard.includes("vantage.css?v=20261216-dusk-5") &&
   adminBlogDashboard.includes("vantage.css?v=20261216-dusk-2"),
