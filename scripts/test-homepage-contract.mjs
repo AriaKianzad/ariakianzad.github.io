@@ -360,8 +360,8 @@ assert.ok(homeScenes.includes("new THREE.ShaderMaterial(") &&
   homeScenes.includes('new THREE.Color("#D6F55C")') &&
   !/LineSegments|LineBasicMaterial|MeshStandardMaterial|new THREE\.Mesh/.test(homeScenes),
   "secondary homepage scan must remain a small point-only profile with no wires or glowing mesh");
-assert.ok(vantageStyles.includes("--color-accent: oklch(89% .19 126)") &&
-  vantageStyles.includes("--color-paper: oklch(13.5% .012 235)") &&
+assert.ok(vantageStyles.includes("--color-accent: oklch(89% 0.19 126)") &&
+  vantageStyles.includes("--color-paper: oklch(13.5% 0.012 235)") &&
   vantageStyles.includes("color-scheme: dark") &&
   blogVantageStyles.includes('.blog-theme[data-reader-theme="paper"]') &&
   blogVantageStyles.includes("color-scheme:light") &&
