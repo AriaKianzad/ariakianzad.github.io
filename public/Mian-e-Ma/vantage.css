@@ -44,7 +44,7 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .art-frame { overflow:clip; }
 .art-frame img,.hero-lineart { border-radius:0; }
 .visual-caption,.hero-index { background:var(--color-paper-3); color:var(--color-ink-2); border:1px solid var(--color-rule); border-radius:2px; backdrop-filter:none; }
-.quick-facts,.facts-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-block:1px solid var(--color-rule-2); background:transparent; }
+.quick-facts,.facts-grid { color:var(--color-ink); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-block:1px solid var(--color-rule-2); background:transparent; }
 .fact { min-width:0; padding:1.1rem; border:0; border-inline-start:1px solid var(--color-rule); border-radius:0; background:transparent; box-shadow:none; }
 .fact:first-child { border-inline-start:0; }
 .fact span { color:var(--color-muted); font-size:.78rem; }
@@ -83,14 +83,14 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 /* Detail sweep: book cover, content cards, footer and consent controls */
 .container { width:min(calc(100% - clamp(2rem,5vw,4rem)),1280px); margin-inline:auto; }
 .hero-copy,.hero-content { max-width:64ch; }
-.book-cover,.cover-frame,.cover-thumb { position:relative; overflow:clip; border:0; border-radius:var(--radius-card); background:var(--color-paper-2); box-shadow:none; }
+.book-cover,.cover-frame,.cover-thumb { position:relative; overflow:clip; color:var(--color-ink); border:0; border-radius:var(--radius-card); background:var(--color-paper-2); box-shadow:none; }
 .cover-frame::after,.book-cover::after { position:absolute; inset:0; content:""; pointer-events:none; border:1px solid var(--color-rule-2); -webkit-mask:conic-gradient(at var(--tick) var(--tick),transparent 75%,var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask:conic-gradient(at var(--tick) var(--tick),transparent 75%,var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
 .content-section { background:var(--color-paper); color:var(--color-ink); }
 .card,.feature-card,.quote-card,.download-card { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:transparent; color:var(--color-ink); box-shadow:none; }
 .feature-card h3,.quote-card h3,.download-card h3 { color:var(--color-ink); font-weight:400; }
 .feature-card p,.quote-card p,.download-card p { color:var(--color-ink-2); }
 .quote-card { border-inline-start:2px solid var(--color-rule-2); padding-inline-start:1.2rem; }
-.download-card { background:var(--color-paper-2); padding:clamp(1.25rem,3vw,2.25rem); }
+.download-card { color:var(--color-ink); background:var(--color-paper-2); padding:clamp(1.25rem,3vw,2.25rem); }
 .footer-top { border-bottom:1px solid var(--color-rule); }
 .footer-brand { color:var(--color-ink); }
 .footer-links a,.footer-icon { color:var(--color-muted); }
