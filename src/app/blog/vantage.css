@@ -226,3 +226,19 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme button.analytics-consent__accept { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 .blog-theme button.analytics-consent__reject,.blog-theme button.analytics-preferences { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 .blog-theme .analytics-preferences { background:var(--color-paper-2); }
+
+
+/* Audit follow-up: keep archive cards readable at tablet widths. */
+@media (min-width:40.001rem) and (max-width:60rem) {
+  .blog-theme .blog-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* The article's server-rendered light default must also theme the shared blog chrome. */
+.blog-theme:has(.blog-article-main[data-reader-theme="light"]) {
+  --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
+  --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
+  --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
+  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light);
+  color-scheme:light;
+}
+.blog-theme .blog-prose-content { font-weight:400; line-height:1.88; }
+.blog-theme .blog-reading-tools button { min-width:40px; min-height:40px; }
