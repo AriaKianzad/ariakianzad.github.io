@@ -499,7 +499,7 @@
       "#post-toc":"toc_enabled","#post-dropcap":"drop_cap","#post-width":"content_width",
     };
     Object.entries(fields).forEach(([selector,key])=>{
-      const value=key==="accent_color"&&["#a86f54","#7b3f58"].includes(String(post[key]||"").toLowerCase())?"#782C44":post[key];
+      const value=key==="accent_color"&&["#a86f54","#7b3f58","#782c44"].includes(String(post[key]||"").toLowerCase())?"#D8F36A":post[key];
       setField(selector,value);
     });
     renderPostCategoryControls(post.categories,post.primary_category||post.category||"");
@@ -1674,7 +1674,7 @@
     const check=(id)=>$("#"+id).checked;
     return {
       title:get("setting-title"),tagline:get("setting-tagline"),description:get("setting-description"),
-      background_theme:document.querySelector('input[name="setting-theme"]:checked')?.value||"paper",
+      background_theme:document.querySelector('input[name="setting-theme"]:checked')?.value||"dark",
       accent_color:get("setting-accent"),card_style:get("setting-card-style"),layout_style:get("setting-layout"),
       content_width:get("setting-width"),default_language:get("setting-language"),posts_per_page:Number(get("setting-per-page")),
       heading_scale:Number(get("setting-heading-scale")),body_line_height:Number(get("setting-line-height")),
@@ -1702,7 +1702,7 @@
     set("setting-title",settings.title);set("setting-tagline",settings.tagline);set("setting-description",settings.description);
     set("setting-intro-title",settings.intro_title);set("setting-intro-body",settings.intro_body);set("setting-footer",settings.footer_note);
     const storedAccent=String(settings.accent_color||"").toLowerCase();
-    set("setting-accent",["#a86f54","#7b3f58"].includes(storedAccent)?"#782C44":(settings.accent_color||"#782C44"));
+    set("setting-accent",["#a86f54","#7b3f58","#782c44"].includes(storedAccent)?"#D8F36A":(settings.accent_color||"#D8F36A"));
     set("setting-card-style",settings.card_style);set("setting-layout",settings.layout_style);
     set("setting-width",settings.content_width);set("setting-language",settings.default_language);set("setting-per-page",settings.posts_per_page);
     set("setting-heading-scale",settings.heading_scale);set("setting-line-height",settings.body_line_height);
@@ -1715,7 +1715,7 @@
     check("setting-sitemap-articles",settings.sitemap_include_articles);check("setting-breadcrumbs",settings.breadcrumbs_enabled);
     check("setting-open-graph",settings.open_graph_enabled);
     renderCategoryManager(settings);
-    const theme=document.querySelector('input[name="setting-theme"][value="'+(settings.background_theme||"paper")+'"]');if(theme)theme.checked=true;
+    const storedTheme=settings.background_theme==="paper"?"dark":settings.background_theme==="light"?"white":(settings.background_theme||"dark");const theme=document.querySelector('input[name="setting-theme"][value="'+storedTheme+'"]');if(theme)theme.checked=true;
     check("setting-search",settings.show_search);check("setting-categories",settings.show_categories);
     check("setting-featured",settings.show_featured);check("setting-readtime",settings.show_reading_time);
     check("setting-toc",settings.show_toc);check("setting-related",settings.show_related_posts);
