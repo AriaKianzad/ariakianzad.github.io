@@ -716,7 +716,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
 }
 .home-page .hero__title {
   order: 1;
-  max-width: 9ch;
+  max-width: 12ch;
   font-size: clamp(3.75rem, 6.1vw, 6.5rem);
   font-weight: 300 !important;
   line-height: 1.02;
