@@ -1,26 +1,17 @@
-export default function HeroVisual({ showAnnotations = true }: { showAnnotations?: boolean }) {
+export default function HeroVisual() {
   return (
     <div className="hero-visual" data-hero-visual aria-hidden="true">
       <div className="hero-visual__fallback">
-        <img className="hero-visual__fallback-art" src="/hero-signal-fallback.svg" alt="Abstract orbital signal illustration" width={1200} height={900} />
+        <img
+          className="hero-visual__fallback-art"
+          src="/hero-signal-fallback.svg"
+          alt=""
+          width={1200}
+          height={900}
+          decoding="async"
+        />
       </div>
       <canvas className="signal-canvas" data-signal-canvas />
-      {showAnnotations ? (
-        <>
-          <span className="hero-visual__label hero-visual__label--top">
-            Live signal / 01
-          </span>
-          <span className="hero-visual__label hero-visual__label--side">
-            Research<br />Position<br />Meaning
-          </span>
-          <span className="hero-visual__label hero-visual__label--bottom">
-            Signal / noise
-          </span>
-          <span className="hero-visual__label hero-visual__label--touch">
-            Touch to shift the signal
-          </span>
-        </>
-      ) : null}
     </div>
   );
 }
