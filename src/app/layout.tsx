@@ -5,6 +5,7 @@ import { site, socials, knowsAbout, rexo } from "@/lib/site";
 import { SiteChrome } from "@/components/SiteChrome";
 import { getBlogPosts, getBlogSettings } from "@/lib/blog-data";
 import { getBlogInlineStyleHashes } from "@/lib/blog-style-variables";
+/* Base primitives → shared structure → retained page rules → canonical Vantage theme. */
 import "./globals.css";
 import "./chrome.css";
 import "./sections.css";

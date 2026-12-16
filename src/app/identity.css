@@ -1,63 +1,6 @@
 /* Design Read: an independent brand strategist's editorial portfolio for founders and teams; precise, research-led, tactile, quietly confident. Visual language: contemporary editorial field notes. ENERGY 2 / RHYTHM 3 / MOTION 2. Paper and forest establish trust and depth; signal-lime marks the decisive insight. Estedad carries Persian editorial reading; restrained mono labels evoke research notation. The sculptural signal instrument connects strategy, positioning and expression across the portfolio, journal, book and workspaces. */
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, preserve the existing 3D signal as the authored signature and make the surrounding system earn it. */
 
-:root {
-  --bg: oklch(95% 0.018 112);
-  --bg-raised: oklch(97% 0.012 112);
-  --bg-soft: oklch(91% 0.022 112);
-  --ink: oklch(21% 0.026 155);
-  --ink-soft: oklch(31% 0.025 155);
-  --muted: oklch(43% 0.022 155);
-  --line: oklch(77% 0.022 145 / 0.78);
-  --line-strong: oklch(43% 0.025 155 / 0.62);
-  --accent: oklch(39% 0.105 155);
-  --accent-soft: oklch(49% 0.105 155);
-  --accent-dark: oklch(28% 0.078 155);
-  --signal: oklch(86% 0.17 112);
-  --signal-soft: oklch(91% 0.12 112);
-  --signal-dark: oklch(65% 0.13 112);
-  --panel-dark: oklch(24% 0.055 155);
-  --panel-dark-soft: oklch(30% 0.065 155);
-  --panel-ink: oklch(95% 0.018 112);
-  --panel-ink-soft: oklch(88% 0.025 125);
-  --panel-muted: oklch(78% 0.025 135);
-  --panel-line: oklch(90% 0.025 125 / 0.22);
-  --reader-dark-paper: oklch(22% .035 155);
-  --reader-dark-surface: oklch(27% .045 155);
-  --reader-dark-deep: oklch(31% .05 155);
-  --reader-dark-ink: oklch(94% .018 112);
-  --reader-dark-ink-soft: oklch(85% .025 125);
-  --reader-dark-muted: oklch(75% .025 135);
-  --reader-dark-line: oklch(82% .025 135 / .22);
-  --reader-dark-line-strong: oklch(82% .025 135 / .4);
-  --reader-dark-accent: oklch(78% .14 112);
-  --reader-dark-accent-soft: oklch(85% .12 112);
-  --reader-dark-panel: oklch(17% .03 155);
-  --reader-light-paper: oklch(96% .014 92);
-  --reader-light-surface: oklch(98% .009 92);
-  --reader-light-deep: oklch(91% .02 92);
-  --reader-light-ink: oklch(23% .025 155);
-  --reader-light-ink-soft: oklch(33% .025 155);
-  --reader-light-muted: oklch(46% .022 155);
-  --reader-light-line: oklch(68% .025 130 / .25);
-  --reader-light-line-strong: oklch(45% .025 155 / .5);
-  --reader-light-accent: oklch(39% .105 155);
-  --reader-light-accent-soft: oklch(49% .105 155);
-  --reader-light-accent-dark: oklch(28% .078 155);
-  --visual-border: oklch(48% .07 155 / .45);
-  --rexo-watermark: oklch(90% .03 120 / .055);
-  --shell: 1320px;
-  --gutter: clamp(1.2rem, 5vw, 5.2rem);
-  --header-h: 74px;
-  --section-space: clamp(5rem, 9vw, 8.5rem);
-  --column-gap: clamp(2rem, 5vw, 5rem);
-  --duration-fast: 140ms;
-  --duration: 220ms;
-  --duration-slow: 480ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  color-scheme: light;
-}
-
 html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
 body {
@@ -407,8 +350,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   .rexo-panel__body { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  :root { --gutter: 1.1rem; --section-space: 4.5rem; --header-h: 66px; }
-  .wordmark__copy small { display: none; }
+.wordmark__copy small { display: none; }
   .site-nav__link { min-height: 60px; font-size: clamp(1.4rem, 6vw, 2rem); }
   html[data-js] .site-nav__list { background: var(--bg); }
   .hero__title { font-size: clamp(2.85rem, 12.2vw, 4.4rem); }
