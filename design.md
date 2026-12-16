@@ -6,6 +6,11 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Genre: editorial modern-minimal.
 - Theme: Dusk (by request), adapted to the site's own identity and content.
 - Posture: restrained, atmospheric, precise.
+
+## Liveliness
+- Design Read: personal brand portfolio and Persian editorial publication for clients, collaborators and readers; Dusk-informed editorial modern-minimal.
+- Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
+- Rationale: measured visual energy keeps the portfolio credible; varied editorial compositions create rhythm across distinct page types; the folded signal ribbon is the only continuous motion and respects reduced-motion preferences.
 - Signature: the existing folded signal ribbon point cloud; the 3D scene is preserved, not replaced with stock or generated landscape photography.
 - Typography: locally hosted Estedad for Persian and Latin content. No remote font dependency; Geist Mono is reserved for code or technical values.
 - Architecture: Next.js static export, GitHub Pages and existing standalone HTML workspaces remain unchanged.
