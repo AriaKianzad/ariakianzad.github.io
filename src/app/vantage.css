@@ -3,14 +3,14 @@
 :root {
   --color-paper: oklch(13.5% 0.012 235); --color-paper-2: oklch(17% 0.014 235); --color-paper-3: oklch(21% 0.016 235);
   --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(82% 0.012 230); --color-muted: oklch(66% 0.016 230);
-  --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
+  --color-rule: oklch(32% 0.014 235); --color-rule-2: oklch(47% 0.016 235);
   --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126); --color-focus: oklch(89% 0.19 126);
   --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
   --color-slot: oklch(21% 0.016 235); --mask-solid: oklch(96% 0.005 235);
   /* Compatibility tokens for the existing chrome and component stylesheets. */
   --bg:#10171D; --bg-raised:#17232B; --bg-soft:#202D37;
   --ink:#E6EDF1; --ink-soft:#C2CDD5; --muted:#A5B2BC;
-  --line:#465663; --line-strong:#526370;
+  --line:#657581; --line-strong:#7B8B96;
   --accent:#D6F55C; --accent-hi:#E2F78A; --accent-ink:#10171D; --focus:#D6F55C;
   --signal:#D6F55C; --signal-soft:#D6F55C;
   --point-low:#465663; --point-high:#E6EDF1;
@@ -26,7 +26,7 @@
 }
 html,body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); }
-body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 300; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 400; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body::before { display: none; }
 ::selection { color: var(--color-accent-ink); background: var(--color-accent); }
 :where(h1,h2,h3,h4) { color: var(--color-ink); font-family: var(--font-display); font-weight: 300; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -227,3 +227,11 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 .not-found-back:hover { border-color:var(--color-accent); color:var(--color-accent); }
 
 .analytics-consent__copy :where(h2,strong) { margin:0; color:var(--color-ink); font-size:1rem; font-weight:400; letter-spacing:0; }
+
+
+/* Audit follow-up: semantic control borders stay distinct from decorative rules. */
+:root { --color-control-border: oklch(47% .016 235); --color-control-border-hover: oklch(58% .018 235); }
+:where(input,select,textarea) { border-color:var(--color-control-border); }
+:where(button,.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary) { border-color:var(--color-control-border); }
+:where(input,select,textarea,button,.button,.header-cta,.menu-btn):hover:not(:disabled) { --_control-hover:var(--color-control-border-hover); }
+:where(input,select,textarea):focus-visible { border-color:var(--color-focus); }
