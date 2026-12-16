@@ -816,3 +816,81 @@ body:has(.home-page) {
 @media (max-width: 420px) {
   .home-page .hero__grid .hero-visual { height: min(76vw, 360px) !important; }
 }
+
+
+/* The expertise section is a ruled feature ledger, not a row of cards. */
+.home-page .expertise-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.home-page .expertise-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 7.5rem);
+  min-height: 0;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.home-page .expertise-card h3 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  font-weight: 300 !important;
+  line-height: 1.25;
+}
+.home-page .expertise-card__body {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 65ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.home-page .expertise-card__tags { display: none !important; }
+.home-page .method-step__output,
+.home-page .rexo-panel__meta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-page .about__signature {
+  margin: 2rem 0 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+.home-page .hero-visual { overflow: visible; }
+.home-page .hero-visual::after { pointer-events: none; }
+.home-page .hero-visual__fallback { pointer-events: none; }
+.home-page .signal-canvas {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+.home-page .note-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+@media (max-width: 60rem) {
+  .home-page .expertise-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .home-page .expertise-card h3,
+  .home-page .expertise-card__body {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
