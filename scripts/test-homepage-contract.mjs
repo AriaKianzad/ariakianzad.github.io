@@ -234,7 +234,7 @@ assert.ok(!faviconSource.includes('fill="#FBFBF7"') &&
   faviconSource.includes('stroke="#E6EDF1"') &&
   faviconSource.includes('fill="#D6F55C"') &&
   faviconSource.includes('<path d="M108 356 181 155'),
-  "the shared favicon must have a transparent outer canvas, a forest tile, a mineral monogram and a chartreuse signal dot");
+  "the shared favicon must have a transparent outer canvas, a dark steel tile, a pale steel monogram and a lime signal dot");
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
