@@ -1434,9 +1434,10 @@ assert.ok(blogVantageCss.includes("outline:3px solid var(--color-ink) !important
 assert.ok(blogVantageCss.includes(".blog-theme .blog-card-meta > span { color:var(--color-accent) !important; }"),
   "category labels must use the active high-contrast accent rather than the retired dark accent");
 assert.ok(blogVantageCss.includes("grid-auto-rows:auto;") &&
-  blogVantageCss.includes(".blog-theme .blog-card-bottom { position:static; flex:0 0 auto; margin-top:1rem; }") &&
-  blogVantageCss.includes("max-height:5.25em;"),
-  "archive card copy must size naturally without the CTA overlapping title or excerpt text");
+  blogVantageCss.includes(".blog-theme .blog-card-copy {\n  display:block !important;") &&
+  blogVantageCss.includes("max-height:none !important;") &&
+  blogVantageCss.includes(".blog-theme .blog-card-bottom {\n  position:static !important;"),
+  "archive card copy must use normal document flow and show complete excerpts before its CTA");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-card-image img,") &&
   blogVantageCss.includes("object-fit:contain; object-position:center;"),
   "archive and article imagery must preserve the complete 1920×1080 source frame");
