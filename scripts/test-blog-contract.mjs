@@ -1442,3 +1442,14 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-card-image img,") &&
   blogVantageCss.includes("object-fit:contain; object-position:center;"),
   "archive and article imagery must preserve the complete 1920×1080 source frame");
 
+
+
+assert.ok(blogVantageCss.includes(".blog-theme :is(h1,h2,h3,h4,h5,h6,strong,b,button,.button) { font-weight:500 !important; }"),
+  "blog display, body emphasis and controls must stay within the three-weight Dusk type system");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-category-filters button[aria-pressed=\"true\"]") &&
+  blogVantageCss.includes("background:transparent !important;") &&
+  blogVantageCss.includes(".blog-theme .blog-reading-themes button.is-active"),
+  "selected blog filters and reader settings must use outlined states rather than competing filled primaries");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-reading-time-unit { font-size:12px !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-share-copy { min-height:44px !important; height:auto !important; }"),
+  "reading metadata and share controls must meet minimum legibility and touch-target sizes");
