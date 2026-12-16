@@ -549,6 +549,6 @@ assert.ok(bookVantageStyles.includes(".credits-panel :where(a,button):focus-visi
   "focus indicators inside light credit wells must use the dark well ink");
 assert.ok(vantageStyles.includes(".expertise .section-index,") &&
   vantageStyles.includes("color:var(--color-muted);") &&
-  vantageStyles.includes("Hallmark · waive 58"),
+  vantageStyles.includes("Hallmark · waived 58"),
   "homepage section indices must be legible and the user-approved expertise triptych exception documented");
 
