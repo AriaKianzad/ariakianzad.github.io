@@ -101,7 +101,7 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .footer-links a:hover { color:var(--color-accent); }
 .analytics-consent { border:0; border-top:1px solid var(--color-rule); border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
 .analytics-consent__copy { color:var(--color-ink-2); }
-buttonbutton.analytics-consent__accept { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
+button.analytics-consent__accept { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 button.analytics-consent__reject,button.analytics-preferences { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 .rexo-agency,.telegram,.instagram-dot { color:var(--color-muted); }
 
