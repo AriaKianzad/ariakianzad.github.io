@@ -353,3 +353,6 @@ button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--focus-ring) !important;
   box-shadow: none !important;
 }
+
+
+/* Hallmark · waived 85 · the final email field is a private authentication login, not a mailing-list sign-up. */
