@@ -12,15 +12,15 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Architecture: Next.js static export, GitHub Pages and existing standalone HTML workspaces remain unchanged.
 
 ## Tokens
-- Paper token: --color-paper = #111A20; raised surfaces: #19252D and #22313A.
+- Paper token: --color-paper = #10171D; raised surfaces: #19252D and #22313A.
 - Raised surface token: --color-paper-2 = oklch(17% 0.014 235).
 - Deep surface token: --color-paper-3 = oklch(21% 0.016 235).
 - Ink token: --color-ink = oklch(95% 0.006 230).
 - Secondary ink token: --color-ink-2 = oklch(82% 0.012 230).
 - Muted token: --color-muted = oklch(66% 0.016 230).
 - Rule tokens: #43515B for quiet dividers and #6D7D87 for stronger edges.
-- Signal tokens: #D7F36A and hover #E5F8A0. The lime is reserved for primary actions, focus and selected states.
-- Signal ink: #1B2413. Dark blue-charcoal and steel communicate stability and precision; the restrained lime provides a high-contrast attention cue. Light reading modes use a deep botanical green on warm-neutral paper.
+- Signal tokens: #D6F55C and hover #E2F78A. The lime is reserved for primary actions, focus and selected states.
+- Signal ink: #17210E. Dark blue-charcoal and steel communicate stability and precision; the restrained lime provides a high-contrast attention cue. Light reading modes use a deep botanical green on warm-neutral paper.
 - Point values: --point-lo, --point-mid and --point-hi stay within the steel family; the scan signal uses the accent token.
 - Display and body: locally hosted Estedad. H1 400, H2 450, H3/H4 500; body 400. Size, line-height and spacing reinforce semantic heading levels.
 - Card radius: 4px; pill controls: 999px; no decorative shadows.
