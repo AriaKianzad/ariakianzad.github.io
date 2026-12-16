@@ -431,3 +431,27 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
   -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
   mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
 }
+
+
+/* Vantage primary actions: override the legacy !important button palette. */
+.button-primary,
+.button-primary:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-dark) !important;
+  border-radius: 999px !important;
+}
+.button-primary:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-soft) !important;
+}
+.download-panel .button-primary,
+.download-panel .button-primary:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-dark) !important;
+}
+.download-panel .button-primary:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-soft) !important;
+}
