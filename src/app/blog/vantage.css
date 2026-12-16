@@ -25,6 +25,12 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme.theme-paper,.blog-theme[data-reader-theme="dark"] {
   --color-paper:var(--blog-paper-base); --color-paper-2:var(--blog-paper-base-2); --color-paper-3:var(--blog-paper-base-3); color-scheme:dark;
 }
+.blog-theme[data-reader-theme="light"] {
+  --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
+  --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
+  --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
+  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); color-scheme:light;
+}
 .blog-theme.theme-white {
   --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
