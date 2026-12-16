@@ -63,6 +63,7 @@
   z-index: 1;
 }
 .not-found-number {
+  display: none;
   color: var(--bg-soft);
   font: 350 clamp(130px, 26vw, 300px)/.8 var(--font-display);
   letter-spacing: -.1em;
