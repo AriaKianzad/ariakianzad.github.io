@@ -107,7 +107,7 @@ button, input, textarea, select { font: inherit; }
 .header-cta:hover { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--panel-ink); }
 .menu-btn { border-color: var(--line-strong); border-radius: 2px; background: transparent; }
 .menu-btn__label { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
-.skip-link { background: var(--accent); color: var(--panel-ink); }
+.skip-link { background: var(--accent); color: var(--accent-dark); }
 
 /* Homepage: an editorial cover, one real signal object, then a clear argument. */
 .hero {
