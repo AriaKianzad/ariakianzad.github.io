@@ -235,3 +235,9 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 :where(button,.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary) { border-color:var(--color-control-border); }
 :where(input,select,textarea):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
 :where(.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary):hover { border-color:var(--color-control-border-hover); }
+
+
+/* Touch-target audit: retain the visual treatment while meeting the 44px minimum. */
+.header-cta,
+.copy-btn,
+.not-found-back { min-height:44px; }

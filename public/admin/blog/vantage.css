@@ -185,3 +185,22 @@ td { color:var(--color-ink-2); }
 :where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select,.editor-main textarea,.settings-section input,.settings-section select,.search-input,.list-toolbar select,.format-tools button,.button-light,.login-back,.back-button,.file-button,.ad-file-button,.ad-reset-clicks) { border-color:var(--color-control-border); }
 :where(input,select,textarea,button,.button,.side-link,.format-tools button):focus-visible { outline-color:var(--color-focus); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button-light,.back-button,.file-button,.ad-file-button,.ad-reset-clicks,.format-tools button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
+
+
+/* Touch-target audit: CMS controls keep a 44px minimum interactive area. */
+.button,
+.button-dark,
+.button-light,
+.button-primary,
+.button-full,
+.login-back,
+.back-button,
+.post-row-actions button,
+.post-row-actions a,
+.file-button,
+.image-insert-dialog-actions button,
+.ad-file-button,
+.ad-reset-clicks,
+.side-link {
+  min-height:44px;
+}
