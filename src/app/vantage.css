@@ -67,7 +67,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem)
 body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 400; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body::before { display: none; }
 ::selection { color: var(--color-accent-ink); background: var(--color-accent); }
-:where(h1,h2,h3,h4) { color: var(--color-ink); font-family: var(--font-display); font-weight: 300; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+:where(h1,h2,h3,h4) { color: var(--color-ink); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 :where(p,li) { text-wrap: pretty; }
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 :where(button,input,select,textarea) { font: inherit; }
@@ -97,7 +97,7 @@ body::before { display: none; }
 .hero::before { display:none; }
 .hero__grid { min-height:min(560px,calc(100svh - var(--header-h) - 180px)); grid-template-columns:minmax(0,1fr) minmax(0,.94fr); gap:clamp(1.5rem,4vw,4rem); }
 .hero__copy { max-width:700px; padding-block:.5rem; }
-.hero__title { max-width:10ch; color:var(--color-ink); font-size:clamp(3.2rem,5.85vw,5.25rem); font-weight:300; line-height:1; letter-spacing:-.045em; }
+.hero__title { max-width:10ch; color:var(--color-ink); font-size:clamp(3.2rem,5.85vw,5.25rem); font-weight:500; line-height:1; letter-spacing:-.045em; }
 .hero__title-line { display:block; }
 .hero__title-line em { color:inherit; font-style:normal; font-weight:inherit; }
 .hero__title-line em::after { display:none; }
@@ -284,10 +284,10 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 :where(.home-page h1,.blog-theme h1) { font-size:clamp(2.5rem,5vw,4.8rem); line-height:1.12; }
 :where(.home-page h2,.blog-theme h2) { font-size:clamp(1.8rem,3.4vw,3rem); line-height:1.2; }
 :where(.home-page h3,.home-page h4,.blog-theme h3,.blog-theme h4) { font-size:clamp(1.15rem,1.7vw,1.55rem); line-height:1.4; }
-.home-page :where(h1),.blog-theme :where(h1) { font-weight:400; }
+.home-page :where(h1),.blog-theme :where(h1) { font-weight:500; }
 .home-page :where(h2),.blog-theme :where(h2) { font-weight:450; }
 .home-page :where(h3,h4),.blog-theme :where(h3,h4) { font-weight:500; }
-.home-page .hero__title { font-weight:400; }
+.home-page .hero__title { font-weight:500; }
 .home-page .section-heading,
 .home-page .manifesto__heading,
 .home-page .rexo-panel h2,
