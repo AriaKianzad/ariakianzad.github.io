@@ -1,0 +1,54 @@
+# Design: Aria Kianzad
+
+The locked visual system for the personal website, Persian editorial blog, book microsite, analytics dashboard and editorial CMS. The same Vantage language is shared across the project; each product keeps its own information architecture and task-specific composition.
+
+## System
+- Genre: modern-minimal with editorial reading patterns.
+- Shape: portfolio Stage hero, long-document book page, editorial index and article reader, application shells for analytics and CMS.
+- Theme: Vantage (by request), object/steel.
+- Posture: restrained.
+- Signature: a measured point-cloud object with one lime scan signal.
+- Typography: locally hosted Estedad for Persian and Latin content; Geist Mono is not used as decorative UI typography.
+- Architecture: Next.js static export, GitHub Pages and existing standalone HTML workspaces remain unchanged.
+
+## Tokens
+- Paper: oklch(13.5% 0.012 235).
+- Raised surface: oklch(17% 0.014 235).
+- Deep surface: oklch(21% 0.016 235).
+- Ink: oklch(95% 0.006 230).
+- Secondary ink: oklch(82% 0.012 230).
+- Muted: oklch(66% 0.016 230).
+- Rule: oklch(27% 0.014 235); strong rule: oklch(34% 0.016 235).
+- Signal: oklch(89% 0.19 126); signal hover: oklch(93% 0.17 126).
+- Signal ink: oklch(19% 0.04 126).
+- Display and body: Estedad, weight 300 by default; 400 for controls and small headings.
+- Card radius: 4px; pill controls: 999px; no decorative shadows.
+- Container: 1360px maximum; gutters scale with viewport.
+
+## Components
+- Primary action: lime pill, 48px minimum height, dark signal ink.
+- Secondary action: transparent with a hairline border or a text link.
+- Inputs: raised surface, 1px strong rule, 4px radius, visible lime focus ring.
+- Cards: reserved for independently interactive or distinct content; otherwise use open rows and rules.
+- Frames: hairline borders with 10px corner ticks for the hero scan and selected media.
+- Figures: tabular numerals, Estedad, no monospace decoration.
+- Labels: sentence case, no tracking, no all-caps eyebrows.
+
+## Page variants
+- Homepage: Stage hero with point-cloud scan, then manifesto, expertise, method, Rexo, notes, about and contact.
+- Blog: editorial archive, article index and long-form reading measure; reader controls and progress remain functional.
+- Book: long-document anatomy; existing cover and download action remain the focal content.
+- Analytics: data-dense application shell with one coherent table/chart language.
+- CMS: editor-first application shell; writing, media, SEO, settings and publishing controls retain their existing behavior.
+
+## Motion
+- Character: brisk and restrained.
+- Point cloud: slow rotation, scan sweep every seven seconds, pointer influence kept subtle; pause when off-screen.
+- UI: color changes for hover, instant focus rings, no generic scroll choreography.
+- Reduced motion: static scan frame; all functional states remain available.
+
+## Responsive
+- Layout breakpoint: 60rem.
+- Type breakpoint: 40rem.
+- No horizontal page overflow; tables and code blocks may scroll inside their own containers.
+- Reading columns remain readable and mobile navigation/workspace controls reflow in logical order.
