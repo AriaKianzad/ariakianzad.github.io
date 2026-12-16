@@ -74,6 +74,7 @@ export function initSignalScene(host: HTMLElement) {
   pointGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
   const pointMaterial = new THREE.ShaderMaterial({
+    vertexColors: true,
     transparent: true,
     depthWrite: false,
     uniforms: {
@@ -105,6 +106,7 @@ export function initSignalScene(host: HTMLElement) {
         vec3 limeSignal = vec3(0.84, 0.96, 0.36);
         vec3 finalColor = mix(vColor, limeSignal, clamp(sweep * 0.9, 0.0, 0.92));
         gl_FragColor = vec4(finalColor, pointShape * 0.94);
+        #include <colorspace_fragment>
         if (gl_FragColor.a < 0.02) discard;
       }
     `,
