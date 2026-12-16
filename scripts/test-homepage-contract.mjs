@@ -569,7 +569,7 @@ assert.ok(page.includes('<details className="expertise-card__details">') &&
 const adminVantageStyles = await read("public/admin/vantage.css");
 const adminBlogVantageStyles = await read("public/admin/blog/vantage.css");
 assert.ok(adminBlogVantageStyles.includes(".editor-richtext blockquote,") &&
-  adminBlogVantageStyles.includes("color:var(--color-ink-2);"),
+  adminBlogVantageStyles.includes("color:var(--color-ink);"),
   "admin editor blockquotes must use readable text on the dark quote surface");
 assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !important;") &&
   adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
@@ -578,7 +578,8 @@ assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !importan
   adminVantageStyles.includes("background:transparent !important;") &&
   adminVantageStyles.includes("font-variant-numeric:tabular-nums;"),
   "admin fields, filled actions, selected ranges, numeric metrics and keyboard focus must meet Dusk contrast and alignment rules");
-assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-4") &&
+assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-5") &&
+  adminDashboard.includes("redesign.css?v=20261216-dusk-3") &&
   adminDashboard.includes("vantage.css?v=20261216-dusk-5") &&
-  adminBlogDashboard.includes("vantage.css?v=20261216-dusk-2"),
+  adminBlogDashboard.includes("vantage.css?v=20261216-dusk-3"),
   "standalone book, admin dashboard and admin editor must cache-bust their final Dusk stylesheet revisions");
