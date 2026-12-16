@@ -528,3 +528,27 @@ assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;
   bookVantageStyles.includes(".topic-card {\n  border:0 !important;") &&
   bookVantageStyles.includes(".audience-list li { border:0 !important; }"),
   "book topic and audience sections must avoid repetitive horizontal dividers");
+
+
+assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div className="hero__actions"'),
+  "the homepage descriptor must follow the hero actions instead of creating a third pre-action text block");
+assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی؛ <span class="hero-description">') &&
+  !bookPage.includes('<p class="hero-description">'),
+  "book hero supporting copy must remain intact while forming one readable text block before the actions");
+assert.ok(!notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
+  "the root 404 hero must not repeat its status label before the main heading");
+assert.ok(bookVantageStyles.includes(".skip-link {") &&
+  bookVantageStyles.includes("background:var(--color-accent) !important;") &&
+  bookVantageStyles.includes("color:var(--color-accent-ink) !important;"),
+  "book skip navigation must use a contrasting Dusk surface and label pair");
+assert.ok(bookVantageStyles.includes(".hero .hero-actions .button-primary") &&
+  bookVantageStyles.includes(".analytics-consent__copy p { color:var(--color-ink-2) !important; }"),
+  "book primary CTA and analytics consent copy must meet Dusk text contrast");
+assert.ok(bookVantageStyles.includes(".credits-panel :where(a,button):focus-visible") &&
+  bookVantageStyles.includes("outline-color:var(--color-well-ink) !important;"),
+  "focus indicators inside light credit wells must use the dark well ink");
+assert.ok(vantageStyles.includes(".expertise .section-index,") &&
+  vantageStyles.includes("color:var(--color-muted);") &&
+  vantageStyles.includes("Hallmark · waive 58"),
+  "homepage section indices must be legible and the user-approved expertise triptych exception documented");
+
