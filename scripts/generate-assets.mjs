@@ -19,7 +19,6 @@ const wawoff2 = wawoff2Module.default ?? wawoff2Module;
 
 const ROOT = process.cwd();
 const ACCENT = "#10171D";
-const INK = "#E6EDF1";
 const PAPER = "#E6EDF1";
 const SIGNAL = "#D6F55C";
 
