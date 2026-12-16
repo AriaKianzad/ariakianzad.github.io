@@ -3,7 +3,7 @@
 :root {
   --color-paper: oklch(13.5% .012 235); --color-paper-2: oklch(17% .014 235); --color-paper-3: oklch(21% .016 235);
   --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
-  --color-rule: oklch(32% .014 235); --color-rule-2: oklch(47% .016 235);
+  --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
   --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
   --color-slot: oklch(21% .016 235); --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
   --bg:var(--color-paper); --surface:var(--color-paper-2); --raised:var(--color-paper-3);
@@ -107,3 +107,6 @@ th,td,td.number { font-size:12px; }
 .funnel-stage-index,.funnel-stage small,.funnel-stage-rate { font-size:12px; }
 .range-switch button { min-height:40px; font-size:12px; }
 :where(button,a,input):focus-visible { outline-offset:3px; }
+
+:root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+:where(input,select,textarea,.login-card input,.button.secondary,.button.quiet,.range-switch,.range-switch button,.status-pill) { border-color:var(--color-control-border); }
