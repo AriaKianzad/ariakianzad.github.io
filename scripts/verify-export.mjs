@@ -176,8 +176,11 @@ for (const file of files) {
     problems.push(rel + ": inline style attributes are blocked by the strict CSP; use a hashed style block");
   }
 
-  if (["index.html", "blog/index.html", "Mian-e-Ma/index.html"].includes(rel) && !html.includes('src="/brand-logo.png?v=20261128-2"')) {
-    problems.push(rel + ": the original brand logo image is missing from the header");
+  if (["index.html", "blog/index.html"].includes(rel) && !html.includes('src="/favicon.svg?v=20261216-1"')) {
+    problems.push(rel + ": the current SVG brand mark is missing from the header");
+  }
+  if (rel === "Mian-e-Ma/index.html" && !html.includes('src="/brand-logo.png?v=20261128-2"')) {
+    problems.push(rel + ": the book page brand logo image is missing from the header");
   }
   if (rel === "Mian-e-Ma/index.html") {
     const policies = [...html.matchAll(/<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/gi)];
