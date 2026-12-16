@@ -20,7 +20,7 @@
   --dur-micro: 140ms; --dur-short: 240ms; --dur-long: 520ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --visual-border: oklch(42% 0.016 266); --rexo-watermark: color-mix(in srgb, var(--color-ink) 5%, transparent);
-  --color-control-border: #7B8B91; --color-control-border-hover: #8B9AA0;
+  --color-control-border: oklch(49% 0.016 266); --color-control-border-hover: oklch(58% 0.018 266);
   --reader-dark-paper: oklch(17.5% 0.014 268);
   --reader-dark-surface: oklch(21% 0.016 268);
   --reader-dark-deep: oklch(25% 0.017 268);
