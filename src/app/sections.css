@@ -493,6 +493,7 @@ html[data-js] .hero-intro {
    Expertise
    -------------------------------------------------------------------------- */
 
+/* Hallmark · waive 58 · the user explicitly requires these three parallel service pillars to remain in one desktop row; the copy is split across three scannable cards, not presented as one prose block. */
 .expertise {
   padding-top: 0;
 }
