@@ -1,16 +1,16 @@
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: Long Document · motion: brisk */
+/* Hallmark · v2.0.0 · redesign: full · theme: Dusk · dusk: fog/periwinkle-apricot/glass · genre: modern-minimal · posture: committed · shape: Long Document · motion: slow */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, keep the existing cover and download hierarchy primary without turning the book page into a dashboard. */
 :root {
-  --color-paper: oklch(13.5% .012 235); --color-paper-2: oklch(17% .014 235); --color-paper-3: oklch(21% .016 235);
-  --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
-  --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
-  --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
-  --point-lo: oklch(42% .04 245); --point-mid: oklch(70% .04 232); --point-hi: oklch(96% .02 215); --color-slot: oklch(21% .016 235);
-  --mask-solid: oklch(96% .005 235); --column-gap:clamp(1.5rem,3vw,3rem); --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
+  --color-paper: oklch(17.5% .014 268); --color-paper-2: oklch(21% .016 268); --color-paper-3: oklch(25% .017 268);
+  --color-ink: oklch(96% .006 75); --color-ink-2: oklch(85% .010 262); --color-muted: oklch(70% .016 262);
+  --color-rule: oklch(30% .016 266); --color-rule-2: oklch(42% .016 266);
+  --color-accent: oklch(77% .10 274); --color-accent-hi: oklch(84% .085 274); --color-accent-ink: oklch(19% .035 274); --color-focus: oklch(80% .10 274); --color-accent-2: oklch(83% .095 62); --color-well: oklch(95.5% .008 75); --color-well-2: oklch(92% .010 75); --color-well-ink: oklch(21% .016 268); --color-well-muted: oklch(47% .016 265); --color-well-rule: oklch(87.5% .009 75); --color-card: oklch(99.5% .003 75); --glass: oklch(22% .018 268 / .58); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / .10), inset 0 0 0 1px oklch(100% 0 0 / .06); --shadow-card: 0 1px 0 oklch(100% 0 0 / .06) inset, 0 40px 80px -32px oklch(8% .02 268 / .7);
+  --point-lo: oklch(42% .04 245); --point-mid: oklch(70% .04 232); --point-hi: oklch(96% .02 215); --color-slot: oklch(25% .017 268);
+  --mask-solid: oklch(96% .005 235); --column-gap:clamp(1.5rem,3vw,3rem); --tracking-display:-.022em; --display-weight:500;
   --paper:var(--color-paper); --paper-light:var(--color-paper-2); --paper-deep:var(--color-paper-3);
   --ink:var(--color-ink); --ink-soft:var(--color-ink-2); --muted:var(--color-muted);
   --line:var(--color-rule); --line-strong:var(--color-rule-2); --accent:var(--color-accent); --accent-hi:var(--color-accent-hi); --accent-ink:var(--color-accent-ink);
-  --font-vantage:Estedad,Tahoma,sans-serif; --radius-card:4px; --radius-pill:999px; --rule-hair:1px; --tick:10px; color-scheme:dark;
+  --font-vantage:Estedad,Tahoma,sans-serif; --radius-card:18px; --radius-inner:10px; --radius-pill:999px; --rule-hair:1px; --tick:10px; color-scheme:dark;
 }
 html,body { overflow-x:clip; background:var(--color-paper); color:var(--color-ink); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
@@ -20,7 +20,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 ::selection { color:var(--color-accent-ink); background:var(--color-accent); }
 body { font-family:var(--font-vantage); font-weight:300; line-height:1.6; font-synthesis:none; }
-:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:300; letter-spacing:-.035em; line-height:1.12; }
+:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:500; letter-spacing:-.035em; line-height:1.12; }
 :where(a,button,input,textarea,select,summary):focus-visible { outline:2px solid var(--color-accent); outline-offset:4px; }
 .site-header,.header-inner { background:var(--color-paper); color:var(--color-ink); border-color:var(--color-rule); box-shadow:none; }
 .site-header { backdrop-filter:none; }
@@ -30,7 +30,7 @@ body { font-family:var(--font-vantage); font-weight:300; line-height:1.6; font-s
 .main-nav a:hover { color:var(--color-accent); }
 .hero { min-height:min(800px,calc(100svh - 72px)); padding-block:clamp(2.5rem,6vw,5rem); background:var(--color-paper); color:var(--color-ink); }
 .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:var(--column-gap); align-items:center; }
-.hero h1 { max-width:11ch; font-size:clamp(2.6rem,5.8vw,5.25rem); font-weight:300; line-height:1.08; letter-spacing:-.04em; }
+.hero h1 { max-width:11ch; font-size:clamp(2.6rem,5.8vw,5.25rem); font-weight:500; line-height:1.08; letter-spacing:-.04em; }
 .hero-subtitle,.hero-description,.section-lead,.about-copy p,.audience-list li,.not-box p { color:var(--color-ink-2); }
 .hero-description { max-width:58ch; line-height:1.9; }
 .hero-actions { gap:.8rem 1rem; }
@@ -106,3 +106,11 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 .rexo-agency,.telegram,.instagram-dot { color:var(--color-muted); }
 
 .analytics-consent__copy :where(h2,strong) { margin:0; color:var(--color-ink); font-size:1rem; font-weight:400; letter-spacing:0; }
+
+
+/* Dusk book surfaces: preserve the long-form reading flow and download behavior. */
+.site-header,.header-inner { background:var(--glass); border-color:transparent; -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25); backdrop-filter:blur(var(--glass-blur)) saturate(1.25); box-shadow:var(--glass-hi); }
+.hero-visual,.art-frame,.book-cover,.cover-frame,.cover-thumb { border-radius:var(--radius-card); box-shadow:var(--glass-hi),var(--shadow-card); }
+.topics-section,.download-section { background:var(--color-well); color:var(--color-well-ink); }
+.topics-section :is(h1,h2,h3,p,li,a),.download-section :is(h1,h2,h3,p,li) { color:var(--color-well-ink); }
+.topics-section :where(a,button):focus-visible,.download-section :where(a,button):focus-visible { outline-color:var(--color-accent-deep, oklch(44% .13 274)); }
