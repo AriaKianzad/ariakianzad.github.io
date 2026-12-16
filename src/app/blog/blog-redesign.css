@@ -961,3 +961,13 @@ a:focus, a:focus-visible, button:focus, button:focus-visible {
   font-size: 12px;
 }
 .blog-theme small { font-size: 12px !important; }
+
+
+/* Long-document sections have deliberate air; the utility rows remain compact. */
+.blog-theme .blog-article-header-grid { padding-bottom: clamp(6rem, 7.8vw, 7rem); }
+.blog-theme .blog-article-grid { padding-top: clamp(6rem, 8vw, 7rem); }
+.blog-theme .blog-prose-content h2 { margin-top: clamp(7rem, 8.5vw, 8rem); }
+.blog-theme .blog-faq { margin-top: clamp(6rem, 8vw, 7rem); }
+.blog-theme .blog-related { margin-top: clamp(7rem, 8vw, 8rem); }
+.blog-theme .blog-tags,
+.blog-theme .blog-share { margin-block: 1.5rem; }
