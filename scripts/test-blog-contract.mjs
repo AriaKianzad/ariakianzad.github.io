@@ -1081,12 +1081,13 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
   signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
   signalScene.includes("coreGeometry.computeVertexNormals()") &&
-  signalScene.includes("new THREE.IcosahedronGeometry(0.51, 2)") &&
-  signalScene.includes('window.matchMedia("(max-width: 700px)").matches ? 2.5 : 2.35') &&
-  signalScene.includes("visibleHalfHeight / Math.tan") &&
-  !signalScene.includes("new THREE.SphereGeometry(0.92"),
-  "shared asymmetric homepage hero geometry must keep the orbit system inside the blog canvas at responsive sizes");
-assert.ok(signalScene.includes("new THREE.MeshPhysicalMaterial({") && signalScene.includes("new THREE.MeshStandardMaterial({") && signalScene.includes("innerGeometry.dispose()") && signalScene.includes("renderer.dispose()"), "shared homepage hero meshes and WebGL resources must be disposed cleanly");
+  signalScene.includes("const isCompactBlogFrame = host.closest<HTMLElement>(\".blog-intro-visual\") !== null") &&
+  signalScene.includes("isCompactBlogFrame ? 3.2 : 2.45") &&
+  signalScene.includes("camera.position.set(0, 0, 7.2)") &&
+  signalScene.includes("camera.aspect = width / height") &&
+  !/new THREE\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry|new THREE\.SphereGeometry\(0\.92/.test(signalScene),
+  "shared asymmetric point-cloud geometry must fit the blog frame responsively without adding a separate orbit system");
+assert.ok(signalScene.includes("new THREE.ShaderMaterial(") && signalScene.includes("coreGeometry.dispose()") && signalScene.includes("pointGeometry.dispose()") && signalScene.includes("pointMaterial.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersectionObserver?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared point-cloud shader geometry, observers and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
   rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
