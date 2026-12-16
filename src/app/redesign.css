@@ -132,12 +132,12 @@ img, svg, canvas { max-width: 100%; }
   padding: 0.55rem 1rem;
   border: 1px solid var(--ink);
   background: var(--ink);
-  color: var(--panel-ink);
+  color: var(--bg);
   font-size: 13px;
 }
-.header-cta svg { color: var(--panel-ink); }
-.header-cta:hover { border-color: var(--accent); background: var(--accent); color: var(--panel-ink); }
-.header-cta:hover svg { color: var(--panel-ink); }
+.header-cta svg { color: var(--bg); }
+.header-cta:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-dark); }
+.header-cta:hover svg { color: var(--accent-dark); }
 .menu-btn { border-color: var(--line-strong); background: transparent; }
 .skip-link {
   background: var(--ink);
@@ -149,6 +149,7 @@ img, svg, canvas { max-width: 100%; }
   min-height: min(880px, calc(100svh - var(--header-h)));
   padding-block: clamp(3rem, 5vw, 5.5rem) 2rem;
   background: var(--bg);
+  color: var(--ink);
 }
 .hero::before { display: none; }
 .hero__grid {
@@ -193,6 +194,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   margin-inline: 0;
   border: 1px solid var(--line);
   background: var(--bg-soft);
+  color: var(--ink);
 }
 .hero-visual::before { display: none; }
 .hero__signal-list {
@@ -219,7 +221,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .hero-signal__label { color: var(--ink); font-size: 16px; font-weight: 650; }
 .hero-signal__note { color: var(--muted); font-size: 12px; line-height: 1.45; }
 .hero__scroll-cue { color: var(--muted); font-size: 12px; }
-.hero__scroll-line { background: var(--line-strong); }
+.hero__scroll-line { background: var(--line-strong); color: var(--ink); }
 
 /* Homepage sections: rules and type carry hierarchy, not decorative tiles */
 .manifesto__grid {
