@@ -20,7 +20,7 @@ body { font-family:var(--font-ui); font-weight:400; line-height:1.6; font-synthe
 .shell { max-width:1360px; }
 .topbar { border-color:var(--color-rule); background:var(--color-paper); color:var(--color-ink); }
 .brand strong { color:var(--color-ink) !important; font-weight:400; }
-.brand small,.eyebrow,.card-kicker,.muted,.section-subtitle,.intro-note,.metric-foot,.source-note,.analytics-note { color:var(--color-muted) !important; font-family:var(--font-ui); font-weight:300; letter-spacing:0; text-transform:none; }
+.brand small,.eyebrow,.card-kicker,.muted,.section-subtitle,.intro-note,.metric-foot,.source-note,.analytics-note { color:var(--color-muted) !important; font-family:var(--font-ui); font-weight:400; letter-spacing:0; text-transform:none; }
 .brand-mark { border:1px solid var(--color-rule); border-radius:2px; background:var(--color-paper-2); color:var(--color-accent); }
 .site-link { color:var(--color-ink-2); }
 .site-link:hover { color:var(--color-accent); }
@@ -102,7 +102,7 @@ td { color:var(--color-ink-2); }
 
 
 /* Audit follow-up: preserve data density without rendering labels below readable sizes. */
-.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count { font-size:max(12px, .82em); }
+.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count { font-size:max(12px, .82em); font-variant-numeric:tabular-nums; }
 th,td,td.number { font-size:12px; }
 .funnel-stage-index,.funnel-stage small,.funnel-stage-rate { font-size:12px; }
 .range-switch button { min-height:40px; font-size:12px; }
