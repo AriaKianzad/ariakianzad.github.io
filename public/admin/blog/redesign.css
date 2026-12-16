@@ -331,3 +331,17 @@ body { font-family: var(--font-ui); }
 .button-dark:hover,.button-primary:hover { background: var(--accent-soft); }
 .editor-toolbar,.workspace-header,.editor-topbar { border-color: var(--line); }
 .editor-toolbar-title,.editor-richtext { font-family: var(--font-ui); }
+
+
+/* Vantage editor surfaces: one ruled workspace, with complete frames reserved for fields. */
+.login-card, .editor-panel, .settings-panel, .post-panel, .modal, .media-panel, .content-panel, .stat-card, .sticky-panel, .panel, .editor-shell {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+.sidebar { border-inline-end: 1px solid var(--line); border-radius: 0; }
+button { border-radius: 999px; }
+input, textarea, select { border-radius: 4px; }
