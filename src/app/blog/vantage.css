@@ -643,7 +643,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-load-more button,
 .blog-theme .blog-category-filters button { border-radius:var(--radius-pill); }
 .blog-theme.theme-paper,
-.blog-theme[data-reader-theme="dark"] { --color-accent:oklch(77% 0.10 274); --color-accent-hi:oklch(84% 0.085 274); }
+.blog-theme[data-reader-theme="dark"] { --color-accent:var(--reader-dark-accent); --color-accent-hi:var(--reader-dark-accent-soft); }
 
 /* Ensure the archive and article chrome uses the same smoked Dusk surface. */
 .blog-theme .blog-header {
