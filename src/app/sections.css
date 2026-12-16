@@ -1907,3 +1907,9 @@ html[data-js] .hero-intro {
 }
 .expertise-card__details[open] summary::after { content:"−"; }
 .expertise-card__body { margin-top:.75rem; }
+
+
+/* Closed expertise disclosures must remove their body copy from the rendered flow and accessibility tree. */
+.expertise-card__details:not([open]) > .expertise-card__body { display:none !important; }
+.expertise-card__details[open] > .expertise-card__body { display:block; }
+
