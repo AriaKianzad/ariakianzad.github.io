@@ -85,9 +85,10 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
           <p className="blog-category-count">{posts.length.toLocaleString("fa-IR")} نوشته</p>
           <Link className="blog-back-link" href="/blog/">← بازگشت به نوشته‌ها</Link>
         </section>
-        <section className="blog-container blog-listing-section" aria-label={"نوشته‌های دسته‌بندی " + item.name}>
+        <section className="blog-container blog-listing-section" aria-labelledby="blog-category-list-title">
+          <h2 className="blog-listing-heading" id="blog-category-list-title">نوشته‌های این دسته</h2>
           <div className="blog-card-grid">
-            {posts.map((post) => <BlogPostCard key={post.slug} post={post} categoryName={item.name} showReadingTime={settings.show_reading_time} />)}
+            {posts.map((post) => <BlogPostCard key={post.slug} post={post} categoryName={item.name} showReadingTime={settings.show_reading_time} headingLevel="h3" />)}
           </div>
         </section>
       </main>
