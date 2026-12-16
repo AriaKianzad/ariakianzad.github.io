@@ -710,3 +710,6 @@ html[data-js] .site-nav__list { background: var(--bg); }
     display: block;
   }
 }
+
+
+.manifesto__axis { display: none; }
