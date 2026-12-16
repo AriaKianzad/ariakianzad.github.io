@@ -48,6 +48,15 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - UI: color changes for hover, instant focus rings, no generic scroll choreography.
 - Reduced motion: static scan frame; all functional states remain available.
 
+## CSS ownership and cascade
+- `src/app/vantage.css` is the sole source of global theme tokens for the Next.js site, including compatibility aliases consumed by retained selectors.
+- `src/app/globals.css` owns resets and base primitives, not theme values.
+- `chrome.css` and `sections.css` own shared structure. `redesign.css` and `identity.css` retain page-specific selectors and must not introduce competing global token blocks.
+- `vantage.css` remains last in the root layout import order so the active theme and compatibility layer are deterministic.
+- Blog reader palettes are scoped to `.blog-theme`; the blog's current Vantage presentation tokens remain in `src/app/blog/vantage.css`.
+- Standalone CMS and dashboard documents keep local token mirrors because they do not share the Next.js stylesheet runtime.
+- Add global tokens only to `vantage.css`. Do not reintroduce theme tokens in structural stylesheets.
+
 ## Exports
 - Canonical tokens are declared in src/app/vantage.css; the standalone book, analytics and CMS stylesheets mirror the same values because those surfaces are independent static documents.
 - Blog reader variants are derived from the same token family and keep the header synchronized with the active reading theme.
