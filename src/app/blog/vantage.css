@@ -760,8 +760,8 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 
 
 /* Hallmark render follow-up: controls need a visible edge and a theme-aware focus ring. */
-.blog-theme .blog-search { border-color:var(--color-control-border) !important; }
-.blog-theme :is(input,textarea,select) { border-color:var(--color-control-border) !important; }
+.blog-theme .blog-search { border-color:var(--color-muted) !important; }
+.blog-theme :is(input,textarea,select) { border-color:var(--color-muted) !important; }
 .blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible {
   outline:3px solid var(--color-ink) !important;
   outline-offset:3px !important;
