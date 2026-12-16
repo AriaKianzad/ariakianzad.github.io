@@ -53,7 +53,7 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - `src/app/globals.css` owns resets and base primitives, not theme values.
 - `chrome.css` and `sections.css` own shared structure. `redesign.css` and `identity.css` retain page-specific selectors and must not introduce competing global token blocks.
 - `vantage.css` remains last in the root layout import order so the active theme and compatibility layer are deterministic.
-- Blog reader palettes are scoped to `.blog-theme`; the blog's current Vantage presentation tokens remain in `src/app/blog/vantage.css`.
+- Blog reader palette values are defined in the canonical Vantage token block and consumed only by the scoped `.blog-theme` reader variants; the blog's current presentation tokens remain in `src/app/blog/vantage.css`.
 - Standalone CMS and dashboard documents keep local token mirrors because they do not share the Next.js stylesheet runtime.
 - Add global tokens only to `vantage.css`. Do not reintroduce theme tokens in structural stylesheets.
 
