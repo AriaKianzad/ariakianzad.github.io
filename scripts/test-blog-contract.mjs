@@ -1406,3 +1406,16 @@ assert.ok(articleH2Rules.length >= 2 && !articleH2HasVisibleDivider, "article se
 assert.ok(blogRedesignCss.includes("--reader-dark-accent: oklch(77% 0.10 274)") && blogRedesignCss.includes("--reader-light-accent: oklch(48% 0.12 274)"), "reader modes must use Dusk periwinkle rather than the retired pink accent");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual::before") && blogVantageCss.includes("background:transparent !important") && blogVantageCss.includes("max-height:none !important"), "archive hero must be unframed and all article/card imagery must preserve native 16:9 framing");
 assert.ok(blogVantageCss.includes(".blog-table-scroll") && blogVantageCss.includes(".blog-code-header") && blogVantageCss.includes("border-block:0 !important"), "article reading tools, tables, code blocks and related sections must not add horizontal dividers");
+
+
+assert.ok(blogVantageCss.includes("max-width:none !important;") &&
+  blogVantageCss.includes("max-height:none !important;") &&
+  blogVantageCss.includes("justify-self:stretch !important;"),
+  "the archive hero scene must escape the legacy 410px visual cap and fill the complete section");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-header { border-bottom:0 !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-article-meta { border-top:0 !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-article-main .blog-toc-heading::after { display:none !important; }"),
+  "article header, metadata and TOC must not reintroduce horizontal separators");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-card { border-top:0 !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-filter-bar,"),
+  "archive cards and filters should use spacing rather than repeated horizontal rules");
