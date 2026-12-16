@@ -1479,3 +1479,6 @@ assert.ok(bookPageSource.includes('<p class="hero-subtitle"><strong>«میانِ
 
 assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100% !important;") && blogVantageCss.includes("margin-inline:0 !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
   "archive hero must use a full-bleed visual backdrop behind its copy");
+
+assert.ok(blogVantageCss.includes("min-height:min(52rem,calc(100svh - var(--header-h)));"),
+  "archive hero must fill the first viewport with its full-bleed visual backdrop");
