@@ -564,6 +564,10 @@ assert.ok(page.includes('<details className="expertise-card__details">') &&
 
 
 const adminVantageStyles = await read("public/admin/vantage.css");
+const adminBlogVantageStyles = await read("public/admin/blog/vantage.css");
+assert.ok(adminBlogVantageStyles.includes(".editor-richtext blockquote,") &&
+  adminBlogVantageStyles.includes("color:var(--color-ink-2);"),
+  "admin editor blockquotes must use readable text on the dark quote surface");
 assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !important;") &&
   adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
   adminVantageStyles.includes("outline:3px solid var(--color-ink) !important;") &&
