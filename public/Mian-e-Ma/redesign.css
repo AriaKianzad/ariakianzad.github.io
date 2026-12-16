@@ -361,7 +361,7 @@ body { font-family: var(--font-body); }
 .site-header,.header-inner { background: var(--bg); border-color: var(--line); }
 .site-header { backdrop-filter: none; }
 .brand-copy strong,.main-nav a { color: var(--ink); }
-.brand-copy small,.eyebrow,.hero-note,.section-kicker,.credit-label,.font-credit { color: var(--muted); letter-spacing: 0; text-transform: none; }
+.brand-copy small,.eyebrow,.hero-note,.hero-index,.visual-caption,.section-kicker,.credit-label,.font-credit { color: var(--muted); font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
 .hero { background: var(--bg); color: var(--ink); }
 .hero::before { display: none; }
 .hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,.88fr); }
