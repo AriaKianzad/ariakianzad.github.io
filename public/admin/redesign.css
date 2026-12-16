@@ -153,7 +153,7 @@ table td { border-bottom: 1px solid var(--line-soft); }
 
 
 
-a:active { color: var(--accent-dark); }
+a:active { color: var(--accent); }
 button:active, .button:active {
   background: var(--accent-dark);
   color: var(--text);
