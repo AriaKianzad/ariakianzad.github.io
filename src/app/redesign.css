@@ -1,43 +1,8 @@
 /* Hallmark · v2.0.0 · redesign: full · shape: Portfolio Grid · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: Stage · job: hire · signature: existing live 3D orbital visual · nav: edge-aligned · footer: colophon · imagery: existing visual retained · deal: manual */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, retain the live 3D signature while rebuilding the page system around it */
-/* Hallmark · answered F15 · all major two-column sections use the same editorial column gap. */
-
-:root {
-  --bg: oklch(84% 0.012 245);
-  --bg-raised: oklch(93.5% 0.008 245);
-  --bg-soft: oklch(80% 0.012 245);
-  --ink: oklch(16% 0.020 245);
-  --ink-soft: oklch(24% 0.018 245);
-  --muted: oklch(38% 0.016 245);
-  --line: oklch(73% 0.013 240 / 0.8);
-  --line-strong: oklch(32% 0.018 240 / 0.65);
-  --accent: oklch(45% 0.180 350);
-  --accent-soft: oklch(55% 0.160 350);
-  --accent-dark: oklch(37% 0.160 350);
-  --signal: oklch(45% 0.180 350);
-  --signal-soft: oklch(55% 0.160 350);
-  --signal-dark: oklch(37% 0.160 350);
-  --panel-dark: oklch(16% 0.020 245);
-  --panel-dark-soft: oklch(24% 0.018 245);
-  --panel-ink: oklch(93.5% 0.008 245);
-  --panel-ink-soft: oklch(84% 0.012 245);
-  --panel-muted: oklch(73% 0.013 240);
-  --panel-line: oklch(93.5% 0.008 245 / 0.18);
-  --panel-ghost: oklch(93.5% 0.008 245 / 0.04);
-  --shell: 1360px;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
-  --header-h: 76px;
-  --section-space: clamp(6rem, 10vw, 10rem);
-  --column-gap: clamp(2rem, 4vw, 4rem);
-  --duration-fast: 120ms;
-  --duration: 220ms;
-  --duration-slow: 420ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  color-scheme: light;
+/* Legacy page-composition rules. Shared theme tokens are owned by vantage.css. */
 
 
-}
 
 
 html, body {
@@ -356,7 +321,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   .expertise-card:last-child { border-bottom: 0; }
 }
 @media (max-width: 640px) {
-  :root { --header-h: 68px; --gutter: 1.1rem; }
+  
   .site-header__row { gap: 0.5rem; }
   .wordmark__copy small { display: none; }
   .header-cta { min-height: 40px; padding-inline: 0.7rem; }
