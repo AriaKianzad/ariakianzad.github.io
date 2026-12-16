@@ -16,7 +16,7 @@ import "./vantage.css";
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#111A20",
+  themeColor: "#10171D",
   colorScheme: "dark",
 };
 
