@@ -552,3 +552,13 @@ assert.ok(vantageStyles.includes(".expertise .section-index,") &&
   vantageStyles.includes("Hallmark · waived 58"),
   "homepage section indices must be legible and the user-approved expertise triptych exception documented");
 
+
+
+const adminVantageStyles = await read("public/admin/vantage.css");
+assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !important;") &&
+  adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
+  adminVantageStyles.includes("box-shadow:0 0 0 5px var(--color-ink) !important;"),
+  "admin login fields and its primary action must retain high-contrast boundaries and a dual-band focus indicator");
+assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-3") &&
+  adminDashboard.includes("vantage.css?v=20261216-dusk-3"),
+  "standalone book and admin pages must cache-bust their final Dusk stylesheet revisions");
