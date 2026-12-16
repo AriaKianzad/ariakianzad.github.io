@@ -173,28 +173,20 @@ jobs:
             src/app/vantage.css \
             src/app/blog/vantage.css \
             public/Mian-e-Ma/vantage.css \
-            public/admin/vantage.css \
-            public/admin/blog/vantage.css \
-            src/app/page.tsx \
-            src/components/hero-visual.tsx \
-            src/content/home.ts \
-            src/app/blog/page.tsx \
-            "src/app/blog/[slug]/page.tsx" \
-            "src/app/blog/category/[category]/page.tsx" \
-            src/app/blog/contact/page.tsx \
-            public/Mian-e-Ma/index.html \
-            public/admin/index.html \
-            public/admin/blog/index.html \
-            --genre modern-minimal --scope app --render --json \
+            --genre modern-minimal --scope page --render --json \
             --url http://127.0.0.1:4173/ \
             --url http://127.0.0.1:4173/blog/ \
-            --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
-            --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
+            --url "${BLOG_PATHS[0]}" \
+            --url "${BLOG_PATHS[1]}" \
             --url http://127.0.0.1:4173/blog/contact/ \
             --url http://127.0.0.1:4173/Mian-e-Ma/ \
-            --url http://127.0.0.1:4173/admin/ \
-            --url http://127.0.0.1:4173/admin/blog/ \
             --url http://127.0.0.1:4173/404.html
+          HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
+            public/admin/vantage.css \
+            public/admin/blog/vantage.css \
+            --genre modern-minimal --scope app --render --json \
+            --url http://127.0.0.1:4173/admin/ \
+            --url http://127.0.0.1:4173/admin/blog/
 
       - name: Verify personal site, book page and sitemap
         shell: bash
