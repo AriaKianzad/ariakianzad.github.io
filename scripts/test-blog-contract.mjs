@@ -1397,6 +1397,11 @@ assert.match(blogVantageCss, /\.blog-theme \.blog-hero-image img\s*\{[\s\S]*?obj
 assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content img\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9[\s\S]*?object-fit:\s*contain/);
 
 const articleH2Rules = [...blogRedesignCss.matchAll(/\.blog-prose-content h2\s*\{([^}]*)\}/g)].map((match) => match[1]);
-assert.ok(articleH2Rules.length >= 2 && articleH2Rules.every((rule) => !/border-top\s*:|padding-top\s*:\s*1/.test(rule)), "article section headings must not reintroduce horizontal rules or top padding");
+const articleH2HasVisibleDivider = articleH2Rules.some((rule) => {
+  const border = rule.match(/border-top\s*:\s*([^;]+)/)?.[1]?.trim();
+  const padding = rule.match(/padding-top\s*:\s*([^;]+)/)?.[1]?.trim();
+  return (border && border !== "0" && border !== "none") || (padding && !["0", "0px"].includes(padding));
+});
+assert.ok(articleH2Rules.length >= 2 && !articleH2HasVisibleDivider, "article section headings must not reintroduce horizontal rules or top padding");
 assert.ok(blogRedesignCss.includes("--reader-dark-accent: oklch(77% 0.10 274)") && blogRedesignCss.includes("--reader-light-accent: oklch(48% 0.12 274)"), "reader modes must use Dusk periwinkle rather than the retired pink accent");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-intro-visual::before") && blogVantageCss.includes("background:transparent !important") && blogVantageCss.includes("max-height:none !important"), "archive hero must be unframed and all article/card imagery must preserve native 16:9 framing");
