@@ -545,8 +545,12 @@ assert.ok(bookVantageStyles.includes(".hero .hero-actions .button-primary") &&
   bookVantageStyles.includes(".analytics-consent__copy p { color:var(--color-ink-2) !important; }"),
   "book primary CTA and analytics consent copy must meet Dusk text contrast");
 assert.ok(bookVantageStyles.includes(".credits-panel :where(a,button):focus-visible") &&
-  bookVantageStyles.includes("outline-color:var(--color-well-ink) !important;"),
-  "focus indicators inside light credit wells must use the dark well ink");
+  bookVantageStyles.includes("outline-color:var(--color-well-ink) !important;") &&
+  bookVantageStyles.includes(".download-panel .button-primary") &&
+  bookVantageStyles.includes("background:transparent !important;") &&
+  bookVantageStyles.includes(".quick-facts,.facts-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }") &&
+  bookVantageStyles.includes("max-width:64ch;"),
+  "book secondary CTA, facts grid and prose measure must preserve hierarchy and readable line length");
 assert.ok(vantageStyles.includes(".expertise .section-index,") &&
   vantageStyles.includes("color:var(--color-muted);"),
   "homepage section indices must be legible on the slate canvas");
