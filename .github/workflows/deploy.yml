@@ -185,6 +185,18 @@ jobs:
           console.log("Hallmark render: no floor findings; 49b is waived for verbatim Persian editorial headlines.");
           NODE
 
+      - name: Upload Vantage render evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v6
+        with:
+          name: vantage-render-evidence
+          path: |
+            .hallmark/shots/*.png
+            /tmp/hallmark-render.json
+            /tmp/hallmark-render.log
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Verify personal site, book page and sitemap
         shell: bash
         env:
