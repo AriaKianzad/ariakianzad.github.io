@@ -18,7 +18,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 body { font-family:var(--font-vantage); font-weight:300; line-height:1.6; font-synthesis:none; }
 :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:300; letter-spacing:-.035em; line-height:1.12; }
 :where(a,button,input,textarea,select,summary):focus-visible { outline:2px solid var(--color-accent); outline-offset:4px; }
-.site-header,.header-inner { background:var(--color-paper); border-color:var(--color-rule); box-shadow:none; }
+.site-header,.header-inner { background:var(--color-paper); color:var(--color-ink); border-color:var(--color-rule); box-shadow:none; }
 .site-header { backdrop-filter:none; }
 .brand-copy strong,.main-nav a { color:var(--color-ink); font-family:var(--font-vantage); font-weight:400; letter-spacing:0; }
 .brand-copy small,.eyebrow,.hero-note,.hero-index,.visual-caption,.section-kicker,.credit-label,.font-credit { color:var(--color-muted); font-family:var(--font-vantage); font-size:.78rem; font-weight:300; letter-spacing:0; text-transform:none; }
