@@ -280,9 +280,12 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 
 
 /* Coherent interaction, type and divider pass. The lime signal is reserved for primary actions and active states. */
-.home-page h1,.blog-theme h1 { font-size:clamp(2.5rem,5vw,4.8rem); font-weight:400; line-height:1.12; }
-.home-page h2,.blog-theme h2 { font-size:clamp(1.8rem,3.4vw,3rem); font-weight:450; line-height:1.2; }
-.home-page h3,.home-page h4,.blog-theme h3,.blog-theme h4 { font-size:clamp(1.15rem,1.7vw,1.55rem); font-weight:500; line-height:1.4; }
+:where(.home-page h1,.blog-theme h1) { font-size:clamp(2.5rem,5vw,4.8rem); line-height:1.12; }
+:where(.home-page h2,.blog-theme h2) { font-size:clamp(1.8rem,3.4vw,3rem); line-height:1.2; }
+:where(.home-page h3,.home-page h4,.blog-theme h3,.blog-theme h4) { font-size:clamp(1.15rem,1.7vw,1.55rem); line-height:1.4; }
+.home-page :where(h1),.blog-theme :where(h1) { font-weight:400; }
+.home-page :where(h2),.blog-theme :where(h2) { font-weight:450; }
+.home-page :where(h3,h4),.blog-theme :where(h3,h4) { font-weight:500; }
 .home-page .hero__title { font-weight:400; }
 .home-page .section-heading,
 .home-page .manifesto__heading,
