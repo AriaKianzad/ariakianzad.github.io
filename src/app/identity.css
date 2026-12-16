@@ -199,7 +199,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .manifesto__axis-line i { background: var(--signal-dark); }
 .expertise__intro, .method__intro, .notes__intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--column-gap); align-items: end; }
 .expertise__intro > p, .method__intro > p, .notes__intro > p { max-width: 54ch; color: var(--ink-soft); }
-.expertise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; margin-top: 3rem; border-top: 1px solid var(--line-strong); }
+.expertise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--column-gap); margin-top: 3rem; border-top: 1px solid var(--line-strong); }
 .expertise-card {
   position: relative; display: grid; grid-template-columns: 1fr auto;
   align-content: start; min-width: 0; padding: 1.5rem 0 1.7rem;
@@ -221,7 +221,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .method-list { margin-top: 3rem; border-top: 1px solid var(--line-strong); }
 .method-step {
   display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(190px, .42fr);
-  gap: 1.5rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line);
+  column-gap: var(--column-gap); row-gap: 1.5rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line);
 }
 .method-step__rail { color: var(--accent); font-family: var(--font-geist-mono); font-size: 13px; }
 .method-step__rail i { display: none; }
@@ -647,7 +647,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
   grid-template-rows: auto auto;
-  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  column-gap: var(--column-gap);
   align-content: start;
   min-height: 260px;
   padding-block: 2rem;
@@ -829,7 +829,7 @@ body:has(.home-page) {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
-  gap: clamp(2rem, 5vw, 7.5rem);
+  gap: var(--column-gap);
   min-height: 0;
   padding: clamp(1.5rem, 2.4vw, 2.25rem) 0;
   border: 0;
