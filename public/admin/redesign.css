@@ -232,3 +232,42 @@ input,select,textarea { border-radius:2px; border-color:var(--line); background:
 .metric.featured { background:var(--raised); border-color:var(--accent); }
 .metric-top small,.eyebrow,.card-kicker { color:var(--muted); letter-spacing:0; text-transform:none; }
 .status-pill { border-radius:2px; }
+
+
+/* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: modern-minimal · scope: app · job: inspect site analytics · signature: live GA4 and Search Console reporting · nav: application shell */
+:root {
+ --bg: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --raised: oklch(21% .016 235);
+ --text: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
+ --line: oklch(27% .014 235); --line-soft: oklch(27% .014 235 / .7);
+ --accent: oklch(89% .19 126); --ink: oklch(95% .006 230); --danger: oklch(68% .14 25);
+ --panel-ink: oklch(95% .006 230); --accent-dark: oklch(19% .04 126);
+ --focus-ring: oklch(89% .19 126); color-scheme: dark;
+}
+html,body { background: var(--bg); color: var(--text); overflow-x: clip; }
+body { background: var(--bg); font-family: Estedad,Tahoma,sans-serif; }
+.topbar { border-color: var(--line); }
+.brand,.brand strong,.dashboard-heading h1,.section-heading h2,.panel-heading h2 { color: var(--text); }
+.brand small,.eyebrow,.card-kicker,.metric-top small,.dashboard-footer,.page-footer { color: var(--muted); font-family: Estedad,Tahoma,sans-serif; letter-spacing: 0; }
+.brand-mark { border: 1px solid var(--line-strong,var(--line)); color: var(--accent); }
+.site-link,.release-link { color: var(--soft); }
+.site-link:hover,.release-link:hover { color: var(--accent); }
+.login-layout { min-height: min(720px,calc(100svh - 150px)); }
+.login-card,.panel,.metric,.section-card,.chart-card,.table-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+.login-card { box-shadow: none; }
+input,select,textarea,.field input,.field select,.field textarea { background: var(--bg-raised); color: var(--text); border-color: var(--line-strong,var(--line)); border-radius: 4px; }
+input::placeholder,textarea::placeholder { color: var(--muted); }
+button,.button { border-radius: 999px; }
+.button.primary,.button-primary,.button-dark { background: var(--accent); border-color: var(--accent); color: var(--accent-dark); }
+.button.primary:hover,.button-primary:hover,.button-dark:hover { background: oklch(93% .17 126); }
+.button.secondary,.button-light { background: transparent; color: var(--text); border-color: var(--line-strong,var(--line)); }
+.metric strong,.metric-value,.stat-value { color: var(--text); }
+.metric small,.metric-label,.muted,.panel p { color: var(--muted); }
+a { color: var(--soft); }
+a:hover { color: var(--accent); }
+table { border-color: var(--line); }
+th { color: var(--muted); background: var(--surface); }
+td { color: var(--soft); border-color: var(--line); }
+tr:hover td { background: var(--raised); }
+[role=status],.status { border-radius: 999px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width:760px) { .login-layout { grid-template-columns: minmax(0,1fr); } }
