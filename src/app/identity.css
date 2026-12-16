@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Portfolio Index + Feature Ledger · theme: Vantage (by request) · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: Stage · job: hire · signature: established 3D signal crystal · nav: edge-aligned · footer: colophon */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, preserve the established signal crystal and make the portfolio's real work the content, not decorative metrics. */
+/* Hallmark · v2.0.0 · redesign: full · shape: Portfolio Index + Feature Ledger · theme: Vantage (by request) · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: Stage · job: hire · signature: points-only object scan, slow turn and measured sweep · nav: edge-aligned · footer: colophon */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, replace the mesh crystal and two decorative 3D interludes with one measured point cloud and a content-led feature ledger. */
 
 :root {
   --bg: oklch(95% 0.018 112);
@@ -673,4 +673,146 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .method-step__output { align-self: start; margin-top: .5rem; }
 @media (max-width: 780px) {
   .method-step { min-height: 220px; padding-block: 1.75rem; }
+}
+
+
+/* Vantage scan tokens: OKLCH palette with sRGB channels for the WebGL point shader. */
+:root {
+  --muted: oklch(66% 0.016 230);
+  --panel-muted: oklch(66% 0.016 230);
+  --point-lo: oklch(42% 0.04 245);
+  --point-mid: oklch(70% 0.04 232);
+  --point-hi: oklch(96% 0.02 215);
+  --point-found: oklch(89% 0.19 126);
+  --point-lo-rgb: 65 82 99;
+  --point-mid-rgb: 166 180 192;
+  --point-hi-rgb: 237 242 245;
+  --point-found-rgb: 216 243 106;
+}
+
+/* Vantage Stage: one full screen, five columns of words and seven of the scan. */
+.home-page .hero {
+  min-height: calc(100svh - var(--header-h)) !important;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2rem, 4vh, 3rem) !important;
+}
+.home-page .hero__shell {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.home-page .hero__grid {
+  width: 100%;
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(3rem, 5vw, 7.5rem);
+}
+.home-page .hero__copy {
+  max-width: 600px;
+  padding-block: 0 !important;
+}
+.home-page .hero__title {
+  order: 1;
+  max-width: 9ch;
+  font-size: clamp(3.75rem, 6.1vw, 6.5rem);
+  font-weight: 300 !important;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.home-page .hero__title span { color: inherit; font-style: normal; }
+.home-page .hero__lede {
+  order: 2;
+  max-width: 46ch;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-size: 17px;
+  font-weight: 300 !important;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.home-page .hero__actions {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+.home-page .hero__grid .hero-visual {
+  height: clamp(520px, 68svh, 680px) !important;
+  min-height: 0;
+  margin-inline: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent !important;
+}
+.home-page .hero-visual__fallback,
+.home-page .hero-visual__fallback-art {
+  background: transparent;
+  filter: none;
+}
+.home-page .hero__signal-list,
+.home-page .hero__scroll-cue {
+  display: none !important;
+}
+
+/* Vantage keeps lime for the primary action and the found points, not decoration. */
+.home-page .manifesto__closing { color: var(--ink-soft); border-inline-start-color: var(--line-strong); }
+.home-page .expertise-card__number,
+.home-page .method-step__rail,
+.home-page .rexo-flow__number { color: var(--muted); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.home-page .note-card__type { color: var(--muted); }
+.home-page .note-card__action { color: var(--ink-soft); }
+.home-page .about__signature span:first-child { color: var(--ink); }
+.home-page .expertise-card__graphic-dot,
+.home-page .manifesto__axis-line i { background: var(--muted); }
+.home-page .rexo-panel__links a:hover {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+.home-page .contact__email {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: var(--radius-pill, 999px);
+}
+
+/* Vantage uses Estedad for Persian, with a restrained 300/400 weight system. */
+body:has(.home-page) {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.6;
+  font-synthesis: none;
+}
+.home-page :is(h1, h2, h3, h4) { font-weight: 300 !important; }
+.home-page :is(a, button, .copy-btn) { font-weight: 400 !important; }
+
+@media (max-width: 60rem) {
+  .home-page .hero {
+    min-height: auto !important;
+    display: block;
+    padding-block: 2rem 1.25rem !important;
+  }
+  .home-page .hero__shell { display: block; flex: none; }
+  .home-page .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .home-page .hero__copy { max-width: none; }
+  .home-page .hero__title { font-size: clamp(2.85rem, 10.5vw, 4.5rem); }
+  .home-page .hero__grid .hero-visual { height: min(76vw, 440px) !important; }
+}
+@media (max-width: 420px) {
+  .home-page .hero__grid .hero-visual { height: min(76vw, 360px) !important; }
 }
