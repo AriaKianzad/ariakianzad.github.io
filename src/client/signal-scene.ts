@@ -121,6 +121,7 @@ export function initSignalScene(host: HTMLElement) {
   let targetY = 0;
   let impulse = 0;
   let running = false;
+  let inView = true;
   let lastTime = 0;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
@@ -190,7 +191,7 @@ export function initSignalScene(host: HTMLElement) {
   };
 
   const start = () => {
-    if (!reduced && !running && document.visibilityState === "visible") {
+    if (inView && !reduced && !running && document.visibilityState === "visible") {
       lastTime = 0;
       running = true;
       renderer.setAnimationLoop(animate);
@@ -223,6 +224,15 @@ export function initSignalScene(host: HTMLElement) {
     }
   };
 
+  const intersectionObserver = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((entries) => {
+        inView = Boolean(entries[0]?.isIntersecting);
+        if (inView) start();
+        else stop();
+      }, { threshold: 0.05 })
+    : null;
+  intersectionObserver?.observe(host);
+
   const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   if (resizeObserver) resizeObserver.observe(host);
   else window.addEventListener("resize", resize, { passive: true });
@@ -240,6 +250,7 @@ export function initSignalScene(host: HTMLElement) {
 
   return () => {
     stop();
+    intersectionObserver?.disconnect();
     resizeObserver?.disconnect();
     if (!resizeObserver) window.removeEventListener("resize", resize);
     canvas.removeEventListener("pointermove", onPointerMove);
