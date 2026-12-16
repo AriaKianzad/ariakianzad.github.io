@@ -146,3 +146,27 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 .credits-panel .credit-item :is(h3,a) { color:var(--color-well-ink) !important; }
 .credits-panel .credit-item :is(.credit-label,p) { color:var(--color-well-muted) !important; }
 .credits-panel .credit-item a:hover { color:var(--color-accent) !important; }
+
+
+/* Screenshot follow-up: legacy specificity must not leave dark-green copy on slate. */
+.about-copy p:not(.section-lead),
+.faq-list details p {
+  color:var(--color-ink-2) !important;
+}
+
+/* Reduce repeated separators; whitespace and type carry the section structure. */
+.fact { border-inline-start:0 !important; }
+.topics-grid {
+  border-top:0 !important;
+  gap:clamp(1.5rem,3vw,2.5rem);
+}
+.topic-card {
+  border:0 !important;
+  padding-block:1.25rem;
+}
+.audience-list li { border:0 !important; }
+.faq-list { border:0 !important; }
+.faq-list details {
+  border:0 !important;
+  padding-block:1.1rem;
+}
