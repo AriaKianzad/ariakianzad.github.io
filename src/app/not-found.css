@@ -158,3 +158,6 @@
   .not-found-page *::before,
   .not-found-page *::after { transition-duration: .01ms !important; }
 }
+
+
+/* Hallmark · waived 44c, 79 · a recovery page is a single-message error state; its negative space separates the two direct exits from editorial sections. */
