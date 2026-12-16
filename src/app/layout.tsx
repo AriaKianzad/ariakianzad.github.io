@@ -10,11 +10,12 @@ import "./chrome.css";
 import "./sections.css";
 import "./redesign.css";
 import "./identity.css";
+import "./vantage.css";
 
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#E8EDE0",
+  themeColor: "#10171D",
   colorScheme: "light",
 };
 

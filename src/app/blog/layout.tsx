@@ -5,20 +5,21 @@ import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
 import "./blog-redesign.css";
 import "./identity.css";
+import "./vantage.css";
 
 export const metadata: Metadata = {
   icons: {
     icon: [
-      { url: "/favicon.svg?v=20261215-3", type: "image/svg+xml" },
+      { url: "/favicon.svg?v=20261216-1", type: "image/svg+xml" },
       { url: "/icon.png?v=20261215-1", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/favicon.svg?v=20261215-3"],
+    shortcut: ["/favicon.svg?v=20261216-1"],
     apple: [{ url: "/apple-icon.png?v=20261215-1", type: "image/png", sizes: "180x180" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E8EDE0",
+  themeColor: "#10171D",
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
