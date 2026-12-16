@@ -532,10 +532,10 @@ assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;
 
 assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div className="hero__actions"'),
   "the homepage descriptor must follow the hero actions instead of creating a third pre-action text block");
-assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
-  bookPage.includes('<p class="hero-description">') &&
+assert.ok(bookPage.includes('<p class="hero-subtitle"><strong>«میانِ ما»</strong> درباره شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفیه؛') &&
+  !bookPage.includes('<p class="hero-description">') &&
   !bookPage.includes('<span class="hero-description">'),
-  "book hero supporting copy must remain in separate semantic paragraphs before the actions");
+  "book hero must present one concise supporting paragraph before its actions");
 assert.ok(!notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
   "the root 404 hero must not repeat its status label before the main heading");
 assert.ok(bookVantageStyles.includes(".skip-link {") &&
@@ -578,8 +578,14 @@ assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !importan
   adminVantageStyles.includes("background:transparent !important;") &&
   adminVantageStyles.includes("font-variant-numeric:tabular-nums;"),
   "admin fields, filled actions, selected ranges, numeric metrics and keyboard focus must meet Dusk contrast and alignment rules");
-assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-6") &&
+assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-7") &&
   adminDashboard.includes("redesign.css?v=20261216-dusk-3") &&
   adminDashboard.includes("vantage.css?v=20261216-dusk-6") &&
   adminBlogDashboard.includes("vantage.css?v=20261216-dusk-4"),
   "standalone book, admin dashboard and admin editor must cache-bust their final Dusk stylesheet revisions");
+
+assert.ok(page.includes("about.paragraphs.slice(0, 2)") && page.includes('<details className="about__details">') && page.includes("about.paragraphs[2]"),
+  "homepage background context must remain available through an accessible disclosure to avoid an over-dense single screen");
+
+assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && vantageStyles.includes("position:absolute;") && vantageStyles.includes("width:100%;") && vantageStyles.includes(".home-page .hero__copy::before"),
+  "home hero scene must span the section behind the foreground copy");
