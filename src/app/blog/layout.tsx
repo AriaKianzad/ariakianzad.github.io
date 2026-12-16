@@ -17,9 +17,15 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#F6F1E9",
-};
+export function generateViewport(): Viewport {
+  const theme = getBlogSettings().background_theme;
+  const themeColors: Record<string, string> = {
+    dark: "#04090C",
+    light: "#EDF3F6",
+    paper: "#F6F1E9",
+  };
+  return { themeColor: themeColors[theme] || themeColors.paper };
+}
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
   const settings = getBlogSettings();
