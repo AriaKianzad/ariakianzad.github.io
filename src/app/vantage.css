@@ -49,7 +49,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem)
 body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 400; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body::before { display: none; }
 ::selection { color: var(--color-accent-ink); background: var(--color-accent); }
-:where(h1,h2,h3,h4) { color: var(--color-ink); font-family: var(--font-display); font-weight: 300; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+:where(h1,h2,h3,h4) { color: var(--color-ink); font-family: var(--font-display); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 :where(p,li) { text-wrap: pretty; }
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 :where(button,input,select,textarea) { font: inherit; }
@@ -79,7 +79,7 @@ body::before { display: none; }
 .hero::before { display:none; }
 .hero__grid { min-height:min(560px,calc(100svh - var(--header-h) - 180px)); grid-template-columns:minmax(0,1fr) minmax(0,.94fr); gap:clamp(1.5rem,4vw,4rem); }
 .hero__copy { max-width:700px; padding-block:.5rem; }
-.hero__title { max-width:10ch; color:var(--color-ink); font-size:clamp(3.2rem,5.85vw,5.25rem); font-weight:300; line-height:1; letter-spacing:-.045em; }
+.hero__title { max-width:10ch; color:var(--color-ink); font-size:clamp(3.2rem,5.85vw,5.25rem); font-weight:500; line-height:1; letter-spacing:-.045em; }
 .hero__title-line { display:block; }
 .hero__title-line em { color:inherit; font-style:normal; font-weight:inherit; }
 .hero__title-line em::after { display:none; }
@@ -112,7 +112,7 @@ a.hero__text-link { min-height:48px; padding:.65rem 1.15rem; color:var(--color-i
 .hero-signal__note { color:var(--color-muted); font-size:.76rem; line-height:1.5; }
 .hero__scroll-cue { color:var(--color-muted); font-size:.78rem; }
 .manifesto__grid,.expertise__intro,.method__intro,.notes__intro,.about__grid { gap:clamp(1.5rem,4vw,4rem); }
-.manifesto__heading { max-width:13ch; color:var(--color-ink); font-size:clamp(2.2rem,3.8vw,3.4rem); font-weight:300; line-height:1.04; letter-spacing:-.04em; }
+.manifesto__heading { max-width:13ch; color:var(--color-ink); font-size:clamp(2.2rem,3.8vw,3.4rem); font-weight:500; line-height:1.04; letter-spacing:-.04em; }
 .manifesto__aside,.expertise__intro>p,.method__intro>p,.notes__intro>p,.about__copy { color:var(--color-ink-2); font-size:1rem; line-height:1.8; }
 .manifesto__closing { color:var(--color-ink-2); font-weight:400; }
 .manifesto__axis { border-color:var(--color-rule); color:var(--color-muted); }
@@ -153,7 +153,7 @@ a.hero__text-link { min-height:48px; padding:.65rem 1.15rem; color:var(--color-i
 .rexo-section { padding-block:clamp(3.5rem,6vw,6rem); }
 .rexo-panel { padding:clamp(1.5rem,3.5vw,3rem); border:1px solid var(--color-rule); border-radius:var(--radius-card); background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
 .rexo-panel__background { color:var(--color-rule); }
-.rexo-panel h2 { color:var(--color-ink); font-size:clamp(2.2rem,4.5vw,4rem); font-weight:300; }
+.rexo-panel h2 { color:var(--color-ink); font-size:clamp(2.2rem,4.5vw,4rem); font-weight:500; }
 .rexo-panel__copy p { color:var(--color-ink-2); }
 .rexo-panel__secondary,.rexo-flow__number { color:var(--color-ink-2) !important; }
 .rexo-flow li,.rexo-panel__footer { border-color:var(--color-rule); }
@@ -463,3 +463,6 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 @media (prefers-reduced-motion:reduce) {
   :where(.site-header,.blog-header,.topbar) { -webkit-backdrop-filter:none; backdrop-filter:none; }
 }
+
+/* Display hierarchy follows Dusk without changing the existing page anatomy. */
+:where(.section-heading,.expertise-card h3,.method-step__main h3,.note-card__title) { font-weight:500; }
