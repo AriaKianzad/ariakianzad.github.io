@@ -118,7 +118,7 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
   border: 1px solid var(--accent);
   border-radius: 0;
   background: var(--accent);
-  color: var(--panel-ink);
+  color: var(--accent-dark);
 }
 .button-primary:hover { background: var(--accent-dark); }
 .book-cover, .book-cover img, .cover-frame { border-radius: 0; box-shadow: none; }
@@ -317,7 +317,7 @@ body { background:var(--paper); color:var(--ink); }
 .hero-copy h1, .hero h1, .section-heading { color:var(--ink); }
 .hero-subtitle, .hero-description, .section-lead { color:var(--ink-soft); }
 .eyebrow { color:var(--accent); }
-.button-primary { border-color:var(--accent) !important; background:var(--accent) !important; color:var(--panel-ink) !important; border-radius:2px; }
+.button-primary { border-color:var(--accent) !important; background:var(--accent) !important; color:var(--accent-dark) !important; border-radius:2px; }
 .button-primary:hover { border-color:var(--accent-dark) !important; background:var(--accent-dark) !important; color:var(--panel-ink) !important; }
 .text-link { color:var(--accent); }
 .hero-visual, .art-frame { border-radius:2px; box-shadow:none; background:var(--panel-dark); color:var(--panel-ink); }
@@ -335,8 +335,8 @@ body { background:var(--paper); color:var(--ink); }
 .credits-panel .credit-label { color:var(--accent) !important; }
 .download-panel { border-color:var(--panel-line); background:var(--panel-dark); color:var(--panel-ink); }
 .download-panel :is(h2,h3,p,strong) { color:inherit; }
-.download-panel .button-primary { background:var(--signal) !important; border-color:var(--signal) !important; color:var(--ink) !important; }
-.download-panel .button-primary:hover { background:var(--signal-soft); border-color:var(--signal-soft); }
+.download-panel .button-primary { background:var(--signal) !important; border-color:var(--signal) !important; color:var(--accent-dark) !important; }
+.download-panel .button-primary:hover { background:var(--signal-soft); border-color:var(--signal-soft); color:var(--accent-dark); }
 .faq-list details { border-color:var(--line); }
 .site-footer { background:var(--panel-dark); color:var(--panel-ink); }
 .site-footer :is(a,p,small,strong) { color:inherit; }
