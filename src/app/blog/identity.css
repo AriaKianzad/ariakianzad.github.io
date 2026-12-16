@@ -94,6 +94,7 @@
   --vantage-blog-muted-dark: oklch(66% 0.016 230);
   --vantage-blog-line-dark: oklch(27% 0.014 235);
   --vantage-blog-line-strong-dark: oklch(34% 0.016 235);
+  --vantage-blog-field-edge-dark: oklch(50% 0.016 235);
   --vantage-blog-lime: oklch(89% 0.19 126);
   --vantage-blog-lime-ink: oklch(19% 0.04 126);
   --vantage-blog-paper-light: oklch(94% 0.008 235);
@@ -616,7 +617,7 @@
 
 
 /* Form controls need a distinct 3:1 field edge; section rules remain quieter. */
-.blog-theme { --blog-field-edge: oklch(50% 0.016 235); }
+.blog-theme { --blog-field-edge: var(--vantage-blog-field-edge-dark); }
 .blog-theme.theme-white,
 .blog-theme[data-reader-theme="light"] {
   --blog-field-edge: var(--vantage-blog-line-strong-light);
@@ -627,7 +628,7 @@
 }
 .blog-theme.theme-dark,
 .blog-theme[data-reader-theme="dark"] {
-  --blog-field-edge: oklch(50% 0.016 235);
+  --blog-field-edge: var(--vantage-blog-field-edge-dark);
 }
 .blog-theme :is(.blog-search, .blog-search input, .blog-contact-form input, .blog-contact-form textarea, .blog-contact-form select) {
   border-color: var(--blog-field-edge) !important;
