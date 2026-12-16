@@ -518,3 +518,13 @@ assert.ok(!/unsafe-inline|unsafe-eval/.test(layout), "CSP must not allow unsafe 
 assert.ok(!/eval\s*\(|new Function\s*\(/.test(heroScene), "3D scene must not use dynamic code execution");
 
 console.log("Homepage redesign contract passed: semantic SEO, AI-readable copy, 3D hero, responsive and reduced-motion fallbacks, CSP, and no-JavaScript navigation.");
+
+
+assert.ok(bookVantageStyles.includes(".about-copy p:not(.section-lead)") &&
+  bookVantageStyles.includes("color:var(--color-ink-2) !important;") &&
+  bookVantageStyles.includes(".faq-list details p"),
+  "book explanatory copy must use Dusk's readable ink pair instead of legacy dark green");
+assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;") &&
+  bookVantageStyles.includes(".topic-card {\n  border:0 !important;") &&
+  bookVantageStyles.includes(".audience-list li { border:0 !important; }"),
+  "book topic and audience sections must avoid repetitive horizontal dividers");
