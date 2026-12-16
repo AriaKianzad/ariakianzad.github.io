@@ -42,6 +42,11 @@
     function renderPreferences() {
       main.dataset.readerTheme = theme;
       if (blogShell) blogShell.dataset.readerTheme = theme;
+      const themeColor = typeof document.querySelector === "function" ? document.querySelector('meta[name="theme-color"]') : null;
+      if (themeColor) {
+        const colors = { light: "#EDF3F6", paper: "#F6F1E9", dark: "#04090C" };
+        themeColor.setAttribute("content", colors[theme]);
+      }
       main.dataset.readerFontScale = fontScale.toFixed(2);
       fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(locale) + "٪";
 

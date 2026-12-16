@@ -14,8 +14,8 @@ import "./identity.css";
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#E8EDE0",
-  colorScheme: "light",
+  themeColor: "#04090C",
+  colorScheme: "dark",
 };
 
 const blogSettings = getBlogSettings();

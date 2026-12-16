@@ -54,17 +54,13 @@ export default function HomePage() {
         <div className="shell hero__shell">
           <div className="hero__grid">
             <div className="hero__copy">
-              <h1 className="hero__title" id="hero-title">
-                <span className="hero__title-line hero-intro hero-intro--two">
-                  {hero.titleLead}
-                </span>
-                <span className="hero__title-line hero-intro hero-intro--three">
-                  {hero.titleAccent}
-                </span>
+              <h1 className="hero__title hero-intro hero-intro--two" id="hero-title">
+                {hero.titleLead}
+                <br />
+                <em>{hero.titleAccent}</em>
               </h1>
-              <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
-              <p className="hero__descriptor">{hero.eyebrow}</p>
-              <div className="hero__actions hero-intro hero-intro--five">
+              <p className="hero__lede hero-intro hero-intro--three">{hero.lede}</p>
+              <div className="hero__actions hero-intro hero-intro--four">
                 <a className="button button--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}
                   <span className="button__arrow" aria-hidden="true">↗</span>
@@ -79,19 +75,6 @@ export default function HomePage() {
             <HeroVisual />
           </div>
 
-          <div className="hero__signal-list" aria-label="The strategic process">
-            {hero.signals.map((item) => (
-              <div className="hero-signal" key={item.number}>
-                <span className="hero-signal__number">{item.number}</span>
-                <span className="hero-signal__label">{item.label}</span>
-                <span className="hero-signal__note">{item.note}</span>
-              </div>
-            ))}
-          </div>
-          <a className="hero__scroll-cue" href="#perspective">
-            <span>Scroll to explore</span>
-            <span className="hero__scroll-line" aria-hidden="true" />
-          </a>
         </div>
       </section>
 
@@ -156,9 +139,6 @@ export default function HomePage() {
                 </div>
                 <h3>{item.title}</h3>
                 <p className="expertise-card__body">{item.body}</p>
-                <ul className="expertise-card__tags" aria-label={`${item.title} topics`}>
-                  {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
               </li>
             ))}
           </ol>
@@ -298,9 +278,7 @@ export default function HomePage() {
               {about.heading}
             </h2>
             <div className="about__copy" data-reveal="up">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-              ))}
+              <p>{about.paragraphs[0]}</p>
             </div>
           </div>
           <div className="about__signature" aria-label="Aria Kianzad">
@@ -310,11 +288,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="about-context section" id="about-context" aria-labelledby="about-context-title">
+        <div className="shell">
+          <div className="section-topline">
+            <p className="section-meta">Beyond brand work</p>
+            <span className="section-index">06 / Context</span>
+          </div>
+          <div className="about__grid">
+            <h2 className="section-heading about__heading" id="about-context-title" data-reveal="up">
+              People, systems and the patterns between them.
+            </h2>
+            <div className="about__copy about-context__copy" data-reveal="up">
+              {about.paragraphs.slice(1).map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="contact section" id="contact" aria-labelledby="contact-title">
         <div className="shell">
           <div className="section-topline">
             <p className="section-meta">{contactSection.eyebrow}</p>
-            <span className="section-index">06 / Contact</span>
+            <span className="section-index">07 / Contact</span>
           </div>
           <div className="contact__content">
             <h2 id="contact-title" data-reveal="up">{contactSection.heading}</h2>

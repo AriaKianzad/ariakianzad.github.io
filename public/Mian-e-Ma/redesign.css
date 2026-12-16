@@ -1,6 +1,6 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: Stage · job: download the book · signature: existing cover and download panel · nav: edge-aligned · footer: colophon · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Vantage (by request) · vantage: object/steel · genre: editorial · posture: restrained · hero: Stage · job: understand and download the book · signature: existing book cover · nav: book masthead · footer: colophon */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, keep the book's real cover and reading content primary; do not invent proof or metrics. */
 /* Hallmark · waived 77 · analytics consent is a compact utility panel, not editorial page content. */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, keep the book's download and FAQ interactions intact */
 /* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
@@ -140,8 +140,8 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Hallmark · Signal Studio redesign · Mian-e-Ma page anatomy */
-.hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); box-shadow: none; }
+/* Vantage · book page anatomy and existing content preservation */
+.hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); color: var(--panel-ink); box-shadow: none; }
 .art-frame { border-radius: 0; box-shadow: none; }
 .hero-index, .visual-caption, .hero-note, .fact, .section-kicker, .credit-label, .font-credit {
   font-family: var(--legacy-font-001);
@@ -326,7 +326,7 @@ body { background:var(--paper); color:var(--ink); }
 .topic-card { border-radius:0; box-shadow:none; }
 .download-panel { border-radius:2px; box-shadow:none; }
 .faq-list details { border-radius:0; box-shadow:none; }
-.quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); }
+.quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); color:var(--ink); }
 .topic-number, .credit-label { color:var(--accent); }
 .not-box { border-color:var(--line-strong); background:var(--bg-soft); }
 .credits-panel { border-color:var(--line); background:var(--line); color:var(--ink); }
@@ -342,3 +342,136 @@ body { background:var(--paper); color:var(--ink); }
 .site-footer :is(a,p,small,strong) { color:inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+
+
+/* Vantage implementation layer: book page palette, type and framing. */
+/* Preserve the book cover and keep the long-form content readable. */
+:root {
+ --bg: oklch(13.5% .012 235); --bg-raised: oklch(17% .014 235); --bg-soft: oklch(21% .016 235);
+ --ink: oklch(95% .006 230); --ink-soft: oklch(82% .012 230); --muted: oklch(72% .012 230);
+ --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
+ --accent: oklch(89% .19 126); --accent-dark: oklch(19% .04 126); --signal: oklch(89% .19 126);
+ --paper: var(--bg); --paper-light: var(--bg-raised); --paper-deep: var(--bg-soft);
+ --panel-dark: var(--bg-raised); --panel-dark-soft: var(--bg-soft); --panel-ink: var(--ink);
+ --panel-ink-soft: var(--ink-soft); --panel-muted: oklch(74% .012 230); --panel-line: var(--line);
+ --shadow: none; --radius: 4px; --content: 1240px; color-scheme: dark;
+}
+html,body { background: var(--bg); color: var(--ink); overflow-x: clip; }
+body { font-family: var(--font-body); }
+.site-header,.header-inner { background: var(--bg); border-color: var(--line); }
+.site-header { backdrop-filter: none; }
+.brand-copy strong,.main-nav a { color: var(--ink); }
+.brand-copy small,.eyebrow,.hero-note,.hero-index,.visual-caption,.section-kicker,.credit-label,.font-credit { color: var(--muted); font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
+.hero { background: var(--bg); color: var(--ink); }
+.hero::before { display: none; }
+.hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,.88fr); }
+h1,h2,h3,.section-heading { color: var(--ink); font-weight: 350; letter-spacing: -.035em; }
+.hero-subtitle,.hero-description,.section-lead,.about-copy p,.audience-list li,.not-box p { color: var(--ink-soft); }
+.button-primary,.button-primary:hover { min-height: 48px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-dark); box-shadow: none; }
+.button-primary:hover { background: var(--accent-soft); transform: none; }
+.hero-visual,.art-frame { border: 1px solid var(--line); border-radius: 4px; background: var(--bg-raised); color: var(--panel-ink); box-shadow: none; }
+.hero-visual::before,.hero-visual::after,.art-frame::before,.art-frame::after { display: none; }
+.visual-caption,.hero-index { background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: none; }
+.quick-facts,.facts-grid,.fact,.topic-card { background: var(--bg); color: var(--ink); border-color: var(--line); }
+.fact span { color: var(--muted); }
+.fact strong { color: var(--ink); }
+.section,.content-section { background: var(--bg); color: var(--ink); border-color: var(--line); }
+.topics-section { background: var(--bg-raised); color: var(--ink); }
+.topic-card,.about-aside,.not-box,.credits-panel,.credit-item,.download-panel,.faq-list details { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+.topic-card:hover { background: var(--bg-raised); transform: none; }
+.topic-card h3,.about-aside h3,.not-box h3,.credit-item h3 { color: var(--ink); }
+.topic-card p,.about-aside p,.credit-item p,.note-small { color: var(--ink-soft); }
+.topic-number { color: var(--accent); letter-spacing: 0; }
+.check-mark { background: var(--accent); color: var(--accent-dark); border-radius: 50%; }
+.download-section,.book-cta,.site-footer { background: var(--bg-raised); color: var(--ink); border-color: var(--line); }
+.download-section h2,.book-cta h2,.site-footer h2,.site-footer strong { color: var(--ink); }
+.download-section p,.book-cta p,.site-footer p,.footer-bottom { color: var(--ink-soft); }
+.download-panel::before,.download-panel::after { display: none; }
+.faq-list { border-color: var(--line); }
+.faq-list summary { color: var(--ink); }
+.faq-list summary::after { color: var(--accent); border-color: var(--line); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width:760px) { .hero-grid,.about-grid,.audience-grid,.faq-grid { grid-template-columns: minmax(0,1fr); } .topics-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Vantage token completion and corner-tick framing. */
+:root {
+ --accent-soft: oklch(93% .17 126);
+ --mask-ink: oklch(95% .006 230);
+ --font-body: Estedad,Tahoma,sans-serif;
+ --font-display: Estedad,Tahoma,sans-serif;
+}
+body { font-family: var(--font-body); }
+h1,h2,h3,.section-heading { font-family: var(--font-display); }
+.button-primary:hover { background: var(--accent-soft); }
+.hero-visual, .art-frame { position: relative; }
+.art-frame::after {
+ display: block;
+ content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+ border: 1px solid var(--line-strong);
+ -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+ mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+}
+
+
+/* Vantage measured frames: keep the book cover and scan surface unboxed. */
+.hero-visual, .art-frame {
+  position: relative;
+  border: 0;
+  background: var(--bg-raised);
+  color: var(--panel-ink);
+}
+.hero-visual::after, .art-frame::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--line-strong);
+  -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+  mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+}
+
+
+/* Vantage primary actions: override the legacy !important button palette. */
+.button-primary,
+.button-primary:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-dark) !important;
+  border-radius: 999px !important;
+}
+.button-primary:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-soft) !important;
+}
+.download-panel .button-primary,
+.download-panel .button-primary:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-dark) !important;
+}
+.download-panel .button-primary:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-soft) !important;
+}
+
+
+/* Long-form reading: keep prose measures readable and preserve Vantage contrast. */
+.skip-link { background: var(--accent) !important; color: var(--accent-dark) !important; }
+.about-copy p:not(.section-lead) { color: var(--ink-soft); max-width: 68ch; }
+.about-copy p:not(.section-lead) a { color: var(--accent); }
+.section-lead, .hero-description, .topic-card p, .not-box p, .download-copy p, .faq-list p {
+  max-width: 68ch;
+}
+.section, .content-section { padding-block: clamp(5.5rem, 8vw, 7.5rem); }
+.hero { min-height: min(760px, calc(100svh - 76px)); }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-copy h1 { order: 1; }
+.hero-description { order: 2; }
+.hero-actions { order: 3; }
+.hero-subtitle { order: 4; margin-top: 1.25rem; }
+.hero-note { order: 5; }
+
+
+.faq-list details p { color: var(--ink-soft) !important; max-width: 68ch; }
