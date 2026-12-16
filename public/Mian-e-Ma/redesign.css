@@ -472,3 +472,6 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
 .hero-actions { order: 3; }
 .hero-subtitle { order: 4; margin-top: 1.25rem; }
 .hero-note { order: 5; }
+
+
+.faq-list details p { color: var(--ink-soft) !important; max-width: 68ch; }
