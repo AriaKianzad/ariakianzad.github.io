@@ -213,3 +213,11 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
   .contact__actions { align-items:stretch; }
   .contact__email { overflow-wrap:anywhere; }
 }
+
+/* Last-mile states */
+.home-page,.manifesto { background:var(--bg); color:var(--ink); }
+.eyebrow { color:var(--muted); font-family:var(--font-body); font-size:.78rem; font-weight:400; letter-spacing:0; text-transform:none; }
+.about__heading { color:var(--ink); font-size:clamp(2rem,3.6vw,3.25rem); font-weight:300; }
+.not-found-mark { border:1px solid var(--line); border-radius:2px; background:var(--bg-raised); color:var(--ink); }
+.not-found-back { min-height:40px; padding:.5rem 1rem; border:1px solid var(--line-strong); border-radius:var(--radius-pill); background:transparent; color:var(--ink-soft); }
+.not-found-back:hover { border-color:var(--accent); color:var(--accent); }
