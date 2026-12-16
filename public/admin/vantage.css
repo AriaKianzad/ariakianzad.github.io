@@ -149,3 +149,26 @@ button[type="submit"],
 :where(.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count,.metric-value,.number,.numeric,.count,.category-manager-count,.editor-word-count,.article-analytics-metric,.article-analytics-summary,.article-analytics-metrics) {
   font-variant-numeric:tabular-nums;
 }
+
+
+/* Hallmark render follow-up: login controls and keyboard focus need a stronger non-text boundary. */
+.login-card input,
+.login-card :is(input,select,textarea),
+.field-label :is(input,textarea,select),
+.search-input input {
+  border-color:var(--color-control-border) !important;
+}
+:where(a,button,input,select,textarea):focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.topbar :where(a,button):focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.page-footer span,
+.dashboard-footer span,
+.source-panel dd { color:var(--color-ink) !important; }
+
