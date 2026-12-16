@@ -156,7 +156,7 @@ button[type="submit"],
 .login-card :is(input,select,textarea),
 .field-label :is(input,textarea,select),
 .search-input input {
-  border-color:var(--color-control-border) !important;
+  border-color:var(--color-muted) !important;
 }
 :where(a,button,input,select,textarea):focus-visible {
   outline:3px solid var(--color-ink) !important;
