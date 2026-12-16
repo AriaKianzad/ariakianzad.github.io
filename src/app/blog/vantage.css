@@ -159,6 +159,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-contact-detail { border-bottom:1px solid var(--color-rule); }
 .blog-theme .blog-contact-form { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:var(--color-paper-2); color:var(--color-ink); }
 .blog-theme .blog-contact-field input,.blog-theme .blog-contact-field textarea { border:1px solid var(--color-rule-2); border-radius:4px; background:var(--color-paper); color:var(--color-ink); }
+/* Hallmark · answered F4 · the contact form owns the only filled primary; archive controls stay outlined. */
 .blog-theme button.blog-contact-submit { border:0; border-radius:999px; background:var(--color-accent); color:var(--color-accent-ink); }
 .blog-theme .blog-footer { border-top:1px solid var(--color-rule); background:var(--color-paper-2); color:var(--color-ink); }
 .blog-theme .blog-footer a { color:var(--color-ink-2); }
@@ -281,12 +282,12 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-card-copy>p { display:-webkit-box; min-height:4.8em; margin:0; overflow:hidden; color:var(--color-ink-2); font-size:.92rem; font-weight:400; line-height:1.75; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
 .blog-theme .blog-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:auto; padding-top:1rem; border-top:0; }
 .blog-theme .blog-card-bottom>a { min-height:44px; padding:.55rem .9rem; color:var(--color-ink); background:transparent; border:1px solid var(--color-control-border); border-radius:999px; }
-.blog-theme .blog-card-bottom>a:hover { color:var(--color-accent-ink); background:var(--color-accent); border-color:var(--color-accent); }
+.blog-theme .blog-card-bottom>a:hover { color:var(--color-accent); background:transparent; border-color:var(--color-accent); }
 .blog-theme .blog-load-more button { min-height:44px; color:var(--color-ink); border-color:var(--color-control-border); }
-.blog-theme .blog-load-more button:hover { color:var(--color-accent-ink); background:var(--color-accent); border-color:var(--color-accent); }
+.blog-theme .blog-load-more button:hover { color:var(--color-accent); background:transparent; border-color:var(--color-accent); }
 .blog-theme .blog-category-filters button { min-height:44px; border-color:var(--color-control-border); }
 .blog-theme .blog-category-filters button:hover:not([aria-pressed="true"]) { color:var(--color-ink); border-color:var(--color-control-border-hover); background:var(--color-paper-2); }
-.blog-theme .blog-category-filters button[aria-pressed="true"] { color:var(--color-accent-ink); background:var(--color-accent); border-color:var(--color-accent); }
+.blog-theme .blog-category-filters button[aria-pressed="true"] { color:var(--color-accent); background:transparent; border-color:var(--color-accent); }
 .blog-theme .blog-intro h1,.blog-theme .blog-article-copy h1 { font-weight:400; }
 .blog-theme .blog-section-heading { position:relative; padding-bottom:0; border-bottom:0; }
 .blog-theme .blog-section-heading h2 { position:relative; padding-bottom:.6rem; font-weight:500; }
