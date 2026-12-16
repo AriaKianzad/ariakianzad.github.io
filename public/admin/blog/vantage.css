@@ -5,7 +5,7 @@
   --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
   --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
   --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
-  --color-slot: oklch(21% .016 235); --paper-warm: oklch(14.5% .014 55); --overlay: oklch(7% .01 235 / .78);
+  --color-slot: oklch(21% .016 235); --paper-white: oklch(98% .004 90); --paper-white-2: oklch(95% .006 90); --paper-warm: oklch(96% .018 75); --paper-warm-2: oklch(93% .02 75); --paper-swatch-ink: oklch(20% .018 55); --paper-swatch-rule: oklch(86% .018 75); --overlay: oklch(7% .01 235 / .78);
   --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
   --paper:var(--color-paper); --surface:var(--color-paper-2); --deep:var(--color-paper-3);
   --ink:var(--color-ink); --soft:var(--color-ink-2); --muted:var(--color-muted);
@@ -97,8 +97,8 @@ td { color:var(--color-ink-2); }
 .theme-options { display:flex; flex-wrap:wrap; gap:.6rem; }
 .theme-swatch { min-width:64px; min-height:48px; border:1px solid var(--color-rule-2); border-radius:4px; box-shadow:none; }
 .theme-paper { background:var(--color-paper) !important; color:var(--color-ink); }
-.theme-white { background:var(--color-paper-2) !important; color:var(--color-ink); }
-.theme-warm { background:var(--paper-warm, var(--color-paper-3)) !important; color:var(--color-ink); }
+.theme-white { background:var(--paper-white) !important; color:var(--paper-swatch-ink); border-color:var(--paper-swatch-rule); }
+.theme-warm { background:var(--paper-warm) !important; color:var(--paper-swatch-ink); border-color:var(--paper-swatch-rule); }
 .link-settings,.settings-category-seo,.settings-category-manager,.advanced-seo-options { border-top:1px solid var(--color-rule); background:transparent; color:var(--color-ink); }
 .link-settings-heading,.category-seo-heading { color:var(--color-ink); font-weight:400; }
 .link-manager-details,.link-manager-controls,.category-manager-actions,.image-insert-dialog-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
