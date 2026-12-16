@@ -1477,5 +1477,5 @@ assert.ok(bookPageSource.includes('<p class="hero-subtitle"><strong>«میانِ
   !bookPageSource.includes('<span class="hero-description">'),
   "book hero supporting copy must remain one concise semantic paragraph");
 
-assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100vw !important;") && blogVantageCss.includes("margin-inline:calc(50% - 50vw) !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
+assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100% !important;") && blogVantageCss.includes("margin-inline:0 !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
   "archive hero must use a full-bleed visual backdrop behind its copy");
