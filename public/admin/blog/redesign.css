@@ -318,3 +318,13 @@ a { color: var(--soft); }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width:760px) { .login-card { padding: 28px 22px; } }
+
+/* Vantage token completion for editor controls. */
+:root {
+ --accent-soft: oklch(93% .17 126);
+ --font-ui: Estedad,Tahoma,sans-serif;
+}
+body { font-family: var(--font-ui); }
+.button-dark:hover,.button-primary:hover { background: var(--accent-soft); }
+.editor-toolbar,.workspace-header,.editor-topbar { border-color: var(--line); }
+.editor-toolbar-title,.editor-richtext { font-family: var(--font-ui); }
