@@ -53,7 +53,7 @@ export default function BlogIndexPage() {
             <p className="blog-intro-lede">{settings.intro_title || "از استراتژی برند تا ارتباطات روزمره"}</p>
           </div>
           <div className="blog-intro-visual" aria-hidden="true">
-            <HeroVisual />
+            <HeroVisual variant="blog" />
           </div>
           {settings.description ? <p className="blog-intro-description">{settings.description}</p> : null}
         </section>

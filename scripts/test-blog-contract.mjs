@@ -1031,12 +1031,12 @@ assert.ok(adminCss.includes(".editor-richtext strong") && adminCss.includes(".ed
 
 assert.ok(siteChrome.includes("usePathname") && siteChrome.includes("isBlog"), "blog routes must not inherit the portfolio chrome");
 assert.ok(listingPage.includes('settings.tagline || "یادداشت‌هایی درباره برند، معنا و ارتباط"'), "blog archive H1 must use the descriptive tagline");
-assert.ok(listingPage.includes('import HeroVisual from "@/components/hero-visual"') && listingPage.includes("<HeroVisual />"), "blog archive must reuse the unannotated homepage signal animation");
+assert.ok(listingPage.includes('import HeroVisual from "@/components/hero-visual"') && listingPage.includes('<HeroVisual variant="blog" />'), "blog archive must reuse the shared signal animation with an explicit blog scene variant");
 assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") && !listingPage.includes("ایده‌ها، تحقیق و نگاه شخصی") && !listingPage.includes("آرشیو نوشته‌ها"), "blog archive must remove the three redundant microcopy labels");
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && !heroVisualComponent.includes("hero-visual__label") && !listingPage.includes("showAnnotations"), "both hero instances must omit decorative labels and use the same visual component");
 assert.ok(blogCss.includes("display: grid;") && blogCss.includes('grid-template-areas: "visual copy"') && blogCss.includes("min(44vw, 190px)") && blogCss.includes("direction: rtl;") && blogCss.includes("text-align: right;") && blogCss.includes(".blog-theme .blog-load-more button") && blogCss.includes("min-height: 46px"), "mobile blog hero must keep the H1 on the right, a responsive animation on the left and a centered touch-friendly load-more button");
-assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#40515E")') && signalScene.includes('new THREE.Color("#D6F55C")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("isBlog ? -0.85 : 1.05") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
+assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#40515E")') && signalScene.includes('new THREE.Color("#D6F55C")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("isBlog ? -0.55 : 1.05") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#D6F55C")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
@@ -1081,7 +1081,7 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("const around = 300") &&
   signalScene.includes("const across = 38") &&
   signalScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
-  signalScene.includes("isBlog ? -0.85 : 1.05") &&
+  signalScene.includes("isBlog ? -0.55 : 1.05") &&
   signalScene.includes("camera.aspect = width / height") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry/.test(signalScene),
   "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");
@@ -1380,3 +1380,17 @@ assert.ok(llmsContent.includes("https://github.com/AriaKianzad/ariakianzad.githu
 assert.ok(adminHtml.includes('name="robots" content="noindex, nofollow, noarchive"') &&
   adminDashboardHtml.includes('name="robots" content="noindex, nofollow, noarchive"'),
   "both admin entry pages must retain noindex directives after robots.txt allows crawling");
+
+
+// Editorial visual regressions: explicit blog hero identity, heading hierarchy,
+// un-cropped 16:9 article imagery and no decorative rules in article content.
+assert.ok(heroVisualComponent.includes('data-hero-visual={variant}') &&
+  listingPage.includes('<HeroVisual variant="blog" />') &&
+  signalScene.includes('host.dataset.heroVisual === "blog"'),
+  "the blog hero must identify its scene variant explicitly instead of relying only on DOM ancestry");
+assert.match(blogVantageCss, /\.blog-theme \.blog-intro h1[\s\S]*?font-weight:\s*500/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content h2,\s*\.blog-theme \.blog-prose-content h3\s*\{\s*font-weight:\s*400/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content hr\s*\{\s*display:\s*none\s*!important/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-card-image img\s*\{[\s\S]*?object-fit:\s*contain/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-hero-image img\s*\{[\s\S]*?object-fit:\s*contain/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content img\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9[\s\S]*?object-fit:\s*contain/);

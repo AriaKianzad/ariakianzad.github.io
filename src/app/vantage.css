@@ -439,3 +439,23 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 @media (prefers-reduced-motion: reduce) {
   .expertise-card { transition: none; }
 }
+
+
+/* Editorial hierarchy: page titles lead the section headings. */
+.hero__title {
+  font-weight: 500;
+}
+
+
+/* Reduce repeated separators; spacing and alignment carry section structure. */
+.section-topline,
+.expertise-grid,
+.method-list,
+.notes-grid {
+  border-top: 0;
+}
+.expertise-card,
+.method-step,
+.note-card {
+  border-bottom: 0;
+}
