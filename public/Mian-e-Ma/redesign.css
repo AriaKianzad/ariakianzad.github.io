@@ -106,7 +106,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .header-inner { min-height: 76px; }
 .brand-mark { border: 0; border-radius: 0; }
 .main-nav a { color: var(--ink-soft); }
-.main-nav a:hover { color: var(--accent-dark); }
+.main-nav a:hover { color: var(--accent); }
 .hero { padding-block: clamp(4rem, 8vw, 7rem) 4rem; }
 .hero::before { display: none; }
 .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr); gap: clamp(2rem, 6vw, 6rem); }
@@ -189,7 +189,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 
 
-a:active { color: var(--accent-dark); }
+a:active { color: var(--accent); }
 button:active, .button-primary:active {
   background: var(--accent-dark);
   color: var(--panel-ink);
