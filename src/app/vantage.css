@@ -25,7 +25,7 @@
   color-scheme: dark;
 }
 html,body { overflow-x: clip; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); scrollbar-color:var(--color-rule-2) var(--color-paper); }
 body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 400; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body::before { display: none; }
 ::selection { color: var(--color-accent-ink); background: var(--color-accent); }
@@ -235,4 +235,3 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 :where(button,.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary) { border-color:var(--color-control-border); }
 :where(input,select,textarea):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
 :where(.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary):hover { border-color:var(--color-control-border-hover); }
-:where(input,select,textarea):focus-visible { border-color:var(--color-focus); }
