@@ -906,3 +906,28 @@ body:has(.home-page) {
   }
   .home-page .expertise-card__top { flex-direction: row; }
 }
+
+
+/* Vantage stage: keep the original signal scene, but give its text a measured frame. */
+.home-page .hero__shell {
+  width: min(calc(100% - var(--gutter) * 2), var(--shell));
+}
+.home-page .hero__grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--column-gap);
+}
+.home-page .hero__title {
+  max-width: none;
+  font-size: clamp(3.2rem, 4.7vw, 5.25rem);
+  line-height: 1.04;
+}
+.home-page .hero__title-line { white-space: nowrap; }
+.home-page .expertise-card { min-height: 320px; }
+@media (max-width: 60rem) {
+  .home-page .hero__title {
+    max-width: 17ch;
+    font-size: clamp(2.85rem, 10.5vw, 4.5rem);
+  }
+  .home-page .hero__title-line { white-space: normal; }
+  .home-page .expertise-card { min-height: 0; }
+}
