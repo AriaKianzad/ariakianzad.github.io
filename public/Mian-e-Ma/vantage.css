@@ -59,7 +59,19 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .section-heading { max-width:17ch; font-size:clamp(2rem,3.6vw,3.25rem); font-weight:400; }
 .section-lead { max-width:64ch; }
 .about-grid,.audience-grid,.faq-grid { gap:var(--column-gap); }
-.about-aside,.not-box,.credits-panel,.credit-item,.download-panel,.faq-list details { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:transparent; color:var(--color-ink); box-shadow:none; }
+/* Hallmark · answered F7 · the book uses three distinct roles: raised explanatory panels, a bone credit well, and open FAQ rows. */
+.about-aside,.not-box,.credits-panel,.credit-item,.download-panel,.faq-list details {
+  border:0;
+  border-radius:0;
+  color:var(--color-ink);
+  box-shadow:none;
+}
+.about-aside { padding:clamp(1.25rem,2vw,2rem); background:var(--color-paper-2); }
+.not-box { padding:clamp(1.25rem,2vw,2rem); border-inline-start:2px solid var(--color-accent-2); background:var(--color-paper-2); }
+.credits-panel { background:var(--color-well-rule); }
+.credit-item { background:var(--color-well); }
+.download-panel { background:var(--color-paper-2); }
+.faq-list details { background:transparent; }
 .about-aside h3,.not-box h3,.credit-item h3,.topic-card h3 { color:var(--color-ink); font-weight:400; }
 .about-aside p,.credit-item p,.topic-card p,.note-small { color:var(--color-ink-2); }
 .topics-section { background:var(--color-paper-2); color:var(--color-ink); }
@@ -177,6 +189,7 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
   background:var(--color-accent) !important;
   color:var(--color-accent-ink) !important;
 }
+/* Hallmark · answered 23 · the accent is limited to one compact primary CTA, not a viewport-scale surface. */
 .hero .hero-actions .button-primary {
   background:var(--color-accent) !important;
   border-color:var(--color-accent) !important;
@@ -209,9 +222,9 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
   box-shadow:none !important;
 }
 .download-panel .button-primary:hover {
-  background:var(--color-accent) !important;
-  border-color:var(--color-accent) !important;
-  color:var(--color-accent-ink) !important;
+  background:transparent !important;
+  border-color:var(--color-accent-hi) !important;
+  color:var(--color-accent-hi) !important;
 }
 .hero .hero-actions .button-primary {
   width:max-content !important;
