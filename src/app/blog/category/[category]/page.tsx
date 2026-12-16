@@ -82,10 +82,10 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
           {settings.breadcrumbs_enabled ? <nav className="blog-breadcrumbs blog-category-breadcrumbs" aria-label="مسیر راهنما"><Link href="/blog/">{settings.breadcrumb_home_label || "خانه"}</Link><span aria-hidden="true">/</span><span>{item.name}</span></nav> : null}
           <h1>{item.name}</h1>
           {seo?.description ? <p className="blog-category-description">{seo.description}</p> : null}
-          <p className="blog-category-count">{posts.length.toLocaleString("fa-IR")} نوشته</p>
           <Link href="/blog/">← بازگشت به نوشته‌ها</Link>
         </section>
         <section className="blog-container blog-listing-section" aria-label={"نوشته‌های دسته‌بندی " + item.name}>
+          <p className="blog-category-count" role="status">{posts.length.toLocaleString("fa-IR")} نوشته</p>
           <div className="blog-card-grid">
             {posts.map((post) => <BlogPostCard key={post.slug} post={post} categoryName={item.name} showReadingTime={settings.show_reading_time} />)}
           </div>
