@@ -63,35 +63,35 @@ export const method = {
   eyebrow: "How I work",
   heading: "The most important work happens before the first line.",
   intro:
-    "Before recommending a direction, I need to understand the business, its audience and the decision the work needs to support. That context gives the strategy a sound basis before the first line, visual or campaign takes shape.",
+    "I start with the business, its audience and the decision the work must support.",
   steps: [
     {
       number: "01",
       title: "Listen",
       body:
-        "Understand the business, what it is trying to change, the constraints around it and the question the project needs to answer.",
-      output: "The real problem",
+        "Clarify the business, the change it needs and the question to answer.",
+      output: "Problem",
     },
     {
       number: "02",
       title: "Investigate",
       body:
-        "Examine audience behaviour, category conventions and competitors. Separate what the team assumes from what the evidence supports.",
-      output: "A sharper view",
+        "Study audience behaviour, category conventions and competitors; test assumptions against evidence.",
+      output: "Insight",
     },
     {
       number: "03",
       title: "Position",
       body:
-        "Define the difference the brand can credibly own, who it matters to and the reasons that make it relevant.",
-      output: "A clear direction",
+        "Define the difference the brand can credibly own, and why it matters.",
+      output: "Position",
     },
     {
       number: "04",
       title: "Express",
       body:
-        "Translate that position into identity, messaging and communication the audience can recognise and understand.",
-      output: "A coherent system",
+        "Turn that position into identity, messaging and communication people recognise.",
+      output: "System",
     },
   ],
 } as const;
