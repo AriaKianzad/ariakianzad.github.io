@@ -279,7 +279,7 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 .home-page :where(h1),.blog-theme :where(h1) { font-weight:400; }
 .home-page :where(h2),.blog-theme :where(h2) { font-weight:450; }
 .home-page :where(h3,h4),.blog-theme :where(h3,h4) { font-weight:500; }
-.home-page .hero__title { font-weight:400; }
+.home-page .hero__title { font-weight:500; }
 .home-page .section-heading,
 .home-page .manifesto__heading,
 .home-page .rexo-panel h2,
@@ -484,11 +484,12 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
   color:var(--color-accent-ink);
 }
 .header-cta:hover svg { color:var(--color-accent-ink); }
-.site-footer { background:var(--panel-dark); color:var(--panel-ink); }
-.site-footer__top { border-color:var(--panel-line); }
-.site-footer__wordmark { color:var(--panel-ink); }
-.site-footer__identity p,.site-footer__legal,.back-to-top { color:var(--panel-muted); }
-.site-footer__links a { color:var(--panel-ink-soft); }
+.rexo-section { background:var(--color-paper); color:var(--color-ink); }
+.site-footer { background:var(--color-paper-2); color:var(--color-ink); }
+.site-footer__top,.site-footer__base { border-color:var(--color-rule); }
+.site-footer__wordmark { color:var(--color-ink); }
+.site-footer__identity p,.site-footer__legal,.back-to-top { color:var(--color-muted); }
+.site-footer__links a,.social-link { color:var(--color-ink-2); }
 .site-footer__links a:hover,.social-link:hover,.back-to-top:hover { color:var(--color-accent-hi); }
 @media (max-width:780px) {
   .site-nav__list {
