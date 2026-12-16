@@ -209,6 +209,7 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 
 /* Dusk hierarchy: keep the book to display, body and metadata weights. */
+:where(p,span,li,a,small,label,summary,button,strong,b,h1,h2,h3,h4,h5,h6) { font-weight:400 !important; }
 :where(h1) { font-weight:600 !important; }
 :where(h2,h3,h4,h5,h6,strong,b,button,summary,.button-primary) { font-weight:500 !important; }
 
