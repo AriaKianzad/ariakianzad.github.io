@@ -2,7 +2,7 @@ export default function HeroVisual({ showAnnotations = true }: { showAnnotations
   return (
     <div className="hero-visual" data-hero-visual aria-hidden="true">
       <div className="hero-visual__fallback">
-        <img className="hero-visual__fallback-art" src="/hero-signal-fallback.svg" alt="Static point-cloud scan of the signal object" width={1200} height={900} />
+        <img className="hero-visual__fallback-art" src="/hero-signal-fallback.svg" alt="Abstract orbital signal illustration" width={1200} height={900} />
       </div>
       <canvas className="signal-canvas" data-signal-canvas />
       {showAnnotations ? (
