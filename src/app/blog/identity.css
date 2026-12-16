@@ -484,3 +484,16 @@
   border: 1px solid var(--blog-line);
   color: var(--blog-muted);
 }
+
+
+/* Editorial links wrap naturally; cards stay still rather than lifting on hover. */
+.blog-theme .blog-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--blog-line-strong);
+}
+.blog-theme .blog-card-image img { transition: none; }
+.blog-theme .blog-intro-visual .signal-canvas {
+  pointer-events: auto;
+  touch-action: pan-y;
+}
