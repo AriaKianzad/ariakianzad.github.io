@@ -497,3 +497,42 @@
   pointer-events: auto;
   touch-action: pan-y;
 }
+
+
+/* CMS surface choices map to the Vantage steel and warm-paper palettes. */
+.blog-theme.theme-white {
+  --blog-paper: var(--vantage-blog-paper-light);
+  --blog-surface: var(--vantage-blog-surface-light);
+  --blog-deep: var(--vantage-blog-deep-light);
+  --blog-ink: var(--vantage-blog-ink-light);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-light);
+  --blog-muted: var(--vantage-blog-muted-light);
+  --blog-line: var(--vantage-blog-line-light);
+  --blog-line-strong: var(--vantage-blog-line-strong-light);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-light);
+  --blog-focus: var(--vantage-blog-accent-light);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-light);
+  --blog-panel-ink: var(--vantage-blog-ink-light);
+  --blog-panel-muted: var(--vantage-blog-muted-light);
+  color-scheme: light;
+}
+.blog-theme.theme-warm {
+  --blog-paper: var(--vantage-blog-paper-warm);
+  --blog-surface: var(--vantage-blog-surface-warm);
+  --blog-deep: var(--vantage-blog-deep-warm);
+  --blog-ink: var(--vantage-blog-ink-warm);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-warm);
+  --blog-muted: var(--vantage-blog-muted-warm);
+  --blog-line: var(--vantage-blog-line-warm);
+  --blog-line-strong: var(--vantage-blog-line-strong-warm);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-warm);
+  --blog-focus: var(--vantage-blog-accent-light);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-warm);
+  --blog-panel-ink: var(--vantage-blog-ink-warm);
+  --blog-panel-muted: var(--vantage-blog-muted-warm);
+  color-scheme: light;
+}
