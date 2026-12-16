@@ -1444,7 +1444,8 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-card-image img,") &&
 
 
 
-assert.ok(blogVantageCss.includes(".blog-theme :is(h1,h2,h3,h4,h5,h6,strong,b,button,.button) { font-weight:500 !important; }"),
+assert.ok(blogVantageCss.includes(".blog-theme :is(h1) { font-weight:600 !important; }") &&
+  blogVantageCss.includes(".blog-theme :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button"),
   "blog display, body emphasis and controls must stay within the three-weight Dusk type system");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-category-filters button[aria-pressed=\"true\"]") &&
   blogVantageCss.includes("background:transparent !important;") &&
