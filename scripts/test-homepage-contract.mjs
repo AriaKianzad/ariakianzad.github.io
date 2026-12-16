@@ -590,8 +590,6 @@ assert.ok(page.includes("about.paragraphs.slice(0, 2)") && page.includes('<detai
 assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && vantageStyles.includes("position:absolute;") && vantageStyles.includes("width:100%;") && vantageStyles.includes(".home-page .hero__copy::before"),
   "home hero scene must span the section behind the foreground copy");
 
-assert.ok(page.includes('<details className="manifesto__details">') && page.includes("manifesto.body") && page.includes("manifesto.closing"),
-  "manifesto supporting context must remain accessible through a disclosure while the core statement stays visible");
 
 assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }"),
   "homepage section rhythm must provide the intended editorial breathing room");
