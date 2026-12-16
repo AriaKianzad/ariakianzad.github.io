@@ -179,3 +179,8 @@ td { color:var(--color-ink-2); }
   .side-link:focus-visible { scroll-margin-inline:1rem; }
   .side-link>span { display:inline; }
 }
+
+/* Interactive controls meet non-text contrast without brightening decorative dividers. */
+:root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+:where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select,.editor-main textarea,.settings-section input,.settings-section select,.search-input,.list-toolbar select,.format-tools button,.button-light,.login-back,.back-button,.file-button,.ad-file-button,.ad-reset-clicks) { border-color:var(--color-control-border); }
+:where(input,select,textarea,button,.button,.side-link,.format-tools button):focus-visible { outline-color:var(--color-focus); }
