@@ -704,3 +704,25 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-article-main .blog-share {
   border:0 !important;
 }
+.blog-theme .blog-article-main :is(
+  .blog-toc,
+  .blog-toc-mobile,
+  .blog-reading-tools,
+  .blog-faq,
+  .blog-faq details,
+  .blog-related,
+  .blog-table-scroll,
+  .blog-code-header,
+  .blog-ad-slot,
+  .blog-in-article-ad-slot,
+  .blog-ad-card,
+  .blog-in-article-ad,
+  .blog-listing-widget,
+  .blog-share-copy-wrap
+) {
+  border-block:0 !important;
+}
+.blog-theme .blog-article-main .blog-prose-content :is(pre,.blog-code-block,th,td) {
+  border-top:0 !important;
+  border-bottom:0 !important;
+}
