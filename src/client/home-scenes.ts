@@ -18,6 +18,7 @@ function profileScene(world: THREE.Group, compact: boolean, viewportWidth: numbe
   const pointLow = new THREE.Color("#465663");
   const pointMid = new THREE.Color("#A5B2BC");
   const pointHigh = new THREE.Color("#E6EDF1");
+  const signalColor = new THREE.Color("#D6F55C");
 
   for (let row = 0; row < rows; row += 1) {
     for (let column = 0; column < columns; column += 1) {
@@ -59,6 +60,7 @@ function profileScene(world: THREE.Group, compact: boolean, viewportWidth: numbe
       uPointSize: { value: compact ? 2.8 : 2.35 },
       uTouch: { value: new THREE.Vector2() },
       uPulse: { value: 0 },
+      uSignalColor: { value: signalColor },
     },
     vertexShader: `
       uniform float uPixelRatio;
@@ -77,14 +79,14 @@ function profileScene(world: THREE.Group, compact: boolean, viewportWidth: numbe
       uniform float uSweep;
       uniform vec2 uTouch;
       uniform float uPulse;
+      uniform vec3 uSignalColor;
       varying vec3 vColor;
       varying vec3 vPosition;
       void main() {
         float pointShape = 1.0 - smoothstep(0.32, 0.5, length(gl_PointCoord - 0.5));
         float scan = exp(-pow(vPosition.x - uSweep, 2.0) * 3.2);
         float touch = exp(-distance(vPosition.xy, uTouch) * 1.7) * uPulse;
-        vec3 limeSignal = vec3(0.84, 0.96, 0.36);
-        vec3 finalColor = mix(vColor, limeSignal, clamp(scan * 0.76 + touch * 0.24, 0.0, 0.9));
+        vec3 finalColor = mix(vColor, uSignalColor, clamp(scan * 0.76 + touch * 0.24, 0.0, 0.9));
         float depthFade = 0.72 + (1.0 - smoothstep(0.02, 0.22, abs(vPosition.z))) * 0.22;
         gl_FragColor = vec4(finalColor, pointShape * depthFade);
         #include <colorspace_fragment>
