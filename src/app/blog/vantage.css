@@ -248,3 +248,4 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme[data-reader-theme="light"],.blog-theme[data-reader-theme="paper"],.blog-theme.theme-white,.blog-theme.theme-warm,
 .blog-theme:has(.blog-article-main[data-reader-theme="light"]) { --color-control-border:oklch(45% .02 55); --color-control-border-hover:oklch(36% .02 55); }
 .blog-theme :where(input,select,textarea,button,[role="button"],.blog-search,.blog-back-link,.blog-card-bottom>a,.blog-load-more button,.blog-category-filters button,.blog-reading-tools button,.blog-code-copy,.blog-code-feedback,.blog-code-manual) { border-color:var(--color-control-border); }
+.blog-theme :where(input,select,textarea,button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
