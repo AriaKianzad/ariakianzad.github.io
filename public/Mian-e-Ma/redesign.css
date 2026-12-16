@@ -348,12 +348,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 /* Preserve the book cover and keep the long-form content readable. */
 :root {
  --bg: oklch(13.5% .012 235); --bg-raised: oklch(17% .014 235); --bg-soft: oklch(21% .016 235);
- --ink: oklch(95% .006 230); --ink-soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
+ --ink: oklch(95% .006 230); --ink-soft: oklch(82% .012 230); --muted: oklch(72% .012 230);
  --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
  --accent: oklch(89% .19 126); --accent-dark: oklch(19% .04 126); --signal: oklch(89% .19 126);
  --paper: var(--bg); --paper-light: var(--bg-raised); --paper-deep: var(--bg-soft);
  --panel-dark: var(--bg-raised); --panel-dark-soft: var(--bg-soft); --panel-ink: var(--ink);
- --panel-ink-soft: var(--ink-soft); --panel-muted: var(--muted); --panel-line: var(--line);
+ --panel-ink-soft: var(--ink-soft); --panel-muted: oklch(74% .012 230); --panel-line: var(--line);
  --shadow: none; --radius: 4px; --content: 1240px; color-scheme: dark;
 }
 html,body { background: var(--bg); color: var(--ink); overflow-x: clip; }
@@ -455,3 +455,20 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
   background: var(--accent-soft) !important;
   border-color: var(--accent-soft) !important;
 }
+
+
+/* Long-form reading: keep prose measures readable and preserve Vantage contrast. */
+.skip-link { background: var(--accent) !important; color: var(--accent-dark) !important; }
+.about-copy p:not(.section-lead) { color: var(--ink-soft); max-width: 68ch; }
+.about-copy p:not(.section-lead) a { color: var(--accent); }
+.section-lead, .hero-description, .topic-card p, .not-box p, .download-copy p, .faq-list p {
+  max-width: 68ch;
+}
+.section, .content-section { padding-block: clamp(5.5rem, 8vw, 7.5rem); }
+.hero { min-height: min(760px, calc(100svh - 76px)); }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-copy h1 { order: 1; }
+.hero-description { order: 2; }
+.hero-actions { order: 3; }
+.hero-subtitle { order: 4; margin-top: 1.25rem; }
+.hero-note { order: 5; }
