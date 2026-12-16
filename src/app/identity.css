@@ -232,28 +232,6 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 
 /* Persian editorial archive and article reader share the same identity. */
 .blog-theme {
-  --reader-dark-paper: oklch(22% .035 155);
-  --reader-dark-surface: oklch(27% .045 155);
-  --reader-dark-deep: oklch(31% .05 155);
-  --reader-dark-ink: oklch(94% .018 112);
-  --reader-dark-ink-soft: oklch(85% .025 125);
-  --reader-dark-muted: oklch(75% .025 135);
-  --reader-dark-line: oklch(82% .025 135 / .22);
-  --reader-dark-line-strong: oklch(82% .025 135 / .4);
-  --reader-dark-accent: oklch(78% .14 112);
-  --reader-dark-accent-soft: oklch(85% .12 112);
-  --reader-dark-panel: oklch(17% .03 155);
-  --reader-light-paper: oklch(96% .014 92);
-  --reader-light-surface: oklch(98% .009 92);
-  --reader-light-deep: oklch(91% .02 92);
-  --reader-light-ink: oklch(23% .025 155);
-  --reader-light-ink-soft: oklch(33% .025 155);
-  --reader-light-muted: oklch(46% .022 155);
-  --reader-light-line: oklch(68% .025 130 / .25);
-  --reader-light-line-strong: oklch(45% .025 155 / .5);
-  --reader-light-accent: oklch(39% .105 155);
-  --reader-light-accent-soft: oklch(49% .105 155);
-  --reader-light-accent-dark: oklch(28% .078 155);
   --blog-paper: var(--bg);
   --blog-surface: var(--bg-raised);
   --blog-deep: var(--bg-soft);
