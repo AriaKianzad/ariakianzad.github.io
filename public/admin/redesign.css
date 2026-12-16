@@ -238,9 +238,10 @@ input,select,textarea { border-radius:2px; border-color:var(--line); background:
 :root {
  --bg: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --raised: oklch(21% .016 235);
  --text: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
- --line: oklch(27% .014 235); --line-soft: oklch(27% .014 235 / .7);
+ --line: oklch(27% .014 235);
+  --line-strong: oklch(42% .016 235); --line-soft: oklch(27% .014 235 / .7);
  --accent: oklch(89% .19 126); --ink: oklch(95% .006 230); --danger: oklch(68% .14 25);
- --panel-ink: oklch(95% .006 230); --accent-dark: var(--accent-dark);
+ --panel-ink: oklch(95% .006 230); --accent-dark: oklch(19% .04 126);
  --focus-ring: oklch(89% .19 126); color-scheme: dark;
 }
 html,body { background: var(--bg); color: var(--text); overflow-x: clip; }
@@ -274,7 +275,7 @@ tr:hover td { background: var(--raised); }
 
 /* Vantage token completion and measured dashboard hierarchy. */
 :root {
- --accent-soft: var(--accent-soft);
+ --accent-soft: oklch(93% .17 126);
  --font-ui: Estedad,Tahoma,sans-serif;
 }
 body { font-family: var(--font-ui); }
