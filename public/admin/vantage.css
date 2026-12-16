@@ -1,13 +1,18 @@
-/* Hallmark · Vantage · private analytics workspace */
+/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: App Screen · motion: brisk */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: E, keep real analytics legible and avoid decorative metric tiles. */
 :root {
-  --bg: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --raised: oklch(21% .016 235);
-  --text: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
-  --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
-  --accent: oklch(89% .19 126); --accent-hi: oklch(93% .17 126); --accent-ink: oklch(19% .04 126);
-  --focus-ring: oklch(89% .19 126); --danger: oklch(68% .14 25); --font-ui: Estedad,Tahoma,sans-serif; color-scheme:dark;
+  --color-paper: oklch(13.5% .012 235); --color-paper-2: oklch(17% .014 235); --color-paper-3: oklch(21% .016 235);
+  --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
+  --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
+  --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
+  --color-slot: oklch(21% .016 235); --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
+  --bg:var(--color-paper); --surface:var(--color-paper-2); --raised:var(--color-paper-3);
+  --text:var(--color-ink); --soft:var(--color-ink-2); --muted:var(--color-muted);
+  --line:var(--color-rule); --line-strong:var(--color-rule-2); --accent:var(--color-accent); --accent-hi:var(--color-accent-hi); --accent-ink:var(--color-accent-ink); --focus-ring:var(--color-focus);
+  --danger:oklch(68% .14 25); --font-ui:Estedad,Tahoma,sans-serif; color-scheme:dark;
 }
 html,body { overflow-x:clip; background:var(--bg); color:var(--text); }
-body { font-family:var(--font-ui); font-weight:300; line-height:1.65; }
+body { font-family:var(--font-ui); font-weight:300; line-height:1.6; font-synthesis:none; }
 :where(h1,h2,h3,h4) { color:var(--text); font-family:var(--font-ui); font-weight:300; letter-spacing:-.035em; }
 :where(a,button,input,select,textarea):focus-visible { outline:2px solid var(--focus-ring) !important; outline-offset:3px !important; box-shadow:none !important; }
 .shell { max-width:1360px; }
