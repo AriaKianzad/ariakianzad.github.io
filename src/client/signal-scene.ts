@@ -121,7 +121,7 @@ export function initSignalScene(host: HTMLElement) {
   let targetY = 0;
   let impulse = 0;
   let running = false;
-  let inView = true;
+  let inView = false;
   let lastTime = 0;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
@@ -195,7 +195,7 @@ export function initSignalScene(host: HTMLElement) {
       lastTime = 0;
       running = true;
       renderer.setAnimationLoop(animate);
-    } else if (reduced) {
+    } else if (reduced && inView) {
       pointMaterial.uniforms.uSweep.value = 0;
       renderer.render(scene, camera);
     }
@@ -231,7 +231,8 @@ export function initSignalScene(host: HTMLElement) {
         else stop();
       }, { threshold: 0.05 })
     : null;
-  intersectionObserver?.observe(host);
+  if (intersectionObserver) intersectionObserver.observe(host);
+  else inView = true;
 
   const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   if (resizeObserver) resizeObserver.observe(host);
