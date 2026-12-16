@@ -392,3 +392,20 @@ h1,h2,h3,.section-heading { color: var(--ink); font-weight: 350; letter-spacing:
 .faq-list summary::after { color: var(--accent); border-color: var(--line); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width:760px) { .hero-grid,.about-grid,.audience-grid,.faq-grid { grid-template-columns: minmax(0,1fr); } .topics-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Vantage token completion and corner-tick framing. */
+:root {
+ --accent-soft: oklch(93% .17 126);
+ --font-body: Estedad,Tahoma,sans-serif;
+ --font-display: Estedad,Tahoma,sans-serif;
+}
+body { font-family: var(--font-body); }
+h1,h2,h3,.section-heading { font-family: var(--font-display); }
+.button-primary:hover { background: var(--accent-soft); }
+.hero-visual, .art-frame { position: relative; }
+.art-frame::after {
+ content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+ border: 1px solid var(--line-strong);
+ -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, #000 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+ mask: conic-gradient(at 10px 10px, transparent 75%, #000 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+}
