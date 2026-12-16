@@ -111,3 +111,14 @@ th,td,td.number { font-size:12px; }
 :root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
 :where(input,select,textarea,.login-card input,.button.secondary,.button.quiet,.range-switch,.range-switch button,.status-pill) { border-color:var(--color-control-border); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button.secondary,.button.quiet,.range-switch button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
+
+
+/* Touch-target audit: dashboard actions and range controls meet the 44px minimum. */
+.button,
+.button.primary,
+.button.secondary,
+.button.quiet,
+button[type="submit"],
+.range-switch button {
+  min-height:44px;
+}
