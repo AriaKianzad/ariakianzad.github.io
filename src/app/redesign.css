@@ -435,7 +435,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   font-size: 12px;
   letter-spacing: 0;
 }
-.copy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 760px) {
   .notes__intro, .about__grid { grid-template-columns: minmax(0, 1fr); }
   .notes-grid { grid-template-columns: minmax(0, 1fr); }
@@ -466,7 +466,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .not-found-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-dark); }
 .not-found-primary:hover { background: var(--accent-dark); color: var(--panel-ink); }
 .not-found-secondary { border-color: var(--line-strong); color: var(--ink); }
-.not-found-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+.not-found-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .not-found-footer { border-top-color: var(--line); color: var(--muted); }
 
 .hero__descriptor {
@@ -486,7 +486,7 @@ button:disabled, .button:disabled, [role="button"][aria-disabled="true"] {
 
 
 
-a:active { color: var(--accent-dark); }
+a:active { color: var(--accent); }
 button:active, .button--primary:active {
   background: var(--accent-dark);
   color: var(--panel-ink);
@@ -524,7 +524,7 @@ button:active, .button--primary:active {
   text-transform: none;
 }
 .hero-visual__label--side { border-left-color: var(--line-strong); }
-.hero-visual__label--touch { color: var(--accent-dark); }
+.hero-visual__label--touch { color: var(--accent); }
 .hero-visual__label--top { gap: 0; }
 .hero-visual__label--top i { display: none; }
 .home-scene__label, .home-scene__caption, .home-scene__hint {
