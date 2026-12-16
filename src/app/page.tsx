@@ -54,16 +54,13 @@ export default function HomePage() {
         <div className="shell hero__shell">
           <div className="hero__grid">
             <div className="hero__copy">
-              <h1 className="hero__title" id="hero-title">
-                <span className="hero__title-line hero-intro hero-intro--two">
-                  {hero.titleLead}
-                </span>
-                <span className="hero__title-line hero-intro hero-intro--three">
-                  {hero.titleAccent}
-                </span>
+              <h1 className="hero__title hero-intro hero-intro--two" id="hero-title">
+                {hero.titleLead}
+                <br />
+                <em>{hero.titleAccent}</em>
               </h1>
-              <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
-              <div className="hero__actions hero-intro hero-intro--five">
+              <p className="hero__lede hero-intro hero-intro--three">{hero.lede}</p>
+              <div className="hero__actions hero-intro hero-intro--four">
                 <a className="button button--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}
                   <span className="button__arrow" aria-hidden="true">↗</span>
@@ -73,7 +70,6 @@ export default function HomePage() {
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
-              <p className="hero__descriptor">{hero.eyebrow}</p>
             </div>
 
             <HeroVisual />
