@@ -275,7 +275,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .expertise-card__top { color: var(--muted); }
 .expertise-card__number { color: var(--accent); font-size: 18px; font-variant-numeric: tabular-nums; }
 .expertise-card__code { color: var(--muted); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; }
-.expertise-card__graphic { display: none; }
+.expertise-card__graphic { display: none; color: var(--panel-ink); }
 .expertise-card h3 { margin-top: 2rem; font-size: clamp(1.3rem, 1.7vw, 1.75rem); line-height: 1.25; }
 .expertise-card__body { margin-top: 1rem; color: var(--ink-soft); font-size: 14px; line-height: 1.75; }
 .expertise-card__tags { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 1.5rem; }
