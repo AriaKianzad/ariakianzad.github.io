@@ -67,6 +67,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogVantageCss = await read("src/app/blog/vantage.css");
+const blogRedesignCss = await read("src/app/blog/blog-redesign.css");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -1394,3 +1395,8 @@ assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content hr\s*\{\s*displa
 assert.match(blogVantageCss, /\.blog-theme \.blog-card-image img\s*\{[\s\S]*?object-fit:\s*contain/);
 assert.match(blogVantageCss, /\.blog-theme \.blog-hero-image img\s*\{[\s\S]*?object-fit:\s*contain/);
 assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content img\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9[\s\S]*?object-fit:\s*contain/);
+
+const articleH2Rules = [...blogRedesignCss.matchAll(/\.blog-prose-content h2\s*\{([^}]*)\}/g)].map((match) => match[1]);
+assert.ok(articleH2Rules.length >= 2 && articleH2Rules.every((rule) => !/border-top\s*:|padding-top\s*:\s*1/.test(rule)), "article section headings must not reintroduce horizontal rules or top padding");
+assert.ok(blogRedesignCss.includes("--reader-dark-accent: oklch(77% 0.10 274)") && blogRedesignCss.includes("--reader-light-accent: oklch(48% 0.12 274)"), "reader modes must use Dusk periwinkle rather than the retired pink accent");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-intro-visual::before") && blogVantageCss.includes("background:transparent !important") && blogVantageCss.includes("max-height:none !important"), "archive hero must be unframed and all article/card imagery must preserve native 16:9 framing");
