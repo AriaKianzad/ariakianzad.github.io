@@ -594,5 +594,5 @@ assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && van
 assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }"),
   "homepage section rhythm must provide the intended editorial breathing room");
 
-assert.ok(content.includes("find a credible difference, claim a clear position") && content.includes("audience, the category and the alternatives") && content.includes("audience insight, positioning, identity and content around one clear strategic idea"),
+assert.ok(content.includes("find a credible difference and express it through positioning") && content.includes("audience, the category and the alternatives a brand needs to stand apart from") && content.includes("audience insight, positioning, identity and content through one clear strategy") && content.includes("Brand strategist & creative copywriter"),
   "homepage copy must stay concise while retaining its strategy-first positioning");
