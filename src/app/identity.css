@@ -717,6 +717,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
   font-size: 20px;
 }
 .about__more[open] summary::after { content: "−"; }
+.about__more summary:focus,
 .about__more summary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
