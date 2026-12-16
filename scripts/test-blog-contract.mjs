@@ -1078,16 +1078,14 @@ assert.ok(contactEdge.includes("GOOGLE_APPS_SCRIPT_URL") && contactEdge.includes
 assert.ok(googleContactScript.includes("MailApp.sendEmail") && googleContactScript.includes("BLOG_CONTACT_TOKEN") && googleContactScript.includes("BLOG_CONTACT_TO_EMAIL") && googleContactScript.includes("CacheService"), "Google Apps Script mail sender must protect its endpoint, use the owner's Gmail and deduplicate submissions");
 assert.ok(contactEdge.includes("consume_blog_contact_rate_limit") && contactEdge.includes("companyFax") && contactEdge.includes("SITE_ORIGIN"), "contact endpoint must enforce origin, honeypot and rate limits");
 assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && contactMigration.includes("SECURITY DEFINER") && contactMigration.includes("GRANT EXECUTE ON FUNCTION public.consume_blog_contact_rate_limit"), "contact rate limiting must use a private database function");
-assert.ok(signalScene.includes("new THREE.IcosahedronGeometry(0.92, 2)") &&
-  signalScene.includes("const corePositions = coreGeometry.attributes.position") &&
-  signalScene.includes("coreGeometry.computeVertexNormals()") &&
-  signalScene.includes("const isCompactBlogFrame = host.closest<HTMLElement>(\".blog-intro-visual\") !== null") &&
-  signalScene.includes("isCompactBlogFrame ? 3.2 : 2.45") &&
-  signalScene.includes("camera.position.set(0, 0, 7.2)") &&
+assert.ok(signalScene.includes("const around = 300") &&
+  signalScene.includes("const across = 38") &&
+  signalScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
+  signalScene.includes("isBlog ? -0.85 : 1.05") &&
   signalScene.includes("camera.aspect = width / height") &&
-  !/new THREE\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry|new THREE\.SphereGeometry\(0\.92/.test(signalScene),
-  "shared asymmetric point-cloud geometry must fit the blog frame responsively without adding a separate orbit system");
-assert.ok(signalScene.includes("new THREE.ShaderMaterial(") && signalScene.includes("coreGeometry.dispose()") && signalScene.includes("pointGeometry.dispose()") && signalScene.includes("pointMaterial.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersectionObserver?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared point-cloud shader geometry, observers and WebGL resources must be disposed cleanly");
+  !/new THREE\\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry/.test(signalScene),
+  "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");
+assert.ok(signalScene.includes("new THREE.ShaderMaterial(") && signalScene.includes("geometry.dispose()") && signalScene.includes("material.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersection?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared point-cloud shader geometry, observers and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
   rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
