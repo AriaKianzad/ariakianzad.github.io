@@ -42,7 +42,7 @@
     function renderPreferences() {
       main.dataset.readerTheme = theme;
       if (blogShell) blogShell.dataset.readerTheme = theme;
-      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const themeColor = typeof document.querySelector === "function" ? document.querySelector('meta[name="theme-color"]') : null;
       if (themeColor) {
         const colors = { light: "#EEF1F4", paper: "#F2EEE3", dark: "#10171D" };
         themeColor.setAttribute("content", colors[theme]);
