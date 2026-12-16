@@ -64,7 +64,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
           <section className="blog-container blog-category-heading">
             <h1>هنوز دسته‌بندی‌ای برای نمایش وجود نداره.</h1>
             <p>بعد از انتشار اولین مقاله، دسته‌بندی‌ها اینجا نمایش داده می‌شن.</p>
-            <Link href="/blog/">بازگشت به نوشته‌ها</Link>
+            <Link className="blog-back-link" href="/blog/">بازگشت به نوشته‌ها</Link>
           </section>
         </main>
         <BlogFooter />
@@ -83,7 +83,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
           <h1>{item.name}</h1>
           {seo?.description ? <p className="blog-category-description">{seo.description}</p> : null}
           <p className="blog-category-count">{posts.length.toLocaleString("fa-IR")} نوشته</p>
-          <Link href="/blog/">← بازگشت به نوشته‌ها</Link>
+          <Link className="blog-back-link" href="/blog/">← بازگشت به نوشته‌ها</Link>
         </section>
         <section className="blog-container blog-listing-section" aria-label={"نوشته‌های دسته‌بندی " + item.name}>
           <div className="blog-card-grid">
