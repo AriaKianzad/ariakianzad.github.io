@@ -4,18 +4,11 @@
  */
 
 export const hero = {
-  eyebrow: "Brand strategy / Brand positioning / Creative copywriting",
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
-  lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
+  lede: "I use audience insight to shape brand strategy and creative copywriting.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
-  signals: [
-    { number: "01", label: "Insight", note: "Understand the audience and category" },
-    { number: "02", label: "Position", note: "Define a credible difference" },
-    { number: "03", label: "Expression", note: "Make the position clear" },
-  ],
 } as const;
 
 export const manifesto = {
