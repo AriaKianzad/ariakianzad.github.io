@@ -18,7 +18,7 @@ const vertexShader = [
   "  vec3 base = mix(uPointLow, uPointMid, smoothstep(-1.0, 0.05, aElevation));",
   "  base = mix(base, uPointHigh, smoothstep(0.05, 1.0, aElevation));",
   "  base = mix(base, uPointFound, aFound);",
-  "  base = mix(base, vec3(0.92, 0.95, 0.97), sweep * 0.86);",
+  "  base = mix(base, uPointHigh, sweep * 0.86);",
   "  vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);",
   "  gl_Position = projectionMatrix * viewPosition;",
   "  gl_PointSize = uPointSize * (1.0 + sweep * 0.38) * (4.2 / max(1.0, -viewPosition.z));",
@@ -205,6 +205,7 @@ export function initSignalScene(host: HTMLElement) {
   };
 
   const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerType === "touch") return;
     const bounds = canvas.getBoundingClientRect();
     targetX = ((event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5) * 2;
     targetY = ((event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5) * 2;
