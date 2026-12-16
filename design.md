@@ -74,3 +74,14 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Article cover, inline and archive-card images preserve the supplied 16:9 composition. Images use contain behavior and never crop the 1920×1080 artwork.
 - Article reading surfaces do not use decorative horizontal rules. Section spacing and typographic rhythm establish hierarchy instead.
 - Dusk is a reference for calm hierarchy, restraint and open surfaces; the site's established Vantage palette and local typography remain canonical.
+
+
+## Dusk direction — site-wide refinement
+- Theme: Dusk translated into the personal portfolio's editorial identity, not copied as a fintech interface.
+- Canvas: deep slate/charcoal; raised surfaces remain close in value; text uses warm off-white and muted cool grey.
+- Signals: restrained periwinkle for primary actions, focus and selected states; apricot is a secondary editorial signal only.
+- Surfaces: smoked glass is limited to the site navigation and one purposeful feature surface; no glass-on-glass or repeated tile grids. Light reading modes use bone paper with dark ink.
+- Typography: locally hosted Estedad remains the only display/body family; page titles use a confident 500 weight and internal hierarchy stays subordinate.
+- Signature: the existing Three.js folded signal ribbon remains untouched and continues to distinguish the homepage and blog.
+- Scope: shared Next.js public pages and editorial blog pages. The standalone book microsite, admin/CMS, private analytics workspace and Rexo assets are not part of this visual pass.
+- Implementation: `src/app/dusk.css` is the final visual refinement layer after canonical Vantage tokens; it changes presentation only and retains routes, content, data, reader controls, forms, auth and analytics wiring.
