@@ -345,3 +345,11 @@ body { font-family: var(--font-ui); }
 .sidebar { border-inline-end: 1px solid var(--line); border-radius: 0; }
 button { border-radius: 999px; }
 input, textarea, select { border-radius: 4px; }
+
+
+/* CMS theme swatches reflect the actual archive surfaces. */
+.theme-swatch.theme-dark { background: oklch(13.5% .012 235); border-color: oklch(34% .016 235); }
+.theme-swatch.theme-white { background: oklch(94% .008 235); border-color: oklch(76% .012 235); }
+.theme-swatch.theme-warm { background: oklch(95% .018 82); border-color: oklch(77% .018 82); }
+.theme-options input:checked + .theme-swatch { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-options b { color: var(--soft); font-weight: 400; }
