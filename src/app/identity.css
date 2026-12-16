@@ -693,38 +693,20 @@ html[data-js] .site-nav__list { background: var(--bg); }
 }
 
 
-.about__more {
-  max-width: 66ch;
-  margin-top: 1.75rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
-}
-.about__more summary {
+
+
+/* One idea per screen: keep the final editorial sections distinct. */
+:is(.rexo-section, .notes, .about, .about-context, .contact) {
+  min-height: calc(100svh - var(--header-h));
   display: flex;
   align-items: center;
-  gap: .75rem;
-  min-height: 44px;
-  color: var(--accent);
-  font-size: 14px;
-  cursor: pointer;
-  list-style: none;
 }
-.about__more summary::-webkit-details-marker { display: none; }
-.about__more summary::after {
-  content: "+";
-  margin-inline-start: auto;
-  color: var(--accent);
-  font-size: 20px;
+:is(.rexo-section, .notes, .about, .about-context, .contact) > .shell {
+  width: 100%;
 }
-.about__more[open] summary::after { content: "−"; }
-.about__more summary:focus,
-.about__more summary:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-.about__more > div { padding-top: .5rem; }
-.about__more p {
-  max-width: 66ch;
-  margin-top: 1rem;
-  color: var(--ink-soft);
+@media (max-width: 780px) {
+  :is(.rexo-section, .notes, .about, .about-context, .contact) {
+    min-height: auto;
+    display: block;
+  }
 }
