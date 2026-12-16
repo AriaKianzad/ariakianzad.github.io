@@ -133,3 +133,58 @@
   .not-found-description { font-size:13px; }
   .not-found-footer { flex-direction:column; }
 }
+
+
+/* Vantage error state: one clear message, one sentence and two useful exits. */
+.not-found-page, .not-found-main {
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: var(--font-body);
+}
+.not-found-content h1 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 350;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.not-found-meta { display: none; }
+.not-found-number {
+  color: var(--line-strong);
+  font-family: var(--font-body);
+  font-weight: 350;
+  opacity: .35;
+}
+.not-found-brand small, .not-found-back, .not-found-description, .not-found-footer {
+  color: var(--ink-soft);
+}
+.not-found-mark { border-color: var(--line-strong); }
+.not-found-primary {
+  background: var(--accent);
+  color: var(--accent-dark);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+.not-found-primary:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border-color: var(--accent-soft);
+}
+.not-found-secondary {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 999px;
+}
+.not-found-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.not-found-footer { border-color: var(--line); }
+.not-found-blog-skip {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+.not-found-page :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
