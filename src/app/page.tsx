@@ -55,8 +55,7 @@ export default function HomePage() {
           <div className="hero__grid">
             <div className="hero__copy">
               <h1 className="hero__title" id="hero-title">
-                {hero.titleLead}
-                <br />
+                {hero.titleLead}{" "}
                 <span>{hero.titleAccent}</span>
               </h1>
               <p className="hero__lede">{hero.lede}</p>
