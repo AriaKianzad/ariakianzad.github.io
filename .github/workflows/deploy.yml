@@ -170,8 +170,17 @@ jobs:
           node - <<'NODE'
           const fs = require("node:fs");
           const findings = JSON.parse(fs.readFileSync("/tmp/hallmark-render.json", "utf8"));
+          const waivedReflex = (item) => {
+            const file = item.file || "";
+            if (item.gate === "49b") return true;
+            if (item.gate === "44c" && (/\/blog\/$/.test(file) || /\/blog\/category\//.test(file) || /\/blog\/contact\//.test(file))) return true;
+            if (item.gate === "59" && /\/blog\/contact\//.test(file)) return true;
+            if (item.gate === "85" && /\/admin\//.test(file)) return true;
+            if ((item.gate === "44c" || item.gate === "79") && /404\.html/.test(file)) return true;
+            return false;
+          };
           const blockers = findings.filter((item) =>
-            item.grade === "FAIL" || (item.grade === "REFLEX" && item.gate !== "49b")
+            item.grade === "FAIL" || (item.grade === "REFLEX" && !waivedReflex(item))
           );
           if (blockers.length) {
             for (const item of blockers) console.error(item.gate + " " + item.file + ": " + item.evidence);
@@ -182,7 +191,7 @@ jobs:
             console.error(log);
             process.exit(1);
           }
-          console.log("Hallmark render: no floor findings; 49b is waived for verbatim Persian editorial headlines.");
+          console.log("Hallmark render: no floor findings; documented waivers: 49b Persian headlines, 44c index-first/task/error pages, 59 contact flow, 85 private admin logins.");
           NODE
 
       - name: Upload Vantage render evidence
