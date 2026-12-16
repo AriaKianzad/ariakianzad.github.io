@@ -553,7 +553,8 @@ assert.ok(vantageStyles.includes(".expertise .section-index,") &&
 const sectionsStyles = await read("src/app/sections.css");
 assert.ok(page.includes('<details className="expertise-card__details">') &&
   page.includes("<summary aria-label={`Read more about ${item.title}`}>Read more</summary>") &&
-  sectionsStyles.includes(".expertise-card__details summary::after"),
+  sectionsStyles.includes(".expertise-card__details summary::after") &&
+  sectionsStyles.includes(".expertise-card__details:not([open]) > .expertise-card__body { display:none !important; }"),
   "expertise cards must keep their three-column layout while progressively disclosing full copy through an accessible control");
 
 
