@@ -14,7 +14,7 @@
   --accent:#D6F55C; --accent-hi:#E2F78A; --accent-ink:#10171D; --focus:#D6F55C;
   --signal:#D6F55C; --signal-soft:#D6F55C;
   --point-low:#465663; --point-high:#E6EDF1;
-  --panel-dark:#17232B; --panel-ink:#E6EDF1; --panel-muted:#A5B2BC; --panel-ink-soft:#C2CDD5; --panel-line:#465663;
+  --panel-dark: #17232B; --panel-ink: #E6EDF1; --panel-muted: #A5B2BC; --panel-ink-soft: #C2CDD5; --panel-line: #465663;
   --font-display: var(--font-estedad), Tahoma, sans-serif; --font-body: var(--font-estedad), Tahoma, sans-serif;
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
   --tracking-display: -.035em; --display-weight: 300;
