@@ -58,8 +58,8 @@ export default function BlogIndexPage() {
           {settings.description ? <p className="blog-intro-description">{settings.description}</p> : null}
         </section>
         {featured ? (
-          <section className="blog-featured-section blog-container" aria-label="نوشتۀ منتخب">
-            <div className="blog-section-label"><span>01</span> نوشتۀ منتخب</div>
+          <section className="blog-featured-section blog-container" aria-labelledby="blog-featured-title">
+            <h2 className="blog-featured-heading" id="blog-featured-title">نوشتۀ منتخب</h2>
             <BlogPostCard post={featured} categoryName={getBlogCategoryName(getPrimaryCategorySlug(featured))} featured showReadingTime={settings.show_reading_time} />
           </section>
         ) : null}
