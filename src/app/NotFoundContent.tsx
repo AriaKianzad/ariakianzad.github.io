@@ -41,7 +41,6 @@ export default function NotFoundContent() {
     <div className="not-found-page not-found-main" lang="en" dir="ltr">
       <div className="not-found-number" aria-hidden="true">404</div>
       <section className="not-found-content" aria-labelledby="not-found-title">
-        <p className="not-found-meta">Page not found</p>
         <h1 id="not-found-title">That page doesn&apos;t exist.</h1>
         <p className="not-found-description">The address you followed isn&apos;t on this site.</p>
         <div className="not-found-actions">
