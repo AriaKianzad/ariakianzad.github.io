@@ -63,7 +63,6 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
-              <p className="hero__descriptor">{hero.eyebrow}</p>
               <div className="hero__actions hero-intro hero-intro--five">
                 <a className="button button--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}
@@ -74,6 +73,7 @@ export default function HomePage() {
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
+              <p className="hero__descriptor">{hero.eyebrow}</p>
             </div>
 
             <HeroVisual />
