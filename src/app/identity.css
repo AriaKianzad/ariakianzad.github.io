@@ -438,7 +438,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   --bg-soft: oklch(21% 0.016 235);
   --ink: oklch(95% 0.006 230);
   --ink-soft: oklch(82% 0.012 230);
-  --muted: oklch(66% 0.016 230);
+  --muted: oklch(72% 0.012 230);
   --line: oklch(27% 0.014 235);
   --line-strong: oklch(34% 0.016 235);
   --accent: oklch(89% 0.19 126);
@@ -451,7 +451,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   --panel-dark-soft: oklch(21% 0.016 235);
   --panel-ink: oklch(95% 0.006 230);
   --panel-ink-soft: oklch(82% 0.012 230);
-  --panel-muted: oklch(66% 0.016 230);
+  --panel-muted: oklch(72% 0.012 230);
   --panel-line: oklch(34% 0.016 235);
   --shell: 1420px;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
@@ -581,4 +581,31 @@ html[data-js] .site-nav__list { background: var(--bg); }
   border: var(--rule-hair) solid var(--line-strong);
   -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
   mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+}
+
+
+/* Vantage hero hierarchy: headline, one sentence, actions; supporting metadata follows. */
+.hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero__title { order: 1; }
+.hero__lede { order: 2; }
+.hero__actions { order: 3; }
+.hero__descriptor { order: 4; margin-top: 1.25rem; }
+.expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(.manifesto, .expertise, .method, .notes, .about, .rexo-section) {
+  padding-block: var(--section-space);
+}
+.about__copy { max-width: 66ch; }
+.about__copy p + p { margin-top: 1.3rem; }
+.contact__email {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+.contact__email:hover {
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+@media (max-width: 780px) {
+  .expertise-grid { grid-template-columns: minmax(0, 1fr); }
 }
