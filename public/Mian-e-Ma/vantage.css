@@ -193,3 +193,38 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
   box-shadow:0 0 0 1px var(--color-well) !important;
 }
 
+
+
+/* Dusk hierarchy: keep the book to display, body and metadata weights. */
+:where(h1,h2,h3,h4,h5,h6,strong,b,button,.button-primary) { font-weight:500 !important; }
+
+/* Keep one filled primary action; the repeated download action is an outline variant. */
+.download-panel .button-primary {
+  width:max-content !important;
+  max-width:100%;
+  background:transparent !important;
+  border:1px solid var(--color-accent) !important;
+  color:var(--color-accent) !important;
+  box-shadow:none !important;
+}
+.download-panel .button-primary:hover {
+  background:var(--color-accent) !important;
+  border-color:var(--color-accent) !important;
+  color:var(--color-accent-ink) !important;
+}
+.hero .hero-actions .button-primary {
+  width:max-content !important;
+  max-width:100%;
+  display:inline-flex !important;
+}
+
+/* Four facts belong in one row, then two, then one; never leave a 3+1 orphan. */
+.quick-facts,.facts-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.about-copy p:not(.section-lead) { max-width:64ch; }
+@media (max-width:60rem) {
+  .quick-facts,.facts-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:40rem) {
+  .quick-facts,.facts-grid { grid-template-columns:minmax(0,1fr); }
+}
+
