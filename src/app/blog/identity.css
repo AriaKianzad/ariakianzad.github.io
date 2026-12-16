@@ -140,8 +140,7 @@
   color-scheme: dark;
   font-family: var(--vantage-blog-font-body);
 }
-.blog-theme.theme-paper,
-.blog-theme.theme-light {
+.blog-theme.theme-paper {
   --blog-paper: var(--vantage-blog-paper-warm);
   --blog-surface: var(--vantage-blog-surface-warm);
   --blog-deep: var(--vantage-blog-deep-warm);
@@ -158,6 +157,24 @@
   --blog-panel-ink: var(--vantage-blog-ink-warm);
   --blog-panel-muted: var(--vantage-blog-muted-warm);
   --blog-focus: var(--vantage-blog-accent-light);
+  color-scheme: light;
+}
+.blog-theme.theme-light {
+  --blog-paper: var(--vantage-blog-paper-light);
+  --blog-surface: var(--vantage-blog-surface-light);
+  --blog-deep: var(--vantage-blog-deep-light);
+  --blog-ink: var(--vantage-blog-ink-light);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-light);
+  --blog-muted: var(--vantage-blog-muted-light);
+  --blog-line: var(--vantage-blog-line-light);
+  --blog-line-strong: var(--vantage-blog-line-strong-light);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-light);
+  --blog-focus: var(--vantage-blog-accent-light);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-light);
+  --blog-panel-ink: var(--vantage-blog-ink-light);
+  --blog-panel-muted: var(--vantage-blog-muted-light);
   color-scheme: light;
 }
 .blog-theme.theme-dark {
