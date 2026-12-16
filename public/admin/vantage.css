@@ -99,3 +99,15 @@ td { color:var(--color-ink-2); }
 
 :where(h1,h2,h3,h4) { text-wrap:balance; }
 :where(a,button,[role="button"]):active { transform:translateY(1px); }
+
+
+/* Audit follow-up: preserve data density without rendering labels below readable sizes. */
+.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count { font-size:max(12px, .82em); }
+th,td,td.number { font-size:12px; }
+.funnel-stage-index,.funnel-stage small,.funnel-stage-rate { font-size:12px; }
+.range-switch button { min-height:40px; font-size:12px; }
+:where(button,a,input):focus-visible { outline-offset:3px; }
+
+:root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+:where(input,select,textarea,.login-card input,.button.secondary,.button.quiet,.range-switch,.range-switch button,.status-pill) { border-color:var(--color-control-border); }
+:where(input,select,textarea):hover:not(:disabled),:where(.button.secondary,.button.quiet,.range-switch button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }

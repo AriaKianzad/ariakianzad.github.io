@@ -25,8 +25,8 @@
   color-scheme: dark;
 }
 html,body { overflow-x: clip; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); }
-body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 300; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); scrollbar-color:var(--color-rule-2) var(--color-paper); }
+body { min-width: 320px; margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1rem,1.05rem,1.1rem); font-weight: 400; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body::before { display: none; }
 ::selection { color: var(--color-accent-ink); background: var(--color-accent); }
 :where(h1,h2,h3,h4) { color: var(--color-ink); font-family: var(--font-display); font-weight: 300; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -227,3 +227,11 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 .not-found-back:hover { border-color:var(--color-accent); color:var(--color-accent); }
 
 .analytics-consent__copy :where(h2,strong) { margin:0; color:var(--color-ink); font-size:1rem; font-weight:400; letter-spacing:0; }
+
+
+/* Audit follow-up: semantic control borders stay distinct from decorative rules. */
+:root { --color-control-border: oklch(72% .016 235); --color-control-border-hover: oklch(80% .018 235); }
+:where(input,select,textarea) { border-color:var(--color-control-border); }
+:where(button,.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary) { border-color:var(--color-control-border); }
+:where(input,select,textarea):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
+:where(.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary):hover { border-color:var(--color-control-border-hover); }

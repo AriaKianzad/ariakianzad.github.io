@@ -16,7 +16,7 @@ export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
   themeColor: "#10171D",
-  colorScheme: "light",
+  colorScheme: "dark",
 };
 
 const blogSettings = getBlogSettings();
