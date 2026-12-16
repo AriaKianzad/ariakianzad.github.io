@@ -399,3 +399,9 @@
 }
 .blog-theme .blog-contact-intro-aside strong { display: block; margin-bottom: .4rem; color: var(--blog-accent); }
 .blog-theme .blog-prose h2 { margin-top: 3rem; }
+
+.blog-theme .blog-contact-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.blog-theme .blog-contact-intro-copy { max-width: 68ch; }
