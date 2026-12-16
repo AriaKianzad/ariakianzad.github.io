@@ -1472,7 +1472,10 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-article-main .blog-prose-co
 assert.ok(bookVantageCss.includes(":where(h1) { font-weight:600 !important; }") &&
   bookVantageCss.includes("color:var(--color-ink-2) !important"),
   "book headings and body copy must use the Dusk hierarchy and readable slate text");
-assert.ok(bookPageSource.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
-  bookPageSource.includes('<p class="hero-description">') &&
+assert.ok(bookPageSource.includes('<p class="hero-subtitle"><strong>«میانِ ما»</strong> درباره شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفیه؛') &&
+  !bookPageSource.includes('<p class="hero-description">') &&
   !bookPageSource.includes('<span class="hero-description">'),
-  "book hero supporting copy must retain its separate semantic paragraphs");
+  "book hero supporting copy must remain one concise semantic paragraph");
+
+assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100vw !important;") && blogVantageCss.includes("margin-inline:calc(50% - 50vw) !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
+  "archive hero must use a full-bleed visual backdrop behind its copy");
