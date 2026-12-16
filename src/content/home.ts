@@ -8,7 +8,7 @@ export const hero = {
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
+    "I help businesses find a credible difference, claim a clear position and express it through identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
@@ -22,7 +22,7 @@ export const manifesto = {
   eyebrow: "A point of view",
   heading: "A brand needs a clear reason to be remembered.",
   body:
-    "That reason starts with understanding the people it wants to reach, the category it competes in and the alternatives already available. From there, a brand can make deliberate choices about what it stands for and how it communicates.",
+    "It starts with the audience, the category and the alternatives a brand must be meaningfully different from.",
   closing: "Brands grow when they communicate with intention, not volume.",
 } as const;
 
@@ -30,7 +30,7 @@ export const expertise = {
   eyebrow: "Where I work",
   heading: "Strategy first. Everything else follows.",
   intro:
-    "Brand identity, messaging and content work best when they express the same strategic idea. I connect the decisions behind them, from audience insight and positioning to how a brand looks, sounds and communicates.",
+    "I connect audience insight, positioning, identity and content around one clear strategic idea.",
   items: [
     {
       number: "01",
