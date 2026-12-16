@@ -250,3 +250,34 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+.blog-theme .blog-main,
+.blog-theme .blog-article-main { background: var(--blog-paper); color: var(--blog-ink); }
+.blog-theme .blog-article-header-grid { border-color: var(--blog-line); }
+.blog-theme .blog-reading-tools { border: 1px solid var(--blog-line); }
+.blog-theme .blog-reading-tools-label,
+.blog-theme .blog-reading-font > span { color: var(--blog-muted); }
+.blog-theme .blog-reading-tools button { background: transparent; color: var(--blog-ink); }
+.blog-theme .blog-reading-tools button:hover { border-color: var(--blog-accent); color: var(--blog-accent); }
+.blog-theme .blog-reading-tools button[aria-pressed="true"] { background: var(--blog-accent); color: var(--blog-accent-ink); }
+.blog-theme .blog-reading-progress {
+  display: block;
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: var(--blog-line);
+  color: var(--blog-accent);
+}
+.blog-theme .blog-reading-progress::-webkit-progress-bar { background: var(--blog-line); }
+.blog-theme .blog-reading-progress::-webkit-progress-value { background: var(--blog-accent); }
+.blog-theme .blog-reading-progress::-moz-progress-bar { background: var(--blog-accent); }
+.blog-theme .blog-prose blockquote { border-inline-start: 2px solid var(--blog-accent); background: var(--blog-surface); color: var(--blog-ink); }
+.blog-theme .blog-prose table { border-color: var(--blog-line-strong); }
+.blog-theme .blog-prose th { background: var(--blog-surface); color: var(--blog-ink); }
+.blog-theme .blog-prose td { border-color: var(--blog-line); color: var(--blog-ink-soft); }
