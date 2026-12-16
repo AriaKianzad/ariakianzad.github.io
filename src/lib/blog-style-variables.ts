@@ -9,7 +9,19 @@ function boundedNumber(value: unknown, min: number, max: number, fallback: numbe
 export function getBlogThemeStyles(settings: BlogSettings): string {
   const headingScale = boundedNumber(settings.heading_scale, 0.85, 1.2, 1);
   const lineHeight = boundedNumber(settings.body_line_height, 1.6, 2.4, 1.95);
-  return `.blog-theme{--blog-heading-scale:${headingScale};--blog-line-height:${lineHeight}}`;
+  const theme = ["dark", "white", "warm"].includes(settings.background_theme) ? settings.background_theme : "dark";
+  const rawAccent = typeof settings.accent_color === "string" && /^#[0-9a-f]{6}$/i.test(settings.accent_color)
+    ? settings.accent_color
+    : "#D8F36A";
+  const normalizedAccent = ["#a86f54", "#7b3f58", "#782c44"].includes(rawAccent.toLowerCase())
+    ? "#D8F36A"
+    : rawAccent;
+  const accent = theme === "dark"
+    ? normalizedAccent
+    : normalizedAccent.toLowerCase() === "#d8f36a"
+      ? "#4C6417"
+      : normalizedAccent;
+  return `.blog-theme{--blog-heading-scale:${headingScale};--blog-line-height:${lineHeight}}.blog-theme.theme-${theme}:not([data-reader-theme]){--blog-accent:${accent}}`;
 }
 
 export function getBlogArticleStyles(post: BlogPost, settings: BlogSettings): string {
