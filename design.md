@@ -12,17 +12,17 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Architecture: Next.js static export, GitHub Pages and existing standalone HTML workspaces remain unchanged.
 
 ## Tokens
-- Paper token: --color-paper = oklch(13.5% 0.012 235).
+- Paper token: --color-paper = #10171D; raised surfaces: #19252D and #22313A.
 - Raised surface token: --color-paper-2 = oklch(17% 0.014 235).
 - Deep surface token: --color-paper-3 = oklch(21% 0.016 235).
 - Ink token: --color-ink = oklch(95% 0.006 230).
 - Secondary ink token: --color-ink-2 = oklch(82% 0.012 230).
 - Muted token: --color-muted = oklch(66% 0.016 230).
-- Rule tokens: --color-rule = oklch(27% 0.014 235); --color-rule-2 = oklch(34% 0.016 235).
-- Signal tokens: --color-accent = oklch(89% 0.19 126); --color-accent-hi = oklch(93% 0.17 126).
-- Signal ink token: --color-accent-ink = oklch(19% 0.04 126); focus: --color-focus = var(--color-accent).
+- Rule tokens: #43515B for quiet dividers and #6D7D87 for stronger edges.
+- Signal tokens: #D6F55C and hover #E2F78A. The lime is reserved for primary actions, focus and selected states.
+- Signal ink: #17210E. Dark blue-charcoal and steel communicate stability and precision; the restrained lime provides a high-contrast attention cue. Light reading modes use a deep botanical green on warm-neutral paper.
 - Point values: --point-lo, --point-mid and --point-hi stay within the steel family; the scan signal uses the accent token.
-- Display and body: Estedad, weight 300 by default; 400 for controls and small headings.
+- Display and body: locally hosted Estedad. H1 400, H2 450, H3/H4 500; body 400. Size, line-height and spacing reinforce semantic heading levels.
 - Card radius: 4px; pill controls: 999px; no decorative shadows.
 - Container: 1360px maximum; gutters scale with viewport.
 
@@ -36,14 +36,14 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Labels: sentence case, no tracking, no all-caps eyebrows.
 
 ## Page variants
-- Homepage: Stage hero with point-cloud scan, then manifesto, expertise, method, Rexo, notes, about and contact.
+- Homepage: Stage hero with point-cloud scan, then manifesto, expertise, method, Rexo, notes, about and contact. The two interstitial scenes (Find the signal / Follow the idea) are removed; the hero scan remains.
 - Blog: editorial archive, article index and long-form reading measure; reader controls and progress remain functional. The dark steel, neutral paper and warm paper variants update the header and native control scheme together.
 - Book: long-document anatomy; existing cover and download action remain the focal content.
 - Analytics: data-dense application shell with one coherent table/chart language.
 - CMS: editor-first application shell; writing, media, SEO, settings and publishing controls retain their existing behavior.
 
 ## Motion
-- Character: brisk and restrained.
+- Character: restrained. The 3D hero remains the only continuous signature motion; other sections rely on static composition and brief interaction feedback.
 - Point cloud: slow rotation, scan sweep every seven seconds, pointer influence kept subtle; pause when off-screen.
 - UI: color changes for hover, instant focus rings, no generic scroll choreography.
 - Reduced motion: static scan frame; all functional states remain available.
@@ -53,7 +53,7 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - `src/app/globals.css` owns resets and base primitives, not theme values.
 - `chrome.css` and `sections.css` own shared structure. `redesign.css` and `identity.css` retain page-specific selectors and must not introduce competing global token blocks.
 - `vantage.css` remains last in the root layout import order so the active theme and compatibility layer are deterministic.
-- Blog reader palette values are defined in the canonical Vantage token block and consumed only by the scoped `.blog-theme` reader variants; the blog's current presentation tokens remain in `src/app/blog/vantage.css`.
+- Blog reader palette values are defined in the canonical Vantage token block and consumed by the scoped `.blog-theme` reader variants. Dark, light, paper and warm modes share the same steel / botanical accent logic; mode-specific surfaces retain readable contrast.
 - Standalone CMS and dashboard documents keep local token mirrors because they do not share the Next.js stylesheet runtime.
 - Add global tokens only to `vantage.css`. Do not reintroduce theme tokens in structural stylesheets.
 

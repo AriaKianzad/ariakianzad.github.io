@@ -57,7 +57,6 @@ const [
   hero,
   heroEntry,
   heroScene,
-  homeScenes,
   globals,
   vantageStyles,
   blogVantageStyles,
@@ -92,7 +91,6 @@ const [
   read("src/components/hero-visual.tsx"),
   read("src/client/hero-visual.ts"),
   read("src/client/signal-scene.ts"),
-  read("src/client/home-scenes.ts"),
   read("src/app/globals.css"),
   read("src/app/vantage.css"),
   read("src/app/blog/vantage.css"),
@@ -135,7 +133,7 @@ for (const heading of [
 assert.ok(page.includes("<HeroVisual />"), "the 3D hero must be mounted in the homepage");
 assert.ok(page.includes('data-reveal="up"'), "scroll-reveal hooks must exist in homepage sections");
 assert.ok(siteChrome.includes('href="/Mian-e-Ma/"'), "the Persian book remains discoverable from the portfolio footer");
-assert.ok(siteChrome.includes('src="/brand-logo.png?v=20261128-2"') && siteChrome.includes('<img className="wordmark__mark"') &&
+assert.ok(siteChrome.includes('src="/favicon.svg?v=20261216-1"') && siteChrome.includes('<img className="wordmark__mark"') &&
   siteChrome.includes('className="wordmark__mark"') &&
   siteChrome.includes('<strong>Aria Kianzad</strong>') &&
   !siteChrome.includes('className="wordmark__mark" aria-hidden="true">AK'),
@@ -352,43 +350,21 @@ assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
   "homepage and blog must share the asymmetric point-cloud crystal, steel materials, signal color and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
-assert.ok(homeScenes.includes("new THREE.ShaderMaterial(") &&
-  homeScenes.includes("new THREE.Points(geometry, material)") &&
-  homeScenes.includes("uPointSize: { value: compact ? 2.8 : 2.35 }") &&
-  homeScenes.includes("uSweep: { value: -width / 2 }") &&
-  homeScenes.includes('new THREE.Color("#465663")') &&
-  homeScenes.includes('new THREE.Color("#D6F55C")') &&
-  !/LineSegments|LineBasicMaterial|MeshStandardMaterial|new THREE\.Mesh/.test(homeScenes),
-  "secondary homepage scan must remain a small point-only profile with no wires or glowing mesh");
-assert.ok(vantageStyles.includes("--color-accent: oklch(89% 0.19 126)") &&
-  vantageStyles.includes("--color-paper: oklch(13.5% 0.012 235)") &&
+assert.ok(vantageStyles.includes("--color-accent: #D6F55C") &&
+  vantageStyles.includes("--color-paper: #10171D") &&
+  vantageStyles.includes("--color-control-border: #7B8B91") &&
   vantageStyles.includes("color-scheme: dark") &&
   blogVantageStyles.includes('.blog-theme[data-reader-theme="paper"]') &&
-  blogVantageStyles.includes("color-scheme:light") &&
-  homeScenes.includes('new THREE.Color("#465663")') &&
-  homeScenes.includes('new THREE.Color("#D6F55C")'),
-  "Vantage steel surfaces, signal accent and synchronized light reader theme must be present");
-assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(vantageStyles + heroScene + homeScenes),
-  "the active Vantage layer and point-cloud scenes must not retain the previous dark-lime palette");
-assert.ok(page.includes('className="home-scene-slot home-scene-slot--orbit"') &&
-  page.includes('className="home-scene-slot home-scene-slot--flow"'),
-  "each internal animation must live in its own inter-section slot");
-const manifestoEnd = page.indexOf("</section>", page.indexOf('className="manifesto section"'));
-const orbitSlot = page.indexOf('className="home-scene-slot home-scene-slot--orbit"');
-const expertiseStart = page.indexOf('<section className="expertise section"');
-const methodEnd = page.indexOf("</section>", page.indexOf('className="method section"'));
-const flowSlot = page.indexOf('className="home-scene-slot home-scene-slot--flow"');
-const rexoStart = page.indexOf('<section className="rexo-section"');
-assert.ok(orbitSlot > manifestoEnd && orbitSlot < expertiseStart,
-  "orbit scene must be centered between manifesto and expertise sections");
-assert.ok(flowSlot > methodEnd && flowSlot < rexoStart,
-  "flow scene must be centered between method and Rexo sections");
-const orbitSlotCss = sections.split(".home-scene-slot {")[1]?.split("}")[0] ?? "";
-assert.ok(orbitSlotCss.includes("padding-block") && !orbitSlotCss.includes("border"),
-  "floating scenes must use balanced vertical padding without a frame");
-assert.ok(sections.includes(".home-scene {") && sections.includes("overflow: visible;") &&
-  !sections.includes("border-block: 1px solid var(--line);"),
-  "floating scenes must not be enclosed by top or bottom rules");
+  blogVantageStyles.includes("--blog-accent-light: #456A37"),
+  "Vantage palette and synchronized reader themes must use the accessible steel and botanical palette");
+assert.ok(!page.includes("home-scene-slot") && !page.includes("home-scenes.js") &&
+  !packageJson.includes("src/client/home-scenes.ts"),
+  "the two interstitial homepage scenes must be removed while the main hero remains");
+assert.ok(page.includes('import HeroVisual from "@/components/hero-visual"') &&
+  page.includes('<HeroVisual />') && packageJson.includes("src/client/hero-visual.ts"),
+  "the primary 3D hero remains loaded independently of the removed interstitial scenes");
+assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(vantageStyles + heroScene),
+  "the active Vantage layer and primary point-cloud scene must not retain the previous dark-lime palette");
 assert.ok(heroScene.includes("visibilitychange"), "scene animation must pause when the tab is hidden");
 assert.ok(heroScene.includes("renderer.dispose()"), "WebGL resources must be disposed during cleanup");
 assert.ok(heroEntry.includes("prefers-reduced-motion: reduce"), "entrypoint must enforce reduced-motion preference");

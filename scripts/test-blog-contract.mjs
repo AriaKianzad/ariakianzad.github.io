@@ -1040,7 +1040,7 @@ assert.ok(signalScene.includes("isCompactBlogFrame ? 3.2 : 2.45") && signalScene
 assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#D6F55C")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
-assert.ok(publicHeader.includes('src="/brand-logo.png?v=20261128-2"') &&
+assert.ok(publicHeader.includes('src="/favicon.svg?v=20261216-1"') &&
   publicHeader.includes('className="blog-brand-mark"') &&
   !publicHeader.includes("<text") &&
   publicHeader.includes('<span>آریا کیانزاد</span>'),
