@@ -1,6 +1,6 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: Stage · job: download the book · signature: existing cover and download panel · nav: edge-aligned · footer: colophon · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Long Document · theme: Vantage (by request) · vantage: object/steel · genre: editorial · posture: restrained · hero: Stage · job: understand and download the book · signature: existing book cover · nav: book masthead · footer: colophon */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, keep the book's real cover and reading content primary; do not invent proof or metrics. */
 /* Hallmark · waived 77 · analytics consent is a compact utility panel, not editorial page content. */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, keep the book's download and FAQ interactions intact */
 /* Hallmark · answered F7 · the cover and its frame are one intentional image assembly; content panels remain rule-led. */
 
 /* Legacy values retained as named tokens while the new theme is applied. */
@@ -344,8 +344,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
 
 
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: editorial · posture: restrained · hero: Stage · job: understand and download the book · signature: existing book cover · nav: book masthead · footer: colophon */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, let the existing cover and typographic content carry the page; no invented book claims. */
+/* Vantage implementation layer: book page palette, type and framing. */
+/* Preserve the book cover and keep the long-form content readable. */
 :root {
  --bg: oklch(13.5% .012 235); --bg-raised: oklch(17% .014 235); --bg-soft: oklch(21% .016 235);
  --ink: oklch(95% .006 230); --ink-soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
