@@ -336,3 +336,20 @@ button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--accent-soft);
   color: var(--accent-dark);
 }
+
+
+/* The login form's legacy selector is more specific than the global field rule. */
+.login-card input:not([type="checkbox"]) {
+  border: 1px solid var(--muted) !important;
+  background: var(--bg-raised) !important;
+  color: var(--text) !important;
+  font: 14px var(--font-ui) !important;
+  box-shadow: none !important;
+}
+.login-card input:not([type="checkbox"])::placeholder { color: var(--muted); }
+.login-card input:not([type="checkbox"]):focus {
+  outline: 3px solid var(--focus-ring) !important;
+  outline-offset: 2px;
+  border-color: var(--focus-ring) !important;
+  box-shadow: none !important;
+}
