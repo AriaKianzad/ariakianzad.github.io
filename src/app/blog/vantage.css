@@ -87,7 +87,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-search { border:1px solid var(--color-rule-2); border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); }
 .blog-theme .blog-search input { color:var(--color-ink); }
 .blog-theme .blog-category-filters button { min-height:38px; border:1px solid var(--color-rule); border-radius:999px; background:transparent; color:var(--color-ink-2); }
-.blog-theme .blog-category-filters button.active,.blog-theme .blog-category-filters button[aria-pressed="true"] { border-color:var(--color-accent); background:var(--color-accent); color:var(--color-accent-ink); }
+.blog-theme .blog-category-filters button.active,.blog-theme .blog-category-filters button[aria-pressed="true"] { border-color:var(--color-accent); background:transparent; color:var(--color-accent); }
 .blog-theme .blog-results-line,.blog-theme .blog-empty { color:var(--color-muted); }
 .blog-theme .blog-article-header { background:var(--color-paper); color:var(--color-ink); }
 .blog-theme .blog-article-header-grid { gap:clamp(1.5rem,4vw,4rem); }
@@ -217,6 +217,6 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-code-copy:hover,.blog-theme .blog-code-manual:hover { border-color:var(--color-accent); color:var(--color-accent); }
 .blog-theme .analytics-consent { border:0; border-top:1px solid var(--color-rule); border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
 .blog-theme .analytics-consent__copy { color:var(--color-ink-2); }
-.blog-theme button.analytics-consent__accept { border:0; border-radius:999px; background:var(--color-accent); color:var(--color-accent-ink); }
+.blog-theme button.analytics-consent__accept { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 .blog-theme button.analytics-consent__reject,.blog-theme button.analytics-preferences { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 .blog-theme .analytics-preferences { background:var(--color-paper-2); }
