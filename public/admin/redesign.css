@@ -102,7 +102,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 button[type="submit"], .button-primary, .primary-button {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--panel-ink);
+  color: var(--accent-dark);
 }
 button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--text);
@@ -225,8 +225,8 @@ body { background:var(--bg); }
 .brand-mark { border-radius:2px; border-color:var(--line); color:var(--accent); }
 .brand strong { color:var(--text) !important; }
 .brand small { color:var(--soft) !important; }
-.button.primary, button[type=submit] { border-radius:2px; background:var(--accent); border-color:var(--accent); color:var(--ink); }
-.button.primary:hover,button[type=submit]:hover { background:var(--text); border-color:var(--text); }
+.button.primary, button[type=submit] { border-radius:2px; background:var(--accent); border-color:var(--accent); color:var(--accent-dark); }
+.button.primary:hover,button[type=submit]:hover { background:var(--text); border-color:var(--text); color:var(--bg); }
 input,select,textarea { border-radius:2px; border-color:var(--line); background:var(--bg); color:var(--text); }
 :focus-visible { outline:3px solid var(--focus-ring) !important; outline-offset:3px !important; box-shadow:0 0 0 1px var(--bg) !important; }
 .metric.featured { background:var(--raised); border-color:var(--accent); }
@@ -240,7 +240,7 @@ input,select,textarea { border-radius:2px; border-color:var(--line); background:
  --text: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
  --line: oklch(27% .014 235);
   --line-strong: oklch(48% .016 235); --field-edge: oklch(48% .016 235); --line-soft: oklch(27% .014 235 / .7);
- --accent: oklch(89% .19 126); --ink: oklch(95% .006 230); --danger: oklch(68% .14 25);
+ --accent: oklch(89% .19 126); --ink: oklch(95% .006 230); --danger: oklch(68% .14 25); --accent-dark: oklch(19% .04 126);
  --panel-ink: oklch(95% .006 230); --accent-dark: oklch(19% .04 126);
  --focus-ring: oklch(89% .19 126); color-scheme: dark;
 }
