@@ -1,6 +1,7 @@
 /* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: Stage · signature: measured point-cloud scan · motion: brisk */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, keep the authored 3D object and carry the instrument language through every workspace. */
 :root {
+  --color-mask-solid: #FFFFFF;
   --color-paper: #10171D; --color-paper-2: #19252D; --color-paper-3: #22313A;
   --color-ink: #F0F3F4; --color-ink-2: #C5CED4; --color-muted: #AAB6BE;
   --color-rule: #43515B; --color-rule-2: #6D7D87;
@@ -357,7 +358,7 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
   object-fit: contain;
   background: transparent;
   border: 0;
-  mask-image: radial-gradient(ellipse at 54% 50%, #000 42%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 54% 50%, var(--color-mask-solid) 42%, transparent 78%);
 }
 .hero__copy {
   position: relative;
