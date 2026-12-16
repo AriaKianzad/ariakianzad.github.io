@@ -561,7 +561,7 @@ assert.ok(page.includes('<details className="expertise-card__details">') &&
 const adminVantageStyles = await read("public/admin/vantage.css");
 assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !important;") &&
   adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
-  adminVantageStyles.includes("box-shadow:0 0 0 5px var(--color-ink) !important;"),
+  adminVantageStyles.includes("outline:3px solid var(--color-ink) !important;"),
   "admin login fields and its primary action must retain high-contrast boundaries and a dual-band focus indicator");
 assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-3") &&
   adminDashboard.includes("vantage.css?v=20261216-dusk-3"),
