@@ -351,6 +351,7 @@
 .blog-theme .blog-footer-main p,
 .blog-theme .blog-footer-bottom,
 .blog-theme .blog-footer-bottom small { color: var(--blog-muted); }
+.blog-theme :is(a, button, input, textarea, select, summary):focus,
 .blog-theme :is(a, button, input, textarea, select, summary):focus-visible {
   outline: 3px solid var(--blog-focus);
   outline-offset: 3px;
@@ -422,3 +423,23 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .blog-theme .blog-contact-intro-copy { max-width: 68ch; }
+
+
+.blog-theme .blog-contact-intro-copy h1 { color: var(--blog-ink) !important; }
+.blog-theme .blog-contact-intro-copy > p { color: var(--blog-ink-soft); }
+.blog-theme .blog-contact-submit,
+.blog-theme .blog-contact-submit:hover {
+  border-color: var(--blog-accent) !important;
+  background: var(--blog-accent) !important;
+  color: var(--blog-accent-ink) !important;
+}
+.blog-theme .blog-contact-submit:hover { filter: brightness(1.08); }
+.blog-theme .blog-contact-field :is(input, textarea, select):focus {
+  outline: 3px solid var(--blog-focus);
+  outline-offset: 3px;
+}
+.blog-theme .blog-skip-link:focus,
+.blog-theme .blog-skip-link:focus-visible {
+  outline: 3px solid var(--blog-focus) !important;
+  outline-offset: 3px !important;
+}
