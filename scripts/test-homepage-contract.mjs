@@ -584,8 +584,8 @@ assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-8") &&
   adminBlogDashboard.includes("vantage.css?v=20261216-dusk-4"),
   "standalone book, admin dashboard and admin editor must cache-bust their final Dusk stylesheet revisions");
 
-assert.ok(page.includes("about.paragraphs.slice(0, 2)") && page.includes('<details className="about__details">') && page.includes("about.paragraphs[2]"),
-  "homepage background context must remain available through an accessible disclosure to avoid an over-dense single screen");
+assert.ok(page.includes("about.paragraphs.map") && content.includes("I work across research, positioning and language") && content.includes("My background in programming taught me to look for patterns"),
+  "homepage about copy must preserve the three key parts of Aria's background in a concise visible form");
 
 assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && vantageStyles.includes("position:absolute;") && vantageStyles.includes("width:100%;") && vantageStyles.includes(".home-page .hero__copy::before"),
   "home hero scene must span the section behind the foreground copy");
