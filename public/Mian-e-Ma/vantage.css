@@ -20,7 +20,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 ::selection { color:var(--color-accent-ink); background:var(--color-accent); }
 body { font-family:var(--font-vantage); font-weight:300; line-height:1.6; font-synthesis:none; }
-:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:300; letter-spacing:-.035em; line-height:1.12; }
+:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:500; letter-spacing:-.035em; line-height:1.12; }
 :where(a,button,input,textarea,select,summary):focus-visible { outline:2px solid var(--color-accent); outline-offset:4px; }
 .site-header,.header-inner { background:var(--color-paper); color:var(--color-ink); border-color:var(--color-rule); box-shadow:none; }
 .site-header { backdrop-filter:none; }
@@ -30,7 +30,7 @@ body { font-family:var(--font-vantage); font-weight:300; line-height:1.6; font-s
 .main-nav a:hover { color:var(--color-accent); }
 .hero { min-height:min(800px,calc(100svh - 72px)); padding-block:clamp(2.5rem,6vw,5rem); background:var(--color-paper); color:var(--color-ink); }
 .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:var(--column-gap); align-items:center; }
-.hero h1 { max-width:11ch; font-size:clamp(2.6rem,5.8vw,5.25rem); font-weight:300; line-height:1.08; letter-spacing:-.04em; }
+.hero h1 { max-width:11ch; font-size:clamp(2.6rem,5.8vw,5.25rem); font-weight:500; line-height:1.08; letter-spacing:-.04em; }
 .hero-subtitle,.hero-description,.section-lead,.about-copy p,.audience-list li,.not-box p { color:var(--color-ink-2); }
 .hero-description { max-width:58ch; line-height:1.9; }
 .hero-actions { gap:.8rem 1rem; }
@@ -112,5 +112,5 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 .site-header,.header-inner { background:var(--glass); border-color:transparent; -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25); backdrop-filter:blur(var(--glass-blur)) saturate(1.25); box-shadow:var(--glass-hi); }
 .hero-visual,.art-frame,.book-cover,.cover-frame,.cover-thumb { border-radius:var(--radius-card); box-shadow:var(--glass-hi),var(--shadow-card); }
 .topics-section,.download-section { background:var(--color-well); color:var(--color-well-ink); }
-.topics-section :where(h1,h2,h3,p,li,a),.download-section :where(h1,h2,h3,p,li) { color:var(--color-well-ink); }
+.topics-section :is(h1,h2,h3,p,li,a),.download-section :is(h1,h2,h3,p,li) { color:var(--color-well-ink); }
 .topics-section :where(a,button):focus-visible,.download-section :where(a,button):focus-visible { outline-color:var(--color-accent-deep, oklch(44% .13 274)); }
