@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Signal Studio (manual) · genre: editorial · posture: restrained · hero: editor workspace · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell · deal: manual */
+/* Hallmark · v2.0.0 · redesign: full · shape: Workbench · theme: Vantage (by request) · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: editor workspace · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell · footer: status ledger */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve editor, autosave, media and publishing workflows */
 /* Hallmark · answered F7 · shared flat panels form one editor workspace; tabs, headings and status rules carry hierarchy. */
 
@@ -272,7 +272,7 @@ small { font-size: 12px !important; }
 html,body,.app-shell,.workspace { background:var(--paper); color:var(--ink); }
 .login-screen { background:var(--paper); }
 .login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.content-panel,.stat-card,.sticky-panel {
-  border-radius:2px; border-color:var(--line); background:var(--surface); box-shadow:none;
+  border-radius:2px; border-color:var(--line); background:var(--surface); color:var(--ink); box-shadow:none;
 }
 .sidebar { border-inline-end:1px solid var(--line); background:var(--paper); }
 .workspace-header { border-color:var(--line); background:var(--paper); }
@@ -287,7 +287,7 @@ input,textarea,select { border-color:var(--line-strong); background:var(--paper)
 .status-badge,.toast { border-radius:2px; }
 
 
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: modern-minimal · scope: app · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell */
+/* Vantage implementation layer: editor workspace and controls. */
 :root {
  --paper: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --deep: oklch(21% .016 235);
  --ink: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
