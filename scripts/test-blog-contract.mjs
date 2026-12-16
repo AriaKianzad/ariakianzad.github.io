@@ -1425,9 +1425,9 @@ assert.ok(listingPage.indexOf("blog-archive-description") > listingPage.indexOf(
   "the archive description must sit outside the hero so the hero keeps a two-block text hierarchy");
 assert.ok(categoryPage.indexOf("blog-category-count") > categoryPage.indexOf("blog-listing-section"),
   "category post count belongs to the results context, not the category hero");
-assert.ok(blogVantageCss.includes(".blog-theme .blog-search { border-color:var(--color-control-border) !important; }") &&
-  blogVantageCss.includes(".blog-theme :is(input,textarea,select) { border-color:var(--color-control-border) !important; }"),
-  "search and contact fields must expose a 3:1 or stronger visible boundary");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-search { border-color:var(--color-muted) !important; }") &&
+  blogVantageCss.includes(".blog-theme :is(input,textarea,select) { border-color:var(--color-muted) !important; }"),
+  "search and contact fields must use the higher-contrast muted token for their visible boundary");
 assert.ok(blogVantageCss.includes("outline:3px solid var(--color-ink) !important;") &&
   blogVantageCss.includes("box-shadow:0 0 0 1px var(--color-paper) !important;"),
   "blog keyboard focus must remain visible against both dark and light reader surfaces");
