@@ -145,4 +145,4 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 }
 .credits-panel .credit-item :is(h3,a) { color:var(--color-well-ink) !important; }
 .credits-panel .credit-item :is(.credit-label,p) { color:var(--color-well-muted) !important; }
-.credits-panel .credit-item a:hover { color:var(--color-accent-dark) !important; }
+.credits-panel .credit-item a:hover { color:var(--color-accent) !important; }
