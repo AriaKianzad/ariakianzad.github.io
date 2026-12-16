@@ -17,12 +17,12 @@ if (!payload || !Array.isArray(payload.posts) || typeof payload.settings !== "ob
 const s = payload.settings || {};
 const rawAccent = typeof s.accent_color === "string" && /^#[0-9a-f]{6}$/i.test(s.accent_color)
   ? s.accent_color
-  : "#782C44";
-const accentColor = ["#7b3f58", "#a86f54"].includes(rawAccent.toLowerCase()) ? "#782c44" : rawAccent;
+  : "#D8F36A";
+const accentColor = ["#7b3f58", "#a86f54", "#782c44"].includes(rawAccent.toLowerCase()) ? "#D8F36A" : rawAccent;
 const result = {
   settings: {
     title:s.title||"نوشته‌ها", tagline:s.tagline||"یادداشت‌هایی درباره برند، معنا و ارتباط",
-    description:s.description||"", canonical_url:s.canonical_url||"", background_theme:s.background_theme||"paper",
+    description:s.description||"", canonical_url:s.canonical_url||"", background_theme:s.background_theme==="paper"?"dark":s.background_theme==="light"?"white":(["dark","white","warm"].includes(s.background_theme)?s.background_theme:"dark"),
     accent_color:accentColor, card_style:s.card_style||"editorial",
     layout_style:s.layout_style||"editorial", content_width:s.content_width||"reading",
     posts_per_page:Math.min(24,Math.max(3,Number(s.posts_per_page||9))),
