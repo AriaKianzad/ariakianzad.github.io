@@ -54,13 +54,13 @@ export default function HomePage() {
         <div className="shell hero__shell">
           <div className="hero__grid">
             <div className="hero__copy">
-              <h1 className="hero__title hero-intro hero-intro--two" id="hero-title">
+              <h1 className="hero__title" id="hero-title">
                 {hero.titleLead}
                 <br />
                 <span>{hero.titleAccent}</span>
               </h1>
-              <p className="hero__lede hero-intro hero-intro--three">{hero.lede}</p>
-              <div className="hero__actions hero-intro hero-intro--four">
+              <p className="hero__lede">{hero.lede}</p>
+              <div className="hero__actions">
                 <a className="button button--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}
                 </a>
@@ -79,10 +79,10 @@ export default function HomePage() {
       <section className="manifesto section" id="perspective" aria-labelledby="manifesto-title">
         <div className="shell">
           <div className="manifesto__grid">
-            <h2 className="manifesto__heading" id="manifesto-title" data-reveal="up">
+            <h2 className="manifesto__heading" id="manifesto-title">
               {manifesto.heading}
             </h2>
-            <div className="manifesto__aside" data-reveal="up">
+            <div className="manifesto__aside">
               <p>{manifesto.body}</p>
               <p className="manifesto__closing">{manifesto.closing}</p>
             </div>
@@ -93,14 +93,14 @@ export default function HomePage() {
       <section className="expertise section" id="expertise" aria-labelledby="expertise-title">
         <div className="shell">
           <div className="expertise__intro">
-            <h2 className="section-heading" id="expertise-title" data-reveal="up">
+            <h2 className="section-heading" id="expertise-title">
               {expertise.heading}
             </h2>
-            <p data-reveal="up">{expertise.intro}</p>
+            <p>{expertise.intro}</p>
           </div>
           <ol className="expertise-grid">
             {expertise.items.map((item) => (
-              <li className="expertise-card" key={item.number} data-reveal="up">
+              <li className="expertise-card" key={item.number}>
                 <h3>{item.title}</h3>
                 <p className="expertise-card__body">{item.body}</p>
                 <ul className="expertise-card__tags" aria-label={`${item.title} topics`}>
@@ -119,14 +119,14 @@ export default function HomePage() {
       <section className="method section" id="method" aria-labelledby="method-title">
         <div className="shell">
           <div className="method__intro">
-            <h2 className="section-heading" id="method-title" data-reveal="up">
+            <h2 className="section-heading" id="method-title">
               {method.heading}
             </h2>
-            <p data-reveal="up">{method.intro}</p>
+            <p>{method.intro}</p>
           </div>
           <ol className="method-list">
             {method.steps.map((step) => (
-              <li className="method-step" key={step.number} data-reveal="left">
+              <li className="method-step" key={step.number}>
                 <div className="method-step__rail">
                   <span>{step.number}</span>
                   <i aria-hidden="true" />
@@ -144,7 +144,7 @@ export default function HomePage() {
 
       <section className="rexo-section" id="rexo" aria-labelledby="rexo-title">
         <div className="shell">
-          <div className="rexo-panel" data-reveal="scale">
+          <div className="rexo-panel">
             <div className="rexo-panel__top">
               <time className="rexo-panel__meta" dateTime="2024">{rexoSection.meta}</time>
             </div>
@@ -184,10 +184,10 @@ export default function HomePage() {
       <section className="notes section" id="notes" aria-labelledby="notes-title">
         <div className="shell">
           <div className="notes__intro">
-            <h2 className="section-heading" id="notes-title" data-reveal="up">
+            <h2 className="section-heading" id="notes-title">
               {notes.heading}
             </h2>
-            <p data-reveal="up">{notes.body}</p>
+            <p>{notes.body}</p>
           </div>
           <div className="notes-grid notes-grid--single">
             {notes.items.map((item) => (
@@ -195,7 +195,6 @@ export default function HomePage() {
                 className="note-card"
                 key={item.title}
                 href={item.href}
-                data-reveal="up"
               >
                 <h3 className="note-card__title">{item.title}</h3>
                 <span className="note-card__description">{item.description}</span>
@@ -211,27 +210,25 @@ export default function HomePage() {
       <section className="about section" id="about" aria-labelledby="about-title">
         <div className="shell">
           <div className="about__grid">
-            <h2 className="section-heading about__heading" id="about-title" data-reveal="up">
+            <h2 className="section-heading about__heading" id="about-title">
               {about.heading}
             </h2>
-            <div className="about__copy" data-reveal="up">
+            <div className="about__copy">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
             </div>
           </div>
-          <div className="about__signature" aria-label="Aria Kianzad">
-            <span>Aria Kianzad</span>
-          </div>
+          <p className="about__signature">Aria Kianzad</p>
         </div>
       </section>
 
       <section className="contact section" id="contact" aria-labelledby="contact-title">
         <div className="shell">
           <div className="contact__content">
-            <h2 id="contact-title" data-reveal="up">{contactSection.heading}</h2>
-            <p data-reveal="up">{contactSection.body}</p>
-            <div className="contact__actions" data-reveal="up">
+            <h2 id="contact-title">{contactSection.heading}</h2>
+            <p>{contactSection.body}</p>
+            <div className="contact__actions">
               <a className="contact__email" href={contactSection.cta.href}>
                 {contactSection.cta.label}
                 <ExtArrow />
