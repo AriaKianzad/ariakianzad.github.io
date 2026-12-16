@@ -503,3 +503,9 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 .expertise .section-index,
 .notes .section-index { color:var(--color-muted); }
 
+
+
+/* Dusk type system: display, body and metadata use three deliberate weights. */
+body :is(h1,h2,h3,h4,h5,h6,strong,b,button,.button) { font-weight:500 !important; }
+.site-nav__list { padding-inline:8px; }
+
