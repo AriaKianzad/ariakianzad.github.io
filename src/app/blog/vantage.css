@@ -278,7 +278,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-card h2,
 .blog-theme .blog-card h3 { min-height:2.6em; margin:.75rem 0 .45rem; color:var(--color-ink); font-size:clamp(1.2rem,1.65vw,1.55rem); font-weight:500; line-height:1.45; text-wrap:balance; }
 .blog-theme .blog-card-copy>p { display:-webkit-box; min-height:4.8em; margin:0; overflow:hidden; color:var(--color-ink-2); font-size:.92rem; font-weight:400; line-height:1.75; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
-.blog-theme .blog-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:auto; padding-top:1rem; border-top:1px solid var(--color-rule); }
+.blog-theme .blog-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:auto; padding-top:1rem; border-top:0; }
 .blog-theme .blog-card-bottom>a { min-height:44px; padding:.55rem .9rem; color:var(--color-ink); background:transparent; border:1px solid var(--color-control-border); border-radius:999px; }
 .blog-theme .blog-card-bottom>a:hover { color:var(--color-accent-ink); background:var(--color-accent); border-color:var(--color-accent); }
 .blog-theme .blog-load-more button { min-height:44px; color:var(--color-ink); border-color:var(--color-control-border); }
@@ -287,7 +287,9 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-category-filters button:hover:not([aria-pressed="true"]) { color:var(--color-ink); border-color:var(--color-control-border-hover); background:var(--color-paper-2); }
 .blog-theme .blog-category-filters button[aria-pressed="true"] { color:var(--color-accent-ink); background:var(--color-accent); border-color:var(--color-accent); }
 .blog-theme .blog-intro h1,.blog-theme .blog-article-copy h1 { font-weight:400; }
-.blog-theme .blog-section-heading h2 { font-weight:500; }
+.blog-theme .blog-section-heading { position:relative; padding-bottom:0; border-bottom:0; }
+.blog-theme .blog-section-heading h2 { position:relative; padding-bottom:.6rem; font-weight:500; }
+.blog-theme .blog-section-heading h2::after { position:absolute; inset-inline-start:0; inset-block-end:0; width:4rem; border-bottom:1px solid var(--color-rule-2); content:""; }
 .blog-theme .blog-prose-content h2 { font-weight:500; }
 .blog-theme .blog-prose-content h3 { font-weight:500; }
 .blog-theme .blog-prose-content { font-weight:400; }
