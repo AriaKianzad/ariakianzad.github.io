@@ -655,3 +655,52 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-intro h1,
 .blog-theme .blog-category-heading h1,
 .blog-theme .blog-article-copy h1 { font-weight:500; }
+
+/* Screenshot regression fixes: Dusk archive scene, native 16:9 media and open article rhythm. */
+.blog-theme .blog-intro-visual {
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.blog-theme .blog-intro-visual::before,
+.blog-theme .blog-intro-visual::after { display:none !important; }
+.blog-theme .blog-intro-visual > .hero-visual {
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.blog-theme .blog-card-image,
+.blog-theme .blog-featured-card .blog-card-image {
+  height:auto;
+  max-height:none !important;
+  aspect-ratio:16 / 9;
+}
+.blog-theme .blog-card-image img {
+  width:100%;
+  height:100%;
+  max-height:none;
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  object-position:center;
+}
+.blog-theme .blog-hero-image {
+  max-height:none !important;
+  aspect-ratio:16 / 9;
+}
+.blog-theme .blog-hero-image img {
+  width:100%;
+  height:auto;
+  max-height:none !important;
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  object-position:center;
+}
+.blog-theme .blog-prose-content :is(h2,h3) {
+  padding-top:0 !important;
+  border-top:0 !important;
+}
+.blog-theme .blog-article-main .blog-tags,
+.blog-theme .blog-article-main .blog-share {
+  border:0 !important;
+}
