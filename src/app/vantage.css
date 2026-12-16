@@ -222,3 +222,5 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 .not-found-mark { border:1px solid var(--color-rule); border-radius:2px; background:var(--color-paper-2); color:var(--color-ink); }
 .not-found-back { min-height:40px; padding:.5rem 1rem; border:1px solid var(--color-rule-2); border-radius:var(--radius-pill); background:transparent; color:var(--color-ink-2); }
 .not-found-back:hover { border-color:var(--color-accent); color:var(--color-accent); }
+
+.analytics-consent__copy :where(h2,strong) { margin:0; color:var(--color-ink); font-size:1rem; font-weight:400; letter-spacing:0; }
