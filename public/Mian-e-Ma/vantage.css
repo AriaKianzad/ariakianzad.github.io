@@ -170,3 +170,26 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
   border:0 !important;
   padding-block:1.1rem;
 }
+
+
+/* Hallmark render follow-up: keep keyboard navigation and primary actions legible on Dusk. */
+.skip-link {
+  background:var(--color-accent) !important;
+  color:var(--color-accent-ink) !important;
+}
+.hero .hero-actions .button-primary {
+  background:var(--color-accent) !important;
+  border-color:var(--color-accent) !important;
+  color:var(--color-accent-ink) !important;
+}
+.analytics-consent__copy p { color:var(--color-ink-2) !important; }
+:where(a,button,input,textarea,select,summary):focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.credits-panel :where(a,button):focus-visible {
+  outline-color:var(--color-well-ink) !important;
+  box-shadow:0 0 0 1px var(--color-well) !important;
+}
+
