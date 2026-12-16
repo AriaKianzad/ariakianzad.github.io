@@ -271,3 +271,19 @@ tr:hover td { background: var(--raised); }
 [role=status],.status { border-radius: 999px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width:760px) { .login-layout { grid-template-columns: minmax(0,1fr); } }
+
+/* Vantage token completion and measured dashboard hierarchy. */
+:root {
+ --accent-soft: oklch(93% .17 126);
+ --font-ui: Estedad,Tahoma,sans-serif;
+}
+body { font-family: var(--font-ui); }
+.button.primary,.button-primary,.button-dark { font-family: var(--font-ui); }
+.button.primary:hover,.button-primary:hover,.button-dark:hover { background: var(--accent-soft); }
+.metric,.metric.featured {
+ border: 0; border-top: 1px solid var(--line); border-radius: 0;
+ background: transparent; box-shadow: none;
+}
+.metric.featured { border-top: 2px solid var(--accent); }
+.metric strong,.metric-value,.stat-value { font-variant-numeric: tabular-nums; }
+.panel-heading { border-bottom: 1px solid var(--line); }
