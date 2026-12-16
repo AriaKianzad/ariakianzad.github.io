@@ -235,3 +235,9 @@ td { color:var(--color-ink-2); }
 /* Rich-text quote surfaces keep their foreground contrast explicit. */
 .editor-richtext blockquote,
 .markdown-preview article blockquote { color:var(--color-ink); }
+
+
+/* Editor quotations sit on a dark surface; use the Dusk paper text pair. */
+.editor-richtext blockquote,
+.markdown-preview article blockquote { color:var(--color-ink-2); }
+
