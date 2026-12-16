@@ -323,3 +323,15 @@ body { font-family: var(--font-ui); }
   border: 0;
   background: transparent;
 }
+
+
+button[type="submit"], .button-primary, .primary-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--accent-dark);
+}
