@@ -532,9 +532,10 @@ assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;
 
 assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div className="hero__actions"'),
   "the homepage descriptor must follow the hero actions instead of creating a third pre-action text block");
-assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی؛ <span class="hero-description">') &&
-  !bookPage.includes('<p class="hero-description">'),
-  "book hero supporting copy must remain intact while forming one readable text block before the actions");
+assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
+  bookPage.includes('<p class="hero-description">') &&
+  !bookPage.includes('<span class="hero-description">'),
+  "book hero supporting copy must remain in separate semantic paragraphs before the actions");
 assert.ok(!notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
   "the root 404 hero must not repeat its status label before the main heading");
 assert.ok(bookVantageStyles.includes(".skip-link {") &&
