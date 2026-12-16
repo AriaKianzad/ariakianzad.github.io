@@ -352,13 +352,13 @@ assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visua
   blogVantageStyles.includes("background: transparent") &&
   blogVantageStyles.includes("mask-image: radial-gradient"),
   "blog hero artwork must sit unframed as a transparent background layer");
-assert.ok(vantageStyles.includes("--color-accent: #D6F55C") &&
-  vantageStyles.includes("--color-paper: #10171D") &&
-  vantageStyles.includes("--color-control-border: #7B8B91") &&
+assert.ok(vantageStyles.includes("--color-accent: oklch(77% 0.10 274)") &&
+  vantageStyles.includes("--color-paper: oklch(17.5% 0.014 268)") &&
+  vantageStyles.includes("--color-control-border: oklch(49% 0.016 266)") &&
   vantageStyles.includes("color-scheme: dark") &&
   blogVantageStyles.includes('.blog-theme[data-reader-theme="paper"]') &&
-  blogVantageStyles.includes("--blog-accent-light: #456A37"),
-  "Vantage palette and synchronized reader themes must use the accessible steel and botanical palette");
+  blogVantageStyles.includes("--blog-accent-light: oklch(48% 0.12 274)"),
+  "Dusk palette and synchronized reader themes must use accessible slate, periwinkle and bone surfaces");
 assert.ok(!page.includes("home-scene-slot") && !page.includes("home-scenes.js") &&
   !packageJson.includes("src/client/home-scenes.ts"),
   "the two interstitial homepage scenes must be removed while the main hero remains");
