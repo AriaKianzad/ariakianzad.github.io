@@ -46,8 +46,8 @@ body::before { display: none; }
 .site-nav__link { min-height:44px; color:var(--color-ink-2); font-family:var(--font-body); font-size:.84rem; font-weight:300; letter-spacing:0; }
 .site-nav__link::after { height:1px; background:var(--color-accent); }
 .site-nav__link:hover,.site-nav__link.is-active { color:var(--color-ink); }
-.header-cta { min-height:42px; padding:.55rem 1rem; border:0; border-radius:var(--radius-pill); background:var(--color-accent); color:var(--color-accent-ink); font-family:var(--font-body); font-size:.82rem; font-weight:400; box-shadow:none; }
-.header-cta:hover { background:var(--color-accent-hi); color:var(--color-accent-ink); }
+.header-cta { min-height:42px; padding:.55rem 1rem; border:1px solid var(--color-rule-2); border-radius:var(--radius-pill); background:transparent; color:var(--color-ink); font-family:var(--font-body); font-size:.82rem; font-weight:400; box-shadow:none; }
+.header-cta:hover { background:transparent; border-color:var(--color-accent); color:var(--color-accent); }
 .header-cta svg { color:var(--color-accent-ink); }
 .menu-btn { border:1px solid var(--color-rule-2); border-radius:var(--radius-pill); background:transparent; color:var(--color-ink); }
 .menu-btn__label { font-family:var(--font-body); font-size:.82rem; letter-spacing:0; text-transform:none; }
@@ -153,7 +153,7 @@ a.hero__text-link { min-height:48px; padding:.65rem 1.15rem; color:var(--color-i
 .site-footer__links a:hover,.back-to-top:hover,.social-link:hover { color:var(--color-accent); }
 .social-link { color:var(--color-ink-2); }
 .analytics-consent { border:1px solid var(--color-rule-2); border-radius:var(--radius-card); background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
-button.analytics-consent__accept { border:0; border-radius:var(--radius-pill); background:var(--color-accent); color:var(--color-accent-ink); }
+button.analytics-consent__accept { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 .analytics-consent__accept:hover { background:var(--color-accent-hi); color:var(--color-accent-ink); }
 button.analytics-consent__reject { border:1px solid var(--color-rule-2); border-radius:4px; background:transparent; color:var(--color-ink); }
 button.analytics-preferences { border:1px solid var(--color-rule-2); border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); }
