@@ -674,3 +674,20 @@ html[data-js] .site-nav__list { background: var(--bg); }
 @media (max-width: 780px) {
   .method-step { min-height: 220px; padding-block: 1.75rem; }
 }
+
+
+/* Give the Vantage hero and its single editorial statement distinct screens. */
+.hero { min-height: calc(100svh - var(--header-h) + 120px); }
+.hero__grid { min-height: calc(100svh - var(--header-h) + 40px); }
+.hero-visual__label, .hero-visual__coordinate { display: none; }
+.manifesto {
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+}
+.manifesto > .shell { width: 100%; }
+@media (max-width: 780px) {
+  .hero { min-height: auto; }
+  .hero__grid { min-height: 0; }
+  .manifesto { min-height: auto; display: block; }
+}
