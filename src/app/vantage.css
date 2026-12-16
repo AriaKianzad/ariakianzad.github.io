@@ -485,7 +485,7 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 }
 .header-cta:hover svg { color:var(--color-accent-ink); }
 .rexo-section { background:var(--color-paper); color:var(--color-ink); }
-.site-footer { background:var(--color-paper-2); color:var(--color-ink); }
+.site-footer { background:var(--color-paper); color:var(--color-ink); }
 .site-footer__top,.site-footer__base { border-color:var(--color-rule); }
 .site-footer__wordmark { color:var(--color-ink); }
 .site-footer__identity p,.site-footer__legal,.back-to-top { color:var(--color-muted); }
