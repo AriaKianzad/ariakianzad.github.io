@@ -92,10 +92,7 @@ export default function HomePage() {
               {manifesto.heading}
             </h2>
             <div className="manifesto__aside" data-reveal="up">
-              <details className="manifesto__details">
-                <summary>Read the reasoning</summary>
-                <p>{manifesto.body}</p>
-              </details>
+              <p>{manifesto.body}</p>
               <p className="manifesto__closing">{manifesto.closing}</p>
             </div>
           </div>
