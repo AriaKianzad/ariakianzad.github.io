@@ -1380,3 +1380,17 @@ assert.ok(llmsContent.includes("https://github.com/AriaKianzad/ariakianzad.githu
 assert.ok(adminHtml.includes('name="robots" content="noindex, nofollow, noarchive"') &&
   adminDashboardHtml.includes('name="robots" content="noindex, nofollow, noarchive"'),
   "both admin entry pages must retain noindex directives after robots.txt allows crawling");
+
+
+// Editorial visual regressions: explicit blog hero identity, heading hierarchy,
+// un-cropped 16:9 article imagery and no decorative rules in article content.
+assert.ok(heroVisualComponent.includes('data-hero-visual={variant}') &&
+  listingPage.includes('<HeroVisual variant="blog" />') &&
+  signalScene.includes('host.dataset.heroVisual === "blog"'),
+  "the blog hero must identify its scene variant explicitly instead of relying only on DOM ancestry");
+assert.match(blogVantageCss, /\.blog-theme \.blog-intro h1[\s\S]*?font-weight:\s*500/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content h2,\s*\.blog-theme \.blog-prose-content h3\s*\{\s*font-weight:\s*400/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content hr\s*\{\s*display:\s*none\s*!important/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-card-image img\s*\{[\s\S]*?object-fit:\s*contain/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-hero-image img\s*\{[\s\S]*?object-fit:\s*contain/);
+assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content img\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9[\s\S]*?object-fit:\s*contain/);
