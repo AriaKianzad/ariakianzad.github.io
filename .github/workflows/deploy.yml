@@ -176,8 +176,8 @@ jobs:
             --genre modern-minimal --scope page --render --json \
             --url http://127.0.0.1:4173/ \
             --url http://127.0.0.1:4173/blog/ \
-            --url "${BLOG_PATHS[0]}" \
-            --url "${BLOG_PATHS[1]}" \
+            --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
+            --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
             --url http://127.0.0.1:4173/blog/contact/ \
             --url http://127.0.0.1:4173/Mian-e-Ma/ \
             --url http://127.0.0.1:4173/404.html
