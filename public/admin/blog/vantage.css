@@ -1,12 +1,12 @@
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: App Screen · motion: brisk */
+/* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: app · posture: restrained · motion: quiet */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, retain the editor's dense writing workflow while reducing visual chrome. */
 :root {
-  --color-paper: oklch(13.5% .012 235); --color-paper-2: oklch(17% .014 235); --color-paper-3: oklch(21% .016 235);
-  --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
-  --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
-  --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
-  --color-slot: oklch(21% .016 235); --paper-white: oklch(98% .004 90); --paper-white-2: oklch(95% .006 90); --paper-warm: oklch(96% .018 75); --paper-warm-2: oklch(93% .02 75); --paper-swatch-ink: oklch(20% .018 55); --paper-swatch-rule: oklch(86% .018 75); --overlay: oklch(7% .01 235 / .78);
-  --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
+  --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
+  --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --color-slot: oklch(21% 0.016 268); --paper-white: oklch(98% .004 90); --paper-white-2: oklch(95% .006 90); --paper-warm: oklch(96% .018 75); --paper-warm-2: oklch(93% .02 75); --paper-swatch-ink: oklch(20% .018 55); --paper-swatch-rule: oklch(86% .018 75); --overlay: oklch(7% .01 235 / .78);
+  --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --paper:var(--color-paper); --surface:var(--color-paper-2); --deep:var(--color-paper-3);
   --ink:var(--color-ink); --soft:var(--color-ink-2); --muted:var(--color-muted);
   --line:var(--color-rule); --line-strong:var(--color-rule-2); --accent:var(--color-accent); --accent-hi:var(--color-accent-hi); --accent-ink:var(--color-accent-ink);
@@ -15,8 +15,8 @@
 html,body,.admin-root,.login-screen,.app-shell,.workspace { overflow-x:clip; background:var(--color-paper); color:var(--color-ink); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 ::selection { color:var(--color-accent-ink); background:var(--color-accent); }
-body { font-family:var(--font-ui); font-weight:300; line-height:1.6; font-synthesis:none; }
-:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-ui); font-weight:300; letter-spacing:-.03em; }
+body { font-family:var(--font-ui); font-weight:400; line-height:1.6; font-synthesis:none; }
+:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-ui); font-weight:500; letter-spacing:-.03em; }
 :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:2px solid var(--color-accent) !important; outline-offset:3px !important; box-shadow:none !important; }
 .login-screen { background:var(--color-paper); }
 .login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.content-panel,.stat-card,.sticky-panel,.panel,.editor-shell,.category-seo-card,.article-analytics-card,.ad-management-card { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
@@ -181,7 +181,7 @@ td { color:var(--color-ink-2); }
 }
 
 /* Interactive controls meet non-text contrast without brightening decorative dividers. */
-:root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+:root { --color-control-border:oklch(49% 0.016 266); --color-control-border-hover:oklch(58% 0.018 266); }
 :where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select,.editor-main textarea,.settings-section input,.settings-section select,.search-input,.list-toolbar select,.format-tools button,.button-light,.login-back,.back-button,.file-button,.ad-file-button,.ad-reset-clicks) { border-color:var(--color-control-border); }
 :where(input,select,textarea,button,.button,.side-link,.format-tools button):focus-visible { outline-color:var(--color-focus); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button-light,.back-button,.file-button,.ad-file-button,.ad-reset-clicks,.format-tools button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
@@ -204,3 +204,34 @@ td { color:var(--color-ink-2); }
 .side-link {
   min-height:44px;
 }
+
+
+/* Dusk system refinement · standalone workspace */
+.topbar,.workspace-header,.editor-topbar,.site-header,.site-header.is-scrolled {
+  background:var(--color-paper-2);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+:where(.login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel,.source-panel,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.sticky-panel,.editor-shell,.category-seo-card,.article-analytics-card,.ad-management-card) {
+  border-radius:var(--radius-card,18px);
+}
+:where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select) {
+  border-radius:10px;
+}
+:where(button[type=submit],.button.primary,.button-primary,.button-dark,.button-full) {
+  border-radius:999px;
+}
+:where(.metric.featured,.status-pill.pending) { border-color:var(--color-accent-2); }
+
+/* Dusk display hierarchy and surfaces. */
+:where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
+
+/* Numeric data stays aligned in dense reporting and editing views. */
+:where(.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count,.metric-value,.number,.numeric,.count,.category-manager-count,.editor-word-count,.article-analytics-metric,.article-analytics-summary,.article-analytics-metrics) {
+  font-variant-numeric:tabular-nums;
+}
+
+/* Rich-text quote surfaces keep their foreground contrast explicit. */
+.editor-richtext blockquote,
+.markdown-preview article blockquote { color:var(--color-ink); }

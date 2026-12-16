@@ -1,18 +1,18 @@
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: Index + Long Document · motion: brisk */
+/* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: site · shape: Index + Long Document · motion: quiet */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, preserve reader controls and keep archive and article on one steel hierarchy. */
 :root {
-  --color-mask-solid: #FFFFFF;
-  --blog-paper-base: #1C2A31; --blog-paper-base-2: #24343D; --blog-paper-base-3: #2C3E48;
-  --blog-paper-white: #F7F8F4; --blog-paper-white-2: #FCFDF9; --blog-paper-white-3: #E9EDE7;
-  --blog-paper-warm: #F3EFE4; --blog-paper-warm-2: #FAF7EF; --blog-paper-warm-3: #E8E1D2;
-  --blog-ink-warm: #2D2B25; --blog-ink-warm-2: #49463C; --blog-muted-warm: #5F5B50;
-  --blog-rule-warm: #D6CEBD; --blog-rule-warm-2: #A79E8B;
-  --blog-reader-paper: #F1F3EE; --blog-reader-paper-2: #FAFBF8; --blog-reader-paper-3: #E4E9E2;
-  --blog-reader-ink: #1D2A2F; --blog-reader-ink-2: #35454D; --blog-reader-muted: #52636A;
-  --blog-reader-rule: #D2DAD5; --blog-reader-rule-2: #6F807F;
-  --blog-accent-light: #456A37; --blog-accent-light-hi: #36562A; --blog-accent-light-ink: #F6F8F2;
-  --blog-control-border-dark: #7B8B91; --blog-control-border-dark-hover: #8B9AA0;
-  --blog-control-border-light: #6F807F; --blog-control-border-light-hover: #526A64;
+  --color-mask-solid: oklch(96% 0.006 75);
+  --blog-paper-base: oklch(17.5% 0.014 268); --blog-paper-base-2: oklch(21% 0.016 268); --blog-paper-base-3: oklch(25% 0.017 268);
+  --blog-paper-white: oklch(95.5% 0.008 75); --blog-paper-white-2: oklch(99.5% 0.003 75); --blog-paper-white-3: oklch(92% 0.010 75);
+  --blog-paper-warm: oklch(95.5% 0.008 75); --blog-paper-warm-2: oklch(99.5% 0.003 75); --blog-paper-warm-3: oklch(92% 0.010 75);
+  --blog-ink-warm: oklch(21% 0.016 268); --blog-ink-warm-2: oklch(34% 0.018 266); --blog-muted-warm: oklch(47% 0.016 265);
+  --blog-rule-warm: oklch(87.5% 0.009 75); --blog-rule-warm-2: oklch(62% 0.018 265);
+  --blog-reader-paper: oklch(95.5% 0.008 75); --blog-reader-paper-2: oklch(99.5% 0.003 75); --blog-reader-paper-3: oklch(92% 0.010 75);
+  --blog-reader-ink: oklch(21% 0.016 268); --blog-reader-ink-2: oklch(34% 0.018 266); --blog-reader-muted: oklch(47% 0.016 265);
+  --blog-reader-rule: oklch(87.5% 0.009 75); --blog-reader-rule-2: oklch(62% 0.018 265);
+  --blog-accent-light: oklch(48% 0.12 274); --blog-accent-light-hi: oklch(42% 0.12 274); --blog-accent-light-ink: oklch(99% 0.003 75);
+  --blog-control-border-dark: oklch(49% 0.016 266); --blog-control-border-dark-hover: oklch(58% 0.018 266);
+  --blog-control-border-light: oklch(62% 0.018 265); --blog-control-border-light-hover: oklch(48% 0.12 274);
 }
 html,body { overflow-x:clip; }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
@@ -623,3 +623,35 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
     aspect-ratio: 16 / 9;
   }
 }
+
+
+/* Dusk reader surfaces: one slate reading system with optional bone paper modes. */
+.blog-theme .blog-header {
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  box-shadow:var(--glass-hi);
+}
+.blog-theme .blog-featured-card,
+.blog-theme .blog-card { border-radius:var(--radius-card); }
+.blog-theme .blog-card-image,
+.blog-theme .blog-hero-image,
+.blog-theme .blog-prose-content img { border-radius:var(--radius-inner); }
+.blog-theme .blog-search,
+.blog-theme :is(input,select,textarea) { border-radius:var(--radius-inner); }
+.blog-theme .blog-card-bottom>a,
+.blog-theme .blog-load-more button,
+.blog-theme .blog-category-filters button { border-radius:var(--radius-pill); }
+.blog-theme.theme-paper,
+.blog-theme[data-reader-theme="dark"] { --color-accent:var(--reader-dark-accent); --color-accent-hi:var(--reader-dark-accent-soft); }
+
+/* Ensure the archive and article chrome uses the same smoked Dusk surface. */
+.blog-theme .blog-header {
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  box-shadow:var(--glass-hi);
+}
+.blog-theme .blog-intro h1,
+.blog-theme .blog-category-heading h1,
+.blog-theme .blog-article-copy h1 { font-weight:500; }

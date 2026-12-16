@@ -1,11 +1,11 @@
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: App Screen · motion: brisk */
+/* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: app · posture: restrained · motion: quiet */
 /* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: E, keep real analytics legible and avoid decorative metric tiles. */
 :root {
-  --color-paper: oklch(13.5% .012 235); --color-paper-2: oklch(17% .014 235); --color-paper-3: oklch(21% .016 235);
-  --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
-  --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
-  --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
-  --color-slot: oklch(21% .016 235); --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
+  --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
+  --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --color-slot: oklch(21% 0.016 268); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --bg:var(--color-paper); --surface:var(--color-paper-2); --raised:var(--color-paper-3);
   --text:var(--color-ink); --soft:var(--color-ink-2); --muted:var(--color-muted);
   --line:var(--color-rule); --line-strong:var(--color-rule-2); --accent:var(--color-accent); --accent-hi:var(--color-accent-hi); --accent-ink:var(--color-accent-ink); --focus-ring:var(--color-focus);
@@ -14,8 +14,8 @@
 html,body { overflow-x:clip; background:var(--color-paper); color:var(--color-ink); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 ::selection { color:var(--color-accent-ink); background:var(--color-accent); }
-body { font-family:var(--font-ui); font-weight:300; line-height:1.6; font-synthesis:none; }
-:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-ui); font-weight:300; letter-spacing:-.035em; }
+body { font-family:var(--font-ui); font-weight:400; line-height:1.6; font-synthesis:none; }
+:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-ui); font-weight:500; letter-spacing:-.022em; }
 :where(a,button,input,select,textarea):focus-visible { outline:2px solid var(--color-focus) !important; outline-offset:3px !important; box-shadow:none !important; }
 .shell { max-width:1360px; }
 .topbar { border-color:var(--color-rule); background:var(--color-paper); color:var(--color-ink); }
@@ -108,7 +108,7 @@ th,td,td.number { font-size:12px; }
 .range-switch button { min-height:40px; font-size:12px; }
 :where(button,a,input):focus-visible { outline-offset:3px; }
 
-:root { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+:root { --color-control-border:oklch(49% 0.016 266); --color-control-border-hover:oklch(58% 0.018 266); }
 :where(input,select,textarea,.login-card input,.button.secondary,.button.quiet,.range-switch,.range-switch button,.status-pill) { border-color:var(--color-control-border); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button.secondary,.button.quiet,.range-switch button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
 
@@ -121,4 +121,31 @@ th,td,td.number { font-size:12px; }
 button[type="submit"],
 .range-switch button {
   min-height:44px;
+}
+
+
+/* Dusk system refinement · standalone workspace */
+.topbar,.workspace-header,.editor-topbar,.site-header,.site-header.is-scrolled {
+  background:var(--color-paper-2);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+:where(.login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel,.source-panel,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.sticky-panel,.editor-shell,.category-seo-card,.article-analytics-card,.ad-management-card) {
+  border-radius:var(--radius-card,18px);
+}
+:where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select) {
+  border-radius:10px;
+}
+:where(button[type=submit],.button.primary,.button-primary,.button-dark,.button-full) {
+  border-radius:999px;
+}
+:where(.metric.featured,.status-pill.pending) { border-color:var(--color-accent-2); }
+
+/* Dusk display hierarchy and surfaces. */
+:where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
+
+/* Numeric data stays aligned in dense reporting and editing views. */
+:where(.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count,.metric-value,.number,.numeric,.count,.category-manager-count,.editor-word-count,.article-analytics-metric,.article-analytics-summary,.article-analytics-metrics) {
+  font-variant-numeric:tabular-nums;
 }
