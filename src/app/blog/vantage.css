@@ -9,6 +9,7 @@
   --blog-reader-paper: oklch(96% .018 75); --blog-reader-paper-2: oklch(93% .02 75); --blog-reader-paper-3: oklch(89% .022 75);
   --blog-reader-ink: oklch(20% .018 55); --blog-reader-ink-2: oklch(34% .02 55); --blog-reader-muted: oklch(48% .02 55);
   --blog-reader-rule: oklch(86% .018 75); --blog-reader-rule-2: oklch(76% .02 75);
+  --blog-accent-light: oklch(49% .14 126); --blog-accent-light-hi: oklch(54% .14 126); --blog-accent-light-ink: oklch(99% .004 90);
 }
 html,body { overflow-x:clip; }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
