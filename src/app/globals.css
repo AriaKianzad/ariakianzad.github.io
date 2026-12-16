@@ -3,8 +3,6 @@
    Resets and shared primitives. Theme tokens are owned by vantage.css.
    ========================================================================== */
 
-
-
 *,
 *::before,
 *::after {
@@ -274,11 +272,9 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
   }
 }
 
-
 /* --------------------------------------------------------------------------
    Cross-page refinement: clearer reading rhythm and resilient interaction
    -------------------------------------------------------------------------- */
-
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
