@@ -5,7 +5,7 @@
   --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
   --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
-  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --color-well-ink: oklch(21% 0.016 268); --color-well-muted: oklch(47% 0.016 265); --color-well-rule: oklch(87.5% 0.009 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
   --point-lo: oklch(42% 0.035 268); --point-mid: oklch(70% 0.025 262); --point-hi: oklch(94% 0.008 75); --color-slot: oklch(21% 0.016 268);
   --mask-solid: oklch(96% 0.006 75); --column-gap:clamp(1.5rem,3vw,3rem); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --paper:var(--color-paper); --paper-light:var(--color-paper-2); --paper-deep:var(--color-paper-3);
@@ -129,3 +129,20 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 /* Dusk display hierarchy and surfaces. */
 :where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
+
+/* Credit wells use Dusk's bone surface with its paired ink, never pale text on bone. */
+.credits-panel {
+  border:0;
+  background:var(--color-well-rule);
+}
+.credits-panel .credit-item {
+  min-height:160px;
+  padding:clamp(1.25rem,2.4vw,1.75rem);
+  border:0;
+  background:var(--color-well);
+  color:var(--color-well-ink);
+  color-scheme:light;
+}
+.credits-panel .credit-item :is(h3,a) { color:var(--color-well-ink) !important; }
+.credits-panel .credit-item :is(.credit-label,p) { color:var(--color-well-muted) !important; }
+.credits-panel .credit-item a:hover { color:var(--color-accent-dark) !important; }
