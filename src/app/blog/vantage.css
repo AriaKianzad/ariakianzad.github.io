@@ -242,3 +242,9 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 }
 .blog-theme .blog-prose-content { font-weight:400; line-height:1.88; }
 .blog-theme .blog-reading-tools button { min-width:40px; min-height:40px; }
+
+/* Explicit non-text contrast tokens for controls in both reader palettes. */
+.blog-theme { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
+.blog-theme[data-reader-theme="light"],.blog-theme[data-reader-theme="paper"],.blog-theme.theme-white,.blog-theme.theme-warm,
+.blog-theme:has(.blog-article-main[data-reader-theme="light"]) { --color-control-border:oklch(45% .02 55); --color-control-border-hover:oklch(36% .02 55); }
+.blog-theme :where(input,select,textarea,button,[role="button"],.blog-search,.blog-back-link,.blog-card-bottom>a,.blog-load-more button,.blog-category-filters button,.blog-reading-tools button,.blog-code-copy,.blog-code-feedback,.blog-code-manual) { border-color:var(--color-control-border); }
