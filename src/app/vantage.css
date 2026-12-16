@@ -1,12 +1,12 @@
 /* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: Stage · signature: measured point-cloud scan · motion: brisk */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, keep the authored 3D object and carry the instrument language through every workspace. */
 :root {
-  --color-paper: oklch(13.5% 0.012 235); --color-paper-2: oklch(17% 0.014 235); --color-paper-3: oklch(21% 0.016 235);
-  --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(82% 0.012 230); --color-muted: oklch(66% 0.016 230);
-  --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
-  --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126); --color-focus: oklch(89% 0.19 126);
-  --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
-  --color-slot: oklch(21% 0.016 235); --mask-solid: oklch(96% 0.005 235);
+  --color-paper: #111A20; --color-paper-2: #19252D; --color-paper-3: #22313A;
+  --color-ink: #F1F4F5; --color-ink-2: #C7D0D6; --color-muted: #A4B0B8;
+  --color-rule: #43515B; --color-rule-2: #6D7D87;
+  --color-accent: #D7F36A; --color-accent-hi: #E5F8A0; --color-accent-ink: #1B2413; --color-focus: #D7F36A;
+  --point-lo: #536A76; --point-mid: #A7B8C2; --point-hi: #F1F4F5;
+  --color-slot: #22313A; --mask-solid: #F1F4F5;
   --font-display: var(--font-estedad), Tahoma, sans-serif; --font-body: var(--font-estedad), Tahoma, sans-serif;
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
   --tracking-display: -.035em; --display-weight: 300;
@@ -20,10 +20,10 @@
   --bg: var(--color-paper); --bg-raised: var(--color-paper-2); --bg-soft: var(--color-paper-3);
   --ink: var(--color-ink); --ink-soft: var(--color-ink-2); --muted: var(--color-muted);
   --line: var(--color-rule); --line-strong: var(--color-rule-2);
-  --accent: var(--color-accent); --accent-soft: var(--color-accent-hi); --accent-dark: var(--color-accent-ink);
+  --accent: var(--color-accent); --accent-soft: var(--color-accent-hi); --accent-dark: var(--color-accent-hi);
   --signal: var(--color-accent); --signal-soft: var(--color-accent); --signal-dark: var(--color-accent);
-  --panel-dark: #17232B; --panel-dark-soft: #202D37;
-  --panel-ink: #E6EDF1; --panel-ink-soft: #C2CDD5; --panel-muted: #A5B2BC; --panel-line: #465663;
+  --panel-dark: #19252D; --panel-dark-soft: #22313A;
+  --panel-ink: #F1F4F5; --panel-ink-soft: #C7D0D6; --panel-muted: #A4B0B8; --panel-line: #6D7D87;
   --panel-ghost: color-mix(in oklch, var(--color-ink) 4%, transparent);
   --font-sans: var(--font-body); --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --step-xs: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
@@ -36,30 +36,30 @@
   --step-display: clamp(3.7rem, 2.1rem + 6.6vw, 7.8rem);
   --column-gap: clamp(2rem, 4vw, 4rem);
   --duration-fast: var(--dur-micro); --duration: var(--dur-short); --duration-slow: var(--dur-long);
-  --visual-border: oklch(48% 0.07 155 / 0.45); --rexo-watermark: oklch(90% 0.03 120 / 0.055);
-  --color-control-border: oklch(72% 0.016 235); --color-control-border-hover: oklch(80% 0.018 235);
-  --reader-dark-paper: oklch(22% .035 155);
-  --reader-dark-surface: oklch(27% .045 155);
-  --reader-dark-deep: oklch(31% .05 155);
-  --reader-dark-ink: oklch(94% .018 112);
-  --reader-dark-ink-soft: oklch(85% .025 125);
-  --reader-dark-muted: oklch(75% .025 135);
-  --reader-dark-line: oklch(82% .025 135 / .22);
-  --reader-dark-line-strong: oklch(82% .025 135 / .4);
-  --reader-dark-accent: oklch(78% .14 112);
-  --reader-dark-accent-soft: oklch(85% .12 112);
-  --reader-dark-panel: oklch(17% .03 155);
-  --reader-light-paper: oklch(96% .014 92);
-  --reader-light-surface: oklch(98% .009 92);
-  --reader-light-deep: oklch(91% .02 92);
-  --reader-light-ink: oklch(23% .025 155);
-  --reader-light-ink-soft: oklch(33% .025 155);
-  --reader-light-muted: oklch(46% .022 155);
-  --reader-light-line: oklch(68% .025 130 / .25);
-  --reader-light-line-strong: oklch(45% .025 155 / .5);
-  --reader-light-accent: oklch(39% .105 155);
-  --reader-light-accent-soft: oklch(49% .105 155);
-  --reader-light-accent-dark: oklch(28% .078 155);
+  --visual-border: #52616B; --rexo-watermark: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --color-control-border: #7B8B91; --color-control-border-hover: #8B9AA0;
+  --reader-dark-paper: #1C2A31;
+  --reader-dark-surface: #24343D;
+  --reader-dark-deep: #2C3E48;
+  --reader-dark-ink: #F2F5F6;
+  --reader-dark-ink-soft: #CAD4D9;
+  --reader-dark-muted: #AAB8C0;
+  --reader-dark-line: #64747E;
+  --reader-dark-line-strong: #7B8B91;
+  --reader-dark-accent: #D7F36A;
+  --reader-dark-accent-soft: #E5F8A0;
+  --reader-dark-panel: #19252D;
+  --reader-light-paper: #F1F3EE;
+  --reader-light-surface: #FAFBF8;
+  --reader-light-deep: #E4E9E2;
+  --reader-light-ink: #1D2A2F;
+  --reader-light-ink-soft: #35454D;
+  --reader-light-muted: #52636A;
+  --reader-light-line: #D2DAD5;
+  --reader-light-line-strong: #6F807F;
+  --reader-light-accent: #456A37;
+  --reader-light-accent-soft: #36562A;
+  --reader-light-accent-dark: #29451F;
 }
 html,body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); scrollbar-color:var(--color-rule-2) var(--color-paper); }
@@ -277,3 +277,33 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 .header-cta,
 .copy-btn,
 .not-found-back { min-height:44px; }
+
+
+/* Coherent interaction, type and divider pass. The lime signal is reserved for primary actions and active states. */
+:where(.home-page,.blog-theme) h1 { font-weight:400; }
+:where(.home-page,.blog-theme) h2 { font-weight:450; }
+:where(.home-page,.blog-theme) h3,
+:where(.home-page,.blog-theme) h4 { font-weight:500; }
+.home-page .hero__title { font-weight:400; }
+.home-page .section-heading,
+.home-page .manifesto__heading,
+.home-page .rexo-panel h2,
+.home-page .contact__content h2 { font-weight:400; }
+.home-page .expertise-card h3,
+.home-page .method-step__main h3 { font-weight:500; }
+.home-page :where(.hero__lede,.manifesto__aside,.expertise__intro>p,.method__intro>p,.notes__intro>p,.about__copy) { font-weight:400; }
+
+.site-nav__list { background:var(--color-paper); border-color:var(--color-rule-2); }
+.site-nav__link { color:var(--color-ink-2); }
+.site-nav__link:hover,.site-nav__link.is-active { color:var(--color-ink); }
+.header-cta:hover { background:var(--color-paper-2); color:var(--color-accent); }
+.button--primary:hover,
+.home-page .button--primary:hover,
+.blog-theme .button--primary:hover { background:var(--color-accent-hi); border-color:var(--color-accent-hi); color:var(--color-accent-ink); }
+.button--primary:hover .button__arrow { color:var(--color-accent-ink); }
+:where(button,a[href],summary) { cursor:pointer; }
+:where(button:disabled,[aria-disabled="true"]) { cursor:not-allowed; }
+a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
+
+.section-topline { position:relative; border-top:0; padding-top:1.05rem; }
+.section-topline::before { position:absolute; inset-block-start:0; inset-inline-start:0; width:clamp(3.5rem,7vw,5.5rem); border-top:1px solid var(--color-rule-2); content:""; }
