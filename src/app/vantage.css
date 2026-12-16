@@ -233,5 +233,6 @@ html[data-js] [data-reveal],html[data-js] [data-reveal].is-visible { opacity:1; 
 :root { --color-control-border: oklch(72% .016 235); --color-control-border-hover: oklch(80% .018 235); }
 :where(input,select,textarea) { border-color:var(--color-control-border); }
 :where(button,.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary) { border-color:var(--color-control-border); }
-:where(input,select,textarea,button,.button,.header-cta,.menu-btn):hover:not(:disabled) { --_control-hover:var(--color-control-border-hover); }
+:where(input,select,textarea):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
+:where(.button,.header-cta,.menu-btn,.button--text,a.hero__text-link):not(.button--primary):hover { border-color:var(--color-control-border-hover); }
 :where(input,select,textarea):focus-visible { border-color:var(--color-focus); }
