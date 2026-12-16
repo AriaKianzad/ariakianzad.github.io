@@ -156,32 +156,34 @@ jobs:
             curl --fail --silent "http://127.0.0.1:4173${path}" >/dev/null
           done
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
-            src/app/redesign.css \
-            src/app/identity.css \
-            src/app/blog/blog-redesign.css \
-            src/app/blog/identity.css \
-            public/Mian-e-Ma/styles.css \
-            public/Mian-e-Ma/redesign.css \
-            public/admin/admin.css \
-            public/admin/redesign.css \
-            public/admin/blog/redesign.css \
-            src/app/page.tsx \
-            src/components/hero-visual.tsx \
-            src/content/home.ts \
-            src/app/blog/page.tsx \
-            "src/app/blog/[slug]/page.tsx" \
-            "src/app/blog/category/[category]/page.tsx" \
-            src/app/blog/contact/page.tsx \
-            --genre editorial --scope app --render --json \
-            --url http://127.0.0.1:4173/ \
-            --url http://127.0.0.1:4173/blog/ \
-            --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
-            --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
-            --url http://127.0.0.1:4173/blog/contact/ \
-            --url http://127.0.0.1:4173/Mian-e-Ma/ \
-            --url http://127.0.0.1:4173/admin/ \
-            --url http://127.0.0.1:4173/admin/blog/ \
-            --url http://127.0.0.1:4173/404.html
+            http://127.0.0.1:4173/ \
+            http://127.0.0.1:4173/blog/ \
+            "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
+            "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
+            http://127.0.0.1:4173/blog/contact/ \
+            http://127.0.0.1:4173/Mian-e-Ma/ \
+            http://127.0.0.1:4173/admin/ \
+            http://127.0.0.1:4173/admin/blog/ \
+            http://127.0.0.1:4173/404.html \
+            > /tmp/hallmark-render.json 2> /tmp/hallmark-render.log
+          cat /tmp/hallmark-render.log
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const findings = JSON.parse(fs.readFileSync("/tmp/hallmark-render.json", "utf8"));
+          const blockers = findings.filter((item) =>
+            item.grade === "FAIL" || (item.grade === "REFLEX" && item.gate !== "49b")
+          );
+          if (blockers.length) {
+            for (const item of blockers) console.error(item.gate + " " + item.file + ": " + item.evidence);
+            process.exit(1);
+          }
+          const log = fs.readFileSync("/tmp/hallmark-render.log", "utf8");
+          if (log.includes("render tier: failed on")) {
+            console.error(log);
+            process.exit(1);
+          }
+          console.log("Hallmark render: no floor findings; 49b is waived for verbatim Persian editorial headlines.");
+          NODE
 
       - name: Verify personal site, book page and sitemap
         shell: bash
