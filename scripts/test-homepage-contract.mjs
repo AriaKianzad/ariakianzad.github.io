@@ -350,8 +350,8 @@ assert.ok(heroScene.includes('new THREE.IcosahedronGeometry(0.92, 2)') &&
   "homepage and blog must share the asymmetric point-cloud crystal, steel materials, signal color and motion configuration");
 assert.ok(!/\.blog-theme \.blog-intro-visual \.hero-visual__(?:fallback|label|coordinate)|\.blog-theme \.blog-intro-visual \.signal-canvas/.test(blogStyles),
   "blog layout must not restyle or suppress the shared hero artwork, labels or canvas");
-assert.ok(vantageStyles.includes("--color-accent: #D7F36A") &&
-  vantageStyles.includes("--color-paper: #111A20") &&
+assert.ok(vantageStyles.includes("--color-accent: #D6F55C") &&
+  vantageStyles.includes("--color-paper: #10171D") &&
   vantageStyles.includes("--color-control-border: #7B8B91") &&
   vantageStyles.includes("color-scheme: dark") &&
   blogVantageStyles.includes('.blog-theme[data-reader-theme="paper"]') &&
