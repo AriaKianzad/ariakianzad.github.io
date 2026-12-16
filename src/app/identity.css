@@ -931,3 +931,8 @@ body:has(.home-page) {
   .home-page .hero__title-line { white-space: normal; }
   .home-page .expertise-card { min-height: 0; }
 }
+
+
+.home-page .hero__descriptor {
+  margin: 1.25rem 0 0;
+}
