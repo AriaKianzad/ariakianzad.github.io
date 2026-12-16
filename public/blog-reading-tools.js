@@ -44,7 +44,7 @@
       if (blogShell) blogShell.dataset.readerTheme = theme;
       const themeColor = typeof document.querySelector === "function" ? document.querySelector('meta[name="theme-color"]') : null;
       if (themeColor) {
-        const colors = { light: "#EEF1F4", paper: "#F2EEE3", dark: "#10171D" };
+        const colors = { light: "#EDF3F6", paper: "#F6F1E9", dark: "#04090C" };
         themeColor.setAttribute("content", colors[theme]);
       }
       main.dataset.readerFontScale = fontScale.toFixed(2);
