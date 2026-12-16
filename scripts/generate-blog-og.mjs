@@ -44,8 +44,8 @@ for(const post of data.posts||[]){
   const svg=[
     '<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">',
     '<rect width="1200" height="630" fill="#10171D"/>',
-    '<rect x="36" y="36" width="1128" height="558" fill="#17232B"/>
-    <path d="M36 112V36H112 M1088 36H1164V112 M36 518V594H112 M1088 594H1164V518" fill="none" stroke="#465663" stroke-width="2"/>',
+    '<rect x="36" y="36" width="1128" height="558" fill="#17232B"/>',
+    '<path d="M36 112V36H112 M1088 36H1164V112 M36 518V594H112 M1088 594H1164V518" fill="none" stroke="#465663" stroke-width="2"/>',
     '<path d="M82 130H1118M82 510H1118" stroke="#465663" stroke-width="1"/>',
     '<rect x="104" y="154" width="6" height="82" fill="'+accent+'"/>',
     '<text x="1080" y="100" text-anchor="end" font-family="Arial,sans-serif" font-size="20" letter-spacing="1.2" fill="#E6EDF1">ARIA KIANZAD / WRITING</text>',
