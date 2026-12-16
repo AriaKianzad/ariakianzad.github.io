@@ -853,9 +853,9 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   display:grid;
   grid-template-columns:minmax(0,1fr);
   align-items:center;
-  width:100vw !important;
+  width:100% !important;
   max-width:none !important;
-  margin-inline:calc(50% - 50vw) !important;
+  margin-inline:0 !important;
   min-height:clamp(30rem,55vh,42rem);
   padding:clamp(4rem,7vw,6rem) clamp(1.25rem,5vw,5rem);
   overflow:clip;
