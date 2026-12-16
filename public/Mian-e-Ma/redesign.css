@@ -409,5 +409,5 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
  border: 1px solid var(--line-strong);
  -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
- mask: conic-gradient(at 10px 10px, transparent 75%, #000 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+ mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
 }
