@@ -601,3 +601,21 @@ body :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button) { font-weight:500 !impo
   .home-page .hero-visual { opacity:.58; }
   .home-page .hero-visual__fallback-art { object-position:center; opacity:.48; }
 }
+
+
+/* Section rhythm: keep one editorial idea in view at a time on wide screens. */
+.home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }
+.home-page .manifesto__details { margin-block:0 1.1rem; }
+.home-page .manifesto__details summary {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  color:var(--color-accent);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.home-page .manifesto__details p { margin-top:.65rem; color:var(--color-ink-2); }
+@media (max-width:60rem) {
+  .home-page { --section-space:clamp(4rem,9vw,5.5rem); }
+}
