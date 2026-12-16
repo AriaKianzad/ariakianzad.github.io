@@ -20,7 +20,8 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Muted token: --color-muted = oklch(66% 0.016 230).
 - Rule tokens: --color-rule = oklch(27% 0.014 235); --color-rule-2 = oklch(34% 0.016 235).
 - Signal tokens: --color-accent = oklch(89% 0.19 126); --color-accent-hi = oklch(93% 0.17 126).
-- Signal ink token: --color-accent-ink = oklch(19% 0.04 126).
+- Signal ink token: --color-accent-ink = oklch(19% 0.04 126); focus: --color-focus = var(--color-accent).
+- Point values: --point-lo, --point-mid and --point-hi stay within the steel family; the scan signal uses the accent token.
 - Display and body: Estedad, weight 300 by default; 400 for controls and small headings.
 - Card radius: 4px; pill controls: 999px; no decorative shadows.
 - Container: 1360px maximum; gutters scale with viewport.
@@ -36,7 +37,7 @@ The locked visual system for the personal website, Persian editorial blog, book 
 
 ## Page variants
 - Homepage: Stage hero with point-cloud scan, then manifesto, expertise, method, Rexo, notes, about and contact.
-- Blog: editorial archive, article index and long-form reading measure; reader controls and progress remain functional.
+- Blog: editorial archive, article index and long-form reading measure; reader controls and progress remain functional. The dark steel, neutral paper and warm paper variants update the header and native control scheme together.
 - Book: long-document anatomy; existing cover and download action remain the focal content.
 - Analytics: data-dense application shell with one coherent table/chart language.
 - CMS: editor-first application shell; writing, media, SEO, settings and publishing controls retain their existing behavior.
