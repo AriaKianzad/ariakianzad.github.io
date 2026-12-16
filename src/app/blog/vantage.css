@@ -1,6 +1,7 @@
 /* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: Index + Long Document · motion: brisk */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, preserve reader controls and keep archive and article on one steel hierarchy. */
 :root {
+  --color-mask-solid: #FFFFFF;
   --blog-paper-base: #1C2A31; --blog-paper-base-2: #24343D; --blog-paper-base-3: #2C3E48;
   --blog-paper-white: #F7F8F4; --blog-paper-white-2: #FCFDF9; --blog-paper-white-3: #E9EDE7;
   --blog-paper-warm: #F3EFE4; --blog-paper-warm-2: #FAF7EF; --blog-paper-warm-3: #E8E1D2;
@@ -343,7 +344,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   height: 100%;
   object-fit: contain;
   background: transparent;
-  mask-image: radial-gradient(ellipse at 42% 50%, #000 36%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 42% 50%, var(--color-mask-solid) 36%, transparent 76%);
 }
 .blog-theme .blog-intro-copy {
   position: relative;
@@ -414,7 +415,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   line-height: 2;
 }
 .blog-theme .blog-prose-content > :is(p, ul, ol, blockquote, table, pre) {
-  max-width: 88ch;
+  max-width: 75ch;
 }
 .blog-theme .blog-prose-content :is(h2, h3, h4) {
   max-width: none;
