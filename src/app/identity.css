@@ -456,6 +456,8 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   --shell: 1420px;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --header-h: 76px;
+  --font-body: var(--font-estedad), Estedad, sans-serif;
+  --font-display: var(--font-estedad), Estedad, sans-serif;
   --section-space: clamp(5rem, 9vw, 9rem);
   --column-gap: clamp(2rem, 4vw, 4rem);
   --duration-fast: 120ms;
@@ -464,10 +466,10 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
   color-scheme: dark;
 }
 html, body { background: var(--bg); color: var(--ink); overflow-x: clip; }
-body { font-family: var(--font-estedad), Estedad, sans-serif; }
+body { font-family: var(--font-body); font-weight: 350; }
 ::selection { color: var(--accent-dark); background: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-h1, h2, h3, h4 { color: var(--ink); font-weight: 350; letter-spacing: -0.035em; }
+h1, h2, h3, h4 { color: var(--ink); font-family: var(--font-display); font-weight: 350; letter-spacing: -0.035em; }
 p { color: var(--ink-soft); }
 .site-header, .site-header.is-scrolled { background: var(--bg); border-bottom-color: var(--line); backdrop-filter: none; }
 .wordmark__copy strong, .site-nav__link, .header-cta { color: var(--ink); }
@@ -489,7 +491,7 @@ html[data-js] .site-nav__list { background: var(--bg); }
 .hero-visual { border-color: var(--line); background: var(--bg-raised); }
 .hero__signal-list { border-block-color: var(--line); }
 .hero-signal { border-inline-start-color: var(--line); }
-.hero-signal__number, .expertise-card__number, .method-step__rail { color: var(--accent); font-variant-numeric: tabular-nums; }
+.hero-signal__number, .expertise-card__number, .method-step__rail { color: var(--accent); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
 .button--primary, .button--primary:hover { min-height: 48px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-dark); box-shadow: none; }
 .button--primary:hover { background: var(--accent-soft); transform: none; }
 .button--primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
