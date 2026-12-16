@@ -180,7 +180,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                   <details className="blog-toc blog-toc-desktop">
                     <summary className="blog-toc-summary">
                       <span className="blog-toc-summary-copy">
-                        <span>فهرست مقاله</span>
+                        <span>در این نوشته</span>
                         <small>{tocCountLabel}</small>
                       </span>
                       <span className="blog-toc-chevron" aria-hidden="true">
@@ -194,7 +194,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                   <details className="blog-toc-mobile">
                     <summary>
                       <span className="blog-toc-summary-copy">
-                        <span>فهرست مقاله</span>
+                        <span>در این نوشته</span>
                         <small>{tocCountLabel}</small>
                       </span>
                       <span className="blog-toc-chevron" aria-hidden="true">
