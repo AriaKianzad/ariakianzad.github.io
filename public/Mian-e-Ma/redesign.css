@@ -140,7 +140,7 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Hallmark · Signal Studio redesign · Mian-e-Ma page anatomy */
+/* Vantage · book page anatomy and existing content preservation */
 .hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); color: var(--panel-ink); box-shadow: none; }
 .art-frame { border-radius: 0; box-shadow: none; }
 .hero-index, .visual-caption, .hero-note, .fact, .section-kicker, .credit-label, .font-credit {
@@ -410,4 +410,24 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
  border: 1px solid var(--line-strong);
  -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
  mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+}
+
+
+/* Vantage measured frames: keep the book cover and scan surface unboxed. */
+.hero-visual, .art-frame {
+  position: relative;
+  border: 0;
+  background: var(--bg-raised);
+  color: var(--panel-ink);
+}
+.hero-visual::after, .art-frame::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--line-strong);
+  -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+  mask: conic-gradient(at 10px 10px, transparent 75%, var(--mask-ink) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
 }
