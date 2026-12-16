@@ -21,10 +21,12 @@ export function generateViewport(): Viewport {
   const theme = getBlogSettings().background_theme;
   const themeColors: Record<string, string> = {
     dark: "#04090C",
+    white: "#EDF3F6",
+    warm: "#F6F1E9",
     light: "#EDF3F6",
-    paper: "#F6F1E9",
+    paper: "#04090C",
   };
-  return { themeColor: themeColors[theme] || themeColors.paper };
+  return { themeColor: themeColors[theme] || themeColors.dark };
 }
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
@@ -36,7 +38,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
     <div
       lang={language}
       dir={direction}
-      className={"blog-theme theme-" + (settings.background_theme || "paper") + " layout-" + (settings.layout_style || "editorial") + " cards-" + (settings.card_style || "editorial")}
+      className={"blog-theme theme-" + (settings.background_theme || "dark") + " layout-" + (settings.layout_style || "editorial") + " cards-" + (settings.card_style || "editorial")}
     >
       <style>{themeStyles}</style>
       <script src="/admin/config.js" />
