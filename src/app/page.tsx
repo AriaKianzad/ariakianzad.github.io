@@ -97,15 +97,15 @@ export default function HomePage() {
             <span className="section-index">01 / Perspective</span>
           </div>
           <div className="manifesto__grid">
-            <h2 className="manifesto__heading" id="manifesto-title">
+            <h2 className="manifesto__heading" id="manifesto-title" data-reveal="up">
               {manifesto.heading}
             </h2>
-            <div className="manifesto__aside">
+            <div className="manifesto__aside" data-reveal="up">
               <p>{manifesto.body}</p>
               <p className="manifesto__closing">{manifesto.closing}</p>
             </div>
           </div>
-          <div className="manifesto__axis" aria-hidden="true">
+          <div className="manifesto__axis" aria-hidden="true" data-reveal="up">
             <span>Noise</span>
             <span className="manifesto__axis-line"><i /></span>
             <span>Signal</span>
@@ -132,14 +132,14 @@ export default function HomePage() {
             <span className="section-index">02 / Expertise</span>
           </div>
           <div className="expertise__intro">
-            <h2 className="section-heading" id="expertise-title">
+            <h2 className="section-heading" id="expertise-title" data-reveal="up">
               {expertise.heading}
             </h2>
-            <p>{expertise.intro}</p>
+            <p data-reveal="up">{expertise.intro}</p>
           </div>
           <ol className="expertise-grid">
             {expertise.items.map((item, index) => (
-              <li className="expertise-card" key={item.number}>
+              <li className="expertise-card" key={item.number} data-reveal="up">
                 <div className="expertise-card__top">
                   <span className="expertise-card__number">{item.number}</span>
                   <span className="expertise-card__code">{item.code}</span>
@@ -171,14 +171,14 @@ export default function HomePage() {
             <span className="section-index">03 / Method</span>
           </div>
           <div className="method__intro">
-            <h2 className="section-heading" id="method-title">
+            <h2 className="section-heading" id="method-title" data-reveal="up">
               {method.heading}
             </h2>
-            <p>{method.intro}</p>
+            <p data-reveal="up">{method.intro}</p>
           </div>
           <ol className="method-list">
             {method.steps.map((step) => (
-              <li className="method-step" key={step.number}>
+              <li className="method-step" key={step.number} data-reveal="left">
                 <div className="method-step__rail">
                   <span>{step.number}</span>
                   <i aria-hidden="true" />
@@ -211,7 +211,7 @@ export default function HomePage() {
 
       <section className="rexo-section" id="rexo" aria-labelledby="rexo-title">
         <div className="shell">
-          <div className="rexo-panel">
+          <div className="rexo-panel" data-reveal="scale">
             <div className="rexo-panel__background" aria-hidden="true">R</div>
             <div className="rexo-panel__top">
               <p className="section-meta">{rexoSection.eyebrow}</p>
@@ -257,10 +257,10 @@ export default function HomePage() {
             <span className="section-index">04 / Writing</span>
           </div>
           <div className="notes__intro">
-            <h2 className="section-heading" id="notes-title">
+            <h2 className="section-heading" id="notes-title" data-reveal="up">
               {notes.heading}
             </h2>
-            <p>{notes.body}</p>
+            <p data-reveal="up">{notes.body}</p>
           </div>
           <div className="notes-grid notes-grid--single">
             {notes.items.map((item) => (
@@ -268,6 +268,7 @@ export default function HomePage() {
                 className="note-card"
                 key={item.title}
                 href={item.href}
+                data-reveal="up"
               >
                 <span className="note-card__type">{item.type}</span>
                 <h3 className="note-card__title">{item.title}</h3>
@@ -288,10 +289,10 @@ export default function HomePage() {
             <span className="section-index">05 / About</span>
           </div>
           <div className="about__grid">
-            <h2 className="section-heading about__heading" id="about-title">
+            <h2 className="section-heading about__heading" id="about-title" data-reveal="up">
               {about.heading}
             </h2>
-            <div className="about__copy">
+            <div className="about__copy" data-reveal="up">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
@@ -311,9 +312,9 @@ export default function HomePage() {
             <span className="section-index">06 / Contact</span>
           </div>
           <div className="contact__content">
-            <h2 id="contact-title">{contactSection.heading}</h2>
-            <p>{contactSection.body}</p>
-            <div className="contact__actions">
+            <h2 id="contact-title" data-reveal="up">{contactSection.heading}</h2>
+            <p data-reveal="up">{contactSection.body}</p>
+            <div className="contact__actions" data-reveal="up">
               <a className="contact__email" href={contactSection.cta.href}>
                 {contactSection.cta.label}
                 <ExtArrow />
