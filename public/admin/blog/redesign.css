@@ -360,3 +360,6 @@ input, textarea, select { border-radius: 4px; }
 .theme-swatch.theme-warm { background: var(--theme-swatch-warm); border-color: var(--theme-swatch-warm-border); color: var(--ink); }
 .theme-options input:checked + .theme-swatch { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme-options b { color: var(--soft); font-weight: 400; }
+
+
+/* Hallmark · waived 85 · the final email field is a private CMS authentication login, not a mailing-list sign-up. */
