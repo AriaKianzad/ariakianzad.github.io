@@ -107,7 +107,7 @@ button[type="submit"], .button-primary, .primary-button {
 button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--text);
   background: var(--ink);
-  color: var(--text);
+  color: var(--bg);
 }
 input, select, textarea { border-color: var(--line); background: var(--raised); color: var(--text); }
 input::placeholder, textarea::placeholder { color: var(--muted); }
