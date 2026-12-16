@@ -1,16 +1,16 @@
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · shape: Long Document · motion: brisk */
+/* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: page · posture: restrained · motion: quiet */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, keep the existing cover and download hierarchy primary without turning the book page into a dashboard. */
 :root {
-  --color-paper: oklch(13.5% .012 235); --color-paper-2: oklch(17% .014 235); --color-paper-3: oklch(21% .016 235);
-  --color-ink: oklch(95% .006 230); --color-ink-2: oklch(82% .012 230); --color-muted: oklch(66% .016 230);
-  --color-rule: oklch(27% .014 235); --color-rule-2: oklch(34% .016 235);
-  --color-accent: oklch(89% .19 126); --color-accent-hi: oklch(93% .17 126); --color-accent-ink: oklch(19% .04 126); --color-focus: oklch(89% .19 126);
+  --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
+  --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
   --point-lo: oklch(42% .04 245); --point-mid: oklch(70% .04 232); --point-hi: oklch(96% .02 215); --color-slot: oklch(21% .016 235);
-  --mask-solid: oklch(96% .005 235); --column-gap:clamp(1.5rem,3vw,3rem); --shadow-card:none; --tracking-display:-.035em; --display-weight:300;
+  --mask-solid: oklch(96% .005 235); --column-gap:clamp(1.5rem,3vw,3rem); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --paper:var(--color-paper); --paper-light:var(--color-paper-2); --paper-deep:var(--color-paper-3);
   --ink:var(--color-ink); --ink-soft:var(--color-ink-2); --muted:var(--color-muted);
   --line:var(--color-rule); --line-strong:var(--color-rule-2); --accent:var(--color-accent); --accent-hi:var(--color-accent-hi); --accent-ink:var(--color-accent-ink);
-  --font-vantage:Estedad,Tahoma,sans-serif; --radius-card:4px; --radius-pill:999px; --rule-hair:1px; --tick:10px; color-scheme:dark;
+  --font-vantage:Estedad,Tahoma,sans-serif; --radius-card:18px; --radius-pill:999px; --rule-hair:1px; --tick:10px; color-scheme:dark;
 }
 html,body { overflow-x:clip; background:var(--color-paper); color:var(--color-ink); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
@@ -19,8 +19,8 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 :where(a,button,[role="button"]):active { transform:translateY(1px); }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 ::selection { color:var(--color-accent-ink); background:var(--color-accent); }
-body { font-family:var(--font-vantage); font-weight:300; line-height:1.6; font-synthesis:none; }
-:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:300; letter-spacing:-.035em; line-height:1.12; }
+body { font-family:var(--font-vantage); font-weight:400; line-height:1.6; font-synthesis:none; }
+:where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-vantage); font-weight:500; letter-spacing:-.022em; line-height:1.12; }
 :where(a,button,input,textarea,select,summary):focus-visible { outline:2px solid var(--color-accent); outline-offset:4px; }
 .site-header,.header-inner { background:var(--color-paper); color:var(--color-ink); border-color:var(--color-rule); box-shadow:none; }
 .site-header { backdrop-filter:none; }
@@ -106,3 +106,22 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 .rexo-agency,.telegram,.instagram-dot { color:var(--color-muted); }
 
 .analytics-consent__copy :where(h2,strong) { margin:0; color:var(--color-ink); font-size:1rem; font-weight:400; letter-spacing:0; }
+
+
+/* Dusk system refinement · standalone workspace */
+:where(.topbar,.workspace-header,.editor-topbar,.site-header) {
+  background:var(--glass, oklch(22% 0.018 268 / 0.68));
+  -webkit-backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
+  backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
+  box-shadow:var(--glass-hi);
+}
+:where(.login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel,.source-panel,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.sticky-panel,.editor-shell,.category-seo-card,.article-analytics-card,.ad-management-card) {
+  border-radius:var(--radius-card,18px);
+}
+:where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select) {
+  border-radius:10px;
+}
+:where(button[type=submit],.button.primary,.button-primary,.button-dark,.button-full) {
+  border-radius:999px;
+}
+:where(.metric.featured,.status-pill.pending) { border-color:var(--color-accent-2); }
