@@ -53,7 +53,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
   --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
-.blog-theme :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-body); font-weight:300; letter-spacing:-.035em; text-wrap:balance; }
+.blog-theme :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-body); font-weight:500; letter-spacing:-.022em; text-wrap:balance; }
 .blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:2px solid var(--color-accent); outline-offset:3px; }
 .blog-theme :where(a,button,[role="button"]):active { transform:translateY(1px); }
 .blog-theme .blog-container { width:min(calc(100% - clamp(2rem,6vw,6rem)),1280px); }
@@ -65,7 +65,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-back-link:hover { border-color:var(--color-accent); color:var(--color-accent); }
 .blog-theme .blog-main { background:var(--color-paper); color:var(--color-ink); }
 .blog-theme .blog-intro { padding-block:clamp(3.5rem,7vw,6rem) 3rem; }
-.blog-theme .blog-intro h1,.blog-theme .blog-category-heading h1 { max-width:15ch; color:var(--color-ink); font-size:clamp(2.7rem,6vw,5.2rem); font-weight:300; line-height:1.05; letter-spacing:-.045em; }
+.blog-theme .blog-intro h1,.blog-theme .blog-category-heading h1 { max-width:15ch; color:var(--color-ink); font-size:clamp(2.7rem,6vw,5.2rem); font-weight:500; line-height:1.05; letter-spacing:-.045em; }
 .blog-theme .blog-intro-lede,.blog-theme .blog-intro-description { color:var(--color-ink-2); font-size:1.05rem; line-height:1.85; }
 .blog-theme .blog-intro-rule { border-color:var(--color-rule); }
 .blog-theme .blog-intro-visual,.blog-theme .hero-visual { overflow:clip; border:0; border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
@@ -101,7 +101,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-results-line,.blog-theme .blog-empty { color:var(--color-muted); }
 .blog-theme .blog-article-header { background:var(--color-paper); color:var(--color-ink); }
 .blog-theme .blog-article-header-grid { gap:clamp(1.5rem,4vw,4rem); }
-.blog-theme .blog-article-copy h1 { color:var(--color-ink); font-size:clamp(2.6rem,5.8vw,5rem); font-weight:300; line-height:1.08; letter-spacing:-.04em; }
+.blog-theme .blog-article-copy h1 { color:var(--color-ink); font-size:clamp(2.6rem,5.8vw,5rem); font-weight:500; line-height:1.08; letter-spacing:-.04em; }
 .blog-theme .blog-article-title-highlight { color:var(--color-ink); }
 .blog-theme .blog-article-excerpt { color:var(--color-ink-2); font-size:1.08rem; line-height:1.85; }
 .blog-theme .blog-article-meta { color:var(--color-muted); border-color:var(--color-rule); }
@@ -287,7 +287,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-category-filters button { min-height:44px; border-color:var(--color-control-border); }
 .blog-theme .blog-category-filters button:hover:not([aria-pressed="true"]) { color:var(--color-ink); border-color:var(--color-control-border-hover); background:var(--color-paper-2); }
 .blog-theme .blog-category-filters button[aria-pressed="true"] { color:var(--color-accent-ink); background:var(--color-accent); border-color:var(--color-accent); }
-.blog-theme .blog-intro h1,.blog-theme .blog-article-copy h1 { font-weight:400; }
+.blog-theme .blog-intro h1,.blog-theme .blog-article-copy h1 { font-weight:500; }
 .blog-theme .blog-section-heading { position:relative; padding-bottom:0; border-bottom:0; }
 .blog-theme .blog-section-heading h2 { position:relative; padding-bottom:.6rem; font-weight:500; }
 .blog-theme .blog-section-heading h2::after { position:absolute; inset-inline-start:0; inset-block-end:0; width:4rem; border-bottom:1px solid var(--color-rule-2); content:""; }
