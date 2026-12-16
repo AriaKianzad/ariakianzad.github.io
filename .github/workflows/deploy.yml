@@ -179,15 +179,11 @@ jobs:
             curl --fail --silent "http://127.0.0.1:4173${path}" >/dev/null
           done
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
-            src/app/redesign.css \
-            src/app/identity.css \
-            src/app/blog/blog-redesign.css \
-            src/app/blog/identity.css \
-            public/Mian-e-Ma/styles.css \
-            public/Mian-e-Ma/redesign.css \
-            public/admin/admin.css \
-            public/admin/redesign.css \
-            public/admin/blog/redesign.css \
+            src/app/vantage.css \
+            src/app/blog/vantage.css \
+            public/Mian-e-Ma/vantage.css \
+            public/admin/vantage.css \
+            public/admin/blog/vantage.css \
             src/app/page.tsx \
             src/components/hero-visual.tsx \
             src/content/home.ts \
@@ -195,7 +191,10 @@ jobs:
             "src/app/blog/[slug]/page.tsx" \
             "src/app/blog/category/[category]/page.tsx" \
             src/app/blog/contact/page.tsx \
-            --genre editorial --scope app --render --json \
+            public/Mian-e-Ma/index.html \
+            public/admin/index.html \
+            public/admin/blog/index.html \
+            --genre modern-minimal --scope app --render --json \
             --url http://127.0.0.1:4173/ \
             --url http://127.0.0.1:4173/blog/ \
             --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
