@@ -208,10 +208,10 @@ td { color:var(--color-ink-2); }
 
 /* Dusk system refinement · standalone workspace */
 .topbar,.workspace-header,.editor-topbar,.site-header,.site-header.is-scrolled {
-  background:var(--glass, oklch(22% 0.018 268 / 0.68));
-  -webkit-backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
-  backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
-  box-shadow:var(--glass-hi);
+  background:var(--color-paper-2);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
 }
 :where(.login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel,.source-panel,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.sticky-panel,.editor-shell,.category-seo-card,.article-analytics-card,.ad-management-card) {
   border-radius:var(--radius-card,18px);
@@ -226,3 +226,12 @@ td { color:var(--color-ink-2); }
 
 /* Dusk display hierarchy and surfaces. */
 :where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
+
+/* Numeric data stays aligned in dense reporting and editing views. */
+:where(.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count,.metric-value,.number,.numeric,.count,.category-manager-count,.editor-word-count,.article-analytics-metric,.article-analytics-summary,.article-analytics-metrics) {
+  font-variant-numeric:tabular-nums;
+}
+
+/* Rich-text quote surfaces keep their foreground contrast explicit. */
+.editor-richtext blockquote,
+.markdown-preview article blockquote { color:var(--color-ink); }
