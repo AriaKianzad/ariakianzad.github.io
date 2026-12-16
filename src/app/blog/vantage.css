@@ -249,3 +249,15 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 /* Explicit non-text contrast tokens for controls in both reader palettes. */
 .blog-theme :where(input,select,textarea,button,[role="button"],.blog-search,.blog-back-link,.blog-card-bottom>a,.blog-load-more button,.blog-category-filters button,.blog-reading-tools button,.blog-code-copy,.blog-code-feedback,.blog-code-manual) { border-color:var(--color-control-border); }
 .blog-theme :where(input,select,textarea,button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
+
+
+/* Touch-target audit: compact reader and listing controls keep a 44px hit area. */
+.blog-theme .blog-back-link,
+.blog-theme .blog-card-bottom > a,
+.blog-theme .blog-load-more button,
+.blog-theme .blog-category-filters button,
+.blog-theme .blog-reading-themes button,
+.blog-theme .blog-reading-font button,
+.blog-theme .blog-reading-reset {
+  min-height:44px;
+}
