@@ -27,7 +27,8 @@ const renderSvg = (svg) =>
 
 const homepageSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#10171D"/>
-  <rect x="36" y="36" width="1128" height="558" fill="#17232B" stroke="#E6EDF1" stroke-width="2"/>
+  <rect x="36" y="36" width="1128" height="558" fill="#17232B"/>
+<path d="M36 112V36H112 M1088 36H1164V112 M36 518V594H112 M1088 594H1164V518" fill="none" stroke="#465663" stroke-width="2"/>
   <path d="M82 130H1118" stroke="#465663" stroke-width="1"/>
   <path d="M82 510H1118" stroke="#465663" stroke-width="1"/>
   <g font-family="Arial, Helvetica, sans-serif">
@@ -70,7 +71,8 @@ const coverForCard = await sharp(coverPath)
 const coverData = `data:image/png;base64,${coverForCard.toString("base64")}`;
 const bookSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#10171D"/>
-  <rect x="36" y="36" width="1128" height="558" fill="#17232B" stroke="#E6EDF1" stroke-width="2"/>
+  <rect x="36" y="36" width="1128" height="558" fill="#17232B"/>
+<path d="M36 112V36H112 M1088 36H1164V112 M36 518V594H112 M1088 594H1164V518" fill="none" stroke="#465663" stroke-width="2"/>
   <path d="M82 124H1118" stroke="#465663" stroke-width="1"/>
   <path d="M82 520H1118" stroke="#465663" stroke-width="1"/>
   <text x="770" y="104" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="20" fill="#A5B2BC">نسخۀ دیجیتال، برای مطالعۀ رایگان</text>
@@ -82,7 +84,7 @@ const bookSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height
   <text x="770" y="436" text-anchor="end" direction="rtl" font-family="Estedad, sans-serif" font-size="24" fill="#C2CDD5">میان دو نفر شکل می‌گیرد.</text>
   <text x="82" y="558" font-family="monospace" font-size="12" letter-spacing=".5" fill="#A5B2BC">Mian-e-Ma / Between us</text>
   <image href="${coverData}" x="850" y="76" width="285" height="382" preserveAspectRatio="xMidYMid meet"/>
-  <rect x="850" y="76" width="285" height="382" fill="none" stroke="#E6EDF1" stroke-width="1"/>
+  <path d="M850 118V76H892 M1093 76H1135V118 M850 416V458H892 M1093 458H1135V416" fill="none" stroke="#465663" stroke-width="2"/>
 </svg>`;
 
 await mkdir(join(outputRoot, "og"), { recursive: true });
