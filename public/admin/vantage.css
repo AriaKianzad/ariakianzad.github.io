@@ -96,3 +96,6 @@ td { color:var(--color-ink-2); }
   .attribution-track { grid-column:1/-1; }
   .range-switch { flex-wrap:wrap; }
 }
+
+:where(h1,h2,h3,h4) { text-wrap:balance; }
+:where(a,button,[role="button"]):active { transform:translateY(1px); }
