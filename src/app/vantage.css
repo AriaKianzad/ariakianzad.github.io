@@ -1,12 +1,12 @@
 /* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: Stage · signature: measured point-cloud scan · motion: brisk */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, keep the authored 3D object and carry the instrument language through every workspace. */
 :root {
-  --color-paper: #111A20; --color-paper-2: #19252D; --color-paper-3: #22313A;
-  --color-ink: #F1F4F5; --color-ink-2: #C7D0D6; --color-muted: #A4B0B8;
+  --color-paper: #10171D; --color-paper-2: #19252D; --color-paper-3: #22313A;
+  --color-ink: #F0F3F4; --color-ink-2: #C5CED4; --color-muted: #AAB6BE;
   --color-rule: #43515B; --color-rule-2: #6D7D87;
-  --color-accent: #D7F36A; --color-accent-hi: #E5F8A0; --color-accent-ink: #1B2413; --color-focus: #D7F36A;
-  --point-lo: #536A76; --point-mid: #A7B8C2; --point-hi: #F1F4F5;
-  --color-slot: #22313A; --mask-solid: #F1F4F5;
+  --color-accent: #D6F55C; --color-accent-hi: #E2F78A; --color-accent-ink: #17210E; --color-focus: #D6F55C;
+  --point-lo: #536A76; --point-mid: #A7B8C2; --point-hi: #F0F3F4;
+  --color-slot: #22313A; --mask-solid: #F0F3F4;
   --font-display: var(--font-estedad), Tahoma, sans-serif; --font-body: var(--font-estedad), Tahoma, sans-serif;
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
   --tracking-display: -.035em; --display-weight: 300;
@@ -23,7 +23,7 @@
   --accent: var(--color-accent); --accent-soft: var(--color-accent-hi); --accent-dark: var(--color-accent-hi);
   --signal: var(--color-accent); --signal-soft: var(--color-accent); --signal-dark: var(--color-accent);
   --panel-dark: #19252D; --panel-dark-soft: #22313A;
-  --panel-ink: #F1F4F5; --panel-ink-soft: #C7D0D6; --panel-muted: #A4B0B8; --panel-line: #6D7D87;
+  --panel-ink: #F0F3F4; --panel-ink-soft: #C5CED4; --panel-muted: #AAB6BE; --panel-line: #6D7D87;
   --panel-ghost: color-mix(in oklch, var(--color-ink) 4%, transparent);
   --font-sans: var(--font-body); --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --step-xs: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
@@ -46,8 +46,8 @@
   --reader-dark-muted: #AAB8C0;
   --reader-dark-line: #64747E;
   --reader-dark-line-strong: #7B8B91;
-  --reader-dark-accent: #D7F36A;
-  --reader-dark-accent-soft: #E5F8A0;
+  --reader-dark-accent: #D6F55C;
+  --reader-dark-accent-soft: #E2F78A;
   --reader-dark-panel: #19252D;
   --reader-light-paper: #F1F3EE;
   --reader-light-surface: #FAFBF8;
