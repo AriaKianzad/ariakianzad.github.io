@@ -558,8 +558,10 @@ const sectionsStyles = await read("src/app/sections.css");
 assert.ok(page.includes('<details className="expertise-card__details">') &&
   page.includes("<summary aria-label={`Read more about ${item.title}`}>Read more</summary>") &&
   sectionsStyles.includes(".expertise-card__details summary::after") &&
-  sectionsStyles.includes(".expertise-card__details:not([open]) > .expertise-card__body { display:none !important; }"),
-  "expertise cards must keep their three-column layout while progressively disclosing full copy through an accessible control");
+  sectionsStyles.includes(".expertise-card__details:not([open]) > .expertise-card__body { display:none !important; }") &&
+  page.includes('<details className="method-step__details">') &&
+  sectionsStyles.includes(".method-step__details:not([open]) > .method-step__body { display:none !important; }"),
+  "expertise and method copy must remain available through accessible disclosures while keeping the first viewport scannable");
 
 
 
