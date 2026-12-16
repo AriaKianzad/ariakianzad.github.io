@@ -488,8 +488,8 @@ html, body { overflow-x: clip; }
 
 /* Reading controls and long-form composition */
 .blog-reading-progress {
-  position: sticky;
-  top: 0;
+  position: relative;
+  top: auto;
   z-index: 301;
   display: block;
   width: 100%;
