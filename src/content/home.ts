@@ -88,17 +88,17 @@ export const method = {
 } as const;
 
 export const rexoSection = {
-  eyebrow: "Strategy put into practice",
-  meta: "Founded in 2024",
-  heading: "Strategy and creative work, in the same room.",
+  eyebrow: "Rexo Agency",
+  meta: "Founded 2024",
+  heading: "Strategy and creative work, together.",
   body:
-    "I founded Rexo in 2024 to connect strategic thinking with creative execution. We begin by understanding the business, its audience and the difference it needs to communicate, then shape the work around that direction.",
+    "I founded Rexo to connect brand strategy with creative execution, grounded in business and audience research.",
   secondary:
-    "Rexo works across brand strategy, creative direction, identity and campaigns. The scope follows the brief and the problem to solve.",
+    "We work across identity, creative direction and campaigns; the brief sets the scope.",
   diagram: [
-    { number: "01", label: "Understand", note: "The business and its context" },
-    { number: "02", label: "Position", note: "The difference worth owning" },
-    { number: "03", label: "Express", note: "A clear and consistent presence" },
+    { number: "01", label: "Understand", note: "Context" },
+    { number: "02", label: "Position", note: "Difference" },
+    { number: "03", label: "Express", note: "Consistency" },
   ],
   ctas: [
     { label: "Rexo brand strategy", href: "https://rexo.agency/services/brand-strategy" },
