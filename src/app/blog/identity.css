@@ -648,3 +648,11 @@
   font-weight: 400;
   line-height: 1.25;
 }
+
+
+.blog-theme .blog-hero-image img,
+.blog-theme .blog-prose-content img {
+  border-radius: 0;
+  box-shadow: none !important;
+  filter: none;
+}
