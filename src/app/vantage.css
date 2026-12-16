@@ -79,7 +79,7 @@ body::before { display: none; }
 .signal-canvas { mask-image:radial-gradient(ellipse at center,var(--mask-solid) 60%,transparent 100%); }
 .signal-canvas { opacity:1; }
 .hero-visual__label { color:var(--muted); font-family:var(--font-body); font-size:.72rem; font-weight:300; letter-spacing:0; text-transform:none; }
-.hero-visual__label--side { color:var(--accent); }
+.hero-visual__label--side { color:var(--muted); }
 .hero__signal-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:clamp(1.6rem,3vw,2.5rem); border-top:1px solid var(--line-strong); }
 .hero-signal { display:grid; grid-template-columns:auto 1fr; gap:.2rem .75rem; min-width:0; padding:.9rem 1rem 0 0; border:0; background:transparent; }
 .hero-signal + .hero-signal { padding-inline-start:1rem; border-inline-start:1px solid var(--line); }
