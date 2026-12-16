@@ -167,7 +167,10 @@ export default function HomePage() {
                 </div>
                 <div className="method-step__main">
                   <h3>{step.title}</h3>
-                  <p>{step.body}</p>
+                  <details className="method-step__details">
+                    <summary aria-label={`Read more about ${step.title}`}>Read more</summary>
+                    <p className="method-step__body">{step.body}</p>
+                  </details>
                 </div>
                 <p className="method-step__output">
                   <span>The output</span>
