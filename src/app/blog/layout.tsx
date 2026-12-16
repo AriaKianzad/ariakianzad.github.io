@@ -17,17 +17,9 @@ export const metadata: Metadata = {
   },
 };
 
-export function generateViewport(): Viewport {
-  const theme = getBlogSettings().background_theme;
-  const themeColors: Record<string, string> = {
-    dark: "#04090C",
-    white: "#EDF3F6",
-    warm: "#F6F1E9",
-    light: "#EDF3F6",
-    paper: "#04090C",
-  };
-  return { themeColor: themeColors[theme] || themeColors.dark };
-}
+export const viewport: Viewport = {
+  themeColor: "#F6F1E9",
+};
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
   const settings = getBlogSettings();
@@ -43,6 +35,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       <style>{themeStyles}</style>
       <script src="/admin/config.js" />
       <script src="/blog-ad-click.js" />
+      <script src="/blog-theme-chrome.js" defer />
       <script src="/blog-listing.js" defer />
       {children}
     </div>
