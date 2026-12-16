@@ -12,15 +12,15 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Architecture: Next.js static export, GitHub Pages and existing standalone HTML workspaces remain unchanged.
 
 ## Tokens
-- Paper: oklch(13.5% 0.012 235).
-- Raised surface: oklch(17% 0.014 235).
-- Deep surface: oklch(21% 0.016 235).
-- Ink: oklch(95% 0.006 230).
-- Secondary ink: oklch(82% 0.012 230).
-- Muted: oklch(66% 0.016 230).
-- Rule: oklch(27% 0.014 235); strong rule: oklch(34% 0.016 235).
-- Signal: oklch(89% 0.19 126); signal hover: oklch(93% 0.17 126).
-- Signal ink: oklch(19% 0.04 126).
+- Paper token: --color-paper = oklch(13.5% 0.012 235).
+- Raised surface token: --color-paper-2 = oklch(17% 0.014 235).
+- Deep surface token: --color-paper-3 = oklch(21% 0.016 235).
+- Ink token: --color-ink = oklch(95% 0.006 230).
+- Secondary ink token: --color-ink-2 = oklch(82% 0.012 230).
+- Muted token: --color-muted = oklch(66% 0.016 230).
+- Rule tokens: --color-rule = oklch(27% 0.014 235); --color-rule-2 = oklch(34% 0.016 235).
+- Signal tokens: --color-accent = oklch(89% 0.19 126); --color-accent-hi = oklch(93% 0.17 126).
+- Signal ink token: --color-accent-ink = oklch(19% 0.04 126).
 - Display and body: Estedad, weight 300 by default; 400 for controls and small headings.
 - Card radius: 4px; pill controls: 999px; no decorative shadows.
 - Container: 1360px maximum; gutters scale with viewport.
