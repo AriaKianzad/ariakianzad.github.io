@@ -444,12 +444,6 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 
 
 /* Dusk system refinement · shared across every public route */
-:where(.site-header,.blog-header,.topbar) {
-  background:var(--glass);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
-  backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
-  box-shadow:var(--glass-hi);
-}
 :where(.button--primary,.header-cta,.button-primary) {
   border-radius:var(--radius-pill);
   box-shadow:inset 0 1px 0 color-mix(in oklab, var(--color-mask-solid) 24%, transparent);
@@ -458,7 +452,6 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 :where(.hero-visual,.blog-intro-visual,.rexo-panel,.analytics-consent,.blog-card-image) { border-radius:var(--radius-card); }
 :where(.section-topline,.hero__signal-list,.expertise-grid,.method-list,.notes-grid) { border-color:color-mix(in oklab,var(--color-rule) 70%,transparent); }
 :where(.expertise-card,.method-step,.note-card) { border-color:color-mix(in oklab,var(--color-rule) 66%,transparent); }
-:where(.site-header.is-scrolled) { background:var(--glass); }
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline-color:var(--color-focus); }
 @media (prefers-reduced-motion:reduce) {
   :where(.site-header,.blog-header,.topbar) { -webkit-backdrop-filter:none; backdrop-filter:none; }
