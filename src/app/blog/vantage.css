@@ -728,3 +728,32 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   border-top:0 !important;
   border-bottom:0 !important;
 }
+
+
+/* Screenshot follow-up: remove the legacy 410px cap that kept the archive scene in a box. */
+.blog-theme .blog-intro-visual {
+  max-width:none !important;
+  max-height:none !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  margin:0 !important;
+  background:transparent !important;
+}
+.blog-theme .blog-intro-visual > .hero-visual {
+  max-width:none !important;
+  max-height:none !important;
+  background:transparent !important;
+}
+
+/* Article pages use typographic hierarchy, not decorative separators. */
+.blog-theme .blog-article-header { border-bottom:0 !important; }
+.blog-theme .blog-article-meta { border-top:0 !important; }
+.blog-theme .blog-article-main .blog-toc-heading::after { display:none !important; }
+
+/* Keep archive navigation and cards open; retain whitespace instead of repeated rules. */
+.blog-theme .blog-section-heading h2::after,
+.blog-theme .blog-category-heading::after { display:none !important; }
+.blog-theme .blog-filter-bar,
+.blog-theme .blog-category-heading { border-bottom:0 !important; }
+.blog-theme .blog-featured-card,
+.blog-theme .blog-card { border-top:0 !important; }
