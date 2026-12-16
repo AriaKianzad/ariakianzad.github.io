@@ -1,0 +1,52 @@
+/* Hallmark · Vantage · private analytics workspace */
+:root {
+  --bg: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --raised: oklch(21% .016 235);
+  --text: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
+  --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
+  --accent: oklch(89% .19 126); --accent-hi: oklch(93% .17 126); --accent-ink: oklch(19% .04 126);
+  --focus-ring: oklch(89% .19 126); --danger: oklch(68% .14 25); --font-ui: Estedad,Tahoma,sans-serif; color-scheme:dark;
+}
+html,body { overflow-x:clip; background:var(--bg); color:var(--text); }
+body { font-family:var(--font-ui); font-weight:300; line-height:1.65; }
+:where(h1,h2,h3,h4) { color:var(--text); font-family:var(--font-ui); font-weight:300; letter-spacing:-.035em; }
+:where(a,button,input,select,textarea):focus-visible { outline:2px solid var(--focus-ring) !important; outline-offset:3px !important; box-shadow:none !important; }
+.shell { max-width:1360px; }
+.topbar { border-color:var(--line); background:var(--bg); }
+.brand strong { color:var(--text) !important; font-weight:400; }
+.brand small,.eyebrow,.card-kicker,.muted,.section-subtitle,.intro-note,.metric-foot,.source-note,.analytics-note { color:var(--muted) !important; font-family:var(--font-ui); font-weight:300; letter-spacing:0; text-transform:none; }
+.brand-mark { border:1px solid var(--line); border-radius:2px; background:var(--surface); color:var(--accent); }
+.site-link { color:var(--soft); }
+.site-link:hover { color:var(--accent); }
+.login-layout { gap:clamp(2rem,6vw,6rem); }
+.login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel,.source-panel { border:0; border-top:1px solid var(--line); border-radius:0; background:var(--surface); color:var(--text); box-shadow:none; }
+.login-card { padding:clamp(1.5rem,3vw,2.5rem); }
+.login-card label { color:var(--soft); }
+.login-card input,input,select,textarea { border:1px solid var(--line-strong); border-radius:4px; background:var(--bg); color:var(--text); box-shadow:none; }
+input::placeholder,textarea::placeholder { color:var(--muted); }
+.button,.button.primary,.button.secondary,.button.quiet,button[type=submit] { min-height:42px; border-radius:999px; font-family:var(--font-ui); font-weight:400; box-shadow:none; }
+.button.primary,button[type=submit] { border:0; background:var(--accent); color:var(--accent-ink); }
+.button.primary:hover,button[type=submit]:hover { background:var(--accent-hi); color:var(--accent-ink); }
+.button.secondary,.button.quiet { border:1px solid var(--line-strong); background:transparent; color:var(--text); }
+.button.secondary:hover,.button.quiet:hover { border-color:var(--accent); color:var(--accent); }
+.metrics { gap:0; border-top:1px solid var(--line-strong); }
+.metric { padding:1.25rem; border-inline-start:1px solid var(--line); }
+.metric:first-child { border-inline-start:0; }
+.metric.featured { background:var(--surface); border-top:2px solid var(--accent); }
+.metric strong,.metric-value,.number { color:var(--text); font-variant-numeric:tabular-nums; font-weight:400; }
+.metric-top small { color:var(--muted); }
+.chart-grid-line,.chart-panel,.table-panel,.source-panel { border-color:var(--line); }
+.chart-line,.chart-point,.chart-legend .accent { stroke:var(--accent); color:var(--accent); }
+.chart-area { fill:var(--accent); opacity:.08; }
+.chart-labels,.chart-empty,.panel-count { color:var(--muted); }
+table { border-collapse:collapse; }
+th,td { border-bottom:1px solid var(--line); }
+th { background:var(--surface); color:var(--muted); font-weight:400; }
+td { color:var(--soft); }
+.status-pill { border:1px solid var(--line); border-radius:999px; background:var(--raised); color:var(--soft); }
+.status-pill.ok { border-color:var(--line); color:var(--accent); }
+.status-pill.pending { color:var(--muted); }
+.dashboard-footer,.page-footer { border-color:var(--line); color:var(--muted); }
+.error { color:var(--danger); }
+@media (max-width:60rem) { .login-layout,.lower-grid,.book-analytics-grid { grid-template-columns:minmax(0,1fr); } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:40rem) { .metrics { grid-template-columns:minmax(0,1fr); } .metric,.metric:first-child { border-inline-start:0; border-bottom:1px solid var(--line); } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
