@@ -1,54 +1,9 @@
 /* ==========================================================================
-   Aria Kianzad / Design system
-   Mineral paper, forest ink and a restrained chartreuse signal.
+   Aria Kianzad / Base styles
+   Resets and shared primitives. Theme tokens are owned by vantage.css.
    ========================================================================== */
 
-:root {
-  --bg: #F0F2E8;
-  --bg-raised: #F8F9F1;
-  --bg-soft: #E2E9DE;
-  --ink: #17271E;
-  --ink-soft: #344D3F;
-  --muted: #617766;
-  --line: rgba(23, 39, 30, 0.13);
-  --line-strong: rgba(23, 39, 30, 0.27);
-  --accent: #315B43;
-  --accent-soft: #829A72;
-  --accent-dark: #1E382B;
-  --signal: #C9E85A;
-  --signal-soft: #D6EF68;
-  --signal-dark: #506B2D;
-  --panel-dark: #17271E;
-  --panel-dark-soft: #244734;
-  --panel-ink: #F0F2E8;
-  --panel-ink-soft: #DCE7D8;
-  --panel-muted: #9EAF9A;
-  --panel-line: rgba(240, 242, 232, 0.18);
 
-  --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --step-xs: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
-  --step-sm: clamp(0.84rem, 0.8rem + 0.16vw, 0.94rem);
-  --step-base: clamp(1rem, 0.96rem + 0.18vw, 1.12rem);
-  --step-lg: clamp(1.2rem, 1.08rem + 0.55vw, 1.55rem);
-  --step-xl: clamp(1.55rem, 1.28rem + 1.2vw, 2.25rem);
-  --step-2xl: clamp(2.1rem, 1.65rem + 2.25vw, 3.5rem);
-  --step-3xl: clamp(2.8rem, 1.8rem + 4.3vw, 5.4rem);
-  --step-display: clamp(3.7rem, 2.1rem + 6.6vw, 7.8rem);
-
-  --shell: 1360px;
-  --gutter: clamp(1.2rem, 4.7vw, 5rem);
-  --header-h: 82px;
-  --section-space: clamp(5.4rem, 8.6vw, 9rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --duration-fast: 180ms;
-  --duration: 340ms;
-  --duration-slow: 800ms;
-
-  color-scheme: light;
-}
 
 *,
 *::before,
@@ -290,11 +245,7 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 
 @media (max-width: 700px) {
-  :root {
-    --header-h: 72px;
-    --section-space: clamp(4.8rem, 14vw, 6.8rem);
-    --gutter: clamp(1.1rem, 5vw, 1.7rem);
-  }
+  
 
   body::before {
     background-size: 54px 54px;
@@ -327,11 +278,7 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 /* --------------------------------------------------------------------------
    Cross-page refinement: clearer reading rhythm and resilient interaction
    -------------------------------------------------------------------------- */
-:root {
-  --gutter: clamp(1.15rem, 4vw, 4.5rem);
-  --section-space: clamp(4.5rem, 7.6vw, 8rem);
-  --reading-measure: 68ch;
-}
+
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
@@ -353,10 +300,7 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 
 @media (max-width: 760px) {
-  :root {
-    --gutter: clamp(1rem, 5vw, 1.5rem);
-    --section-space: clamp(3.8rem, 12vw, 5.5rem);
-  }
+  
 
   .section-heading {
     max-width: 18ch;
