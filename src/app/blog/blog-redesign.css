@@ -94,33 +94,33 @@ html, body { overflow-x: clip; }
 :root {
   --legacy-color-144: var(--reader-dark-ink-soft);
   --legacy-color-145: var(--reader-dark-ink);
-  --legacy-color-146: oklch(80% 0.012 245);
+  --legacy-color-146: var(--reader-dark-deep);
   --legacy-color-147: var(--reader-dark-paper);
   --legacy-color-148: var(--reader-dark-deep);
-  --legacy-color-149: oklch(38% 0.016 245);
-  --legacy-color-150: oklch(73% 0.013 240 / 0.8);
-  --legacy-color-151: oklch(32% 0.018 240 / 0.65);
+  --legacy-color-149: var(--reader-dark-muted);
+  --legacy-color-150: var(--reader-dark-line);
+  --legacy-color-151: var(--reader-dark-line-strong);
   --legacy-color-152: var(--reader-light-accent);
   --legacy-color-153: var(--reader-light-accent-soft);
   --legacy-color-154: var(--reader-light-accent-dark);
   --legacy-color-155: var(--reader-dark-muted);
-  --legacy-color-156: var(--panel-line);
+  --legacy-color-156: var(--reader-dark-line-strong);
   --legacy-font-001: var(--font-estedad), Estedad, Tahoma, sans-serif;
   --legacy-color-157: var(--reader-dark-surface);
-  --legacy-color-158: oklch(73% 0.013 240 / 0.28);
-  --legacy-color-159: oklch(73% 0.013 240 / 0.55);
+  --legacy-color-158: var(--reader-dark-line);
+  --legacy-color-159: var(--reader-dark-line-strong);
   --legacy-color-160: oklch(77% 0.10 274);
   --legacy-color-161: oklch(84% 0.085 274);
   --legacy-color-162: var(--reader-light-paper);
-  --legacy-color-163: oklch(95% 0.014 80);
-  --legacy-color-164: oklch(86% 0.018 80);
-  --legacy-color-165: oklch(23% 0.025 70);
-  --legacy-color-166: oklch(32% 0.022 70);
-  --legacy-color-167: oklch(43% 0.018 70);
-  --legacy-color-168: oklch(62% 0.018 70 / 0.35);
-  --legacy-color-169: oklch(35% 0.022 70 / 0.55);
-  --legacy-color-170: oklch(43% 0.13 350);
-  --legacy-color-171: oklch(36% 0.12 350);
+  --legacy-color-163: var(--reader-light-surface);
+  --legacy-color-164: var(--reader-light-deep);
+  --legacy-color-165: var(--reader-light-ink);
+  --legacy-color-166: var(--reader-light-ink-soft);
+  --legacy-color-167: var(--reader-light-muted);
+  --legacy-color-168: var(--reader-light-line);
+  --legacy-color-169: var(--reader-light-line-strong);
+  --legacy-color-170: var(--reader-light-accent);
+  --legacy-color-171: var(--reader-light-accent-dark);
 }
 
 /* Hallmark · Signal Studio redesign · Persian editorial archive and reading experience */
