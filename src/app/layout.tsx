@@ -10,6 +10,7 @@ import "./chrome.css";
 import "./sections.css";
 import "./redesign.css";
 import "./identity.css";
+import "./vantage.css";
 
 export const metadata: Metadata = rootMetadata();
 
