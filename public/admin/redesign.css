@@ -287,3 +287,30 @@ body { font-family: var(--font-ui); }
 .metric.featured { border-top: 2px solid var(--accent); }
 .metric strong,.metric-value,.stat-value { font-variant-numeric: tabular-nums; }
 .panel-heading { border-bottom: 1px solid var(--line); }
+
+
+/* Flat Vantage work surfaces; controls keep the complete hairline frame. */
+.panel, .section-card, .chart-card, .table-card {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.login-card {
+  position: relative;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.login-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--line-strong);
+  -webkit-mask: conic-gradient(at 10px 10px, transparent 75%, var(--text) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+  mask: conic-gradient(at 10px 10px, transparent 75%, var(--text) 0) 0 0 / calc(100% - 10px) calc(100% - 10px);
+}
