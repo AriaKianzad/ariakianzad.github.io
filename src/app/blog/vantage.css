@@ -816,3 +816,22 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 }
 .blog-theme .blog-category-count { margin:0 0 1.5rem; color:var(--color-muted); }
 
+
+
+/* Dusk type system and editorial controls: one display weight, one body weight, one metadata weight. */
+.blog-theme :is(h1,h2,h3,h4,h5,h6,strong,b,button,.button) { font-weight:500 !important; }
+.blog-theme .blog-category-filters button[aria-pressed="true"] {
+  background:transparent !important;
+  color:var(--color-accent) !important;
+  border-color:var(--color-accent) !important;
+}
+.blog-theme .blog-reading-themes button.is-active,
+.blog-theme .blog-reading-font button.is-active {
+  background:transparent !important;
+  color:var(--color-accent) !important;
+  border-color:var(--color-accent) !important;
+}
+.blog-theme .blog-reading-time-unit { font-size:12px !important; }
+.blog-theme .blog-share-copy { min-height:44px !important; height:auto !important; }
+.blog-theme .blog-section-heading h2 { font-size:clamp(1.75rem,2.4vw,2.5rem); }
+
