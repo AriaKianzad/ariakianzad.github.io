@@ -479,9 +479,10 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
 
 /* The book stage is content-led; do not hold the next section below an empty viewport. */
 .hero {
-  min-height: 0;
+  min-height: min(76svh, 720px);
   padding-block: clamp(3rem, 5vw, 4.5rem) 2rem;
 }
+.quick-facts { margin-top: 4rem; }
 
 /* Consent is a utility surface and must use the same Vantage contrast as the page. */
 .analytics-consent {
@@ -511,4 +512,8 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
 .analytics-preferences:hover {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
+}
+
+#analytics-consent .analytics-consent__accept {
+  color: var(--accent-dark) !important;
 }
