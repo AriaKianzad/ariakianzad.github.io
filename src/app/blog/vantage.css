@@ -152,3 +152,52 @@ html,body { overflow-x:clip; }
 @media (prefers-reduced-motion:reduce) {
   .blog-theme *, .blog-theme *::before, .blog-theme *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+/* Detail sweep: brand chrome, contact, TOC, code, consent and empty states */
+.blog-theme .blog-brand { color:var(--blog-ink); }
+.blog-theme .blog-brand-mark { border:1px solid var(--blog-line); border-radius:2px; background:var(--blog-surface); }
+.blog-theme .blog-featured-label,.blog-theme .blog-empty-mark { color:var(--blog-muted); }
+.blog-theme .blog-card-featured { border-top:1px solid var(--blog-line-strong); background:transparent; box-shadow:none; }
+.blog-theme .blog-breadcrumbs,.blog-theme .blog-category-breadcrumbs { color:var(--blog-muted); }
+.blog-theme .blog-breadcrumbs a,.blog-theme .blog-category-breadcrumbs a { color:var(--blog-ink-soft); }
+.blog-theme .blog-breadcrumbs a:hover,.blog-theme .blog-category-breadcrumbs a:hover { color:var(--blog-accent); }
+.blog-theme .blog-prose { color:var(--blog-ink-soft); font-family:var(--font-body); }
+.blog-theme .blog-footer-inner { border-color:var(--blog-line); }
+.blog-theme .blog-footer-main,.blog-theme .blog-footer-side { color:var(--blog-ink-soft); }
+.blog-theme .blog-footer-links,.blog-theme .blog-socials { gap:.7rem 1rem; }
+.blog-theme .blog-footer-kicker { color:var(--blog-muted); font-size:.78rem; letter-spacing:0; text-transform:none; }
+.blog-theme .blog-footer-bottom { border-top:1px solid var(--blog-line); color:var(--blog-muted); }
+.blog-theme .blog-intro-copy { max-width:62ch; }
+.blog-theme .blog-contact-kicker,.blog-theme .blog-contact-policy { color:var(--blog-muted); font-size:.8rem; }
+.blog-theme .blog-contact-intro-copy,.blog-theme .blog-contact-intro-aside { color:var(--blog-ink-soft); }
+.blog-theme .blog-contact-layout { gap:clamp(1.5rem,4vw,4rem); }
+.blog-theme .blog-contact-form-heading { color:var(--blog-ink); font-weight:400; }
+.blog-theme .blog-contact-fields { gap:1rem; }
+.blog-theme .blog-contact-field label { color:var(--blog-ink-soft); }
+.blog-theme .blog-contact-status { color:var(--blog-ink-soft); border-top:1px solid var(--blog-line); }
+.blog-theme .blog-contact-status.success { color:var(--blog-accent); }
+.blog-theme .blog-contact-status.error { color:var(--danger, var(--blog-ink)); }
+.blog-theme .blog-article-visual-empty { position:relative; overflow:clip; background:var(--blog-surface); border:0; }
+.blog-theme .blog-inline-image { border:0; border-radius:4px; }
+.blog-theme .blog-share-copy,.blog-theme .blog-share-manual-copy { color:var(--blog-ink-soft); }
+.blog-theme .blog-share-copy-wrap { border-top:1px solid var(--blog-line); }
+.blog-theme .blog-copy-toast { border:1px solid var(--blog-line); border-radius:4px; background:var(--blog-surface); color:var(--blog-ink); }
+.blog-theme .blog-not-found { min-height:50vh; color:var(--blog-ink); }
+.blog-theme .blog-listing-widget { border-top:1px solid var(--blog-line); }
+.blog-theme .blog-ad-slot,.blog-theme .blog-in-article-ad-slot { border-block:1px solid var(--blog-line); background:transparent; }
+.blog-theme .blog-toc-mobile,.blog-theme .blog-toc-desktop { border-top:1px solid var(--blog-line); background:transparent; }
+.blog-theme .blog-toc-index,.blog-theme .blog-toc-summary-copy { color:var(--blog-muted); }
+.blog-theme .blog-toc-chevron,.blog-theme .blog-toc-bullet { color:var(--blog-muted); }
+.blog-theme .blog-reading-time-number { color:var(--blog-ink); font-variant-numeric:tabular-nums; }
+.blog-theme .blog-reading-time-unit { color:var(--blog-muted); font-size:.78em; }
+.blog-theme .blog-code-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--blog-line); color:var(--blog-muted); }
+.blog-theme .blog-code-language { color:var(--blog-muted); font-family:var(--font-body); font-size:.78rem; letter-spacing:0; text-transform:none; }
+.blog-theme .blog-code-copy,.blog-theme .blog-code-feedback,.blog-theme .blog-code-manual {
+  min-height:34px; padding:.35rem .8rem; border:1px solid var(--blog-line-strong); border-radius:999px; background:transparent; color:var(--blog-ink-soft); font-family:var(--font-body);
+}
+.blog-theme .blog-code-copy:hover,.blog-theme .blog-code-manual:hover { border-color:var(--blog-accent); color:var(--blog-accent); }
+.blog-theme .analytics-consent { border:0; border-top:1px solid var(--blog-line); border-radius:4px; background:var(--blog-surface); color:var(--blog-ink); box-shadow:none; }
+.blog-theme .analytics-consent__copy { color:var(--blog-ink-soft); }
+.blog-theme .analytics-consent__accept { border:0; border-radius:999px; background:var(--blog-accent); color:var(--accent-ink); }
+.blog-theme .analytics-consent__reject,.blog-theme .analytics-preferences { border:1px solid var(--blog-line-strong); border-radius:999px; background:transparent; color:var(--blog-ink); }
+.blog-theme .analytics-preferences { background:var(--blog-surface); }
