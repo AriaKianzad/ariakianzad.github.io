@@ -378,7 +378,7 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 .not-found-eyebrow span { background: var(--signal-dark); border-radius: 0; }
 .not-found-content h1 { color: var(--ink); }
 .not-found-primary { background: var(--accent); color: var(--panel-ink); }
-.not-found-primary:hover { background: var(--accent-dark); }
+.not-found-primary:hover { background: var(--accent-dark); color: var(--panel-ink); }
 .not-found-secondary { border-color: var(--line-strong); color: var(--ink); }
 .not-found-footer { border-color: var(--line); color: var(--muted); }
 
