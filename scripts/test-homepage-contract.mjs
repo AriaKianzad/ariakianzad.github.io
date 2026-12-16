@@ -337,15 +337,15 @@ assert.ok(heroEntry.includes('window.addEventListener("pageshow"'), "the scene m
 assert.ok(hero.includes("hero-visual__fallback"), "hero must provide a CSS visual fallback");
 assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a local dependency");
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
-assert.ok(page.includes("<HeroVisual />") && blogPage.includes("<HeroVisual />") && !blogPage.includes("showAnnotations"),
-  "homepage and blog archive must mount the same unannotated reusable hero component");
+assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual variant="blog" />') && !blogPage.includes("showAnnotations"),
+  "homepage and blog archive must mount the shared reusable hero with an explicit blog scene variant");
 assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes("const across = 38") &&
   heroScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
   heroScene.includes('new THREE.Color("#40515E")') &&
   heroScene.includes('new THREE.Color("#D6F55C")') &&
   heroScene.includes("new THREE.Points(geometry, material)") &&
-  heroScene.includes("isBlog ? -0.85 : 1.05") &&
+  heroScene.includes("isBlog ? -0.55 : 1.05") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
 assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visual") &&
