@@ -1,16 +1,16 @@
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage · vantage: object/steel · genre: modern-minimal · posture: restrained · hero: Stage · signature: measured point-cloud scan · motion: brisk */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, keep the authored 3D object and carry the instrument language through every workspace. */
+/* Hallmark · v2.0.0 · redesign: full · theme: Dusk · dusk: fog/periwinkle-apricot/glass · genre: modern-minimal · posture: restrained · hero: Stage · signature: measured point-cloud scan · motion: slow */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, preserve the authored 3D object while shifting the surfaces and signals to Dusk. */
 :root {
   --color-mask-solid: #FFFFFF;
-  --color-paper: #10171D; --color-paper-2: #19252D; --color-paper-3: #22313A;
-  --color-ink: #F0F3F4; --color-ink-2: #C5CED4; --color-muted: #AAB6BE;
-  --color-rule: #43515B; --color-rule-2: #6D7D87;
-  --color-accent: #D6F55C; --color-accent-hi: #E2F78A; --color-accent-ink: #17210E; --color-focus: #D6F55C;
-  --point-lo: #536A76; --point-mid: #A7B8C2; --point-hi: #F0F3F4;
-  --color-slot: #22313A; --mask-solid: #F0F3F4;
+  --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
+  --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(42% 0.016 266);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62);
+  --point-lo: oklch(39% 0.025 262); --point-mid: oklch(67% 0.025 262); --point-hi: oklch(91% 0.012 262);
+  --color-slot: var(--color-paper-3); --mask-solid: oklch(96% 0.006 75);
   --font-display: var(--font-estedad), Tahoma, sans-serif; --font-body: var(--font-estedad), Tahoma, sans-serif;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: none;
-  --tracking-display: -.035em; --display-weight: 300;
+  --radius-card: 18px; --radius-inner: 10px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px; --shadow-card: 0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 40px 80px -32px oklch(8% 0.02 268 / 0.7); --glass: oklch(22% 0.018 268 / 0.58); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06); --color-well: oklch(95.5% 0.008 75); --color-well-2: oklch(92% 0.010 75); --color-well-ink: oklch(21% 0.016 268); --color-well-muted: oklch(47% 0.016 265); --color-well-rule: oklch(87.5% 0.009 75); --color-card: oklch(99.5% 0.003 75);
+  --tracking-display: -.022em; --display-weight: 500;
   --shell: 1360px; --gutter: clamp(1rem, 4.5vw, 4.5rem); --header-h: 76px;
   --section-space: clamp(4rem, 8vw, 6rem);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
@@ -23,8 +23,8 @@
   --line: var(--color-rule); --line-strong: var(--color-rule-2);
   --accent: var(--color-accent); --accent-soft: var(--color-accent-hi); --accent-dark: var(--color-accent-hi);
   --signal: var(--color-accent); --signal-soft: var(--color-accent); --signal-dark: var(--color-accent);
-  --panel-dark: #19252D; --panel-dark-soft: #22313A;
-  --panel-ink: #F0F3F4; --panel-ink-soft: #C5CED4; --panel-muted: #AAB6BE; --panel-line: #6D7D87;
+  --panel-dark: var(--color-paper-2); --panel-dark-soft: var(--color-paper-3);
+  --panel-ink: var(--color-ink); --panel-ink-soft: var(--color-ink-2); --panel-muted: var(--color-muted); --panel-line: var(--color-rule-2);
   --panel-ghost: color-mix(in oklch, var(--color-ink) 4%, transparent);
   --font-sans: var(--font-body); --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --step-xs: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
@@ -38,29 +38,29 @@
   --column-gap: clamp(2rem, 4vw, 4rem);
   --duration-fast: var(--dur-micro); --duration: var(--dur-short); --duration-slow: var(--dur-long);
   --visual-border: #52616B; --rexo-watermark: color-mix(in srgb, var(--color-ink) 5%, transparent);
-  --color-control-border: #7B8B91; --color-control-border-hover: #8B9AA0;
-  --reader-dark-paper: #1C2A31;
-  --reader-dark-surface: #24343D;
-  --reader-dark-deep: #2C3E48;
-  --reader-dark-ink: #F2F5F6;
-  --reader-dark-ink-soft: #CAD4D9;
-  --reader-dark-muted: #AAB8C0;
-  --reader-dark-line: #64747E;
-  --reader-dark-line-strong: #7B8B91;
-  --reader-dark-accent: #D6F55C;
-  --reader-dark-accent-soft: #E2F78A;
-  --reader-dark-panel: #19252D;
-  --reader-light-paper: #F1F3EE;
-  --reader-light-surface: #FAFBF8;
-  --reader-light-deep: #E4E9E2;
-  --reader-light-ink: #1D2A2F;
-  --reader-light-ink-soft: #35454D;
-  --reader-light-muted: #52636A;
-  --reader-light-line: #D2DAD5;
-  --reader-light-line-strong: #6F807F;
-  --reader-light-accent: #456A37;
-  --reader-light-accent-soft: #36562A;
-  --reader-light-accent-dark: #29451F;
+  --color-control-border: oklch(49% 0.016 266); --color-control-border-hover: oklch(60% 0.02 266);
+  --reader-dark-paper: oklch(17.5% 0.014 268);
+  --reader-dark-surface: oklch(21% 0.016 268);
+  --reader-dark-deep: oklch(25% 0.017 268);
+  --reader-dark-ink: oklch(96% 0.006 75);
+  --reader-dark-ink-soft: oklch(85% 0.010 262);
+  --reader-dark-muted: oklch(70% 0.016 262);
+  --reader-dark-line: oklch(30% 0.016 266);
+  --reader-dark-line-strong: oklch(42% 0.016 266);
+  --reader-dark-accent: oklch(77% 0.10 274);
+  --reader-dark-accent-soft: oklch(84% 0.085 274);
+  --reader-dark-panel: oklch(21% 0.016 268);
+  --reader-light-paper: oklch(95.5% 0.008 75);
+  --reader-light-surface: oklch(99.5% 0.003 75);
+  --reader-light-deep: oklch(92% 0.010 75);
+  --reader-light-ink: oklch(21% 0.016 268);
+  --reader-light-ink-soft: oklch(32% 0.018 266);
+  --reader-light-muted: oklch(47% 0.016 265);
+  --reader-light-line: oklch(87.5% 0.009 75);
+  --reader-light-line-strong: oklch(60% 0.02 266);
+  --reader-light-accent: oklch(44% 0.13 274);
+  --reader-light-accent-soft: oklch(38% 0.12 274);
+  --reader-light-accent-dark: oklch(31% 0.10 274);
 }
 html,body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--color-paper); scrollbar-color:var(--color-rule-2) var(--color-paper); }
@@ -459,3 +459,11 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 .note-card {
   border-bottom: 0;
 }
+
+
+/* Dusk system: smoked glass, bone surfaces and restrained periwinkle/apricot signals. */
+.site-header,.site-header.is-scrolled { background:var(--glass); border-bottom-color:transparent; -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25); backdrop-filter:blur(var(--glass-blur)) saturate(1.25); box-shadow:var(--glass-hi); }
+.hero-visual,.rexo-panel { border-radius:var(--radius-card); background:var(--glass); -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25); backdrop-filter:blur(var(--glass-blur)) saturate(1.25); box-shadow:var(--glass-hi),var(--shadow-card); }
+.expertise-card,.note-card,.analytics-consent { border-radius:var(--radius-card); }
+.site-footer { background:var(--color-paper-2); }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline-color:var(--color-focus); }
