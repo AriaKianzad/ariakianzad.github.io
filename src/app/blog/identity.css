@@ -150,6 +150,8 @@
   --blog-line: var(--vantage-blog-line-warm);
   --blog-line-strong: var(--vantage-blog-line-strong-warm);
   --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-soft: var(--vantage-blog-accent-light);
+  --blog-accent-dark: var(--vantage-blog-accent-light);
   --blog-accent-ink: var(--vantage-blog-surface-warm);
   --blog-focus: var(--vantage-blog-accent-light);
   --blog-signal: var(--vantage-blog-signal-light);
@@ -169,6 +171,8 @@
   --blog-line: var(--vantage-blog-line-light);
   --blog-line-strong: var(--vantage-blog-line-strong-light);
   --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-soft: var(--vantage-blog-accent-light);
+  --blog-accent-dark: var(--vantage-blog-accent-light);
   --blog-accent-ink: var(--vantage-blog-surface-light);
   --blog-focus: var(--vantage-blog-accent-light);
   --blog-signal: var(--vantage-blog-signal-light);
@@ -545,4 +549,67 @@
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: -0.02em;
+}
+
+
+/* Reader preferences override the CMS archive default on article pages. */
+.blog-theme[data-reader-theme="light"] {
+  --blog-paper: var(--vantage-blog-paper-light);
+  --blog-surface: var(--vantage-blog-surface-light);
+  --blog-deep: var(--vantage-blog-deep-light);
+  --blog-ink: var(--vantage-blog-ink-light);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-light);
+  --blog-muted: var(--vantage-blog-muted-light);
+  --blog-line: var(--vantage-blog-line-light);
+  --blog-line-strong: var(--vantage-blog-line-strong-light);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-soft: var(--vantage-blog-accent-light);
+  --blog-accent-dark: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-light);
+  --blog-focus: var(--vantage-blog-accent-light);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-light);
+  --blog-panel-ink: var(--vantage-blog-ink-light);
+  --blog-panel-muted: var(--vantage-blog-muted-light);
+  color-scheme: light;
+}
+.blog-theme[data-reader-theme="paper"] {
+  --blog-paper: var(--vantage-blog-paper-warm);
+  --blog-surface: var(--vantage-blog-surface-warm);
+  --blog-deep: var(--vantage-blog-deep-warm);
+  --blog-ink: var(--vantage-blog-ink-warm);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-warm);
+  --blog-muted: var(--vantage-blog-muted-warm);
+  --blog-line: var(--vantage-blog-line-warm);
+  --blog-line-strong: var(--vantage-blog-line-strong-warm);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-soft: var(--vantage-blog-accent-light);
+  --blog-accent-dark: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-warm);
+  --blog-focus: var(--vantage-blog-accent-light);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-warm);
+  --blog-panel-ink: var(--vantage-blog-ink-warm);
+  --blog-panel-muted: var(--vantage-blog-muted-warm);
+  color-scheme: light;
+}
+.blog-theme[data-reader-theme="dark"] {
+  --blog-paper: var(--vantage-blog-paper-dark);
+  --blog-surface: var(--vantage-blog-surface-dark);
+  --blog-deep: var(--vantage-blog-deep-dark);
+  --blog-ink: var(--vantage-blog-ink-dark);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-dark);
+  --blog-muted: var(--vantage-blog-muted-dark);
+  --blog-line: var(--vantage-blog-line-dark);
+  --blog-line-strong: var(--vantage-blog-line-strong-dark);
+  --blog-accent: var(--vantage-blog-lime);
+  --blog-accent-soft: var(--vantage-blog-lime);
+  --blog-accent-dark: var(--vantage-blog-lime-ink);
+  --blog-accent-ink: var(--vantage-blog-lime-ink);
+  --blog-focus: var(--vantage-blog-lime);
+  --blog-signal: var(--vantage-blog-lime);
+  --blog-panel-dark: var(--vantage-blog-surface-dark);
+  --blog-panel-ink: var(--vantage-blog-ink-dark);
+  --blog-panel-muted: var(--vantage-blog-muted-dark);
+  color-scheme: dark;
 }
