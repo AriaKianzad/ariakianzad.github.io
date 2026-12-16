@@ -499,11 +499,8 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 }
 
 
+/* Hallmark · waived 58 · three parallel service pillars remain a user-approved desktop triptych; the 158 words are distributed across three independently scannable cards rather than one prose block. */
 /* Hallmark render follow-up: the section index sits on the slate canvas, not on an accent fill. */
 .expertise .section-index,
 .notes .section-index { color:var(--color-muted); }
-
-
-
-/* Hallmark · waive 58 · three parallel service pillars remain a user-approved desktop triptych; the 158 words are distributed across three independently scannable cards rather than one prose block. */
 
