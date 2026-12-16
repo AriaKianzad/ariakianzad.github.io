@@ -613,3 +613,29 @@
   --blog-panel-muted: var(--vantage-blog-muted-dark);
   color-scheme: dark;
 }
+
+
+/* Form controls need a distinct 3:1 field edge; section rules remain quieter. */
+.blog-theme { --blog-field-edge: oklch(50% 0.016 235); }
+.blog-theme.theme-white,
+.blog-theme[data-reader-theme="light"] {
+  --blog-field-edge: var(--vantage-blog-line-strong-light);
+}
+.blog-theme.theme-warm,
+.blog-theme[data-reader-theme="paper"] {
+  --blog-field-edge: var(--vantage-blog-line-strong-warm);
+}
+.blog-theme.theme-dark,
+.blog-theme[data-reader-theme="dark"] {
+  --blog-field-edge: oklch(50% 0.016 235);
+}
+.blog-theme :is(.blog-search, .blog-search input, .blog-contact-form input, .blog-contact-form textarea, .blog-contact-form select) {
+  border-color: var(--blog-field-edge) !important;
+}
+.blog-theme .blog-prose-content h2 {
+  margin-top: clamp(5rem, 6vw, 6rem);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+}
+.blog-theme .blog-contact-layout h2 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
