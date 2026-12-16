@@ -82,62 +82,93 @@
 }
 
 
+:root {
+  --vantage-blog-paper-dark: oklch(13.5% 0.012 235);
+  --vantage-blog-surface-dark: oklch(17% 0.014 235);
+  --vantage-blog-deep-dark: oklch(21% 0.016 235);
+  --vantage-blog-ink-dark: oklch(95% 0.006 230);
+  --vantage-blog-ink-soft-dark: oklch(82% 0.012 230);
+  --vantage-blog-muted-dark: oklch(66% 0.016 230);
+  --vantage-blog-line-dark: oklch(27% 0.014 235);
+  --vantage-blog-line-strong-dark: oklch(34% 0.016 235);
+  --vantage-blog-lime: oklch(89% 0.19 126);
+  --vantage-blog-lime-ink: oklch(19% 0.04 126);
+  --vantage-blog-paper-light: oklch(94% 0.008 235);
+  --vantage-blog-surface-light: oklch(97% 0.006 235);
+  --vantage-blog-deep-light: oklch(89% 0.012 235);
+  --vantage-blog-ink-light: oklch(20% 0.018 235);
+  --vantage-blog-ink-soft-light: oklch(31% 0.016 235);
+  --vantage-blog-muted-light: oklch(44% 0.014 235);
+  --vantage-blog-line-light: oklch(76% 0.012 235);
+  --vantage-blog-line-strong-light: oklch(54% 0.014 235);
+  --vantage-blog-accent-light: oklch(39% 0.105 135);
+  --vantage-blog-signal-light: oklch(58% 0.13 126);
+  --vantage-blog-paper-warm: oklch(95% 0.018 82);
+  --vantage-blog-surface-warm: oklch(98% 0.01 82);
+  --vantage-blog-deep-warm: oklch(90% 0.022 82);
+  --vantage-blog-ink-warm: oklch(22% 0.018 235);
+  --vantage-blog-ink-soft-warm: oklch(33% 0.016 235);
+  --vantage-blog-muted-warm: oklch(46% 0.014 235);
+  --vantage-blog-line-warm: oklch(77% 0.018 82);
+  --vantage-blog-line-strong-warm: oklch(54% 0.018 82);
+}
+
 /* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: editorial · posture: restrained · hero: Index-first · job: read and explore essays · signature: article index and long-form writing · nav: editorial masthead · footer: colophon */
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, keep the reader's three theme choices authoritative across the entire blog shell. */
 /* The archive uses Vantage dark by default; article reader preferences select the matching shell palette. */
 .blog-theme {
-  --blog-paper: oklch(13.5% 0.012 235);
-  --blog-surface: oklch(17% 0.014 235);
-  --blog-deep: oklch(21% 0.016 235);
-  --blog-ink: oklch(95% 0.006 230);
-  --blog-ink-soft: oklch(82% 0.012 230);
-  --blog-muted: oklch(66% 0.016 230);
-  --blog-line: oklch(27% 0.014 235);
-  --blog-line-strong: oklch(34% 0.016 235);
-  --blog-accent: oklch(89% 0.19 126);
-  --blog-accent-ink: oklch(19% 0.04 126);
-  --blog-signal: oklch(89% 0.19 126);
-  --blog-panel-dark: oklch(17% 0.014 235);
-  --blog-panel-ink: oklch(95% 0.006 230);
-  --blog-panel-muted: oklch(66% 0.016 230);
+  --blog-paper: var(--vantage-blog-paper-dark);
+  --blog-surface: var(--vantage-blog-surface-dark);
+  --blog-deep: var(--vantage-blog-deep-dark);
+  --blog-ink: var(--vantage-blog-ink-dark);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-dark);
+  --blog-muted: var(--vantage-blog-muted-dark);
+  --blog-line: var(--vantage-blog-line-dark);
+  --blog-line-strong: var(--vantage-blog-line-strong-dark);
+  --blog-accent: var(--vantage-blog-lime);
+  --blog-accent-ink: var(--vantage-blog-lime-ink);
+  --blog-signal: var(--vantage-blog-lime);
+  --blog-panel-dark: var(--vantage-blog-surface-dark);
+  --blog-panel-ink: var(--vantage-blog-ink-dark);
+  --blog-panel-muted: var(--vantage-blog-muted-dark);
   background: var(--blog-paper);
   color: var(--blog-ink);
   color-scheme: dark;
 }
 .blog-theme[data-reader-theme="light"],
 .blog-theme:has(.blog-article-main[data-reader-theme="light"]) {
-  --blog-paper: oklch(94% 0.008 235);
-  --blog-surface: oklch(97% 0.006 235);
-  --blog-deep: oklch(89% 0.012 235);
-  --blog-ink: oklch(20% 0.018 235);
-  --blog-ink-soft: oklch(31% 0.016 235);
-  --blog-muted: oklch(44% 0.014 235);
-  --blog-line: oklch(76% 0.012 235);
-  --blog-line-strong: oklch(54% 0.014 235);
-  --blog-accent: oklch(39% 0.105 135);
-  --blog-accent-ink: oklch(97% 0.006 235);
-  --blog-signal: oklch(58% 0.13 126);
-  --blog-panel-dark: oklch(89% 0.012 235);
-  --blog-panel-ink: oklch(20% 0.018 235);
-  --blog-panel-muted: oklch(44% 0.014 235);
+  --blog-paper: var(--vantage-blog-paper-light);
+  --blog-surface: var(--vantage-blog-surface-light);
+  --blog-deep: var(--vantage-blog-deep-light);
+  --blog-ink: var(--vantage-blog-ink-light);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-light);
+  --blog-muted: var(--vantage-blog-muted-light);
+  --blog-line: var(--vantage-blog-line-light);
+  --blog-line-strong: var(--vantage-blog-line-strong-light);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-light);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-light);
+  --blog-panel-ink: var(--vantage-blog-ink-light);
+  --blog-panel-muted: var(--vantage-blog-muted-light);
   color-scheme: light;
 }
 .blog-theme[data-reader-theme="paper"],
 .blog-theme:has(.blog-article-main[data-reader-theme="paper"]) {
-  --blog-paper: oklch(95% 0.018 82);
-  --blog-surface: oklch(98% 0.01 82);
-  --blog-deep: oklch(90% 0.022 82);
-  --blog-ink: oklch(22% 0.018 235);
-  --blog-ink-soft: oklch(33% 0.016 235);
-  --blog-muted: oklch(46% 0.014 235);
-  --blog-line: oklch(77% 0.018 82);
-  --blog-line-strong: oklch(54% 0.018 82);
-  --blog-accent: oklch(39% 0.105 135);
-  --blog-accent-ink: oklch(98% 0.01 82);
-  --blog-signal: oklch(58% 0.13 126);
-  --blog-panel-dark: oklch(90% 0.022 82);
-  --blog-panel-ink: oklch(22% 0.018 235);
-  --blog-panel-muted: oklch(46% 0.014 235);
+  --blog-paper: var(--vantage-blog-paper-warm);
+  --blog-surface: var(--vantage-blog-surface-warm);
+  --blog-deep: var(--vantage-blog-deep-warm);
+  --blog-ink: var(--vantage-blog-ink-warm);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-warm);
+  --blog-muted: var(--vantage-blog-muted-warm);
+  --blog-line: var(--vantage-blog-line-warm);
+  --blog-line-strong: var(--vantage-blog-line-strong-warm);
+  --blog-accent: var(--vantage-blog-accent-light);
+  --blog-accent-ink: var(--vantage-blog-surface-warm);
+  --blog-signal: var(--vantage-blog-signal-light);
+  --blog-panel-dark: var(--vantage-blog-deep-warm);
+  --blog-panel-ink: var(--vantage-blog-ink-warm);
+  --blog-panel-muted: var(--vantage-blog-muted-warm);
   color-scheme: light;
 }
 .blog-theme :is(.blog-header, .blog-article-header, .blog-footer) {
@@ -263,9 +294,9 @@
 .blog-theme .blog-reading-tools button[aria-pressed="true"] { background: var(--blog-accent); color: var(--blog-accent-ink); }
 .blog-theme .blog-reading-progress {
   display: block;
-  position: sticky;
-  z-index: 20;
-  top: 0;
+  position: relative;
+  z-index: 1;
+  top: auto;
   width: 100%;
   height: 3px;
   margin: 0;
