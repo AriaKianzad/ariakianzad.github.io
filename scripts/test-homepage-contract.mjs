@@ -348,9 +348,9 @@ assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes("isBlog ? -0.85 : 1.05") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
-assert.ok(blogStyles.includes(".blog-intro-visual .hero-visual") &&
-  blogStyles.includes("background: transparent") &&
-  blogStyles.includes("mask-image: radial-gradient"),
+assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visual") &&
+  blogVantageStyles.includes("background: transparent") &&
+  blogVantageStyles.includes("mask-image: radial-gradient"),
   "blog hero artwork must sit unframed as a transparent background layer");
 assert.ok(vantageStyles.includes("--color-accent: #D6F55C") &&
   vantageStyles.includes("--color-paper: #10171D") &&
