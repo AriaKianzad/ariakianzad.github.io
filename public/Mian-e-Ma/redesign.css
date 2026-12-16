@@ -141,7 +141,7 @@ h1 { font-size: clamp(3.1rem, 7vw, 6rem); line-height: 1.25; font-weight: 700; }
 }
 
 /* Hallmark · Signal Studio redesign · Mian-e-Ma page anatomy */
-.hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); box-shadow: none; }
+.hero-visual { border: 1px solid var(--line); border-radius: 0; background: var(--paper-deep); color: var(--panel-ink); box-shadow: none; }
 .art-frame { border-radius: 0; box-shadow: none; }
 .hero-index, .visual-caption, .hero-note, .fact, .section-kicker, .credit-label, .font-credit {
   font-family: var(--legacy-font-001);
@@ -326,7 +326,7 @@ body { background:var(--paper); color:var(--ink); }
 .topic-card { border-radius:0; box-shadow:none; }
 .download-panel { border-radius:2px; box-shadow:none; }
 .faq-list details { border-radius:0; box-shadow:none; }
-.quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); }
+.quick-facts, .topic-card, .fact { border-color:var(--line); background:var(--bg-raised); color:var(--ink); }
 .topic-number, .credit-label { color:var(--accent); }
 .not-box { border-color:var(--line-strong); background:var(--bg-soft); }
 .credits-panel { border-color:var(--line); background:var(--line); color:var(--ink); }
