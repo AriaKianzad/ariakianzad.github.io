@@ -548,9 +548,13 @@ assert.ok(bookVantageStyles.includes(".credits-panel :where(a,button):focus-visi
   bookVantageStyles.includes("outline-color:var(--color-well-ink) !important;"),
   "focus indicators inside light credit wells must use the dark well ink");
 assert.ok(vantageStyles.includes(".expertise .section-index,") &&
-  vantageStyles.includes("color:var(--color-muted);") &&
-  vantageStyles.includes("Hallmark · waived 58"),
-  "homepage section indices must be legible and the user-approved expertise triptych exception documented");
+  vantageStyles.includes("color:var(--color-muted);"),
+  "homepage section indices must be legible on the slate canvas");
+const sectionsStyles = await read("src/app/sections.css");
+assert.ok(page.includes('<details className="expertise-card__details">') &&
+  page.includes("<summary aria-label={`Read more about ${item.title}`}>Read more</summary>") &&
+  sectionsStyles.includes(".expertise-card__details summary::after"),
+  "expertise cards must keep their three-column layout while progressively disclosing full copy through an accessible control");
 
 
 
