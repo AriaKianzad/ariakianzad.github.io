@@ -584,17 +584,6 @@ body :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button) { font-weight:500 !impo
   content:"";
   pointer-events:none;
 }
-.home-page .about__details { margin-top:1.25rem; }
-.home-page .about__details summary {
-  display:inline-flex;
-  min-height:44px;
-  align-items:center;
-  color:var(--color-accent);
-  cursor:pointer;
-  text-decoration:underline;
-  text-underline-offset:.25em;
-}
-.home-page .about__details p { margin-top:.65rem; color:var(--color-ink-2); }
 @media (max-width:60rem) {
   .home-page .hero__shell { padding-inline:1.25rem; }
   .home-page .hero__copy { width:min(100%,48ch); padding-block:clamp(4rem,9vh,5.5rem); }
