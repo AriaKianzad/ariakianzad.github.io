@@ -70,7 +70,7 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .not-box { padding:clamp(1.25rem,2vw,2rem); border-inline-start:2px solid var(--color-accent-2); background:var(--color-paper-2); }
 .credits-panel { background:var(--color-well-rule); }
 .credit-item { background:var(--color-well); }
-.download-panel { background:var(--color-paper-2); }
+.download-panel { background:var(--color-paper-2); color:var(--color-ink); }
 .faq-list details { background:transparent; }
 .about-aside h3,.not-box h3,.credit-item h3,.topic-card h3 { color:var(--color-ink); font-weight:400; }
 .about-aside p,.credit-item p,.topic-card p,.note-small { color:var(--color-ink-2); }
@@ -84,8 +84,16 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .download-section,.book-cta,.site-footer { background:var(--color-paper-2); color:var(--color-ink); border-color:var(--color-rule); }
 .download-panel { padding:clamp(1.5rem,3vw,2.5rem); }
 .download-panel :is(h2,h3,p,strong) { color:var(--color-ink); }
-.download-panel .button-primary { background:var(--color-accent) !important; border-color:var(--color-accent) !important; color:var(--color-accent-ink) !important; }
-.download-panel .button-primary:hover { background:var(--color-accent-hi) !important; border-color:var(--color-accent-hi) !important; color:var(--color-accent-ink) !important; }
+.download-panel .button-primary {
+  background:transparent !important;
+  border-color:var(--color-accent) !important;
+  color:var(--color-accent) !important;
+}
+.download-panel .button-primary:hover {
+  background:transparent !important;
+  border-color:var(--color-accent-hi) !important;
+  color:var(--color-accent-hi) !important;
+}
 .faq-list { border-top:1px solid var(--color-rule-2); }
 .faq-list details { padding-block:1rem; }
 .faq-list summary { color:var(--color-ink); }
@@ -215,12 +223,9 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 /* Keep one filled primary action; the repeated download action is an outline variant. */
 .download-panel .button-primary {
-  width:max-content !important;
-  max-width:100%;
   background:transparent !important;
-  border:1px solid var(--color-accent) !important;
+  border-color:var(--color-accent) !important;
   color:var(--color-accent) !important;
-  box-shadow:none !important;
 }
 .download-panel .button-primary:hover {
   background:transparent !important;
