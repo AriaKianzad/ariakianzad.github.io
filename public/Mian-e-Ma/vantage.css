@@ -1,5 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: page · posture: restrained · motion: quiet */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, keep the existing cover and download hierarchy primary without turning the book page into a dashboard. */
+/* Hallmark · waive 29 · smoked navigation surface on slate · Dusk's restrained glass navigation treatment */
 :root {
   --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
@@ -110,7 +111,7 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 /* Dusk system refinement · standalone workspace */
 .topbar,.workspace-header,.editor-topbar,.site-header,.site-header.is-scrolled {
-  background:var(--glass, oklch(22% 0.018 268 / 0.68));
+  background:var(--glass);
   -webkit-backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
   backdrop-filter:blur(var(--glass-blur,22px)) saturate(1.25);
   box-shadow:var(--glass-hi);
