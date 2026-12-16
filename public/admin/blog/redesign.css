@@ -294,18 +294,18 @@ input,textarea,select { border-color:var(--line-strong); background:var(--paper)
  --field-edge: oklch(34% .016 235); color-scheme: dark;
 }
 html,body,.admin-root,.login-screen,.app-shell { background: var(--paper); color: var(--ink); }
-body { font-family: Estedad,Tahoma,sans-serif; }
+body { font-family: var(--font-ui); }
 .login-screen { background: var(--paper); }
-.login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.panel,.sidebar,.editor-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+.login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.panel,.sidebar,.editor-shell { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
 .brand-line strong,.side-brand strong,.login-card h1,.dashboard-heading h1,.view-heading h1 { color: var(--ink); }
-.brand-line small,.side-brand small,.kicker,.side-label,.login-intro,.muted,.remember-note { color: var(--muted); font-family: Estedad,Tahoma,sans-serif; letter-spacing: 0; }
+.brand-line small,.side-brand small,.kicker,.side-label,.login-intro,.muted,.remember-note { color: var(--muted); font-family: var(--font-ui); letter-spacing: 0; }
 .login-card input,.field-label input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),.field-label textarea,.field-label select,.editor-main textarea,.settings-section textarea,.settings-section input:not([type=checkbox]):not([type=color]):not([type=range]),.settings-section select,.search-input input,.list-toolbar select {
  background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 4px;
 }
 .login-card input::placeholder,.field-label input::placeholder,.field-label textarea::placeholder { color: var(--muted); }
 .button,.button-dark,.button-primary { border-radius: 999px; }
-.button-dark,.button-primary { background: var(--accent); color: oklch(19% .04 126); border-color: var(--accent); }
-.button-dark:hover,.button-primary:hover { background: oklch(93% .17 126); }
+.button-dark,.button-primary { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+.button-dark:hover,.button-primary:hover { background: var(--accent-soft); }
 .button-light,.button-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .side-nav,.side-link,.editor-tabs,.toolbar,.post-list,.list-toolbar { border-color: var(--line); }
 .side-link { color: var(--soft); background: transparent; }
@@ -317,12 +317,13 @@ td { color: var(--soft); }
 a { color: var(--soft); }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (max-width:760px) { .login-card { padding: 28px 22px; } }
+@media (max-width:760px) { .login-card { padding: 24px; } }
 
 /* Vantage token completion for editor controls. */
 :root {
  --accent-soft: oklch(93% .17 126);
  --font-ui: Estedad,Tahoma,sans-serif;
+ --accent-dark: oklch(19% .04 126);
 }
 body { font-family: var(--font-ui); }
 .button-dark:hover,.button-primary:hover { background: var(--accent-soft); }
