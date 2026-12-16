@@ -282,14 +282,6 @@ export default function HomePage() {
             </h2>
             <div className="about__copy" data-reveal="up">
               <p>{about.paragraphs[0]}</p>
-              <details className="about__more">
-                <summary>More about my work and background</summary>
-                <div>
-                  {about.paragraphs.slice(1).map((paragraph) => (
-                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                  ))}
-                </div>
-              </details>
             </div>
           </div>
           <div className="about__signature" aria-label="Aria Kianzad">
@@ -299,11 +291,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="about-context section" id="about-context" aria-labelledby="about-context-title">
+        <div className="shell">
+          <div className="section-topline">
+            <p className="section-meta">Beyond brand work</p>
+            <span className="section-index">06 / Context</span>
+          </div>
+          <div className="about__grid">
+            <h2 className="section-heading about__heading" id="about-context-title" data-reveal="up">
+              People, systems and the patterns between them.
+            </h2>
+            <div className="about__copy about-context__copy" data-reveal="up">
+              {about.paragraphs.slice(1).map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="contact section" id="contact" aria-labelledby="contact-title">
         <div className="shell">
           <div className="section-topline">
             <p className="section-meta">{contactSection.eyebrow}</p>
-            <span className="section-index">06 / Contact</span>
+            <span className="section-index">07 / Contact</span>
           </div>
           <div className="contact__content">
             <h2 id="contact-title" data-reveal="up">{contactSection.heading}</h2>
