@@ -18,7 +18,7 @@ body { font-family:var(--font-ui); font-weight:300; line-height:1.6; font-synthe
 :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-ui); font-weight:300; letter-spacing:-.035em; }
 :where(a,button,input,select,textarea):focus-visible { outline:2px solid var(--color-focus) !important; outline-offset:3px !important; box-shadow:none !important; }
 .shell { max-width:1360px; }
-.topbar { border-color:var(--color-rule); background:var(--color-paper); }
+.topbar { border-color:var(--color-rule); background:var(--color-paper); color:var(--color-ink); }
 .brand strong { color:var(--color-ink) !important; font-weight:400; }
 .brand small,.eyebrow,.card-kicker,.muted,.section-subtitle,.intro-note,.metric-foot,.source-note,.analytics-note { color:var(--color-muted) !important; font-family:var(--font-ui); font-weight:300; letter-spacing:0; text-transform:none; }
 .brand-mark { border:1px solid var(--color-rule); border-radius:2px; background:var(--color-paper-2); color:var(--color-accent); }
