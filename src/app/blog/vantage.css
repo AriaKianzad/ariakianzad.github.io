@@ -45,6 +45,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 }
 .blog-theme :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-body); font-weight:300; letter-spacing:-.035em; text-wrap:balance; }
 .blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:2px solid var(--color-accent); outline-offset:3px; }
+.blog-theme :where(a,button,[role="button"]):active { transform:translateY(1px); }
 .blog-theme .blog-container { width:min(calc(100% - clamp(2rem,6vw,6rem)),1280px); }
 .blog-theme .blog-header { background:var(--color-paper); color:var(--color-ink); border-bottom:1px solid var(--color-rule); -webkit-backdrop-filter:none; backdrop-filter:none; }
 .blog-theme .blog-header-inner { min-height:72px; }
@@ -148,7 +149,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-contact-detail { border-bottom:1px solid var(--color-rule); }
 .blog-theme .blog-contact-form { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:var(--color-paper-2); color:var(--color-ink); }
 .blog-theme .blog-contact-field input,.blog-theme .blog-contact-field textarea { border:1px solid var(--color-rule-2); border-radius:4px; background:var(--color-paper); color:var(--color-ink); }
-.blog-theme .blog-contact-submit { border:0; border-radius:999px; background:var(--color-accent); color:var(--color-accent-ink); }
+.blog-theme button.blog-contact-submit { border:0; border-radius:999px; background:var(--color-accent); color:var(--color-accent-ink); }
 .blog-theme .blog-footer { border-top:1px solid var(--color-rule); background:var(--color-paper-2); color:var(--color-ink); }
 .blog-theme .blog-footer a { color:var(--color-ink-2); }
 .blog-theme .blog-footer a:hover { color:var(--color-accent); }
