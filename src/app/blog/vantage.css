@@ -664,7 +664,9 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   box-shadow:none !important;
 }
 .blog-theme .blog-intro-visual::before,
-.blog-theme .blog-intro-visual::after { display:none !important; }
+.blog-theme .blog-intro-visual::after,
+.blog-theme .blog-intro-visual > .hero-visual::before,
+.blog-theme .blog-intro-visual > .hero-visual::after { display:none !important; }
 .blog-theme .blog-intro-visual > .hero-visual {
   border:0;
   border-radius:0;
