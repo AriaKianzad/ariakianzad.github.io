@@ -430,8 +430,8 @@ html[data-js] .hero-intro { opacity: 1; animation: none; }
 }
 
 
-/* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: editorial · posture: restrained · hero: Stage · job: hire · signature: existing live 3D signal instrument · nav: edge-aligned · footer: colophon */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, preserve the existing instrument and carry the Vantage system through every real portfolio component. */
+/* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: editorial · posture: restrained · hero: Stage · job: hire · signature: live point-cloud signal scan · nav: edge-aligned · footer: colophon */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, keep the live scan as the signature and carry the Vantage system through every real portfolio component. */
 :root {
   --bg: oklch(13.5% 0.012 235);
   --bg-raised: oklch(17% 0.014 235);
