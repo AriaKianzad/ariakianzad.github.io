@@ -1453,3 +1453,25 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-category-filters button[ari
 assert.ok(blogVantageCss.includes(".blog-theme .blog-reading-time-unit { font-size:12px !important; }") &&
   blogVantageCss.includes(".blog-theme .blog-share-copy { min-height:44px !important; height:auto !important; }"),
   "reading metadata and share controls must meet minimum legibility and touch-target sizes");
+
+
+// Dusk screenshot regressions: preserve image frames, heading hierarchy and accessible controls.
+const bookVantageCss = await read("public/Mian-e-Ma/vantage.css");
+
+assert.ok(blogVantageCss.includes(".blog-theme :is(h1) { font-weight:600 !important; }") &&
+  blogVantageCss.includes(".blog-theme :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button"),
+  "blog H1 must lead internal headings with a distinct display weight");
+assert.ok(blogVantageCss.includes("object-fit:contain") && blogVantageCss.includes("aspect-ratio:16/9"),
+  "blog archive cards and article imagery must preserve native 16:9 artwork without cropping");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-reading-tools button { min-width:44px; min-height:44px; }"),
+  "article reading controls must meet the 44px touch-target minimum");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-main .blog-prose-content :is(hr, .blog-divider)") &&
+  blogVantageCss.includes("display:none !important"),
+  "decorative horizontal rules must be removed from article reading content");
+assert.ok(bookVantageCss.includes(":where(h1) { font-weight:600 !important; }") &&
+  bookVantageCss.includes("color:var(--color-ink-2) !important"),
+  "book headings and body copy must use the Dusk hierarchy and readable slate text");
+assert.ok(bookPageSource.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
+  bookPageSource.includes('<p class="hero-description">') &&
+  !bookPageSource.includes('<span class="hero-description">'),
+  "book hero supporting copy must retain its separate semantic paragraphs");
