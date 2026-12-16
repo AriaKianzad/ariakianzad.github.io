@@ -283,3 +283,38 @@ input,textarea,select { border-color:var(--line-strong); background:var(--paper)
 .kicker,.brand-line strong,.side-brand strong,.brand-line small,.side-brand small { letter-spacing:0; text-transform:none; }
 .kicker { color:var(--muted); }
 .status-badge,.toast { border-radius:2px; }
+
+
+/* Hallmark · v2.0.0 · redesign: full · theme: Vantage (by request) · vantage: object/steel · genre: modern-minimal · scope: app · job: draft and publish articles · signature: existing editor and publishing workflow · nav: application shell */
+:root {
+ --paper: oklch(13.5% .012 235); --surface: oklch(17% .014 235); --deep: oklch(21% .016 235);
+ --ink: oklch(95% .006 230); --soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
+ --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
+ --accent: oklch(89% .19 126); --danger: oklch(68% .14 25); --green: oklch(89% .19 126);
+ --field-edge: oklch(34% .016 235); color-scheme: dark;
+}
+html,body,.admin-root,.login-screen,.app-shell { background: var(--paper); color: var(--ink); }
+body { font-family: Estedad,Tahoma,sans-serif; }
+.login-screen { background: var(--paper); }
+.login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.panel,.sidebar,.editor-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+.brand-line strong,.side-brand strong,.login-card h1,.dashboard-heading h1,.view-heading h1 { color: var(--ink); }
+.brand-line small,.side-brand small,.kicker,.side-label,.login-intro,.muted,.remember-note { color: var(--muted); font-family: Estedad,Tahoma,sans-serif; letter-spacing: 0; }
+.login-card input,.field-label input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),.field-label textarea,.field-label select,.editor-main textarea,.settings-section textarea,.settings-section input:not([type=checkbox]):not([type=color]):not([type=range]),.settings-section select,.search-input input,.list-toolbar select {
+ background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 4px;
+}
+.login-card input::placeholder,.field-label input::placeholder,.field-label textarea::placeholder { color: var(--muted); }
+.button,.button-dark,.button-primary { border-radius: 999px; }
+.button-dark,.button-primary { background: var(--accent); color: oklch(19% .04 126); border-color: var(--accent); }
+.button-dark:hover,.button-primary:hover { background: oklch(93% .17 126); }
+.button-light,.button-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.side-nav,.side-link,.editor-tabs,.toolbar,.post-list,.list-toolbar { border-color: var(--line); }
+.side-link { color: var(--soft); background: transparent; }
+.side-link.active,.side-link[aria-current=page] { color: var(--accent); background: var(--deep); }
+.status,.badge,.tag { border-radius: 999px; }
+table,th,td { border-color: var(--line); }
+th { color: var(--muted); background: var(--surface); }
+td { color: var(--soft); }
+a { color: var(--soft); }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width:760px) { .login-card { padding: 28px 22px; } }
