@@ -266,9 +266,13 @@ export default function HomePage() {
               {about.heading}
             </h2>
             <div className="about__copy" data-reveal="up">
-              {about.paragraphs.map((paragraph) => (
+              {about.paragraphs.slice(0, 2).map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
+              <details className="about__details">
+                <summary>More about my background</summary>
+                <p>{about.paragraphs[2]}</p>
+              </details>
             </div>
           </div>
           <div className="about__signature" aria-label="Aria Kianzad">
