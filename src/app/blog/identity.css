@@ -178,6 +178,25 @@
   --blog-focus: var(--vantage-blog-lime);
   color-scheme: dark;
 }
+.blog-theme[data-reader-theme="dark"],
+.blog-theme:has(.blog-article-main[data-reader-theme="dark"]) {
+  --blog-paper: var(--vantage-blog-paper-dark);
+  --blog-surface: var(--vantage-blog-surface-dark);
+  --blog-deep: var(--vantage-blog-deep-dark);
+  --blog-ink: var(--vantage-blog-ink-dark);
+  --blog-ink-soft: var(--vantage-blog-ink-soft-dark);
+  --blog-muted: var(--vantage-blog-muted-dark);
+  --blog-line: var(--vantage-blog-line-dark);
+  --blog-line-strong: var(--vantage-blog-line-strong-dark);
+  --blog-accent: var(--vantage-blog-lime);
+  --blog-accent-ink: var(--vantage-blog-lime-ink);
+  --blog-focus: var(--vantage-blog-lime);
+  --blog-signal: var(--vantage-blog-lime);
+  --blog-panel-dark: var(--vantage-blog-surface-dark);
+  --blog-panel-ink: var(--vantage-blog-ink-dark);
+  --blog-panel-muted: var(--vantage-blog-muted-dark);
+  color-scheme: dark;
+}
 .blog-theme[data-reader-theme="light"],
 .blog-theme:has(.blog-article-main[data-reader-theme="light"]) {
   --blog-paper: var(--vantage-blog-paper-light);
@@ -362,3 +381,21 @@
 .blog-theme .blog-prose table { border-color: var(--blog-line-strong); }
 .blog-theme .blog-prose th { background: var(--blog-surface); color: var(--blog-ink); }
 .blog-theme .blog-prose td { border-color: var(--blog-line); color: var(--blog-ink-soft); }
+
+
+/* Editorial index and form pages keep the first screen focused. */
+.blog-theme .blog-intro-description { display: none; }
+.blog-theme .blog-category-count { display: none; }
+.blog-theme .blog-intro { column-gap: clamp(1.5rem, 3vw, 3rem); row-gap: 1.25rem; }
+.blog-theme .blog-category-filters button,
+.blog-theme .blog-load-more button,
+.blog-theme .blog-reading-tools button,
+.blog-theme .blog-share button { min-height: 44px; }
+.blog-theme .blog-contact-intro-aside {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--blog-line);
+  color: var(--blog-ink-soft);
+}
+.blog-theme .blog-contact-intro-aside strong { display: block; margin-bottom: .4rem; color: var(--blog-accent); }
+.blog-theme .blog-prose h2 { margin-top: 3rem; }
