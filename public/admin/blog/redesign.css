@@ -298,8 +298,10 @@ input,textarea,select { border-color:var(--line-strong); background:var(--paper)
   --theme-swatch-dark-border: oklch(34% .016 235);
   --theme-swatch-white: oklch(94% .008 235);
   --theme-swatch-white-border: oklch(76% .012 235);
+  --theme-swatch-white-ink: oklch(20% .018 235);
   --theme-swatch-warm: oklch(95% .018 82);
   --theme-swatch-warm-border: oklch(77% .018 82);
+  --theme-swatch-warm-ink: oklch(22% .02 82);
   color-scheme: dark;
 }
 html,body,.admin-root,.login-screen,.app-shell { background: var(--paper); color: var(--ink); }
@@ -356,8 +358,8 @@ input, textarea, select { border-radius: 4px; }
 
 /* CMS theme swatches reflect the actual archive surfaces. */
 .theme-swatch.theme-dark { background: var(--theme-swatch-dark); border-color: var(--theme-swatch-dark-border); color: var(--ink); }
-.theme-swatch.theme-white { background: var(--theme-swatch-white); border-color: var(--theme-swatch-white-border); color: var(--ink); }
-.theme-swatch.theme-warm { background: var(--theme-swatch-warm); border-color: var(--theme-swatch-warm-border); color: var(--ink); }
+.theme-swatch.theme-white { background: var(--theme-swatch-white); border-color: var(--theme-swatch-white-border); color: var(--theme-swatch-white-ink); }
+.theme-swatch.theme-warm { background: var(--theme-swatch-warm); border-color: var(--theme-swatch-warm-border); color: var(--theme-swatch-warm-ink); }
 .theme-options input:checked + .theme-swatch { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme-options b { color: var(--soft); font-weight: 400; }
 
