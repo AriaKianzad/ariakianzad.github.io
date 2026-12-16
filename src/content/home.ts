@@ -136,9 +136,9 @@ export const about = {
   eyebrow: "A little context",
   heading: "Interested in how people make sense of things.",
   paragraphs: [
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. My work connects research, positioning and language: understanding how people see a business, deciding what it should stand for and making that direction clear in the way it communicates.",
-    "I also work on personal brands, helping people clarify what they want to be known for and make their public communication consistent with that direction.",
-    "I started out in technology and programming. That experience shaped how I approach problems: I look for patterns, question assumptions and try to understand the system before changing one of its parts. I bring the same habit of investigation to brand work.",
+    "I work across research, positioning and language: finding what a brand can credibly stand for and making that direction clear.",
+    "I also help people shape personal brands and communicate what they want to be known for.",
+    "My background in programming taught me to look for patterns, question assumptions and understand the system before changing it.",
   ],
 } as const;
 
