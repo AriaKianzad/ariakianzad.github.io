@@ -578,7 +578,7 @@ assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !importan
   adminVantageStyles.includes("background:transparent !important;") &&
   adminVantageStyles.includes("font-variant-numeric:tabular-nums;"),
   "admin fields, filled actions, selected ranges, numeric metrics and keyboard focus must meet Dusk contrast and alignment rules");
-assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-7") &&
+assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-8") &&
   adminDashboard.includes("redesign.css?v=20261216-dusk-3") &&
   adminDashboard.includes("vantage.css?v=20261216-dusk-6") &&
   adminBlogDashboard.includes("vantage.css?v=20261216-dusk-4"),
