@@ -475,3 +475,40 @@ h1,h2,h3,.section-heading { font-family: var(--font-display); }
 
 
 .faq-list details p { color: var(--ink-soft) !important; max-width: 68ch; }
+
+
+/* The book stage is content-led; do not hold the next section below an empty viewport. */
+.hero {
+  min-height: 0;
+  padding-block: clamp(3rem, 5vw, 4.5rem) 2rem;
+}
+
+/* Consent is a utility surface and must use the same Vantage contrast as the page. */
+.analytics-consent {
+  border: 1px solid var(--panel-line) !important;
+  border-radius: 4px !important;
+  background: var(--panel-dark) !important;
+  color: var(--panel-ink) !important;
+  box-shadow: none !important;
+}
+.analytics-consent__copy strong { color: var(--panel-ink); }
+.analytics-consent__copy p { color: var(--panel-ink-soft) !important; }
+.analytics-consent__actions button,
+.analytics-preferences {
+  border-color: var(--panel-line) !important;
+  border-radius: 999px !important;
+  background: transparent;
+  color: var(--panel-ink) !important;
+  box-shadow: none !important;
+}
+.analytics-consent__accept {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: var(--accent-dark) !important;
+}
+.analytics-consent__accept:hover { background: var(--accent-soft) !important; }
+.analytics-consent__reject:hover,
+.analytics-preferences:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
