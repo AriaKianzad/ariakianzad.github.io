@@ -595,3 +595,6 @@ assert.ok(page.includes('<details className="manifesto__details">') && page.incl
 
 assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }"),
   "homepage section rhythm must provide the intended editorial breathing room");
+
+assert.ok(content.includes("find a credible difference, claim a clear position") && content.includes("audience, the category and the alternatives") && content.includes("audience insight, positioning, identity and content around one clear strategic idea"),
+  "homepage copy must stay concise while retaining its strategy-first positioning");
