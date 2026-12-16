@@ -139,9 +139,6 @@ export default function HomePage() {
                 </div>
                 <h3>{item.title}</h3>
                 <p className="expertise-card__body">{item.body}</p>
-                <ul className="expertise-card__tags" aria-label={`${item.title} topics`}>
-                  {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
               </li>
             ))}
           </ol>
