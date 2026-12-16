@@ -772,9 +772,26 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 /* Card copy must size itself from its content; fixed equal rows were letting the footer overlap excerpts. */
 .blog-theme .blog-card-grid { align-items:start; grid-auto-rows:auto; }
 .blog-theme .blog-card { height:auto; min-height:0; }
-.blog-theme .blog-card-copy { min-height:0; }
-.blog-theme .blog-card-copy > p { min-height:0; max-height:5.25em; }
-.blog-theme .blog-card-bottom { position:static; flex:0 0 auto; margin-top:1rem; }
+.blog-theme .blog-card-copy {
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+}
+.blog-theme .blog-card-copy > p {
+  display:block !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  -webkit-line-clamp:unset !important;
+  -webkit-box-orient:initial !important;
+}
+.blog-theme .blog-card-bottom {
+  position:static !important;
+  display:flex;
+  flex:0 0 auto;
+  margin-top:1.2rem !important;
+  padding-top:.75rem;
+}
 .blog-theme .blog-card-featured .blog-card-image {
   height:auto;
   min-height:0;
