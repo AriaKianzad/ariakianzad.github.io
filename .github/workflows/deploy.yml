@@ -164,7 +164,7 @@ jobs:
             http://127.0.0.1:4173/Mian-e-Ma/ \
             http://127.0.0.1:4173/admin/ \
             http://127.0.0.1:4173/admin/blog/ \
-            http://127.0.0.1:4173/404.html \
+            http://127.0.0.1:4173/404.html?hm=render \
             > /tmp/hallmark-render.json 2> /tmp/hallmark-render.log
           cat /tmp/hallmark-render.log
           node - <<'NODE'
