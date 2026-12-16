@@ -348,7 +348,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 /* Preserve the book cover and keep the long-form content readable. */
 :root {
  --bg: oklch(13.5% .012 235); --bg-raised: oklch(17% .014 235); --bg-soft: oklch(21% .016 235);
- --ink: oklch(95% .006 230); --ink-soft: oklch(82% .012 230); --muted: oklch(72% .012 230);
+ --ink: oklch(95% .006 230); --ink-soft: oklch(82% .012 230); --muted: oklch(66% .016 230);
  --line: oklch(27% .014 235); --line-strong: oklch(34% .016 235);
  --accent: oklch(89% .19 126); --accent-dark: oklch(19% .04 126); --signal: oklch(89% .19 126);
  --paper: var(--bg); --paper-light: var(--bg-raised); --paper-deep: var(--bg-soft);
