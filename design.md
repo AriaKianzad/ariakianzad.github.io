@@ -66,3 +66,11 @@ The locked visual system for the personal website, Persian editorial blog, book 
 - Type breakpoint: 40rem.
 - No horizontal page overflow; tables and code blocks may scroll inside their own containers.
 - Reading columns remain readable and mobile navigation/workspace controls reflow in logical order.
+
+
+## Editorial refinement — Dusk-informed
+- Page-level H1s lead the hierarchy at weight 500; internal section and article headings use weight 400. Estedad remains locally hosted.
+- The blog archive hero is a full-section Three.js scene with explicit blog variant metadata, a contained fallback, and copy layered above the visual.
+- Article cover, inline and archive-card images preserve the supplied 16:9 composition. Images use contain behavior and never crop the 1920×1080 artwork.
+- Article reading surfaces do not use decorative horizontal rules. Section spacing and typographic rhythm establish hierarchy instead.
+- Dusk is a reference for calm hierarchy, restraint and open surfaces; the site's established Vantage palette and local typography remain canonical.
