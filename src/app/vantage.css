@@ -469,3 +469,30 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 
 /* Display hierarchy follows Dusk without changing the existing page anatomy. */
 :where(.section-heading,.expertise-card h3,.method-step__main h3,.note-card__title) { font-weight:500; }
+
+/* Site chrome adapts the retained navigation and footer to the Dusk palette. */
+.header-cta {
+  border-color:var(--color-rule-2);
+  border-radius:var(--radius-pill);
+  background:transparent;
+  color:var(--color-ink);
+}
+.header-cta svg { color:var(--color-accent); }
+.header-cta:hover {
+  border-color:var(--color-accent);
+  background:var(--color-accent);
+  color:var(--color-accent-ink);
+}
+.header-cta:hover svg { color:var(--color-accent-ink); }
+.site-footer { background:var(--panel-dark); color:var(--panel-ink); }
+.site-footer__top { border-color:var(--panel-line); }
+.site-footer__wordmark { color:var(--panel-ink); }
+.site-footer__identity p,.site-footer__legal,.back-to-top { color:var(--panel-muted); }
+.site-footer__links a { color:var(--panel-ink-soft); }
+.site-footer__links a:hover,.social-link:hover,.back-to-top:hover { color:var(--color-accent-hi); }
+@media (max-width:780px) {
+  .site-nav__list {
+    border-top:1px solid var(--color-rule);
+    background:var(--color-paper-2);
+  }
+}
