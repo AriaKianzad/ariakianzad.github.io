@@ -443,3 +443,16 @@
   outline: 3px solid var(--blog-focus) !important;
   outline-offset: 3px !important;
 }
+
+
+/* Programmatic focus is styled as clearly as keyboard :focus-visible. */
+.blog-theme :is(a, button, input, textarea, select, summary):focus,
+.blog-theme :is(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--blog-focus) !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
+}
+.blog-theme .blog-footer :is(a, button):focus,
+.blog-theme .blog-footer :is(a, button):focus-visible {
+  outline-color: var(--blog-panel-ink) !important;
+}
