@@ -69,7 +69,7 @@ body {
 body::before { display: none; }
 ::selection { color: var(--panel-ink); background: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.shell { width: min(calc(100% - var(--gutter) * 2), var(--shell)); }
+.shell { width: min(calc(100% - var(--gutter) - var(--gutter)), var(--shell)); }
 h1, h2, h3, h4 { color: var(--ink); overflow-wrap: break-word; min-width: 0; text-wrap: balance; letter-spacing: -0.025em; }
 p { text-wrap: pretty; }
 img, svg, canvas { max-width: 100%; }
@@ -914,21 +914,19 @@ body:has(.home-page) {
 }
 .home-page .hero__grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--column-gap);
+  gap: clamp(1.5rem, 2.4vw, 2.5rem);
 }
 .home-page .hero__title {
-  max-width: none;
+  max-width: 18ch;
   font-size: clamp(3.2rem, 4.7vw, 5.25rem);
   line-height: 1.04;
 }
-.home-page .hero__title-line { white-space: nowrap; }
 .home-page .expertise-card { min-height: 320px; }
 @media (max-width: 60rem) {
   .home-page .hero__title {
     max-width: 17ch;
     font-size: clamp(2.85rem, 10.5vw, 4.5rem);
   }
-  .home-page .hero__title-line { white-space: normal; }
   .home-page .expertise-card { min-height: 0; }
 }
 
@@ -936,3 +934,7 @@ body:has(.home-page) {
 .home-page .hero__descriptor {
   margin: 1.25rem 0 0;
 }
+
+
+.home-page .about__copy { max-width: 54ch; }
+.home-page .about__copy p + p { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
