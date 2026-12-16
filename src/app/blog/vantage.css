@@ -10,6 +10,8 @@
   --blog-reader-ink: oklch(20% .018 55); --blog-reader-ink-2: oklch(34% .02 55); --blog-reader-muted: oklch(48% .02 55);
   --blog-reader-rule: oklch(86% .018 75); --blog-reader-rule-2: oklch(76% .02 75);
   --blog-accent-light: oklch(49% .14 126); --blog-accent-light-hi: oklch(54% .14 126); --blog-accent-light-ink: oklch(99% .004 90);
+  --blog-control-border-dark: oklch(72% .016 235); --blog-control-border-dark-hover: oklch(80% .018 235);
+  --blog-control-border-light: oklch(45% .02 55); --blog-control-border-light-hover: oklch(36% .02 55);
 }
 html,body { overflow-x:clip; }
 html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
@@ -20,6 +22,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --blog-line:var(--color-rule); --blog-line-strong:var(--color-rule-2); --blog-accent:var(--color-accent);
   --blog-signal:var(--color-accent); --blog-panel-dark:var(--color-paper-2); --blog-panel-ink:var(--color-ink);
   --blog-panel-muted:var(--color-muted); --blog-panel-line:var(--color-rule);
+  --color-control-border:var(--blog-control-border-dark); --color-control-border-hover:var(--blog-control-border-dark-hover);
   background:var(--color-paper); color:var(--color-ink); font-family:var(--font-body); font-synthesis:none;
 }
 .blog-theme.theme-paper,.blog-theme[data-reader-theme="dark"] {
@@ -29,25 +32,25 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme.theme-white {
   --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme.theme-warm {
   --color-paper:var(--blog-paper-warm); --color-paper-2:var(--blog-paper-warm-2); --color-paper-3:var(--blog-paper-warm-3);
   --color-ink:var(--blog-ink-warm); --color-ink-2:var(--blog-ink-warm-2); --color-muted:var(--blog-muted-warm);
   --color-rule:var(--blog-rule-warm); --color-rule-2:var(--blog-rule-warm-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme[data-reader-theme="paper"] {
   --color-paper:var(--blog-reader-paper); --color-paper-2:var(--blog-reader-paper-2); --color-paper-3:var(--blog-reader-paper-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-body); font-weight:300; letter-spacing:-.035em; text-wrap:balance; }
 .blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:2px solid var(--color-accent); outline-offset:3px; }
@@ -238,14 +241,11 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
   --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light);
-  color-scheme:light;
+  --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme .blog-prose-content { font-weight:400; line-height:1.88; }
 .blog-theme .blog-reading-tools button { min-width:40px; min-height:40px; }
 
 /* Explicit non-text contrast tokens for controls in both reader palettes. */
-.blog-theme { --color-control-border:oklch(72% .016 235); --color-control-border-hover:oklch(80% .018 235); }
-.blog-theme[data-reader-theme="light"],.blog-theme[data-reader-theme="paper"],.blog-theme.theme-white,.blog-theme.theme-warm,
-.blog-theme:has(.blog-article-main[data-reader-theme="light"]) { --color-control-border:oklch(45% .02 55); --color-control-border-hover:oklch(36% .02 55); }
 .blog-theme :where(input,select,textarea,button,[role="button"],.blog-search,.blog-back-link,.blog-card-bottom>a,.blog-load-more button,.blog-category-filters button,.blog-reading-tools button,.blog-code-copy,.blog-code-feedback,.blog-code-manual) { border-color:var(--color-control-border); }
 .blog-theme :where(input,select,textarea,button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
