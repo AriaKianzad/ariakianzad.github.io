@@ -98,10 +98,10 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 ### `public/admin`
 
 - [x] `public/admin/admin.css` — fully reviewed
-- [~] `public/admin/app.js` — structural triage complete; full review pending
+- [x] `public/admin/app.js` — fully reviewed
 - [x] `public/admin/config.js` — reviewed
 - [x] `public/admin/image-placeholder.svg` — SVG safety scan passed; no script or external reference
-- [~] `public/admin/index.html` — structural triage complete; full review pending
+- [x] `public/admin/index.html` — fully reviewed
 
 ### `public/admin/blog`
 
@@ -455,4 +455,13 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - Removed three selectors with no matching element in the book document: `.download-copy .section-kicker`, `.analytics-consent__copy strong`, and `.publisher-mark`.
 - No matching selector was referenced by the book's script; no active declarations, layout rules, colors, breakpoints or typography values were changed.
 - Commit: `dfc955d0f7c8bcd4294656e67e2e34af57cf3d2d`.
-- Verification: pending CI for this commit; the previous full run #1399 passed.
+- Verification: full CI run [#1402](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50093689139) passed, including type-check, lint, static build, export/sitemap verification, smoke test and Pages artifact upload.
+
+
+### Additional deep review — private dashboard
+
+- Fully reviewed `public/admin/index.html`, `public/admin/admin.css` and `public/admin/app.js`.
+- Dashboard session handling stores only the refresh token after explicit opt-in, rotates it through Supabase Auth, checks the allowlist through the Edge Function boundary, clears browser state on logout and treats remote revocation as best-effort.
+- Dashboard data is rendered through text nodes or SVG attributes; table and metric rendering does not inject API values as HTML. Timers stop on logout and refresh work is skipped while hidden or unauthenticated.
+- No safe extraction was identified that would reduce complexity without widening the stateful dashboard change surface. The book mark in the private dashboard remains as the existing text monogram; this cleanup does not alter its visual identity.
+- Full CI run #1402 passed after the book stylesheet cleanup and ledger checkpoint.
