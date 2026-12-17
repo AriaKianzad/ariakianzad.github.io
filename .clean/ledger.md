@@ -92,8 +92,8 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `public/Mian-e-Ma`
 
-- [~] `public/Mian-e-Ma/index.html` — structural triage complete; full review pending
-- [~] `public/Mian-e-Ma/styles.css` — structural triage complete; full review pending
+- [x] `public/Mian-e-Ma/index.html` — fully reviewed
+- [x] `public/Mian-e-Ma/styles.css` — fully reviewed
 
 ### `public/admin`
 
@@ -447,3 +447,12 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - Fully reviewed the analytics-consent simulation, blog-title contract, build-safety contract, Google Analytics/Search Console reporting contract, credential-scanner regression test, homepage contract entrypoints and public content configuration.
 - The tests use isolated VM fixtures or source-level invariants; no production state or credentials are required. The long blog/editor contract suites remain structurally triaged because their large source-contract inventories are reviewed through CI rather than line-by-line refactored.
 - The dashboard stylesheet and public content/page composition were read in full. No CSS consolidation or copy changes were made because they are outside behavior-preserving cleanup and require visual review.
+
+
+### Batch 6 — remove confirmed unused book-page CSS (LOW)
+
+- Fully reviewed the standalone book HTML and its stylesheet.
+- Removed three selectors with no matching element in the book document: `.download-copy .section-kicker`, `.analytics-consent__copy strong`, and `.publisher-mark`.
+- No matching selector was referenced by the book's script; no active declarations, layout rules, colors, breakpoints or typography values were changed.
+- Commit: `dfc955d0f7c8bcd4294656e67e2e34af57cf3d2d`.
+- Verification: pending CI for this commit; the previous full run #1399 passed.
