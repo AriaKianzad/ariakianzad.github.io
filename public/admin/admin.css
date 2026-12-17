@@ -224,5 +224,5 @@ td.positive{color:var(--accent)}
   .analytics-note,.funnel-stage-index,.funnel-stage-label,.funnel-stage small,
   .funnel-stage-rate,.site-link
 ) {
-  font-size: max(12px, .82em);
+  font-size: max(12px, .82em) !important;
 }
