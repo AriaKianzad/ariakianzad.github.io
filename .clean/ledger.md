@@ -18,13 +18,13 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `.gitattributes` — reviewed
 - [x] `.gitignore` — reviewed
 - [x] `.nvmrc` — reviewed
-- [ ] `README.md` — pending review
-- [ ] `SECURITY.md` — pending review
-- [ ] `design.md` — pending review
+- [~] `README.md` — structural triage complete; full review pending
+- [~] `SECURITY.md` — structural triage complete; full review pending
+- [~] `design.md` — structural triage complete; full review pending
 - [x] `eslint.config.mjs` — reviewed
 - [ ] `next-env.d.ts` — pending review
 - [x] `next.config.ts` — reviewed
-- [ ] `package-lock.json` — pending review
+- [~] `package-lock.json` — structural triage complete; full review pending
 - [x] `package.json` — reviewed
 - [x] `tsconfig.json` — reviewed
 
@@ -58,17 +58,17 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `hosting`
 
-- [ ] `hosting/HOSTING-README.txt` — pending review
+- [~] `hosting/HOSTING-README.txt` — structural triage complete; full review pending
 
 ### `integrations/google-apps-script`
 
-- [ ] `integrations/google-apps-script/README.md` — pending review
-- [ ] `integrations/google-apps-script/blog-contact.gs` — pending review
+- [~] `integrations/google-apps-script/README.md` — structural triage complete; full review pending
+- [~] `integrations/google-apps-script/blog-contact.gs` — structural triage complete; full review pending
 
 ### `public`
 
-- [ ] `public/.htaccess` — pending review
-- [ ] `public/_headers` — pending review
+- [~] `public/.htaccess` — structural triage complete; full review pending
+- [~] `public/_headers` — structural triage complete; full review pending
 - [x] `public/analytics-consent.js` — read
 - [x] `public/blog-ad-click.js` — reviewed
 - [x] `public/blog-contact.js` — reviewed
@@ -77,9 +77,9 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `public/blog-reading-tools.js` — read
 - [x] `public/boot.js` — reviewed
 - [x] `public/brand-logo.png` — binary asset reviewed; preserve source and license
-- [ ] `public/favicon.svg` — pending review
-- [ ] `public/hero-signal-fallback.svg` — pending review
-- [ ] `public/llms.txt` — pending review
+- [~] `public/favicon.svg` — structural triage complete; full review pending
+- [~] `public/hero-signal-fallback.svg` — structural triage complete; full review pending
+- [~] `public/llms.txt` — structural triage complete; full review pending
 - [x] `public/ui.js` — reviewed
 
 ### `public/Mian-e-Ma/assets`
@@ -92,23 +92,23 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `public/Mian-e-Ma`
 
-- [ ] `public/Mian-e-Ma/index.html` — pending review
-- [ ] `public/Mian-e-Ma/styles.css` — pending review
+- [~] `public/Mian-e-Ma/index.html` — structural triage complete; full review pending
+- [~] `public/Mian-e-Ma/styles.css` — structural triage complete; full review pending
 
 ### `public/admin`
 
-- [ ] `public/admin/admin.css` — pending review
-- [ ] `public/admin/app.js` — pending review
+- [~] `public/admin/admin.css` — structural triage complete; full review pending
+- [~] `public/admin/app.js` — structural triage complete; full review pending
 - [x] `public/admin/config.js` — reviewed
-- [ ] `public/admin/image-placeholder.svg` — pending review
-- [ ] `public/admin/index.html` — pending review
+- [~] `public/admin/image-placeholder.svg` — structural triage complete; full review pending
+- [~] `public/admin/index.html` — structural triage complete; full review pending
 
 ### `public/admin/blog`
 
-- [ ] `public/admin/blog/app.js` — pending review
-- [ ] `public/admin/blog/blog.css` — pending review
-- [ ] `public/admin/blog/editor-core.js` — pending review
-- [ ] `public/admin/blog/index.html` — pending review
+- [~] `public/admin/blog/app.js` — structural triage complete; full review pending
+- [~] `public/admin/blog/blog.css` — structural triage complete; full review pending
+- [~] `public/admin/blog/editor-core.js` — structural triage complete; full review pending
+- [~] `public/admin/blog/index.html` — structural triage complete; full review pending
 
 ### `public/blog/category/برند-و-کسب‌وکار`
 
@@ -124,41 +124,41 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `scripts/fetch-blog-content.mjs` — read
 - [x] `scripts/generate-assets.mjs` — reviewed
 - [x] `scripts/generate-blog-og.mjs` — reviewed
-- [ ] `scripts/generate-social-previews.mjs` — pending review
+- [~] `scripts/generate-social-previews.mjs` — structural triage complete; full review pending
 - [x] `scripts/image-alt-validation.mjs` — read
-- [ ] `scripts/inspect-zip.ps1` — pending review
-- [ ] `scripts/make-hosting-bundle.mjs` — pending review
-- [ ] `scripts/make-zip.ps1` — pending review
-- [ ] `scripts/publish-to-github.ps1` — pending review
+- [~] `scripts/inspect-zip.ps1` — structural triage complete; full review pending
+- [~] `scripts/make-hosting-bundle.mjs` — structural triage complete; full review pending
+- [~] `scripts/make-zip.ps1` — structural triage complete; full review pending
+- [~] `scripts/publish-to-github.ps1` — structural triage complete; full review pending
 - [x] `scripts/serve.mjs` — reviewed
 - [x] `scripts/strip-next-runtime.mjs` — reviewed
-- [ ] `scripts/test-analytics-consent.mjs` — pending review
-- [ ] `scripts/test-blog-contract.mjs` — pending review
-- [ ] `scripts/test-blog-editor-contract.mjs` — pending review
-- [ ] `scripts/test-blog-title-contract.mjs` — pending review
-- [ ] `scripts/test-build-safety.mjs` — pending review
-- [ ] `scripts/test-google-analytics-contract.mjs` — pending review
-- [ ] `scripts/test-homepage-contract.mjs` — pending review
-- [ ] `scripts/test-security-scan.mjs` — pending review
-- [ ] `scripts/test-supabase-contract.mjs` — pending review
+- [~] `scripts/test-analytics-consent.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-blog-contract.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-blog-editor-contract.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-blog-title-contract.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-build-safety.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-google-analytics-contract.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-homepage-contract.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-security-scan.mjs` — structural triage complete; full review pending
+- [~] `scripts/test-supabase-contract.mjs` — structural triage complete; full review pending
 - [x] `scripts/verify-brand-logo.mjs` — reviewed
-- [ ] `scripts/verify-export.mjs` — pending review
-- [ ] `scripts/verify-secrets.mjs` — pending review
-- [ ] `scripts/verify-sitemap.py` — pending review
+- [~] `scripts/verify-export.mjs` — structural triage complete; full review pending
+- [~] `scripts/verify-secrets.mjs` — structural triage complete; full review pending
+- [~] `scripts/verify-sitemap.py` — structural triage complete; full review pending
 
 ### `src/app`
 
 - [x] `src/app/NotFoundContent.tsx` — reviewed
-- [ ] `src/app/chrome.css` — pending review
-- [ ] `src/app/fonts.ts` — pending review
-- [ ] `src/app/globals.css` — pending review
-- [ ] `src/app/layout.tsx` — pending review
-- [ ] `src/app/not-found.css` — pending review
+- [~] `src/app/chrome.css` — structural triage complete; full review pending
+- [~] `src/app/fonts.ts` — structural triage complete; full review pending
+- [~] `src/app/globals.css` — structural triage complete; full review pending
+- [~] `src/app/layout.tsx` — structural triage complete; full review pending
+- [~] `src/app/not-found.css` — structural triage complete; full review pending
 - [x] `src/app/not-found.tsx` — reviewed
-- [ ] `src/app/page.tsx` — pending review
-- [ ] `src/app/robots.ts` — pending review
-- [ ] `src/app/sections.css` — pending review
-- [ ] `src/app/sitemap.ts` — pending review
+- [~] `src/app/page.tsx` — structural triage complete; full review pending
+- [~] `src/app/robots.ts` — structural triage complete; full review pending
+- [~] `src/app/sections.css` — structural triage complete; full review pending
+- [~] `src/app/sitemap.ts` — structural triage complete; full review pending
 
 ### `src/app/blog`
 
@@ -166,27 +166,27 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `src/app/blog/BlogHeader.tsx` — reviewed
 - [x] `src/app/blog/BlogListingClient.tsx` — read
 - [x] `src/app/blog/CopyLinkButton.tsx` — reviewed
-- [ ] `src/app/blog/blog.css` — pending review
-- [ ] `src/app/blog/layout.tsx` — pending review
-- [ ] `src/app/blog/not-found.tsx` — pending review
-- [ ] `src/app/blog/page.tsx` — pending review
+- [~] `src/app/blog/blog.css` — structural triage complete; full review pending
+- [~] `src/app/blog/layout.tsx` — structural triage complete; full review pending
+- [~] `src/app/blog/not-found.tsx` — structural triage complete; full review pending
+- [~] `src/app/blog/page.tsx` — structural triage complete; full review pending
 
 ### `src/app/blog/[slug]`
 
-- [ ] `src/app/blog/[slug]/page.tsx` — pending review
+- [~] `src/app/blog/[slug]/page.tsx` — structural triage complete; full review pending
 
 ### `src/app/blog/category/[category]`
 
-- [ ] `src/app/blog/category/[category]/page.tsx` — pending review
+- [~] `src/app/blog/category/[category]/page.tsx` — structural triage complete; full review pending
 
 ### `src/app/blog/contact`
 
-- [ ] `src/app/blog/contact/ContactForm.tsx` — pending review
-- [ ] `src/app/blog/contact/page.tsx` — pending review
+- [~] `src/app/blog/contact/ContactForm.tsx` — structural triage complete; full review pending
+- [~] `src/app/blog/contact/page.tsx` — structural triage complete; full review pending
 
 ### `src/app/blog/feed.xml`
 
-- [ ] `src/app/blog/feed.xml/route.ts` — pending review
+- [~] `src/app/blog/feed.xml/route.ts` — structural triage complete; full review pending
 
 ### `src/app/fonts`
 
@@ -195,8 +195,8 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `src/client`
 
-- [ ] `src/client/hero-visual.ts` — pending review
-- [ ] `src/client/signal-scene.ts` — pending review
+- [~] `src/client/hero-visual.ts` — structural triage complete; full review pending
+- [~] `src/client/signal-scene.ts` — structural triage complete; full review pending
 
 ### `src/components`
 
@@ -206,46 +206,46 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `src/content`
 
-- [ ] `src/content/home.ts` — pending review
+- [~] `src/content/home.ts` — structural triage complete; full review pending
 
 ### `src/lib`
 
 - [x] `src/lib/blog-category-utils.ts` — read
 - [x] `src/lib/blog-data.ts` — read
-- [ ] `src/lib/blog-markdown.ts` — pending review
+- [~] `src/lib/blog-markdown.ts` — structural triage complete; full review pending
 - [x] `src/lib/blog-style-variables.ts` — reviewed
 - [x] `src/lib/metadata.ts` — reviewed
 - [x] `src/lib/site.ts` — reviewed
-- [ ] `src/lib/social-icons.json` — pending review
+- [~] `src/lib/social-icons.json` — structural triage complete; full review pending
 
 ### `supabase`
 
-- [ ] `supabase/README.md` — pending review
+- [~] `supabase/README.md` — structural triage complete; full review pending
 - [x] `supabase/config.toml` — reviewed
 
 ### `supabase/functions/blog-ad-click`
 
 - [x] `supabase/functions/blog-ad-click/deno.json` — reviewed
-- [ ] `supabase/functions/blog-ad-click/index.ts` — pending review
+- [~] `supabase/functions/blog-ad-click/index.ts` — structural triage complete; full review pending
 
 ### `supabase/functions/blog-admin`
 
 - [x] `supabase/functions/blog-admin/deno.json` — reviewed
-- [ ] `supabase/functions/blog-admin/index.ts` — pending review
+- [~] `supabase/functions/blog-admin/index.ts` — structural triage complete; full review pending
 
 ### `supabase/functions/blog-contact`
 
-- [ ] `supabase/functions/blog-contact/index.ts` — pending review
+- [~] `supabase/functions/blog-contact/index.ts` — structural triage complete; full review pending
 
 ### `supabase/functions/download-stats`
 
 - [x] `supabase/functions/download-stats/deno.json` — reviewed
-- [ ] `supabase/functions/download-stats/index.ts` — pending review
+- [~] `supabase/functions/download-stats/index.ts` — structural triage complete; full review pending
 
 ### `supabase/functions/site-analytics`
 
 - [x] `supabase/functions/site-analytics/deno.json` — reviewed
-- [ ] `supabase/functions/site-analytics/index.ts` — pending review
+- [~] `supabase/functions/site-analytics/index.ts` — structural triage complete; full review pending
 
 ### `supabase/migrations`
 
@@ -316,7 +316,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 ## Audit checkpoint — 2026-12-17
 
 - Current branch inventory: **169 tracked files** (the original 164-file baseline plus campaign records and the shared helper); **28 SQL migrations**; **10 binary font/image assets**; the rest include source, tests, static content, documentation and configuration.
-- Full-read/review checkboxes are updated only for files actually read in full. Additional files were structurally triaged but remain unchecked until their full review is completed.
+- Full-read/review checkboxes are updated only for files actually read in full. Additional files were structurally triaged and marked [~]; their deep review remains pending.
 - The 28 existing migrations were inspected for schema changes, RLS, grants/revokes, SECURITY DEFINER functions, search paths and data backfills. No historical migration was edited or applied.
 - The five Edge Function sources were structurally reviewed. No auth, rate-limit, CORS, token, or RPC behavior was changed.
 - Documentation confirms existing non-code constraints: no committed Deno lockfiles yet; Supabase leaked-password protection is unavailable on the documented Free plan; GitHub Pages does not apply the repository's response-header files. These are recorded as operational/dependency follow-ups, not silently changed in a code-only cleanup.
@@ -376,3 +376,5 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - Font licenses are present for Estedad and Geist Mono; the standalone book keeps its own Estedad OFL copy alongside its font.
 - The old Persian category path is an intentional noindex redirect to the stable English category route, not a dead duplicate page. Its CSP-blocked inline styling has now been moved to the new same-origin `public/blog/category/legacy-redirect.css`.
 - The site design document explicitly preserves the pre-redesign identity, Next.js static export and standalone microsites; no visual or architectural redesign is part of this cleanup.
+
+Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = structurally triaged, full review still pending; `[ ]` = not yet reviewed.
