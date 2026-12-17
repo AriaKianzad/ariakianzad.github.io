@@ -97,7 +97,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `public/admin`
 
-- [~] `public/admin/admin.css` — structural triage complete; full review pending
+- [x] `public/admin/admin.css` — fully reviewed
 - [~] `public/admin/app.js` — structural triage complete; full review pending
 - [x] `public/admin/config.js` — reviewed
 - [x] `public/admin/image-placeholder.svg` — SVG safety scan passed; no script or external reference
@@ -132,14 +132,14 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [x] `scripts/publish-to-github.ps1` — fully reviewed
 - [x] `scripts/serve.mjs` — reviewed
 - [x] `scripts/strip-next-runtime.mjs` — reviewed
-- [~] `scripts/test-analytics-consent.mjs` — structural triage complete; full review pending
+- [x] `scripts/test-analytics-consent.mjs` — fully reviewed
 - [~] `scripts/test-blog-contract.mjs` — structural triage complete; full review pending
 - [~] `scripts/test-blog-editor-contract.mjs` — structural triage complete; full review pending
-- [~] `scripts/test-blog-title-contract.mjs` — structural triage complete; full review pending
-- [~] `scripts/test-build-safety.mjs` — structural triage complete; full review pending
-- [~] `scripts/test-google-analytics-contract.mjs` — structural triage complete; full review pending
+- [x] `scripts/test-blog-title-contract.mjs` — fully reviewed
+- [x] `scripts/test-build-safety.mjs` — fully reviewed
+- [x] `scripts/test-google-analytics-contract.mjs` — fully reviewed
 - [~] `scripts/test-homepage-contract.mjs` — structural triage complete; full review pending
-- [~] `scripts/test-security-scan.mjs` — structural triage complete; full review pending
+- [x] `scripts/test-security-scan.mjs` — fully reviewed
 - [~] `scripts/test-supabase-contract.mjs` — structural triage complete; full review pending
 - [x] `scripts/verify-brand-logo.mjs` — reviewed
 - [~] `scripts/verify-export.mjs` — structural triage complete; full review pending
@@ -169,7 +169,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [~] `src/app/blog/blog.css` — structural triage complete; full review pending
 - [x] `src/app/blog/layout.tsx` — fully reviewed; route metadata and static output contracts preserved
 - [x] `src/app/blog/not-found.tsx` — fully reviewed; route metadata and static output contracts preserved
-- [~] `src/app/blog/page.tsx` — structural triage complete; full review pending
+- [x] `src/app/blog/page.tsx` — fully reviewed
 
 ### `src/app/blog/[slug]`
 
@@ -206,7 +206,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `src/content`
 
-- [~] `src/content/home.ts` — structural triage complete; full review pending
+- [x] `src/content/home.ts` — fully reviewed
 
 ### `src/lib`
 
@@ -440,3 +440,10 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - The new source-contract assertions passed for the contact endpoint's typed error boundary and the click endpoint's streaming body-size limit.
 - TypeScript, ESLint, all repository contract tests, static export, sitemap validation and local preview smoke test passed.
 - GitHub Pages artifact was prepared and uploaded successfully. The deployment job is intentionally skipped for pull-request events; production deployment has not yet been triggered.
+
+
+### Additional verification-code review
+
+- Fully reviewed the analytics-consent simulation, blog-title contract, build-safety contract, Google Analytics/Search Console reporting contract, credential-scanner regression test, homepage contract entrypoints and public content configuration.
+- The tests use isolated VM fixtures or source-level invariants; no production state or credentials are required. The long blog/editor contract suites remain structurally triaged because their large source-contract inventories are reviewed through CI rather than line-by-line refactored.
+- The dashboard stylesheet and public content/page composition were read in full. No CSS consolidation or copy changes were made because they are outside behavior-preserving cleanup and require visual review.
