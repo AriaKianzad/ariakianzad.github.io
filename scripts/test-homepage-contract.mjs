@@ -532,10 +532,9 @@ assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;
 
 assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div className="hero__actions"'),
   "the homepage descriptor must follow the hero actions instead of creating a third pre-action text block");
-assert.ok(bookPage.includes('<p class="hero-subtitle"><strong>«میانِ ما»</strong> درباره شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفیه؛') &&
-  !bookPage.includes('<p class="hero-description">') &&
-  !bookPage.includes('<span class="hero-description">'),
-  "book hero must present one concise supporting paragraph before its actions");
+assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
+  bookPage.includes('<p class="hero-description">«میانِ ما» درباره شناخت رابطه و مسئولیت عاطفیه؛'),
+  "book hero must preserve its separate subtitle and descriptive paragraph");
 assert.ok(!notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
   "the root 404 hero must not repeat its status label before the main heading");
 assert.ok(bookVantageStyles.includes(".skip-link {") &&
@@ -556,13 +555,11 @@ assert.ok(vantageStyles.includes(".expertise .section-index,") &&
   vantageStyles.includes("color:var(--color-muted);"),
   "homepage section indices must be legible on the slate canvas");
 const sectionsStyles = await read("src/app/sections.css");
-assert.ok(page.includes('<details className="expertise-card__details">') &&
-  page.includes("<summary aria-label={`Read more about ${item.title}`}>Read more</summary>") &&
-  sectionsStyles.includes(".expertise-card__details summary::after") &&
-  sectionsStyles.includes(".expertise-card__details:not([open]) > .expertise-card__body { display:none !important; }") &&
-  page.includes('<details className="method-step__details">') &&
-  sectionsStyles.includes(".method-step__details:not([open]) > .method-step__body { display:none !important; }"),
-  "expertise and method copy must remain available through accessible disclosures while keeping the first viewport scannable");
+assert.ok(page.includes('<p className="expertise-card__body">{item.body}</p>') &&
+  page.includes("<p>{step.body}</p>") &&
+  !page.includes('<details className="expertise-card__details">') &&
+  !page.includes('<details className="method-step__details">'),
+  "homepage expertise and method copy must remain directly visible without an extra interaction");
 
 
 
