@@ -278,6 +278,8 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [ ] `supabase/migrations/20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql` — pending review
 - [ ] `supabase/migrations/20261129061519_harden_security_definer_search_paths.sql` — pending review
 
+- [x] `scripts/lib/static-html.mjs` — new shared helper, reviewed and covered by the blog contract test
+
 ## Baseline
 
 - Latest base-commit workflow: GitHub Actions run [#1361](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50032732072), completed with conclusion `success` on commit `a11f17246398b4b83e7b8cf7f0bc43b7a47cf019`.
@@ -320,7 +322,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - The first CI run after that extraction failed because `test-blog-contract.mjs` asserted the old function's source location. The test was updated to check the shared helper import and its actual decoding/traversal behavior. The failed run did not indicate a production build failure; its pipeline stopped at the source-contract test.
 - `src/lib/blog-style-variables.ts` now reuses its existing bounded-number helper for Persian article line-height, eliminating duplicate clamping logic without changing numeric bounds or fallback.
 - `src/app/not-found.tsx` no longer imports `not-found.css` a second time; `NotFoundContent.tsx` remains the single owner of that stylesheet import.
-- Batch 2 and later changes await CI run [#1367](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50087036899). The earlier successful run #1362 covers only Batch 1.
+- CI run [#1367](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50087036899) passed all checks after the shared helper extraction, test adaptation, typography-bound reuse and duplicate CSS import removal. The documentation-only ledger update is being checked by run [#1368](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50087275458).
 
 ## Confirmed findings / deferred decisions
 
