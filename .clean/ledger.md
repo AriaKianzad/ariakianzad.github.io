@@ -156,9 +156,9 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [~] `src/app/not-found.css` — structural triage complete; full review pending
 - [x] `src/app/not-found.tsx` — reviewed
 - [~] `src/app/page.tsx` — structural triage complete; full review pending
-- [~] `src/app/robots.ts` — structural triage complete; full review pending
+- [x] `src/app/robots.ts` — fully reviewed; route metadata and static output contracts preserved
 - [~] `src/app/sections.css` — structural triage complete; full review pending
-- [~] `src/app/sitemap.ts` — structural triage complete; full review pending
+- [x] `src/app/sitemap.ts` — fully reviewed; route metadata and static output contracts preserved
 
 ### `src/app/blog`
 
@@ -167,8 +167,8 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [x] `src/app/blog/BlogListingClient.tsx` — read
 - [x] `src/app/blog/CopyLinkButton.tsx` — reviewed
 - [~] `src/app/blog/blog.css` — structural triage complete; full review pending
-- [~] `src/app/blog/layout.tsx` — structural triage complete; full review pending
-- [~] `src/app/blog/not-found.tsx` — structural triage complete; full review pending
+- [x] `src/app/blog/layout.tsx` — fully reviewed; route metadata and static output contracts preserved
+- [x] `src/app/blog/not-found.tsx` — fully reviewed; route metadata and static output contracts preserved
 - [~] `src/app/blog/page.tsx` — structural triage complete; full review pending
 
 ### `src/app/blog/[slug]`
@@ -181,12 +181,12 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `src/app/blog/contact`
 
-- [~] `src/app/blog/contact/ContactForm.tsx` — structural triage complete; full review pending
-- [~] `src/app/blog/contact/page.tsx` — structural triage complete; full review pending
+- [x] `src/app/blog/contact/ContactForm.tsx` — fully reviewed; route metadata and static output contracts preserved
+- [x] `src/app/blog/contact/page.tsx` — fully reviewed; route metadata and static output contracts preserved
 
 ### `src/app/blog/feed.xml`
 
-- [~] `src/app/blog/feed.xml/route.ts` — structural triage complete; full review pending
+- [x] `src/app/blog/feed.xml/route.ts` — fully reviewed; route metadata and static output contracts preserved
 
 ### `src/app/fonts`
 
@@ -411,3 +411,7 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - Fully reviewed the Three.js hero entrypoint/scene lifecycle and Markdown renderer. The hero remains untouched; reduced-motion handling, visibility pausing, resize/intersection observers and GPU resource disposal are preserved. Markdown output escapes text, validates link/image URL schemes and escapes generated attributes.
 - The static fallback SVG, shared favicon and social icon path map were scanned or verified by their generators and CI; no scripts, event handlers or external HTTP(S) references were found in the reviewed SVG assets.
 - `npm ci` continues to validate the committed package lockfile; it is not rewritten as part of this campaign.
+
+### Route and static metadata review
+
+- Fully reviewed the robots, sitemap, RSS, blog layout, blog 404 and contact-page/form routes. Their static generation, crawlability, canonical handling, RSS escaping, published-snapshot usage and progressive-enhancement form structure remain consistent with the existing contracts. No route or content behavior was changed in this review.
