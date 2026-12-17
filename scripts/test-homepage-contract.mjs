@@ -593,3 +593,8 @@ assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw
 
 assert.ok(content.includes("I help businesses identify what sets them apart") && content.includes("the people it wants to reach, the category it competes in and the alternatives already available") && content.includes("Brand identity, messaging and content work best when they express the same strategic idea") && content.includes("Brand strategist & creative copywriter"),
   "homepage copy must stay concise while retaining its strategy-first positioning");
+
+
+assert.ok(vantageStyles.includes(".site-nav__list { background:transparent; border-color:transparent; }") &&
+  vantageStyles.includes("background:var(--color-paper-2);"),
+  "desktop navigation must sit directly on the Dusk header while the expanded mobile menu keeps a distinct surface");
