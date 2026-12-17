@@ -212,3 +212,17 @@ td.positive{color:var(--accent)}
 .skip-link{position:fixed;z-index:10000;top:12px;inset-inline-start:12px;transform:translateY(-160%);padding:10px 14px;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none}
 .skip-link:focus{transform:translateY(0);outline:2px solid currentColor;outline-offset:3px}
 #main:focus{outline:none}
+
+
+/* UI/UX audit: dashboard labels and supporting data use a readable minimum size. */
+:where(
+  .brand small,.eyebrow,.card-kicker,.message,.setup-message,.metric-top small,
+  .metric-foot,.range-switch button,.chart-legend,th,td,.source-panel dt,
+  .source-panel dd,.release-link,.source-note,.dashboard-footer,.page-footer,
+  .metric-top,.section-subtitle,.status-pill,.integration-message,.realtime-heading p,
+  .realtime-note,.realtime-panel .metric-top,.attribution-detail,.attribution-value,
+  .analytics-note,.funnel-stage-index,.funnel-stage-label,.funnel-stage small,
+  .funnel-stage-rate,.site-link
+) {
+  font-size: max(12px, .82em);
+}
