@@ -218,4 +218,12 @@ assert.ok(blogAdminApp.includes("/auth/v1/token?grant_type=password"),
 assert.ok(!/localStorage|sessionStorage/.test(blogAdminApp),
   "blog admin must not persist session tokens in Web Storage");
 
+const adClickFunction = await read("supabase/functions/blog-ad-click/index.ts");
+assert.ok(adClickFunction.includes("async function readLimitedBody(request: Request)") &&
+  adClickFunction.includes("request.body?.getReader()") &&
+  adClickFunction.includes("totalBytes > MAX_BODY_BYTES") &&
+  adClickFunction.includes("reader.cancel()") &&
+  adClickFunction.includes("error instanceof PayloadTooLargeError"),
+  "the public ad-click endpoint must enforce its body limit while streaming, including requests without Content-Length");
+
 console.log("Supabase contract passed: SDK pinning, Auth verification, admin allowlists, CORS, RLS grants and private CMS boundaries.");
