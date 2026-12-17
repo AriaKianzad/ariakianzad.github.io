@@ -60,36 +60,35 @@ export const expertise = {
 
 export const method = {
   eyebrow: "How I work",
-  heading: "The most important work happens before the first line.",
-  intro:
-    "Before recommending a direction, I need to understand the business, its audience and the decision the work needs to support. That context gives the strategy a sound basis before the first line, visual or campaign takes shape.",
+  heading: "The important work happens before the first line.",
+  intro: "I start with the business, its audience and the decision at stake.",
   steps: [
     {
       number: "01",
       title: "Listen",
       body:
-        "Understand the business, what it is trying to change, the constraints around it and the question the project needs to answer.",
+        "Clarify the business, its goal, constraints and core question.",
       output: "The real problem",
     },
     {
       number: "02",
       title: "Investigate",
       body:
-        "Examine audience behaviour, category conventions and competitors. Separate what the team assumes from what the evidence supports.",
+        "Study audiences, categories and competitors. Test assumptions against evidence.",
       output: "A sharper view",
     },
     {
       number: "03",
       title: "Position",
       body:
-        "Define the difference the brand can credibly own, who it matters to and the reasons that make it relevant.",
+        "Define a credible difference and who it matters to.",
       output: "A clear direction",
     },
     {
       number: "04",
       title: "Express",
       body:
-        "Translate that position into identity, messaging and communication the audience can recognise and understand.",
+        "Turn the position into identity, messaging and communication.",
       output: "A coherent system",
     },
   ],
