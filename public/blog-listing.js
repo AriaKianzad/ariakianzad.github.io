@@ -24,12 +24,11 @@
     const pageSize = Math.max(1, Number(widget.dataset.pageSize) || 9);
     let activeCategory = "";
     let visibleLimit = pageSize;
-    let matches = cards;
     widget.classList.add("blog-listing-enhanced");
 
     const render = () => {
       const needle = normalize(search?.value);
-      matches = cards.filter((card) => {
+      const matches = cards.filter((card) => {
         const categorySlugs = (card.dataset.categorySlugs || "").split(/\s+/).filter(Boolean);
         const matchesCategory = !activeCategory || categorySlugs.includes(activeCategory);
         const matchesText = !needle || normalize(card.dataset.searchText).includes(needle);
