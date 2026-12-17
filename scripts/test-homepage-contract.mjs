@@ -556,6 +556,9 @@ assert.ok(vantageStyles.includes(".expertise .section-index,") &&
   vantageStyles.includes("color:var(--color-muted);"),
   "homepage section indices must be legible on the slate canvas");
 const sectionsStyles = await read("src/app/sections.css");
+assert.ok(page.includes('<p className="method-step__output">{step.output}</p>') && !page.includes('<span>The output</span>'),
+  "method outcomes must remain visible without repeating a label on every step");
+
 assert.ok(page.includes('<p className="expertise-card__body">{item.body}</p>') &&
   page.includes("<p>{step.body}</p>") &&
   !page.includes('<details className="expertise-card__details">') &&
