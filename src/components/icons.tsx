@@ -14,7 +14,7 @@ import type { SocialId } from "@/lib/site";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-const socialPaths = paths as unknown as Record<string, string | null>;
+const socialPaths = paths as unknown as Record<SocialId, string | null>;
 
 export function SocialIcon({ id, ...rest }: { id: SocialId } & IconProps) {
   const d = socialPaths[id];
