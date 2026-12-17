@@ -18,9 +18,9 @@ import wawoff2Module from "wawoff2";
 const wawoff2 = wawoff2Module.default ?? wawoff2Module;
 
 const ROOT = process.cwd();
-const ACCENT = "#10171D";
-const PAPER = "#E6EDF1";
-const SIGNAL = "#D6F55C";
+const PLUM = "#782C44";
+const BRASS = "#E3B72F";
+const MARK = "#FBFBF7";
 
 const toBufferSource = (data) =>
   data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
@@ -54,15 +54,15 @@ console.log("wght axis and Latin coverage verified; generating assets");
 /* ------------------------------------------------------------------ */
 
 const iconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
-<rect x="16" y="16" width="480" height="480" rx="132" fill="${ACCENT}"/>
-<g fill="none" stroke="${PAPER}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="16" width="480" height="480" rx="132" fill="${PLUM}"/>
+<g fill="none" stroke="${MARK}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
   <path d="M108 356 181 155 Q188 136 196 155 L270 356"/>
   <path d="M137 287H250"/>
   <path d="M313 155V356"/>
   <path d="M313 267 402 155"/>
   <path d="M313 267 404 356"/>
 </g>
-<circle cx="416" cy="110" r="26" fill="${SIGNAL}"/>
+<circle cx="416" cy="110" r="26" fill="${BRASS}"/>
 </svg>`;
 
 const vectorIcon = iconSvg(512);
