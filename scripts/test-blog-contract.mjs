@@ -1196,6 +1196,15 @@ assert.ok(blogCss.includes(".blog-article-meta {\n    display:flex !important;")
 
 console.log("Personal blog contract passed: secure CMS, rich paste, category SEO, accessible formatting, responsive reading and isolated Persian editorial chrome.");
 
+assert.ok(listingPage.includes('<p className="blog-intro-description">{settings.description}</p>') &&
+  listingPage.indexOf("blog-intro-description") < listingPage.indexOf("blog-intro-visual"),
+  "the blog description must remain in the full-bleed hero copy layer");
+assert.ok(articlePage.includes('<details className="blog-toc-mobile">') &&
+  blogVantageCss.includes(".blog-theme .blog-hero-image figcaption") &&
+  blogVantageCss.includes("padding: max(4px,.3em) max(8px,.5em) 8px;"),
+  "the mobile TOC must remain an accessible disclosure and the article hero caption must have breathing room");
+
+
 assert.ok(blogCss.includes(".blog-theme .blog-article-sidebar {\n  position:sticky;") && blogCss.includes(".blog-theme .blog-article-sidebar .blog-toc {\n  position:static;") && blogCss.includes("@media(max-width:700px) {\n  .blog-theme .blog-article-sidebar {\n    position:static;") && articlePage.includes("sidebarAdBanners.map"), "desktop TOC and ad cards must share one sticky sidebar while mobile sidebar stays in document flow");
 
 
