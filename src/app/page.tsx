@@ -49,19 +49,18 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+    <div className="home-page">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero__shell">
           <div className="hero__grid">
             <div className="hero__copy">
-              <p className="eyebrow hero__eyebrow hero-intro hero-intro--one">
-                {hero.eyebrow}
-              </p>
+              <p className="eyebrow hero__eyebrow hero__descriptor">{hero.eyebrow}</p>
               <h1 className="hero__title" id="hero-title">
                 <span className="hero__title-line hero-intro hero-intro--two">
                   {hero.titleLead}
                 </span>
                 <span className="hero__title-line hero-intro hero-intro--three">
-                  <em>{hero.titleAccent}</em>
+                  {hero.titleAccent}
                 </span>
               </h1>
               <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
@@ -70,37 +69,22 @@ export default function HomePage() {
                   {hero.primaryCta.label}
                   <span className="button__arrow" aria-hidden="true">↗</span>
                 </a>
-                <a className="button button--text" href={hero.secondaryCta.href}>
+                <a className="hero__text-link" href={hero.secondaryCta.href}>
                   {hero.secondaryCta.label}
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
-
             <HeroVisual />
           </div>
-
-          <div className="hero__signal-list" aria-label="The strategic process">
-            {hero.signals.map((item) => (
-              <div className="hero-signal" key={item.number}>
-                <span className="hero-signal__number">{item.number}</span>
-                <span className="hero-signal__label">{item.label}</span>
-                <span className="hero-signal__note">{item.note}</span>
-              </div>
-            ))}
-          </div>
-          <a className="hero__scroll-cue" href="#perspective">
-            <span>Scroll to explore</span>
-            <span className="hero__scroll-line" aria-hidden="true" />
-          </a>
         </div>
       </section>
 
       <section className="manifesto section" id="perspective" aria-labelledby="manifesto-title">
         <div className="shell">
           <div className="section-topline">
-            <p className="eyebrow">{manifesto.eyebrow}</p>
-            <span className="section-index">01 / PERSPECTIVE</span>
+            <p className="section-meta">{manifesto.eyebrow}</p>
+            <span className="section-index">01 / Perspective</span>
           </div>
           <div className="manifesto__grid">
             <h2 className="manifesto__heading" id="manifesto-title" data-reveal="up">
@@ -112,30 +96,18 @@ export default function HomePage() {
             </div>
           </div>
           <div className="manifesto__axis" aria-hidden="true" data-reveal="up">
-            <span>NOISE</span>
+            <span>Noise</span>
             <span className="manifesto__axis-line"><i /></span>
-            <span>SIGNAL</span>
+            <span>Signal</span>
           </div>
         </div>
       </section>
 
-      <div className="home-scene-slot home-scene-slot--orbit" aria-hidden="true">
-        <div className="shell">
-          <div className="home-scene home-scene--orbit" data-home-scene="orbit" aria-hidden="true">
-            <canvas className="home-scene__canvas" data-home-scene-canvas />
-            <div className="home-scene__fallback" />
-            <span className="home-scene__label">01 / FIND THE SIGNAL</span>
-            <span className="home-scene__caption">INSIGHT · POSITION · EXPRESSION</span>
-            <span className="home-scene__hint">TAP TO DISTURB</span>
-          </div>
-        </div>
-      </div>
-
       <section className="expertise section" id="expertise" aria-labelledby="expertise-title">
         <div className="shell">
           <div className="section-topline">
-            <p className="eyebrow">{expertise.eyebrow}</p>
-            <span className="section-index">02 / EXPERTISE</span>
+            <p className="section-meta">{expertise.eyebrow}</p>
+            <span className="section-index">02 / Expertise</span>
           </div>
           <div className="expertise__intro">
             <h2 className="section-heading" id="expertise-title" data-reveal="up">
@@ -173,8 +145,8 @@ export default function HomePage() {
       <section className="method section" id="method" aria-labelledby="method-title">
         <div className="shell">
           <div className="section-topline">
-            <p className="eyebrow">{method.eyebrow}</p>
-            <span className="section-index">03 / METHOD</span>
+            <p className="section-meta">{method.eyebrow}</p>
+            <span className="section-index">03 / Method</span>
           </div>
           <div className="method__intro">
             <h2 className="section-heading" id="method-title" data-reveal="up">
@@ -194,7 +166,7 @@ export default function HomePage() {
                   <p>{step.body}</p>
                 </div>
                 <p className="method-step__output">
-                  <span>THE OUTPUT</span>
+                  <span>The output</span>
                   {step.output}
                 </p>
               </li>
@@ -203,24 +175,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="home-scene-slot home-scene-slot--flow" aria-hidden="true">
-        <div className="shell">
-          <div className="home-scene home-scene--flow" data-home-scene="flow" aria-hidden="true">
-            <canvas className="home-scene__canvas" data-home-scene-canvas />
-            <div className="home-scene__fallback" />
-            <span className="home-scene__label">02 / FOLLOW THE IDEA</span>
-            <span className="home-scene__caption">LISTEN · INVESTIGATE · POSITION · EXPRESS</span>
-            <span className="home-scene__hint">TAP TO TRACE</span>
-          </div>
-        </div>
-      </div>
-
       <section className="rexo-section" id="rexo" aria-labelledby="rexo-title">
         <div className="shell">
           <div className="rexo-panel" data-reveal="scale">
             <div className="rexo-panel__background" aria-hidden="true">R</div>
             <div className="rexo-panel__top">
-              <p className="eyebrow">{rexoSection.eyebrow}</p>
+              <p className="section-meta">{rexoSection.eyebrow}</p>
               <span className="rexo-panel__meta">{rexoSection.meta}</span>
             </div>
             <div className="rexo-panel__body">
@@ -259,8 +219,8 @@ export default function HomePage() {
       <section className="notes section" id="notes" aria-labelledby="notes-title">
         <div className="shell">
           <div className="section-topline">
-            <p className="eyebrow">{notes.eyebrow}</p>
-            <span className="section-index">04 / WRITING</span>
+            <p className="section-meta">{notes.eyebrow}</p>
+            <span className="section-index">04 / Writing</span>
           </div>
           <div className="notes__intro">
             <h2 className="section-heading" id="notes-title" data-reveal="up">
@@ -269,7 +229,7 @@ export default function HomePage() {
             <p data-reveal="up">{notes.body}</p>
           </div>
           <div className="notes-grid notes-grid--single">
-            {notes.items.map((item, index) => (
+            {notes.items.map((item) => (
               <a
                 className="note-card"
                 key={item.title}
@@ -277,7 +237,6 @@ export default function HomePage() {
                 data-reveal="up"
               >
                 <span className="note-card__type">{item.type}</span>
-                <span className="note-card__number">0{index + 1}</span>
                 <h3 className="note-card__title">{item.title}</h3>
                 <span className="note-card__description">{item.description}</span>
                 <span className="note-card__action">
@@ -292,8 +251,8 @@ export default function HomePage() {
       <section className="about section" id="about" aria-labelledby="about-title">
         <div className="shell">
           <div className="section-topline">
-            <p className="eyebrow">{about.eyebrow}</p>
-            <span className="section-index">05 / ABOUT</span>
+            <p className="section-meta">{about.eyebrow}</p>
+            <span className="section-index">05 / About</span>
           </div>
           <div className="about__grid">
             <h2 className="section-heading about__heading" id="about-title" data-reveal="up">
@@ -315,8 +274,8 @@ export default function HomePage() {
       <section className="contact section" id="contact" aria-labelledby="contact-title">
         <div className="shell">
           <div className="section-topline">
-            <p className="eyebrow">{contactSection.eyebrow}</p>
-            <span className="section-index">06 / CONTACT</span>
+            <p className="section-meta">{contactSection.eyebrow}</p>
+            <span className="section-index">06 / Contact</span>
           </div>
           <div className="contact__content">
             <h2 id="contact-title" data-reveal="up">{contactSection.heading}</h2>
@@ -335,8 +294,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+    </div>
       <script type="module" src="/_hero/hero-visual.js" />
-      <script type="module" src="/_hero/home-scenes.js" />
     </>
   );
 }
