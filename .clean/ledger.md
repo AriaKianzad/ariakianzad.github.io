@@ -338,3 +338,10 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - **MEDIUM — reproducibility:** the Supabase Edge Functions pin direct dependencies but the repository does not yet contain per-function `deno.lock` files. Generating them requires a verified Deno toolchain and should be handled as a separate dependency-locking batch, not guessed here.
 - **INFO — hosting limitation:** `public/_headers` and `.htaccess` are used for compatible hosting targets, but GitHub Pages does not apply them. The current CSP meta policy remains; this cannot be corrected by source refactoring alone.
 - **INFO — platform limitation:** leaked-password protection is documented as unavailable on the project's current Supabase Free plan. No plan, authentication or password policy changes are made by this campaign.
+
+## Second consistency sweep — 2026-12-17
+
+- Reviewed the public browser controllers for the blog listing, reading preferences, copy controls, contact form, ad-click tracking, analytics consent and portfolio navigation. Their current progressive-enhancement and no-JavaScript fallbacks remain intact.
+- Reviewed the dashboard and CMS browser controllers at the DOM-boundary level. Existing `innerHTML` uses are paired with the current escaping/preview sanitization flow; editor-core HTML snapshots are internal editor history, and clipboard insertion is routed through the CMS sanitizer. The Markdown renderer escapes text and allowlists URL schemes before article HTML is emitted. JSON-LD script payloads escape `<` before serialization.
+- Repeated CSS selectors occur across responsive breakpoints and later override sections. They are not automatically duplicate declarations; merging them without a computed-style/visual regression pass could change cascade order. No CSS consolidation is included in this campaign's behavior-preserving scope.
+- CI run [#1372](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50088072714) passed after the ledger checkpoint update, including full build, export checks and preview smoke test.
