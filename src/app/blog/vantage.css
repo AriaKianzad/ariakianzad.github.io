@@ -965,20 +965,50 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   font-weight: 500;
 }
 
-/* Dusk reader accents override legacy rose/burgundy values in the original theme layer. */
+/* Dusk reader surfaces and accents override the legacy paper/rose palette. */
 .blog-theme.theme-paper,
 .blog-theme:has(.blog-article-main[data-reader-theme="dark"]) {
+  --color-paper:var(--blog-paper-base);
+  --color-paper-2:var(--blog-paper-base-2);
+  --color-paper-3:var(--blog-paper-base-3);
+  --blog-paper:var(--blog-paper-base);
+  --blog-surface:var(--blog-paper-base-2);
+  --blog-deep:var(--blog-paper-base-3);
+  --blog-ink:var(--color-ink);
+  --blog-ink-soft:var(--color-ink-2);
+  --blog-muted:var(--color-muted);
+  --blog-line:var(--color-rule);
+  --blog-line-strong:var(--color-rule-2);
   --blog-accent:var(--reader-dark-accent);
   --blog-accent-soft:var(--reader-dark-accent-soft);
   --blog-accent-dark:var(--reader-dark-accent-soft);
   --blog-signal:var(--color-accent-2);
+  --blog-panel-dark:var(--color-paper-2);
+  --blog-panel-ink:var(--color-ink);
+  --blog-panel-muted:var(--color-muted);
+  color-scheme:dark;
 }
 .blog-theme.theme-white,
 .blog-theme.theme-warm,
 .blog-theme:has(.blog-article-main[data-reader-theme="light"]),
 .blog-theme:has(.blog-article-main[data-reader-theme="paper"]) {
-  --blog-accent:var(--reader-light-accent);
-  --blog-accent-soft:var(--reader-light-accent-soft);
-  --blog-accent-dark:var(--reader-light-accent-dark);
+  --color-paper:var(--blog-paper-white);
+  --color-paper-2:var(--blog-paper-white-2);
+  --color-paper-3:var(--blog-paper-white-3);
+  --blog-paper:var(--blog-paper-white);
+  --blog-surface:var(--blog-paper-white-2);
+  --blog-deep:var(--blog-paper-white-3);
+  --blog-ink:var(--blog-reader-ink);
+  --blog-ink-soft:var(--blog-reader-ink-2);
+  --blog-muted:var(--blog-reader-muted);
+  --blog-line:var(--blog-reader-rule);
+  --blog-line-strong:var(--blog-reader-rule-2);
+  --blog-accent:var(--blog-accent-light);
+  --blog-accent-soft:var(--blog-accent-light-hi);
+  --blog-accent-dark:var(--blog-accent-light-hi);
   --blog-signal:var(--color-accent-2);
+  --blog-panel-dark:var(--blog-paper-base);
+  --blog-panel-ink:var(--color-ink);
+  --blog-panel-muted:var(--color-muted);
+  color-scheme:light;
 }
