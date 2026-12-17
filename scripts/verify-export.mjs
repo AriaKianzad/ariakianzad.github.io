@@ -224,7 +224,15 @@ for (const file of files) {
   }
 
   const cspTag = html.match(/<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i)?.[0];
-  const cspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
+  const rawCspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
+  const cspContent = rawCspContent === null
+    ? null
+    : rawCspContent
+        .replace(/&#x27;|&#39;/gi, "'")
+        .replace(/&quot;/gi, '"')
+        .replace(/&amp;/gi, "&")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">");
   if (cspContent === null) {
     problems.push(rel + ": Content-Security-Policy meta tag is missing");
   } else {
@@ -246,7 +254,7 @@ for (const file of files) {
         problems.push(rel + ": duplicate CSP directive: " + name);
       }
       directiveNames.add(name.toLowerCase());
-      if (sources.length === 0) {
+      if (sources.length === 0 && !["upgrade-insecure-requests", "block-all-mixed-content"].includes(name.toLowerCase())) {
         problems.push(rel + ": CSP directive has no source expression: " + name);
       }
       for (const source of sources) {
