@@ -163,12 +163,43 @@ for (const file of files) {
   if (!html.includes('href="/favicon.svg')) {
     problems.push(rel + ": the shared site favicon is missing");
   }
+
+  const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] || "";
+  if (rel === "admin/index.html" || rel === "admin/blog/index.html") {
+    if (!/class=["'][^"']*\bskip-link\b/.test(html) || !/<main\b[^>]*id=["']main["']/i.test(html)) {
+      problems.push(rel + ": private admin pages must expose a working main-content skip link");
+    }
+  }
+  if (rel.startsWith("blog/")) {
+    const documentLanguage = htmlTag.match(/\blang=["']([^"']+)["']/i)?.[1];
+    const documentDirection = htmlTag.match(/\bdir=["']([^"']+)["']/i)?.[1];
+    const expectedDirection = documentLanguage === "fa" ? "rtl" : "ltr";
+    if (!["fa", "en"].includes(documentLanguage) || documentDirection !== expectedDirection) {
+      problems.push(rel + ": blog document language and direction must match the rendered content");
+    }
+  }
+  if (rel === "index.html" && !/\blang=["']en["']/i.test(htmlTag)) {
+    problems.push("index.html: the English homepage must declare lang=en on the document element");
+  }
+  if (rel === "Mian-e-Ma/index.html" &&
+      (!/\blang=["']fa["']/i.test(htmlTag) || !/\bdir=["']rtl["']/i.test(htmlTag))) {
+    problems.push("Mian-e-Ma/index.html: the Persian book page must declare lang=fa and dir=rtl on the document element");
+  }
   for (const imageMatch of html.matchAll(/<img\b[^>]*>/gi)) {
     const tag = imageMatch[0];
     const alt = tag.match(/\balt\s*=\s*(["'])(.*?)\1/i)?.[2];
     if (!alt || !alt.trim()) {
       const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
       problems.push(rel + ": image requires non-empty descriptive alt text: " + src);
+    }
+    const width = tag.match(/\bwidth\s*=\s*(["'])(\d+)\1/i)?.[2];
+    const height = tag.match(/\bheight\s*=\s*(["'])(\d+)\1/i)?.[2];
+    if ((!width || !height) && !/\bloading=["']lazy["']/i.test(tag)) {
+      const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
+      problems.push(rel + ": non-lazy image requires explicit width and height to reserve layout space: " + src);
+    } else if (!width || !height) {
+      const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
+      console.warn(rel + ": lazy CMS image has no intrinsic dimensions; review CLS risk: " + src);
     }
   }
 
@@ -193,11 +224,54 @@ for (const file of files) {
   }
 
   const cspTag = html.match(/<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i)?.[0];
-  const cspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
+  const rawCspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
+  const decodeHtmlEntities = (value) => {
+    let decoded = value;
+    for (let pass = 0; pass < 3; pass += 1) {
+      decoded = decoded
+        .replace(/&amp;/gi, "&")
+        .replace(/&#x27;|&#39;/gi, "'")
+        .replace(/&quot;/gi, '"')
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">");
+    }
+    return decoded;
+  };
+  const cspContent = rawCspContent === null ? null : decodeHtmlEntities(rawCspContent);
   if (cspContent === null) {
     problems.push(rel + ": Content-Security-Policy meta tag is missing");
-  } else if (/unsafe-inline|unsafe-eval/.test(cspContent)) {
-    problems.push(rel + ": CSP meta must not allow unsafe-inline or unsafe-eval");
+  } else {
+    if (/unsafe-inline|unsafe-eval/.test(cspContent)) {
+      problems.push(rel + ": CSP meta must not allow unsafe-inline or unsafe-eval");
+    }
+
+    // Validate the actual page policy, not only the presence of expected
+    // substrings. This catches malformed directives before they reach browsers.
+    const directives = cspContent.split(";").map((value) => value.trim()).filter(Boolean);
+    const directiveNames = new Set();
+    for (const directive of directives) {
+      const [name, ...sources] = directive.split(/\s+/);
+      if (!/^[a-z][a-z0-9-]*$/i.test(name)) {
+        problems.push(rel + ": malformed CSP directive name: " + name);
+        continue;
+      }
+      if (directiveNames.has(name.toLowerCase())) {
+        problems.push(rel + ": duplicate CSP directive: " + name);
+      }
+      directiveNames.add(name.toLowerCase());
+      if (sources.length === 0 && !["upgrade-insecure-requests", "block-all-mixed-content"].includes(name.toLowerCase())) {
+        problems.push(rel + ": CSP directive has no source expression: " + name);
+      }
+      for (const source of sources) {
+        if (source.includes("'") && !/^'(?:self|none|unsafe-inline|unsafe-eval|strict-dynamic|report-sample|wasm-unsafe-eval|unsafe-hashes|sha256-[A-Za-z0-9+/]+=|nonce-[A-Za-z0-9+/_-]+=?)'$/.test(source)) {
+          problems.push(rel + ": malformed quoted CSP source in " + name + ": " + source);
+        }
+      }
+    }
+    const styleDirective = directives.find((value) => value.split(/\s+/)[0].toLowerCase() === "style-src");
+    if (!styleDirective || !styleDirective.split(/\s+/).includes("'self'")) {
+      problems.push(rel + ": CSP style-src must explicitly allow same-origin stylesheets");
+    }
   }
   if ((rel === "admin/index.html" || rel === "admin/blog/index.html") &&
       !/connect-src\s+[^;]*https:\/\/bkohdqwecnvbmeaiuyyx\.supabase\.co/i.test(cspContent || "")) {

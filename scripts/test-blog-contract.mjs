@@ -10,7 +10,7 @@ const [
   adminApp, adminEditorCore, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
   publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders,
   blogLayout, contactPage, contactForm, contactEdge, contactMigration, rootLayout, configToml, googleContactScript, contactBrowserScript,
-  adClickTracker, adClickEdge, adClickMigration, adClickExpansionMigration, adClickHardeningMigration,
+  adClickTracker, adClickEdge, adClickMigration, adClickExpansionMigration, adClickHardeningMigration, stripRuntime,
 ] = await Promise.all([
   read("package.json"),
   read("scripts/fetch-blog-content.mjs"),
@@ -53,6 +53,7 @@ const [
   read("supabase/migrations/20261125115301_add_blog_ad_click_tracking.sql"),
   read("supabase/migrations/20261125120557_expand_blog_ad_banner_ids.sql"),
   read("supabase/migrations/20261125170128_harden_blog_rate_limits_and_contact_cleanup.sql"),
+  read("scripts/strip-next-runtime.mjs"),
 ]);
 
 
@@ -1087,15 +1088,30 @@ assert.ok(signalScene.includes("const around = 300") &&
   "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");
 assert.ok(signalScene.includes("new THREE.ShaderMaterial(") && signalScene.includes("geometry.dispose()") && signalScene.includes("material.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersection?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared point-cloud shader geometry, observers and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
-assert.ok(rootLayout.includes("getBlogInlineStyleHashes(blogSettings, getBlogPosts())") &&
-  rootLayout.includes("style-src 'self' ${blogStyleHashes}") &&
+assert.ok(rootLayout.includes("style-src 'self';") &&
+  !rootLayout.includes("getBlogInlineStyleHashes") &&
   !rootLayout.includes("'unsafe-inline'") &&
+  stripRuntime.includes("const pageHashes = new Set();") &&
+  stripRuntime.includes("function decodeHtmlEntities(value)") &&
+  stripRuntime.includes("const normalized = decodeHtmlEntities(csp)") &&
+  stripRuntime.includes('createHash("sha256").update(match[1], "utf8").digest("base64")') &&
+  stripRuntime.includes("if (pageHashes.size > 0) html = addHashesToPageMeta") &&
   blogLayout.includes("getBlogThemeStyles(settings)") &&
   blogLayout.includes("<style>{themeStyles}</style>") &&
   articlePage.includes("getBlogArticleStyles(post, settings)") &&
   articlePage.includes("<style>{articleStyles}</style>") &&
   !blogLayout.includes("style={") && !articlePage.includes("style={"),
-  "dynamic blog theme and article styles must be authorized by exact CSP hashes without enabling unsafe inline styles");
+  "dynamic blog theme and article styles must be authorized by exact per-page CSP hashes without enabling unsafe inline styles");
+assert.ok(stripRuntime.includes('relativeFile.startsWith("blog/")') &&
+  stripRuntime.includes("const mainLanguage = mainTag.match") &&
+  stripRuntime.includes("const themeLanguage = themeTag.match") &&
+  stripRuntime.includes("lang=\"' + language + '\" dir=\"' + direction + '\""),
+  "static export must copy the rendered blog language and direction to the document element");
+assert.ok(listingPage.includes('lang={settings.default_language === "en" ? "en" : "fa"}') &&
+  (categoryPage.match(/lang="fa" dir="rtl"/g) || []).length === 2 &&
+  contactPage.includes('lang="fa" dir="rtl"') &&
+  articlePage.includes("lang={language} dir={direction}"),
+  "every blog route template must declare the language and direction of its main content");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") &&
   !blogStyleVariables.includes("post.accent_color") &&
   blogStyleVariables.includes("createHash(\"sha256\")") &&

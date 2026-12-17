@@ -89,12 +89,26 @@ const hashes = new Set();
 
 const CSP_META_TAG = /<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i;
 
+function decodeHtmlEntities(value) {
+  let decoded = value;
+  for (let pass = 0; pass < 3; pass += 1) {
+    decoded = decoded
+      .replace(/&amp;/gi, "&")
+      .replace(/&#x27;|&#39;/gi, "'")
+      .replace(/&quot;/gi, '"')
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">");
+  }
+  return decoded;
+}
+
 function addHashesToCsp(csp, values) {
-  const directive = csp.match(/style-src\s+([^;]*)/i);
+  const normalized = decodeHtmlEntities(csp);
+  const directive = normalized.match(/style-src\s+([^;]*)/i);
   if (!directive) throw new Error("Content Security Policy has no style-src directive.");
   const tokens = new Set(directive[1].trim().split(/\s+/).filter(Boolean));
   for (const value of values) tokens.add(value);
-  return csp.replace(/style-src\s+[^;]*/i, "style-src " + Array.from(tokens).join(" "));
+  return normalized.replace(/style-src\s+[^;]*/i, "style-src " + Array.from(tokens).join(" "));
 }
 
 function addHashesToPageMeta(html, values, file) {
@@ -115,6 +129,28 @@ for (const file of files) {
   const original = readFileSync(file, "utf8");
   const before = Buffer.byteLength(original);
   let html = original;
+  const relativeFile = file.slice(outDir.length + 1).replace(/\\/g, "/");
+
+  // Next's root layout is English, while blog documents can be Persian or
+  // English. Copy the rendered content language onto <html> for assistive
+  // technology and non-JS crawlers, preferring the article's own main landmark.
+  if (relativeFile.startsWith("blog/")) {
+    const mainTag = html.match(/<main\b[^>]*>/i)?.[0] || "";
+    const themeTag = html.match(/<div\b(?=[^>]*\bclass=["'][^"']*\bblog-theme\b)[^>]*>/i)?.[0] || "";
+    const mainLanguage = mainTag.match(/\blang=["']([^"']+)["']/i)?.[1];
+    const themeLanguage = themeTag.match(/\blang=["']([^"']+)["']/i)?.[1];
+    const language = mainLanguage || themeLanguage || "fa";
+    const direction = mainTag.match(/\bdir=["']([^"']+)["']/i)?.[1]
+      || themeTag.match(/\bdir=["']([^"']+)["']/i)?.[1]
+      || (language.startsWith("fa") ? "rtl" : "ltr");
+
+    html = html.replace(/<html\b([^>]*)>/i, (_tag, attributes) => {
+      const clean = attributes
+        .replace(/\s+lang=(["']).*?\1/i, "")
+        .replace(/\s+dir=(["']).*?\1/i, "");
+      return '<html' + clean + ' lang="' + language + '" dir="' + direction + '">';
+    });
+  }
 
   const pageHashes = new Set();
   for (const match of html.matchAll(STYLE_BLOCK)) {
