@@ -117,15 +117,24 @@ for (const file of files) {
   let html = original;
   const relativeFile = file.slice(outDir.length + 1).replace(/\\/g, "/");
 
-  // Next's root layout is English, while the Persian blog is a separate
-  // document language. Stamp the correct language into the exported HTML
-  // itself so assistive technology and non-JS crawlers receive it too.
+  // Next's root layout is English, while blog documents can be Persian or
+  // English. Copy the rendered content language onto <html> for assistive
+  // technology and non-JS crawlers, preferring the article's own main landmark.
   if (relativeFile.startsWith("blog/")) {
+    const mainTag = html.match(/<main\b[^>]*>/i)?.[0] || "";
+    const themeTag = html.match(/<div\b(?=[^>]*\bclass=["'][^"']*\bblog-theme\b)[^>]*>/i)?.[0] || "";
+    const mainLanguage = mainTag.match(/\blang=["']([^"']+)["']/i)?.[1];
+    const themeLanguage = themeTag.match(/\blang=["']([^"']+)["']/i)?.[1];
+    const language = mainLanguage || themeLanguage || "fa";
+    const direction = mainTag.match(/\bdir=["']([^"']+)["']/i)?.[1]
+      || themeTag.match(/\bdir=["']([^"']+)["']/i)?.[1]
+      || (language.startsWith("fa") ? "rtl" : "ltr");
+
     html = html.replace(/<html\b([^>]*)>/i, (_tag, attributes) => {
       const clean = attributes
         .replace(/\s+lang=(["']).*?\1/i, "")
         .replace(/\s+dir=(["']).*?\1/i, "");
-      return '<html' + clean + ' lang="fa" dir="rtl">';
+      return '<html' + clean + ' lang="' + language + '" dir="' + direction + '">';
     });
   }
 
