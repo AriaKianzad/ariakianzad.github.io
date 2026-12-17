@@ -196,8 +196,38 @@ for (const file of files) {
   const cspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
   if (cspContent === null) {
     problems.push(rel + ": Content-Security-Policy meta tag is missing");
-  } else if (/unsafe-inline|unsafe-eval/.test(cspContent)) {
-    problems.push(rel + ": CSP meta must not allow unsafe-inline or unsafe-eval");
+  } else {
+    if (/unsafe-inline|unsafe-eval/.test(cspContent)) {
+      problems.push(rel + ": CSP meta must not allow unsafe-inline or unsafe-eval");
+    }
+
+    // Validate the actual page policy, not only the presence of expected
+    // substrings. This catches malformed directives before they reach browsers.
+    const directives = cspContent.split(";").map((value) => value.trim()).filter(Boolean);
+    const directiveNames = new Set();
+    for (const directive of directives) {
+      const [name, ...sources] = directive.split(/\\s+/);
+      if (!/^[a-z][a-z0-9-]*$/i.test(name)) {
+        problems.push(rel + ": malformed CSP directive name: " + name);
+        continue;
+      }
+      if (directiveNames.has(name.toLowerCase())) {
+        problems.push(rel + ": duplicate CSP directive: " + name);
+      }
+      directiveNames.add(name.toLowerCase());
+      if (sources.length === 0) {
+        problems.push(rel + ": CSP directive has no source expression: " + name);
+      }
+      for (const source of sources) {
+        if (source.includes("'") && !/^'(?:self|none|unsafe-inline|unsafe-eval|strict-dynamic|report-sample|wasm-unsafe-eval|unsafe-hashes|sha256-[A-Za-z0-9+/]+=|nonce-[A-Za-z0-9+/_-]+=?)'$/.test(source)) {
+          problems.push(rel + ": malformed quoted CSP source in " + name + ": " + source);
+        }
+      }
+    }
+    const styleDirective = directives.find((value) => value.split(/\\s+/)[0].toLowerCase() === "style-src");
+    if (!styleDirective || !styleDirective.split(/\\s+/).includes("'self'")) {
+      problems.push(rel + ": CSP style-src must explicitly allow same-origin stylesheets");
+    }
   }
   if ((rel === "admin/index.html" || rel === "admin/blog/index.html") &&
       !/connect-src\s+[^;]*https:\/\/bkohdqwecnvbmeaiuyyx\.supabase\.co/i.test(cspContent || "")) {
