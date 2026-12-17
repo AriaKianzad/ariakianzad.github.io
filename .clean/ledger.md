@@ -249,34 +249,34 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `supabase/migrations`
 
-- [ ] `supabase/migrations/20261121154515_create_download_snapshots.sql` — pending review
-- [ ] `supabase/migrations/20261121154525_create_dashboard_admin_allowlist.sql` — pending review
-- [ ] `supabase/migrations/20261121171838_enable_cron_and_http_extensions.sql` — pending review
-- [ ] `supabase/migrations/20261121171913_create_private_github_download_snapshot_job.sql` — pending review
-- [ ] `supabase/migrations/20261121171927_fix_cron_snapshot_conflict_target.sql` — pending review
-- [ ] `supabase/migrations/20261121171937_schedule_daily_download_snapshots.sql` — pending review
-- [ ] `supabase/migrations/20261123093525_create_secure_personal_blog_cms.sql` — pending review
-- [ ] `supabase/migrations/20261123095924_deny_browser_access_to_blog_cms.sql` — pending review
-- [ ] `supabase/migrations/20261123112041_add_safe_public_blog_payload.sql` — pending review
-- [ ] `supabase/migrations/20261123112106_harden_public_blog_rpc.sql` — pending review
-- [ ] `supabase/migrations/20261123112448_separate_blog_published_snapshots.sql` — pending review
-- [ ] `supabase/migrations/20261123143405_add_category_level_seo.sql` — pending review
-- [ ] `supabase/migrations/20261123150911_add_blog_contact_rate_limit.sql` — pending review
-- [ ] `supabase/migrations/20261123194500_add_blog_category_taxonomy_and_advanced_seo.sql` — pending review
-- [ ] `supabase/migrations/20261123195708_restore_black_friday_article_headings.sql` — pending review
-- [ ] `supabase/migrations/20261123202602_cleanup_legacy_persian_blog_category.sql` — pending review
-- [ ] `supabase/migrations/20261123212331_add_multiple_post_categories.sql` — pending review
-- [ ] `supabase/migrations/20261123215838_sync_multi_category_published_snapshots.sql` — pending review
-- [ ] `supabase/migrations/20261123230705_add_blog_default_canonical_url.sql` — pending review
-- [ ] `supabase/migrations/20261124072504_add_article_ad_banner.sql` — pending review
-- [ ] `supabase/migrations/20261124075303_global_article_advertising_slots.sql` — pending review
-- [ ] `supabase/migrations/20261124111304_responsive_article_advertising.sql` — pending review
-- [ ] `supabase/migrations/20261125115301_add_blog_ad_click_tracking.sql` — pending review
-- [ ] `supabase/migrations/20261125120557_expand_blog_ad_banner_ids.sql` — pending review
-- [ ] `supabase/migrations/20261125122854_rename_culture_display_name_to_culture_and_media.sql` — pending review
-- [ ] `supabase/migrations/20261125170128_harden_blog_rate_limits_and_contact_cleanup.sql` — pending review
-- [ ] `supabase/migrations/20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql` — pending review
-- [ ] `supabase/migrations/20261129061519_harden_security_definer_search_paths.sql` — pending review
+- [x] `supabase/migrations/20261121154515_create_download_snapshots.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261121154525_create_dashboard_admin_allowlist.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261121171838_enable_cron_and_http_extensions.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261121171913_create_private_github_download_snapshot_job.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261121171927_fix_cron_snapshot_conflict_target.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261121171937_schedule_daily_download_snapshots.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123093525_create_secure_personal_blog_cms.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123095924_deny_browser_access_to_blog_cms.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123112041_add_safe_public_blog_payload.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123112106_harden_public_blog_rpc.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123112448_separate_blog_published_snapshots.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123143405_add_category_level_seo.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123150911_add_blog_contact_rate_limit.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123194500_add_blog_category_taxonomy_and_advanced_seo.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123195708_restore_black_friday_article_headings.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123202602_cleanup_legacy_persian_blog_category.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123212331_add_multiple_post_categories.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123215838_sync_multi_category_published_snapshots.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261123230705_add_blog_default_canonical_url.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261124072504_add_article_ad_banner.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261124075303_global_article_advertising_slots.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261124111304_responsive_article_advertising.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261125115301_add_blog_ad_click_tracking.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261125120557_expand_blog_ad_banner_ids.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261125122854_rename_culture_display_name_to_culture_and_media.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261125170128_harden_blog_rate_limits_and_contact_cleanup.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261129060735_enable_rls_for_private_blog_contact_rate_limits.sql` — reviewed; historical migration preserved
+- [x] `supabase/migrations/20261129061519_harden_security_definer_search_paths.sql` — reviewed; historical migration preserved
 
 - [x] `scripts/lib/static-html.mjs` — new shared helper, reviewed and covered by the blog contract test
 
@@ -345,3 +345,11 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - Reviewed the dashboard and CMS browser controllers at the DOM-boundary level. Existing `innerHTML` uses are paired with the current escaping/preview sanitization flow; editor-core HTML snapshots are internal editor history, and clipboard insertion is routed through the CMS sanitizer. The Markdown renderer escapes text and allowlists URL schemes before article HTML is emitted. JSON-LD script payloads escape `<` before serialization.
 - Repeated CSS selectors occur across responsive breakpoints and later override sections. They are not automatically duplicate declarations; merging them without a computed-style/visual regression pass could change cascade order. No CSS consolidation is included in this campaign's behavior-preserving scope.
 - CI run [#1372](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50088072714) passed after the ledger checkpoint update, including full build, export checks and preview smoke test.
+
+### SQL migration sweep — completed
+
+- Reviewed all **28** tracked migration files individually for DDL/DML, RLS enablement, policies, grants/revokes, SECURITY DEFINER declarations and search-path hardening.
+- No `DROP TABLE` or `TRUNCATE TABLE` operation was found. Existing migration history remains append-only and unchanged.
+- Actual SECURITY DEFINER function definitions retain explicit search-path settings; the final hardening migration sets empty search paths on the five project-owned functions and relies on schema-qualified references.
+- Browser-role grants in the early CMS migration are explicitly revoked by the following deny-browser-access migration; the public data boundary is the approved RPC, while private rate-limit and click-count tables remain restricted.
+- No database migration was applied to production as part of this cleanup.
