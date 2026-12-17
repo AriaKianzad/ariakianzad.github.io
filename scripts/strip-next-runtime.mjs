@@ -89,12 +89,26 @@ const hashes = new Set();
 
 const CSP_META_TAG = /<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i;
 
+function decodeHtmlEntities(value) {
+  let decoded = value;
+  for (let pass = 0; pass < 3; pass += 1) {
+    decoded = decoded
+      .replace(/&amp;/gi, "&")
+      .replace(/&#x27;|&#39;/gi, "'")
+      .replace(/&quot;/gi, '"')
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">");
+  }
+  return decoded;
+}
+
 function addHashesToCsp(csp, values) {
-  const directive = csp.match(/style-src\s+([^;]*)/i);
+  const normalized = decodeHtmlEntities(csp);
+  const directive = normalized.match(/style-src\s+([^;]*)/i);
   if (!directive) throw new Error("Content Security Policy has no style-src directive.");
   const tokens = new Set(directive[1].trim().split(/\s+/).filter(Boolean));
   for (const value of values) tokens.add(value);
-  return csp.replace(/style-src\s+[^;]*/i, "style-src " + Array.from(tokens).join(" "));
+  return normalized.replace(/style-src\s+[^;]*/i, "style-src " + Array.from(tokens).join(" "));
 }
 
 function addHashesToPageMeta(html, values, file) {
