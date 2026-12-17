@@ -1092,6 +1092,8 @@ assert.ok(rootLayout.includes("style-src 'self';") &&
   !rootLayout.includes("getBlogInlineStyleHashes") &&
   !rootLayout.includes("'unsafe-inline'") &&
   stripRuntime.includes("const pageHashes = new Set();") &&
+  stripRuntime.includes("function decodeHtmlEntities(value)") &&
+  stripRuntime.includes("const normalized = decodeHtmlEntities(csp)") &&
   stripRuntime.includes('createHash("sha256").update(match[1], "utf8").digest("base64")') &&
   stripRuntime.includes("if (pageHashes.size > 0) html = addHashesToPageMeta") &&
   blogLayout.includes("getBlogThemeStyles(settings)") &&
