@@ -166,7 +166,7 @@ for (const file of files) {
 
   const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] || "";
   if (rel === "admin/index.html" || rel === "admin/blog/index.html") {
-    if (!/class=["'][^"']*\\bskip-link\\b/.test(html) || !/<main\\b[^>]*id=["']main["']/i.test(html)) {
+    if (!/class=["'][^"']*\bskip-link\b/.test(html) || !/<main\b[^>]*id=["']main["']/i.test(html)) {
       problems.push(rel + ": private admin pages must expose a working main-content skip link");
     }
   }
