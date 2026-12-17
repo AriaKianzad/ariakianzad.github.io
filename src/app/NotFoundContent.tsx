@@ -20,6 +20,7 @@ export default function NotFoundContent() {
             <a className="not-found-back" href="/">وب‌سایت اصلی <span aria-hidden="true">↗</span></a>
           </div>
           <section className="not-found-content" aria-labelledby="not-found-title">
+        <p className="not-found-meta">Page not found</p>
             <div className="not-found-number" aria-hidden="true">۴۰۴</div>
             <p className="not-found-meta">این صفحه در آرشیو نیست</p>
             <h1 id="not-found-title">این آدرس به نوشته‌ای نمی‌رسه.</h1>
