@@ -129,3 +129,104 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 /* Dusk display hierarchy and surfaces. */
 :where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
+
+/* Screenshot remediation · book facts, navigation and section rhythm */
+
+/* The facts section is a wrapper; only its inner container is the four-column grid. */
+.quick-facts {
+  display: block;
+  width: 100%;
+  padding-block: 0;
+}
+
+.quick-facts > .facts-grid {
+  display: grid;
+  width: min(calc(100% - clamp(2rem, 5vw, 4rem)), 1180px);
+  margin-inline: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.main-nav {
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+.main-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+.site-header .container {
+  width: min(calc(100% - clamp(2rem, 5vw, 4rem)), 1320px);
+}
+
+.hero {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.hero-grid {
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.quick-facts .fact {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  padding: 1.25rem clamp(1rem, 2vw, 1.6rem);
+}
+
+.section {
+  padding-block: clamp(4.5rem, 8vw, 7.25rem);
+}
+
+@media (max-width: 60rem) {
+  .main-nav {
+    gap: .75rem 1.25rem;
+  }
+
+  .main-nav a {
+    font-size: .88rem;
+  }
+
+  .quick-facts > .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-facts .fact:nth-child(3) {
+    border-inline-start: 0;
+  }
+
+  .quick-facts .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--color-rule);
+  }
+}
+
+@media (max-width: 40rem) {
+  .quick-facts > .facts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-facts .fact,
+  .quick-facts .fact:first-child {
+    min-height: 76px;
+    border-inline-start: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .quick-facts .fact:last-child {
+    border-bottom: 0;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .hero {
+    padding-block: 2.5rem 1.5rem;
+  }
+}
