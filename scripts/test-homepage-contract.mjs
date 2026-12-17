@@ -126,7 +126,7 @@ for (const heading of [
   "Find the difference.",
   "Make it matter.",
   "Strategy first. Everything else follows.",
-  "The most important work happens before the first line.",
+  "The important work happens before the first line.",
 ]) {
   assert.ok(content.includes(heading), `new homepage copy must include: ${heading}`);
 }
