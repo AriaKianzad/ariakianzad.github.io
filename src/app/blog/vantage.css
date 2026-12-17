@@ -10,7 +10,7 @@
   --blog-reader-paper: oklch(95.5% 0.008 75); --blog-reader-paper-2: oklch(99.5% 0.003 75); --blog-reader-paper-3: oklch(92% 0.010 75);
   --blog-reader-ink: oklch(21% 0.016 268); --blog-reader-ink-2: oklch(34% 0.018 266); --blog-reader-muted: oklch(47% 0.016 265);
   --blog-reader-rule: oklch(87.5% 0.009 75); --blog-reader-rule-2: oklch(62% 0.018 265);
-  --blog-accent-light: oklch(48% 0.12 274); --blog-accent-light-hi: oklch(42% 0.12 274); --blog-accent-light-ink: oklch(99% 0.003 75);
+  --blog-accent-light: oklch(48% 0.12 274); --blog-accent-light-hi: oklch(42% 0.12 274); --blog-accent-light-ink: oklch(99% 0.003 75); --reader-dark-accent-ink: oklch(19% 0.035 274);
   --blog-control-border-dark: oklch(49% 0.016 266); --blog-control-border-dark-hover: oklch(58% 0.018 266);
   --blog-control-border-light: oklch(62% 0.018 265); --blog-control-border-light-hover: oklch(48% 0.12 274);
 }
@@ -978,6 +978,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --color-rule-2:var(--reader-dark-line-strong);
   --color-accent:var(--reader-dark-accent);
   --color-accent-hi:var(--reader-dark-accent-soft);
+  --color-accent-ink:var(--reader-dark-accent-ink);
   --color-focus:var(--reader-dark-accent);
   --color-control-border:var(--blog-control-border-dark);
   --color-control-border-hover:var(--blog-control-border-dark-hover);
