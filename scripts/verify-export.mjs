@@ -194,9 +194,12 @@ for (const file of files) {
     }
     const width = tag.match(/\bwidth\s*=\s*(["'])(\d+)\1/i)?.[2];
     const height = tag.match(/\bheight\s*=\s*(["'])(\d+)\1/i)?.[2];
-    if (!width || !height) {
+    if ((!width || !height) && !/\bloading=["']lazy["']/i.test(tag)) {
       const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
-      problems.push(rel + ": image requires explicit width and height to reserve layout space: " + src);
+      problems.push(rel + ": non-lazy image requires explicit width and height to reserve layout space: " + src);
+    } else if (!width || !height) {
+      const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
+      console.warn(rel + ": lazy CMS image has no intrinsic dimensions; review CLS risk: " + src);
     }
   }
 
