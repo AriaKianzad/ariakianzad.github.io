@@ -624,7 +624,7 @@ nav[data-open] .menu-btn__icon::after { transform: rotate(-45deg); }
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: grid;
-  width: min(35rem, calc(100% - 2rem));
+  width: min(35rem, calc(100vw - 2rem));
   max-height: min(80vh, 420px);
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -768,7 +768,7 @@ nav[data-open] .menu-btn__icon::after { transform: rotate(-45deg); }
     right: max(0.75rem, env(safe-area-inset-right));
     bottom: max(0.75rem, env(safe-area-inset-bottom));
     min-height: 42px;
-    max-width: calc(100% - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
   }
 }
 

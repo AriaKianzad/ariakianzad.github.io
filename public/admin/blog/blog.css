@@ -1,6 +1,6 @@
 @font-face{font-family:Estedad;src:url("/Mian-e-Ma/assets/estedad-variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{color-scheme:light;--paper:#FBFBF7;--surface:#FFFFFF;--deep:#F0E8EB;--ink:#251B20;--soft:#5A4A51;--muted:#7D6D74;--line:#E9DFE3;--accent:#782C44;--danger:#a7463b;--green:#72530B;font-family:Estedad,Tahoma,sans-serif}
-*{box-sizing:border-box}html,body{overflow-x:clip;margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:14px/1.8 Estedad,Tahoma,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:14px/1.8 Estedad,Tahoma,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 .admin-root{min-height:100vh}.login-screen{min-height:100vh;display:grid;place-items:center;padding:40px 20px;position:relative;background:radial-gradient(circle at 12% 10%,rgba(120, 44, 68,.1),transparent 28rem),var(--paper)}
 .login-back{position:absolute;top:26px;inset-inline-start:36px;color:var(--soft);font-size:12px;text-decoration:none}.login-card{width:min(100%,440px);padding:42px 40px;border:1px solid var(--line);background:var(--surface);box-shadow:0 22px 70px rgba(37, 27, 32,.08)}
 .brand-line,.side-brand{display:flex;align-items:center;gap:12px}.brand-seal{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(37, 27, 32,.25);border-radius:50%;font-weight:800;color:var(--accent);letter-spacing:-.06em}
@@ -543,7 +543,7 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 
 @media(max-width:560px) {
   .sidebar {min-width:0;overflow:hidden}
-  .side-nav {min-width:0;max-width:calc(100% - 82px);flex:1 1 0;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .side-nav {min-width:0;max-width:calc(100vw - 82px);flex:1 1 0;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .side-nav::-webkit-scrollbar {display:none}
   .side-link {flex:0 0 auto;white-space:nowrap}
 }
@@ -664,10 +664,10 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 .editor-save-status{display:inline-flex;align-items:center;gap:7px;min-height:24px;color:var(--muted);font-size:10px}
 .editor-save-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#a18b61;flex:none}
 .editor-save-status[data-state="saved"]::before{background:#66836a}
-.editor-save-status[data-state="saving"]::before{background:#b18a35;animation:none}
+.editor-save-status[data-state="saving"]::before{background:#b18a35;animation:editor-save-pulse 1s ease-in-out infinite alternate}
 .editor-save-status[data-state="error"]{color:var(--danger)}
 .editor-save-status[data-state="error"]::before{background:var(--danger)}
-
+@keyframes editor-save-pulse{to{opacity:.35}}
 .editor-toolbar{position:sticky;top:0;z-index:18;display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-bottom:0;background:rgba(240,232,235,.97);backdrop-filter:blur(12px)}
 .editor-toolbar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .editor-toolbar-heading .kicker{margin:0}
@@ -797,7 +797,3 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
   .editor-richtext pre,.markdown-preview article pre{max-height:240px;margin:1.1em 0;padding:36px 10px 10px;font-size:12px}
   .editor-richtext pre code,.markdown-preview article pre code{font-size:11px;line-height:1.8}
 }
-
-.skip-link{position:fixed;z-index:10000;top:12px;inset-inline-start:12px;transform:translateY(-160%);padding:10px 14px;background:var(--accent);color:var(--paper);font-weight:700;text-decoration:none}
-.skip-link:focus{transform:translateY(0);outline:2px solid currentColor;outline-offset:3px}
-#main:focus{outline:none}

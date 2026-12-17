@@ -3,19 +3,15 @@ import { estedad, geistMono } from "./fonts";
 import { rootMetadata, socialImage } from "@/lib/metadata";
 import { site, socials, knowsAbout, rexo } from "@/lib/site";
 import { SiteChrome } from "@/components/SiteChrome";
-/* Base primitives → shared structure → retained page rules → canonical Vantage theme. */
 import "./globals.css";
 import "./chrome.css";
 import "./sections.css";
-import "./redesign.css";
-import "./identity.css";
-import "./vantage.css";
 
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#25242D",
-  colorScheme: "dark",
+  themeColor: "#FBFBF7",
+  colorScheme: "light",
 };
 
 const contentSecurityPolicy = `default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; frame-src https://challenges.cloudflare.com; img-src 'self' https://www.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://bkohdqwecnvbmeaiuyyx.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`;
