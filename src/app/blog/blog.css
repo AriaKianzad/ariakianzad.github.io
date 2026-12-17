@@ -1688,6 +1688,8 @@ body:has(.blog-theme) > main#main { display:contents; }
 }
 .blog-theme .blog-reading-time-unit {
   grid-area:unit;
+  font-size:12px;
+  color:var(--color-ink-2);
   direction:rtl;
   unicode-bidi:isolate;
   white-space:nowrap;
@@ -2285,7 +2287,7 @@ body:has(.blog-theme) .analytics-preferences:hover {
 }
 
 .blog-prose {
-  max-width: 72ch;
+  max-width: 60ch;
   font-size: clamp(17px, 1.15vw, 19px);
   line-height: 2.05;
   overflow-wrap: anywhere;
@@ -2937,7 +2939,7 @@ body:has(.blog-theme) .analytics-preferences:hover {
 
   .blog-theme .blog-article-grid.no-sidebar .blog-prose {
     width: 100%;
-    max-width: 72ch;
+    max-width: 60ch;
     margin-inline: auto;
   }
 

@@ -3,8 +3,8 @@
 :root {
   --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
-  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
-  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(55% 0.016 266);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: var(--color-ink); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
   --color-slot: oklch(21% 0.016 268); --paper-white: oklch(98% .004 90); --paper-white-2: oklch(95% .006 90); --paper-warm: oklch(96% .018 75); --paper-warm-2: oklch(93% .02 75); --paper-swatch-ink: oklch(20% .018 55); --paper-swatch-rule: oklch(86% .018 75); --overlay: oklch(7% .01 235 / .78);
   --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --paper:var(--color-paper); --surface:var(--color-paper-2); --deep:var(--color-paper-3);
@@ -17,7 +17,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 ::selection { color:var(--color-accent-ink); background:var(--color-accent); }
 body { font-family:var(--font-ui); font-weight:400; line-height:1.6; font-synthesis:none; }
 :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-ui); font-weight:500; letter-spacing:-.03em; }
-:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:2px solid var(--color-accent) !important; outline-offset:3px !important; box-shadow:none !important; }
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:3px solid var(--color-focus) !important; outline-offset:3px !important; box-shadow:none !important; }
 .login-screen { background:var(--color-paper); }
 .login-card,.editor-panel,.settings-panel,.post-panel,.modal,.media-panel,.content-panel,.stat-card,.sticky-panel,.panel,.editor-shell,.category-seo-card,.article-analytics-card,.ad-management-card { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
 .login-card { padding:clamp(1.5rem,3vw,2.5rem); }
@@ -181,7 +181,7 @@ td { color:var(--color-ink-2); }
 }
 
 /* Interactive controls meet non-text contrast without brightening decorative dividers. */
-:root { --color-control-border:oklch(49% 0.016 266); --color-control-border-hover:oklch(58% 0.018 266); }
+:root { --color-control-border:oklch(62% 0.016 266); --color-control-border-hover:oklch(70% 0.018 266); }
 :where(input,select,textarea,.login-card input,.field-label input,.field-label textarea,.field-label select,.editor-main textarea,.settings-section input,.settings-section select,.search-input,.list-toolbar select,.format-tools button,.button-light,.login-back,.back-button,.file-button,.ad-file-button,.ad-reset-clicks) { border-color:var(--color-control-border); }
 :where(input,select,textarea,button,.button,.side-link,.format-tools button):focus-visible { outline-color:var(--color-focus); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button-light,.back-button,.file-button,.ad-file-button,.ad-reset-clicks,.format-tools button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
@@ -235,3 +235,12 @@ td { color:var(--color-ink-2); }
 /* Rich-text quote surfaces keep their foreground contrast explicit. */
 .editor-richtext blockquote,
 .markdown-preview article blockquote { color:var(--color-ink); }
+
+/* Accessibility: keep the CMS login, form fields and rich-text surfaces legible. */
+#login-submit,.button-dark,.button-primary { background:var(--color-accent) !important; color:var(--color-accent-ink) !important; }
+.login-card input,.field-label input,.field-label textarea,.field-label select,.editor-main textarea,.settings-section textarea,.settings-section input:not([type=checkbox]):not([type=color]):not([type=range]),.settings-section select,.search-input input,.list-toolbar select { border-color:var(--color-control-border) !important; }
+.editor-richtext blockquote,.markdown-preview article blockquote { background:var(--color-paper-3) !important; color:var(--color-ink) !important; }
+.editor-richtext blockquote :is(p,span,strong,em),.markdown-preview article blockquote :is(p,span,strong,em) { color:var(--color-ink) !important; }
+
+:where(a,button,input,textarea,select,summary,[tabindex]):focus { outline:3px solid var(--color-focus) !important; outline-offset:3px !important; }
+.brand,.brand :where(strong,span,small),.brand-copy,.brand-copy :where(strong,span,small),.site-link { color:var(--color-ink) !important; opacity:1 !important; }

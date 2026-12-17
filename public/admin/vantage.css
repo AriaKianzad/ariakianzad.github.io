@@ -3,8 +3,8 @@
 :root {
   --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
-  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
-  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(55% 0.016 266);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: var(--color-ink); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
   --color-slot: oklch(21% 0.016 268); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --bg:var(--color-paper); --surface:var(--color-paper-2); --raised:var(--color-paper-3);
   --text:var(--color-ink); --soft:var(--color-ink-2); --muted:var(--color-muted);
@@ -108,7 +108,7 @@ th,td,td.number { font-size:12px; }
 .range-switch button { min-height:40px; font-size:12px; }
 :where(button,a,input):focus-visible { outline-offset:3px; }
 
-:root { --color-control-border:oklch(49% 0.016 266); --color-control-border-hover:oklch(58% 0.018 266); }
+:root { --color-control-border:oklch(62% 0.016 266); --color-control-border-hover:oklch(70% 0.018 266); }
 :where(input,select,textarea,.login-card input,.button.secondary,.button.quiet,.range-switch,.range-switch button,.status-pill) { border-color:var(--color-control-border); }
 :where(input,select,textarea):hover:not(:disabled),:where(.button.secondary,.button.quiet,.range-switch button):hover:not(:disabled) { border-color:var(--color-control-border-hover); }
 
@@ -149,3 +149,12 @@ button[type="submit"],
 :where(.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count,.metric-value,.number,.numeric,.count,.category-manager-count,.editor-word-count,.article-analytics-metric,.article-analytics-summary,.article-analytics-metrics) {
   font-variant-numeric:tabular-nums;
 }
+
+/* Accessibility: maintain contrast for active controls and focus states. */
+.section-index { color:var(--color-ink-2) !important; opacity:1; }
+.range-switch button[aria-pressed="true"],.range-switch button.active { background:var(--color-paper-3) !important; color:var(--color-ink) !important; box-shadow:inset 0 -2px 0 var(--color-accent) !important; }
+.button.primary,.button-primary,.primary-button,button[type="submit"] { background:var(--color-accent) !important; color:var(--color-accent-ink) !important; }
+.login-card input,.field-label input,.field-label textarea,.field-label select { border-color:var(--color-control-border) !important; }
+
+:where(a,button,input,select,textarea):focus { outline:3px solid var(--color-ink) !important; outline-offset:3px !important; }
+.brand,.brand :where(strong,span,small),.brand-copy,.brand-copy :where(strong,span,small),.site-link { color:var(--color-ink) !important; opacity:1 !important; }
