@@ -1444,9 +1444,10 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-card-image img,") &&
 
 
 
-assert.ok(blogVantageCss.includes(".blog-theme :is(h1) { font-weight:600 !important; }") &&
-  blogVantageCss.includes(".blog-theme :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button"),
-  "blog display, body emphasis and controls must stay within the three-weight Dusk type system");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-copy h1") &&
+  blogVantageCss.includes("font-weight: 600;") &&
+  blogVantageCss.includes(".blog-theme .blog-prose-content h2"),
+  "blog H1 must lead internal headings with a distinct display weight");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-category-filters button[aria-pressed=\"true\"]") &&
   blogVantageCss.includes("background:transparent !important;") &&
   blogVantageCss.includes(".blog-theme .blog-reading-themes button.is-active"),
@@ -1469,13 +1470,13 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-reading-tools button { min-
 assert.ok(blogVantageCss.includes(".blog-theme .blog-article-main .blog-prose-content :is(hr, .blog-divider)") &&
   blogVantageCss.includes("display:none !important"),
   "decorative horizontal rules must be removed from article reading content");
-assert.ok(bookVantageCss.includes(":where(h1) { font-weight:600 !important; }") &&
+assert.ok(bookVantageCss.includes(".hero h1 { font-weight:600; }") &&
+  bookVantageCss.includes(".section-heading { font-weight:500; }") &&
   bookVantageCss.includes("color:var(--color-ink-2) !important"),
   "book headings and body copy must use the Dusk hierarchy and readable slate text");
-assert.ok(bookPageSource.includes('<p class="hero-subtitle"><strong>«میانِ ما»</strong> درباره شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفیه؛') &&
-  !bookPageSource.includes('<p class="hero-description">') &&
-  !bookPageSource.includes('<span class="hero-description">'),
-  "book hero supporting copy must remain one concise semantic paragraph");
+assert.ok(bookPageSource.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
+  bookPageSource.includes('<p class="hero-description">«میانِ ما» درباره شناخت رابطه و مسئولیت عاطفیه؛'),
+  "book hero must preserve its separate subtitle and descriptive paragraph");
 
 assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100% !important;") && blogVantageCss.includes("margin-inline:0 !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
   "archive hero must use a full-bleed visual backdrop behind its copy");
