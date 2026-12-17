@@ -14,10 +14,10 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `/`
 
-- [ ] `.editorconfig` — pending review
-- [ ] `.gitattributes` — pending review
-- [ ] `.gitignore` — pending review
-- [ ] `.nvmrc` — pending review
+- [x] `.editorconfig` — reviewed
+- [x] `.gitattributes` — reviewed
+- [x] `.gitignore` — reviewed
+- [x] `.nvmrc` — reviewed
 - [ ] `README.md` — pending review
 - [ ] `SECURITY.md` — pending review
 - [ ] `design.md` — pending review
@@ -26,11 +26,11 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `next.config.ts` — reviewed
 - [ ] `package-lock.json` — pending review
 - [x] `package.json` — reviewed
-- [ ] `tsconfig.json` — pending review
+- [x] `tsconfig.json` — reviewed
 
 ### `.github`
 
-- [ ] `.github/dependabot.yml` — pending review
+- [x] `.github/dependabot.yml` — reviewed
 
 ### `.github/workflows`
 
@@ -221,16 +221,16 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 ### `supabase`
 
 - [ ] `supabase/README.md` — pending review
-- [ ] `supabase/config.toml` — pending review
+- [x] `supabase/config.toml` — reviewed
 
 ### `supabase/functions/blog-ad-click`
 
-- [ ] `supabase/functions/blog-ad-click/deno.json` — pending review
+- [x] `supabase/functions/blog-ad-click/deno.json` — reviewed
 - [ ] `supabase/functions/blog-ad-click/index.ts` — pending review
 
 ### `supabase/functions/blog-admin`
 
-- [ ] `supabase/functions/blog-admin/deno.json` — pending review
+- [x] `supabase/functions/blog-admin/deno.json` — reviewed
 - [ ] `supabase/functions/blog-admin/index.ts` — pending review
 
 ### `supabase/functions/blog-contact`
@@ -239,12 +239,12 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `supabase/functions/download-stats`
 
-- [ ] `supabase/functions/download-stats/deno.json` — pending review
+- [x] `supabase/functions/download-stats/deno.json` — reviewed
 - [ ] `supabase/functions/download-stats/index.ts` — pending review
 
 ### `supabase/functions/site-analytics`
 
-- [ ] `supabase/functions/site-analytics/deno.json` — pending review
+- [x] `supabase/functions/site-analytics/deno.json` — reviewed
 - [ ] `supabase/functions/site-analytics/index.ts` — pending review
 
 ### `supabase/migrations`
@@ -353,3 +353,9 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - Actual SECURITY DEFINER function definitions retain explicit search-path settings; the final hardening migration sets empty search paths on the five project-owned functions and relies on schema-qualified references.
 - Browser-role grants in the early CMS migration are explicitly revoked by the following deny-browser-access migration; the public data boundary is the approved RPC, while private rate-limit and click-count tables remain restricted.
 - No database migration was applied to production as part of this cleanup.
+### Repository and runtime configuration sweep
+
+- Reviewed editor/line-ending settings, ignore rules, Node version pin, TypeScript configuration, Dependabot schedules, Supabase function config and all four committed Deno import maps.
+- `tsconfig.json` explicitly excludes `supabase/functions/**`; the repository's npm type-check therefore does not type-check Edge Function sources. The Supabase contract test checks important source invariants, but this is not equivalent to `deno check`.
+- Four functions pin `@supabase/supabase-js` to `2.119.2` in `deno.json`; there are no per-function `deno.lock` files. The standalone `blog-contact` function has no external package import and no `deno.json`.
+- No runtime or dependency configuration was changed. A Deno lock/check workflow is a separate reproducibility/CI improvement and remains deferred until the Deno toolchain can be verified.
