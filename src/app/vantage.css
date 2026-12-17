@@ -7,6 +7,15 @@
   --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(55% 0.016 266);
   --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: var(--color-ink);
   --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --color-well-2: oklch(92% 0.010 75); --color-well-ink: oklch(21% 0.016 268);
+  /* Bridge retained legacy page rules onto the active Dusk palette. */
+  --bg:var(--color-paper); --bg-soft:var(--color-paper-2); --bg-raised:var(--color-paper-3);
+  --paper:var(--color-paper); --paper-light:var(--color-paper-2); --paper-deep:var(--color-paper-3);
+  --ink:var(--color-ink); --ink-soft:var(--color-ink-2); --muted:var(--color-muted);
+  --line:var(--color-rule); --line-strong:var(--color-rule-2);
+  --accent:var(--color-accent); --accent-soft:var(--color-accent-hi); --accent-dark:var(--color-accent-ink);
+  --panel-dark:var(--color-paper-2); --panel-dark-soft:var(--color-paper-3);
+  --panel-ink:var(--color-ink); --panel-ink-soft:var(--color-ink-2); --panel-muted:var(--color-muted); --panel-line:var(--color-rule);
+  --signal:var(--color-accent-2); --signal-soft:var(--color-accent-hi); --signal-dark:var(--color-accent-ink);
   --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px;
   --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
   --point-lo: oklch(42% 0.035 268); --point-mid: oklch(70% 0.025 262); --point-hi: oklch(94% 0.008 75);
