@@ -573,3 +573,6 @@ a:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 
 /* Accessibility: keep section indices legible over the dark editorial surfaces. */
 .section-index { color:var(--color-ink-2); opacity:1; }
+
+/* Also expose focus when assistive technology or scripts move focus programmatically. */
+:where(a,button,input,textarea,select,summary,[tabindex]):focus { outline:3px solid var(--color-ink); outline-offset:4px; }
