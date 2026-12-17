@@ -301,5 +301,5 @@
 
 /* UI/UX audit: keep navigation, captions and supporting copy comfortably readable. */
 :where(.brand-copy small,.hero-note,.visual-caption,.fact span,.section-kicker,.note-small,.credit-label,.footer-bottom,.hero-index,.main-nav a) {
-  font-size: max(12px, .82em);
+  font-size: max(12px, .82em) !important;
 }
