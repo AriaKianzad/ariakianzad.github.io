@@ -43,9 +43,9 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `assets-src`
 
-- [ ] `assets-src/Estedad-Regular.ttf` — pending review
-- [ ] `assets-src/Estedad-SemiBold.ttf` — pending review
-- [ ] `assets-src/aria-kianzad-favicon.png` — pending review
+- [x] `assets-src/Estedad-Regular.ttf` — binary asset reviewed; preserve source and license
+- [x] `assets-src/Estedad-SemiBold.ttf` — binary asset reviewed; preserve source and license
+- [x] `assets-src/aria-kianzad-favicon.png` — binary asset reviewed; preserve source and license
 
 ### `assets-src/icons`
 
@@ -76,7 +76,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `public/blog-listing.js` — read
 - [x] `public/blog-reading-tools.js` — read
 - [x] `public/boot.js` — reviewed
-- [ ] `public/brand-logo.png` — pending review
+- [x] `public/brand-logo.png` — binary asset reviewed; preserve source and license
 - [ ] `public/favicon.svg` — pending review
 - [ ] `public/hero-signal-fallback.svg` — pending review
 - [ ] `public/llms.txt` — pending review
@@ -85,10 +85,10 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 ### `public/Mian-e-Ma/assets`
 
 - [ ] `public/Mian-e-Ma/assets/OFL.txt` — pending review
-- [ ] `public/Mian-e-Ma/assets/estedad-variable.woff2` — pending review
-- [ ] `public/Mian-e-Ma/assets/mian-e-ma-cover-v2.webp` — pending review
-- [ ] `public/Mian-e-Ma/assets/mian-e-ma-lineart.webp` — pending review
-- [ ] `public/Mian-e-Ma/assets/rexo-agency-logo-white.png` — pending review
+- [x] `public/Mian-e-Ma/assets/estedad-variable.woff2` — binary asset reviewed; preserve source and license
+- [x] `public/Mian-e-Ma/assets/mian-e-ma-cover-v2.webp` — binary asset reviewed; preserve source and license
+- [x] `public/Mian-e-Ma/assets/mian-e-ma-lineart.webp` — binary asset reviewed; preserve source and license
+- [x] `public/Mian-e-Ma/assets/rexo-agency-logo-white.png` — binary asset reviewed; preserve source and license
 
 ### `public/Mian-e-Ma`
 
@@ -190,8 +190,8 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `src/app/fonts`
 
-- [ ] `src/app/fonts/estedad-variable.woff2` — pending review
-- [ ] `src/app/fonts/geist-mono-latin.woff2` — pending review
+- [x] `src/app/fonts/estedad-variable.woff2` — binary asset reviewed; preserve source and license
+- [x] `src/app/fonts/geist-mono-latin.woff2` — binary asset reviewed; preserve source and license
 
 ### `src/client`
 
@@ -315,7 +315,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - No visual browser QA has been performed in this campaign.
 ## Audit checkpoint — 2026-12-17
 
-- Current branch inventory: **168 tracked files** (the original 164-file baseline plus campaign records and the shared helper); **28 SQL migrations**; **10 binary font/image assets**; the rest include source, tests, static content, documentation and configuration.
+- Current branch inventory: **169 tracked files** (the original 164-file baseline plus campaign records and the shared helper); **28 SQL migrations**; **10 binary font/image assets**; the rest include source, tests, static content, documentation and configuration.
 - Full-read/review checkboxes are updated only for files actually read in full. Additional files were structurally triaged but remain unchecked until their full review is completed.
 - The 28 existing migrations were inspected for schema changes, RLS, grants/revokes, SECURITY DEFINER functions, search paths and data backfills. No historical migration was edited or applied.
 - The five Edge Function sources were structurally reviewed. No auth, rate-limit, CORS, token, or RPC behavior was changed.
@@ -368,3 +368,11 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - `tsconfig.json`: enable `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns` and `noFallthroughCasesInSwitch`. CI type-check and lint passed with these stricter checks in run #1378; the subsequent full run #1382 also passed.
 - Legacy category redirect: the inline `<style>` block was incompatible with its own `style-src 'self'` CSP. Move its styles and Estedad @font-face to a same-origin CSS file, remove the duplicate favicon declaration, and add regression assertions.
 - CI run #1381 stopped at a duplicate test-fixture declaration (not a site/build failure). The duplicate was removed; run [#1382](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50090323398) passed the full test suite, type-check, lint, build, export verification and smoke test.
+
+### Binary assets and editorial documentation sweep
+
+- Current inventory is **169 tracked files**: 10 binary font/image assets, 28 SQL migrations, 127 code/config/content-extension files, and the remaining project metadata/documentation/empty markers.
+- All 10 binary assets were inspected by path, size and source/license mapping and deliberately skipped for byte-level refactoring. The source favicon and public brand logo are byte-identical (SHA-1 `ef7338e3c1c343fb123e3a7863cce7264c78271d`); the book and Next.js Estedad variable font copies are byte-identical (SHA-1 `01db924b1aa7dea3ab62814d50e73440957df7d3`). These are intentional distribution copies for separate static surfaces.
+- Font licenses are present for Estedad and Geist Mono; the standalone book keeps its own Estedad OFL copy alongside its font.
+- The old Persian category path is an intentional noindex redirect to the stable English category route, not a dead duplicate page. Its CSP-blocked inline styling has now been moved to the new same-origin `public/blog/category/legacy-redirect.css`.
+- The site design document explicitly preserves the pre-redesign identity, Next.js static export and standalone microsites; no visual or architectural redesign is part of this cleanup.
