@@ -17,9 +17,34 @@ if (marker < 0) {
 }
 
 const start = output.indexOf("[", marker);
-const end = output.lastIndexOf("]");
-if (start < 0 || end < start) {
+if (start < 0) {
   throw new Error("Hallmark JSON findings are missing or incomplete.");
+}
+
+let depth = 0;
+let inString = false;
+let escaped = false;
+let end = -1;
+for (let index = start; index < output.length; index += 1) {
+  const character = output[index];
+  if (inString) {
+    if (escaped) escaped = false;
+    else if (character === "\\") escaped = true;
+    else if (character === '"') inString = false;
+    continue;
+  }
+  if (character === '"') inString = true;
+  else if (character === "[") depth += 1;
+  else if (character === "]") {
+    depth -= 1;
+    if (depth === 0) {
+      end = index;
+      break;
+    }
+  }
+}
+if (end < start) {
+  throw new Error("Hallmark JSON findings are incomplete.");
 }
 
 let findings;
