@@ -123,10 +123,15 @@ export function readingTime(content:string,language:"fa"|"en"="fa"){
   const words=readable.match(/[\p{L}\p{N}]+(?:[\p{M}\u200c'’.-]*[\p{L}\p{N}]+)*/gu)?.length||0;
   return Math.max(1,Math.ceil(words/(language==="fa"?180:220)));
 }
-export function formatBlogDateParts(value:string|Date|null|undefined,language:"fa"|"en"="fa"){
-  if(language!=="fa"||!value)return null;
+function parseBlogDate(value:string|Date|null|undefined):Date|null{
+  if(!value)return null;
   const date=value instanceof Date?value:new Date(value);
-  if(!Number.isFinite(date.getTime()))return null;
+  return Number.isFinite(date.getTime())?date:null;
+}
+export function formatBlogDateParts(value:string|Date|null|undefined,language:"fa"|"en"="fa"){
+  if(language!=="fa")return null;
+  const date=parseBlogDate(value);
+  if(!date)return null;
   const parts=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
     year:"numeric",month:"short",day:"numeric",timeZone:"Asia/Tehran",
   }).formatToParts(date);
@@ -135,9 +140,8 @@ export function formatBlogDateParts(value:string|Date|null|undefined,language:"f
   return {day:values.day,month:values.month,year:values.year};
 }
 export function formatBlogDate(value:string|Date|null|undefined,language:"fa"|"en"="fa"){
-  if(!value)return "—";
-  const date=value instanceof Date?value:new Date(value);
-  if(!Number.isFinite(date.getTime()))return "—";
+  const date=parseBlogDate(value);
+  if(!date)return "—";
   return new Intl.DateTimeFormat(language==="fa"?"fa-IR-u-ca-persian":"en-US",{
     year:"numeric",month:"short",day:"numeric",
     timeZone:language==="fa"?"Asia/Tehran":"UTC",
