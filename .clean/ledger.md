@@ -400,11 +400,13 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - No tracked file is left untriaged. The remaining `[~]` items are structurally reviewed but still require deep review; this does not mean the entire code audit is complete.
 ## Security and dependency findings — deferred for a dedicated batch
 
-- **MEDIUM — public error detail exposure:** `supabase/functions/blog-contact/index.ts` returns `error.message` from its outer catch to an unauthenticated public caller. Expected validation and service-unavailable messages are intentionally localized, but unexpected fetch/runtime errors can expose internal diagnostics. The Gmail relay itself returns localized errors. Do not change this response contract without a Deno-level test and a user-facing error-state check; recommend introducing typed validation/service errors and a generic public fallback while keeping details in server logs.
+- **RESOLVED — public error detail exposure:** `supabase/functions/blog-contact/index.ts` now distinguishes typed public validation/service errors from unexpected runtime failures. Expected localized validation messages remain unchanged; unexpected failures are logged server-side and return a generic 502 response without exposing runtime diagnostics. Regression source-contract coverage was added in `scripts/test-supabase-contract.mjs`.
 - **LOW — admin-only diagnostic exposure:** `blog-admin` and `site-analytics` return internal error messages to an authenticated dashboard session. This is a narrower trust boundary than the public contact endpoint; review separately with Deno tests.
 - **MEDIUM — lint toolchain peer mismatch:** CI dependency installation reports ESLint 10.13.0 while several eslint-config-next transitive plugins declare peer support through ESLint 9. Current ESLint execution passes, but the dependency tree is not peer-clean. Do not downgrade/upgrade as part of this behavior-preserving cleanup without a separate compatibility check.
 - **LOW — dependency advisory:** CI npm installation reports one moderate-severity advisory; the configured audit threshold does not fail on moderate severity. Exact advisory details were not available from the successful audit step, so no package or fix is asserted. Run a focused dependency audit before changing the lockfile.
+- **RESOLVED — unbounded public click body read:** `supabase/functions/blog-ad-click/index.ts` now consumes the request stream with a 1 KB cap, cancels oversized streams, and returns 413 for a confirmed size violation. A source-contract guard was added. This closes the missing-Content-Length path without changing valid beacon payloads.
 - CI run [#1386](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50091109246) passed after the inventory was fully triaged.
+- Latest security-fix commits: `035e7df` / `e9f5936` (contact error redaction and contract test), `1024a74` / `63ca7fa` (streaming size guard and contract test). Latest full CI for the final branch head is pending; earlier runs were cancelled by newer pushes, not failures.
 ### Deep review closure — documentation, hero and rendering boundaries
 
 - Fully read the architecture, security, design, hosting, Supabase and Gmail-relay documentation. Corrected two documentation inaccuracies: the cPanel checklist's obsolete navigation/social labels and the Supabase README's overbroad claim that every Edge Function has a Deno import map.
@@ -415,3 +417,18 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 ### Route and static metadata review
 
 - Fully reviewed the robots, sitemap, RSS, blog layout, blog 404 and contact-page/form routes. Their static generation, crawlability, canonical handling, RSS escaping, published-snapshot usage and progressive-enhancement form structure remain consistent with the existing contracts. No route or content behavior was changed in this review.
+
+
+### Batch 5 — public endpoint hardening (MEDIUM / LOW security fixes)
+
+- `supabase/functions/blog-contact/index.ts`: typed validation/service errors retain their existing localized response messages; unexpected runtime/network failures now return a generic public 502 while diagnostic detail stays in server logs.
+- `supabase/functions/blog-ad-click/index.ts`: enforce the 1 KB body limit while streaming, so a missing or inaccurate Content-Length cannot cause an unbounded request.text() allocation.
+- Added regression assertions to `scripts/test-supabase-contract.mjs` for both safeguards.
+- Commits: `035e7df36c7d103a429026f83ed318bb8a05d8ae`, `e9f5936e08aa284694deda25f29ec61d3ff86a74`, `1024a746a4a76daa0703575cda577ed16b43249f`, `63ca7faff7a958ff9183c8c80cc7860a78d54c93`.
+- Verification: the latest CI run includes the Supabase contract test and is pending completion of type-check, lint, static build, export checks and smoke test. Deno runtime type-check remains unavailable in the current workflow and is explicitly not claimed.
+
+### Additional deep review coverage
+
+- Fully read `src/lib/blog-markdown.ts` and `public/admin/blog/editor-core.js`; retained the existing URL allow-list, HTML escaping, editor history, selection restoration, undo/redo, and sanitizer boundaries. No architectural extraction was justified.
+- Fully read the root metadata/site configuration, homepage composition, shared chrome and icon components, RSS route, robots/sitemap generation, contact form structure and book page source. No design, route, or editorial content changes were introduced.
+- The book microsite remains a standalone static HTML/CSS surface. Its schema, PDF release link, canonical metadata, accessible landmarks and progressive enhancement were reviewed; its typography and visual styling were not rewritten.
