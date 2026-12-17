@@ -807,3 +807,22 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 .skip-link{position:fixed;z-index:10000;top:12px;inset-inline-start:12px;transform:translateY(-160%);padding:10px 14px;background:var(--accent);color:var(--surface);font-weight:700;text-decoration:none}
 .skip-link:focus{transform:translateY(0);outline:2px solid currentColor;outline-offset:3px}
 #main:focus{outline:none}
+
+
+/* UI/UX audit: editor metadata and form guidance remain legible at every viewport. */
+:where(
+  .login-card form label,.field-label,.field-label small,.button,.form-message,
+  .text-button,.security-note,.side-link small,.sidebar-bottom a,.sidebar-bottom button,
+  .workspace-user,.workspace-user button,.page-heading p,.stat-card span,.stat-card small,
+  .inline-link,.post-row-sub,.post-row-actions button,.status-badge,.overview-note strong,
+  .overview-note p,.back-button,.format-tools button,.editor-tab,.check-row,
+  .seo-checklist>strong,.seo-checklist li,.editor-checks li,.publish-meta,.help-text,
+  .media-preview,.file-button,.theme-options label,.toast,.side-link,.workspace-crumb,
+  .paste-hint,.link-settings-heading span,.link-manager-details strong,
+  .link-manager-details small,.link-manager-controls label
+) {
+  font-size: max(12px, .82em) !important;
+}
+.editor-richtext pre code,.markdown-preview article pre code {
+  font-size: 12px;
+}

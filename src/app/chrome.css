@@ -855,3 +855,9 @@ nav[data-open] .menu-btn__icon::after { transform: rotate(-45deg); }
     align-items: flex-start;
   }
 }
+
+
+/* UI/UX audit: functional navigation and persistent utility text remain readable. */
+:where(.wordmark__copy small,.site-nav__link,.header-cta,.menu-btn__label,.site-footer__legal,.back-to-top,.analytics-preferences) {
+  font-size: max(12px, .78em) !important;
+}
