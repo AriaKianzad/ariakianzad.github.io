@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { Script, runInNewContext } from "node:vm";
 import ts from "typescript";
+import { decodeHtmlEntities, walkHtmlFiles } from "./lib/static-html.mjs";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+assert.equal(decodeHtmlEntities("&amp;&quot;&#39;&lt;&gt;"), "&\"'<>", "shared HTML entity decoding must preserve the previous exporter behavior");
+assert.ok(walkHtmlFiles("public").includes("public/admin/index.html"), "shared HTML traversal must find nested static HTML documents");
 const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
   listingPage, articlePage, categoryPage, rssRoute, blogCss, adminHtml, adminCss,
@@ -66,6 +70,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
   read("assets-src/icons/telegram.svg"),
 ]);
 
+const staticHtmlUtils = await read("scripts/lib/static-html.mjs");
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogVantageCss = await read("src/app/blog/blog.css");
 const blogChromeCss = await read("src/app/chrome.css");
@@ -367,6 +372,7 @@ const notFoundCss = await read("src/app/not-found.css");
 const blogNotFound = await read("src/app/blog/not-found.tsx");
 const legacyCategoryMigration = await read("supabase/migrations/20261123202602_cleanup_legacy_persian_blog_category.sql");
 const legacyCategoryRedirect = await read("public/blog/category/برند-و-کسب‌وکار/index.html");
+const legacyCategoryRedirectCss = await read("public/blog/category/legacy-redirect.css");
 new Script(contactBrowserScript, { filename: "public/blog-contact.js" });
 new Script(googleContactScript, { filename: "integrations/google-apps-script/blog-contact.gs" });
 const scripts = JSON.parse(packageJson).scripts;
@@ -381,6 +387,8 @@ assert.ok(/resize\(\s*1200\s*,\s*630\s*,/.test(imageScript), "social images must
 assert.ok(imageScript.includes("sharp(") && imageScript.includes("jpeg({quality:88"), "social images must be optimized in the build");
 assert.ok(imageScript.includes("trustedMediaUrl") && imageScript.includes('url.origin!==MEDIA_ORIGIN') && imageScript.includes('url.protocol!=="https:"') && imageScript.includes('redirect:"error"') && imageScript.includes("MAX_MEDIA_BYTES"), "social preview generation must fetch only bounded images from the project's public blog-media bucket");
 assert.ok(dataSource.includes("readFileSync"), "blog data must be loaded at build time, not per public request");
+assert.ok(legacyCategoryRedirect.includes('rel="stylesheet" href="/blog/category/legacy-redirect.css"') && !legacyCategoryRedirect.includes("<style>") && legacyCategoryRedirect.includes("style-src 'self'"), "legacy category redirect must load same-origin CSS compatible with its strict CSP");
+assert.ok(legacyCategoryRedirectCss.includes("@font-face") && legacyCategoryRedirectCss.includes("Mian-e-Ma/assets/estedad-variable.woff2"), "legacy category redirect styles must load the local Estedad font under the existing font-src policy");
 
 assert.ok(listingPage.includes("getBlogPosts()") && listingPage.includes("BlogListingClient"), "the blog archive must be server-rendered with client search controls");
 assert.ok(listingScript.includes("data-blog-listing") && listingScript.includes("includes(activeCategory)") && listingScript.includes("visibleLimit += pageSize"), "standalone listing script must provide search, category filtering and load-more behavior");
@@ -1092,7 +1100,8 @@ assert.ok(rootLayout.includes("style-src 'self';") &&
   !rootLayout.includes("getBlogInlineStyleHashes") &&
   !rootLayout.includes("'unsafe-inline'") &&
   stripRuntime.includes("const pageHashes = new Set();") &&
-  stripRuntime.includes("function decodeHtmlEntities(value)") &&
+  stripRuntime.includes('from "./lib/static-html.mjs"') &&
+  staticHtmlUtils.includes("export function decodeHtmlEntities(value)") &&
   stripRuntime.includes("const normalized = decodeHtmlEntities(csp)") &&
   stripRuntime.includes('createHash("sha256").update(match[1], "utf8").digest("base64")') &&
   stripRuntime.includes("if (pageHashes.size > 0) html = addHashesToPageMeta") &&

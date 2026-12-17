@@ -13,10 +13,7 @@ export function getBlogThemeStyles(settings: BlogSettings): string {
 }
 
 export function getBlogArticleStyles(post: BlogPost, settings: BlogSettings): string {
-  const configuredLineHeight = Number(settings.body_line_height);
-  const persianLineHeight = Number.isFinite(configuredLineHeight)
-    ? Math.min(2.4, Math.max(1.6, configuredLineHeight))
-    : 1.95;
+  const persianLineHeight = boundedNumber(settings.body_line_height, 1.6, 2.4, 1.95);
   const articleLineHeight = post.language === "fa" ? persianLineHeight : 1.7;
   const paragraphGap = post.language === "fa" ? articleLineHeight * 1.05 : 1.45;
   return `.blog-article-main{--post-accent:var(--blog-accent);--blog-line-height:${articleLineHeight};--blog-paragraph-gap:${paragraphGap}em}`;

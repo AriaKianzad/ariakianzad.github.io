@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "Estedad";
+  src: url("/Mian-e-Ma/assets/estedad-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #FBFBF7;
+  color: #251B20;
+  font: 16px/2 "Estedad", Tahoma, sans-serif;
+}
+
+main {
+  width: min(560px, 100%);
+  text-align: center;
+}
+
+p {
+  color: #5A4A51;
+}
+
+a {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #782C44;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+}

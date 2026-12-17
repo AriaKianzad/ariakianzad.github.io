@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getBlogSettings } from "@/lib/blog-data";
-import { socials } from "@/lib/site";
+import { socials, type SocialId } from "@/lib/site";
 import { SocialIcon } from "@/components/icons";
 
-function BlogSocialIcon({ id }: { id: string }) {
+function BlogSocialIcon({ id }: { id: SocialId }) {
   if (id !== "telegram") return <SocialIcon id={id} />;
 
   return (
@@ -23,7 +23,7 @@ function BlogSocialIcon({ id }: { id: string }) {
   );
 }
 
-const socialLabels: Record<string, string> = {
+const socialLabels: Record<SocialId, string> = {
   youtube: "یوتیوب", instagram: "اینستاگرام", linkedin: "لینکدین", x: "ایکس", unsplash: "آنسپلیش", telegram: "تلگرام",
 };
 
@@ -65,7 +65,7 @@ export function BlogFooter() {
           </nav>
           <div className="blog-socials" aria-label="شبکه‌های اجتماعی">
             {socials.map((entry) => (
-              <a key={entry.id} href={entry.href} target="_blank" rel="noopener noreferrer" aria-label={socialLabels[entry.id] || "شبکۀ اجتماعی"} title={socialLabels[entry.id] || "شبکۀ اجتماعی"}>
+              <a key={entry.id} href={entry.href} target="_blank" rel="noopener noreferrer" aria-label={socialLabels[entry.id]} title={socialLabels[entry.id]}>
                 <BlogSocialIcon id={entry.id} />
               </a>
             ))}

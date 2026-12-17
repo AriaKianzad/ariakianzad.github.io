@@ -51,18 +51,11 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { walkHtmlFiles, decodeHtmlEntities } from "./lib/static-html.mjs";
 
 const outDir = join(process.cwd(), "out");
 
-const walk = (dir) => {
-  const files = [];
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) files.push(...walk(path));
-    else if (name.endsWith(".html")) files.push(path);
-  }
-  return files;
-};
+
 
 /** Inline scripts, except JSON-LD data blocks (data, not code: always kept). */
 const INLINE_SCRIPT =
@@ -84,23 +77,11 @@ const STYLE_BLOCK = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g;
  */
 const NEXT_INLINE = /\bself\.__next_f\b|globalThis\s*\[\s*["']TURBOPACK["']\s*\]/;
 
-const files = walk(outDir);
+const files = walkHtmlFiles(outDir);
 const hashes = new Set();
 
 const CSP_META_TAG = /<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i;
 
-function decodeHtmlEntities(value) {
-  let decoded = value;
-  for (let pass = 0; pass < 3; pass += 1) {
-    decoded = decoded
-      .replace(/&amp;/gi, "&")
-      .replace(/&#x27;|&#39;/gi, "'")
-      .replace(/&quot;/gi, '"')
-      .replace(/&lt;/gi, "<")
-      .replace(/&gt;/gi, ">");
-  }
-  return decoded;
-}
 
 function addHashesToCsp(csp, values) {
   const normalized = decodeHtmlEntities(csp);

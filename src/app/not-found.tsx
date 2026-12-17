@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import NotFoundContent from "./NotFoundContent";
-import "./not-found.css";
 
 const notFoundTitle = "Page not found | Aria Kianzad";
 const notFoundDescription = "The page you requested could not be found.";

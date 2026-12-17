@@ -41,6 +41,38 @@ function serviceKey(): string {
   return secret("SUPABASE_SERVICE_ROLE_KEY");
 }
 
+class PayloadTooLargeError extends Error {}
+
+async function readLimitedBody(request: Request): Promise<string> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BODY_BYTES) {
+        try { await reader.cancel(); } catch { /* The size limit still takes precedence. */ }
+        throw new PayloadTooLargeError();
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
+
 function trustedClientIp(request: Request): string | null {
   // Only trust Cloudflare's managed ingress header. A missing address must
   // not merge every visitor into one shared fingerprint.
@@ -82,11 +114,7 @@ Deno.serve(async (request: Request) => {
     const declaredSize = Number(request.headers.get("content-length") || 0);
     if (declaredSize > MAX_BODY_BYTES) return json({ error: "Request too large." }, 413);
 
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-      return json({ error: "Request too large." }, 413);
-    }
-
+    const rawBody = await readLimitedBody(request);
     const parsed = JSON.parse(rawBody) as unknown;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return json({ error: "Invalid request body." }, 400);
@@ -123,7 +151,10 @@ Deno.serve(async (request: Request) => {
 
     // Do not expose the absolute click total publicly; only the admin panel can read it.
     return json({ ok: true, counted: data !== null && data !== undefined }, 202);
-  } catch {
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) {
+      return json({ error: "Request too large." }, 413);
+    }
     return json({ error: "Invalid click request." }, 400);
   }
 });

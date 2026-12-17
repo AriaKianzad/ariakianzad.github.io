@@ -24,24 +24,24 @@
     const pageSize = Math.max(1, Number(widget.dataset.pageSize) || 9);
     let activeCategory = "";
     let visibleLimit = pageSize;
-    let matches = cards;
     widget.classList.add("blog-listing-enhanced");
 
     const render = () => {
       const needle = normalize(search?.value);
-      matches = cards.filter((card) => {
+      const matches = cards.filter((card) => {
         const categorySlugs = (card.dataset.categorySlugs || "").split(/\s+/).filter(Boolean);
         const matchesCategory = !activeCategory || categorySlugs.includes(activeCategory);
         const matchesText = !needle || normalize(card.dataset.searchText).includes(needle);
         return matchesCategory && matchesText;
       });
+      const matchingCards = new Set(matches);
       let shown = 0;
       for (const card of matches) {
         const visible = shown < visibleLimit;
         card.hidden = !visible;
         if (visible) shown += 1;
       }
-      for (const card of cards) if (!matches.includes(card)) card.hidden = true;
+      for (const card of cards) if (!matchingCards.has(card)) card.hidden = true;
       if (results) results.textContent = matches.length.toLocaleString("fa-IR") + " نوشته";
       if (empty) empty.hidden = matches.length > 0;
       if (moreWrap) moreWrap.hidden = matches.length <= shown;

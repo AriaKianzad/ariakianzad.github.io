@@ -10,6 +10,23 @@ import { ArticleReadingTools } from "../ArticleReadingTools";
 import { BlogPostCard } from "../BlogListingClient";
 import { getBlogArticleStyles } from "@/lib/blog-style-variables";
 
+const ALLOWED_AD_LINK_REL = new Set([
+  "follow",
+  "nofollow",
+  "sponsored",
+  "ugc",
+  "nofollow sponsored",
+  "nofollow ugc",
+  "nofollow sponsored ugc",
+]);
+
+function getAdLinkRel(value: unknown): string {
+  const rel = typeof value === "string" && ALLOWED_AD_LINK_REL.has(value) && value !== "follow"
+    ? value
+    : "";
+  return [rel, "noopener", "noreferrer"].filter(Boolean).join(" ");
+}
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -208,9 +225,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 </>
               ) : null}
               {sidebarAdBanners.map((banner) => {
-                const allowedRel = ["follow","nofollow","sponsored","ugc","nofollow sponsored","nofollow ugc","nofollow sponsored ugc"];
-                const relToken = allowedRel.includes(banner.link_rel) && banner.link_rel !== "follow" ? banner.link_rel : "";
-                const relValue = [relToken,"noopener","noreferrer"].filter(Boolean).join(" ");
+                const relValue = getAdLinkRel(banner.link_rel);
                 const bannerAlt = banner.alt?.trim() || banner.label?.trim() || "بنر تبلیغاتی وبلاگ";
                 const image = <img src={banner.image_url} alt={bannerAlt} loading="lazy" decoding="async" />;
                 return (
@@ -235,10 +250,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 {articleEndBanner.label?.trim() ? <span className="blog-ad-label">{articleEndBanner.label}</span> : null}
                 <div className="blog-in-article-ad-slot">
                   {articleEndBanner.link_url ? (
-                    <a href={articleEndBanner.link_url} target="_blank" data-ad-click={articleEndBanner.id} rel={[
-                      ["follow","nofollow","sponsored","ugc","nofollow sponsored","nofollow ugc","nofollow sponsored ugc"].includes(articleEndBanner.link_rel) && articleEndBanner.link_rel !== "follow" ? articleEndBanner.link_rel : "",
-                      "noopener","noreferrer",
-                    ].filter(Boolean).join(" ")} aria-label={articleEndBanner.alt || "مشاهدۀ بنر"}>
+                    <a href={articleEndBanner.link_url} target="_blank" data-ad-click={articleEndBanner.id} rel={getAdLinkRel(articleEndBanner.link_rel)} aria-label={articleEndBanner.alt || "مشاهدۀ بنر"}>
                       <img src={articleEndBanner.image_url} alt={articleEndBanner.alt?.trim() || articleEndBanner.label?.trim() || "بنر تبلیغاتی وبلاگ"} loading="lazy" decoding="async" />
                     </a>
                   ) : (

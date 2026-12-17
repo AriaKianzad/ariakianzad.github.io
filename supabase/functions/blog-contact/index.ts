@@ -67,8 +67,8 @@ function field(
       : raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " "))
       .trim()
     : "";
-  if (required && value.length === 0) throw new Error("لطفاً فیلدهای ضروری رو کامل کنید.");
-  if (value.length > max) throw new Error("یکی از فیلدها بیش از حد طولانیه.");
+  if (required && value.length === 0) throw new PublicRequestError("لطفاً فیلدهای ضروری رو کامل کنید.");
+  if (value.length > max) throw new PublicRequestError("یکی از فیلدها بیش از حد طولانیه.");
   return value;
 }
 
@@ -93,7 +93,24 @@ function clientIp(request: Request): string | null {
   return direct.toLowerCase();
 }
 
-class ServiceUnavailableError extends Error {}
+class PublicRequestError extends Error {}
+class ServiceUnavailableError extends PublicRequestError {}
+
+function handleRequestError(error: unknown): Response {
+  if (error instanceof PublicRequestError) {
+    return json(
+      { error: error.message },
+      error instanceof ServiceUnavailableError ? 503 : 400,
+    );
+  }
+
+  const detail = error instanceof Error ? error.message : "Unknown request failure.";
+  console.error("blog-contact unexpected failure", { message: detail.slice(0, 180) });
+  return json(
+    { error: "ارسال درخواست با خطا روبه‌رو شد. لطفاً کمی بعد دوباره تلاش کنید." },
+    502,
+  );
+}
 
 async function fingerprint(ip: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
@@ -321,9 +338,6 @@ Deno.serve(async (request: Request) => {
     console.info("blog-contact email accepted through Gmail", { requestType });
     return json({ ok: true });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "درخواست ناموفق بود.";
-    console.warn("blog-contact request rejected", { message: message.slice(0, 180) });
-    const status = error instanceof ServiceUnavailableError ? 503 : 400;
-    return json({ error: message || "درخواست ناموفق بود." }, status);
+    return handleRequestError(error);
   }
 });
