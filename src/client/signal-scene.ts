@@ -19,7 +19,7 @@ export function initSignalScene(host: HTMLElement) {
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setClearColor(0x10171d, 0);
+  renderer.setClearColor(0x2a1921, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -37,10 +37,10 @@ export function initSignalScene(host: HTMLElement) {
   const pointCount = around * across;
   const positions = new Float32Array(pointCount * 3);
   const colors = new Float32Array(pointCount * 3);
-  const low = new THREE.Color("#40515E");
-  const middle = new THREE.Color("#A7B4BE");
-  const high = new THREE.Color("#E6EDF1");
-  const signal = new THREE.Color("#D6F55C");
+  const low = new THREE.Color("#4B1D2C");
+  const middle = new THREE.Color("#A45A70");
+  const high = new THREE.Color("#FBFBF7");
+  const signal = new THREE.Color("#E3B72F");
   let cursor = 0;
 
   for (let i = 0; i < around; i += 1) {
