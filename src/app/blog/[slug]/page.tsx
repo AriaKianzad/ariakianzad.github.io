@@ -61,7 +61,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     return (
       <>
         <BlogHeader />
-        <main id="main" tabIndex={-1} className="blog-article-main" dir="rtl">
+        <main id="main" tabIndex={-1} className="blog-article-main" lang="fa" dir="rtl">
           <section className="blog-container blog-category-heading">
             
             <h1>هنوز مقاله‌ای برای نمایش وجود نداره.</h1>
