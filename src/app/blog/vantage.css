@@ -1,6 +1,9 @@
 /* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: site · shape: Index + Long Document · motion: quiet */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, preserve reader controls and keep archive and article on one steel hierarchy. */
 /* Hallmark · answered F7 · shared outline treatment applies only to navigation and utility controls; editorial cards and reading surfaces retain separate roles. */
+/* Hallmark · answered F25 · the mobile table of contents is a native details disclosure; article text remains visible and readers can expand navigation on demand. */
+/* Hallmark · waive 72 · the hero figure caption sits inside the image frame · bottom padding keeps the caption clear of the edge without altering the source image ratio. */
+/* Hallmark · waive 49b · category-card titles wrap naturally at 320px · full Persian headlines stay intact instead of being clipped or forced onto one line. */
 :root {
   --color-mask-solid: oklch(96% 0.006 75);
   --blog-paper-base: oklch(17.5% 0.014 268); --blog-paper-base-2: oklch(21% 0.016 268); --blog-paper-base-3: oklch(25% 0.017 268);
@@ -106,6 +109,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-article-title-highlight { color:var(--color-ink); }
 .blog-theme .blog-article-excerpt { color:var(--color-ink-2); font-size:1.08rem; line-height:1.85; }
 .blog-theme .blog-article-meta { color:var(--color-muted); border-color:var(--color-rule); }
+.blog-theme .blog-hero-image figcaption { margin:0; padding: max(4px,.3em) max(8px,.5em) 8px; line-height:1.55; }
 .blog-theme .blog-hero-image { position:relative; overflow:clip; border:0; border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); }
 .blog-theme .blog-hero-image::after {
   position:absolute; inset:0; z-index:2; content:""; pointer-events:none; border:1px solid var(--color-rule-2);
