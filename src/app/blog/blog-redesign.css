@@ -4,6 +4,7 @@
 /* Hallmark · waived 59 · contact intro and form are one task flow; a short transition is more usable than an editorial section gap. */
 /* Hallmark · waived 77 · tags and share actions are utility controls; their shallow row keeps the reading flow primary. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
+/* Hallmark · answered F7 · archive cards intentionally share open editorial framing; the featured role is distinguished by media/copy composition and scale. */
 /* Hallmark · waive 49b · two lines maximum · Persian article headlines remain verbatim at card width */
 /* Hallmark · dismissed F25 · the mobile table of contents stays collapsed until a reader opens the disclosure */
 /* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
@@ -218,7 +219,6 @@ html, body { overflow-x: clip; }
 }
 .blog-section-heading h2 { color: var(--blog-ink); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 650; }
 .blog-section-heading small { color: var(--blog-muted); font-size: 13px; }
-/* Hallmark · waive F7 · featured and standard archive cards share an open editorial frame; media/copy split and scale distinguish the featured role. */
 .blog-featured-card, .blog-card {
   border: 0;
   border-top: 1px solid var(--blog-line-strong);
