@@ -1492,9 +1492,9 @@ assert.ok(bookVantageCss.includes(".hero h1 { font-weight:600; }") &&
   bookVantageCss.includes(".section-heading { font-weight:500; }") &&
   bookVantageCss.includes("color:var(--color-ink-2) !important"),
   "book headings and body copy must use the Dusk hierarchy and readable slate text");
-assert.ok(bookPageSource.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
-  bookPageSource.includes('<p class="hero-description">«میانِ ما» درباره شناخت رابطه و مسئولیت عاطفیه؛'),
-  "book hero must preserve its separate subtitle and descriptive paragraph");
+assert.ok(!bookPageSource.includes('<p class="hero-subtitle">') &&
+  bookPageSource.includes('<p class="hero-description">این کتاب به شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی می‌پردازه،'),
+  "book hero must lead with its title, one concise subject sentence and the download action");
 
 assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100% !important;") && blogVantageCss.includes("margin-inline:0 !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
   "archive hero must use a full-bleed visual backdrop behind its copy");
