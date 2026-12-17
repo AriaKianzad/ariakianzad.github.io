@@ -241,3 +241,6 @@ td { color:var(--color-ink-2); }
 .login-card input,.field-label input,.field-label textarea,.field-label select,.editor-main textarea,.settings-section textarea,.settings-section input:not([type=checkbox]):not([type=color]):not([type=range]),.settings-section select,.search-input input,.list-toolbar select { border-color:var(--color-control-border) !important; }
 .editor-richtext blockquote,.markdown-preview article blockquote { background:var(--color-paper-3) !important; color:var(--color-ink) !important; }
 .editor-richtext blockquote :is(p,span,strong,em),.markdown-preview article blockquote :is(p,span,strong,em) { color:var(--color-ink) !important; }
+
+:where(a,button,input,textarea,select,summary,[tabindex]):focus { outline:3px solid var(--color-focus) !important; outline-offset:3px !important; }
+.brand,.brand :where(strong,span,small),.brand-copy,.brand-copy :where(strong,span,small),.site-link { color:var(--color-ink) !important; opacity:1 !important; }
