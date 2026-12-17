@@ -821,7 +821,7 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
   .paste-hint,.link-settings-heading span,.link-manager-details strong,
   .link-manager-details small,.link-manager-controls label
 ) {
-  font-size: max(12px, .82em);
+  font-size: max(12px, .82em) !important;
 }
 .editor-richtext pre code,.markdown-preview article pre code {
   font-size: 12px;
