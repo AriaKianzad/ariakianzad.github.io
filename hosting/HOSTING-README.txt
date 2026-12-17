@@ -107,17 +107,17 @@ DEPLOYMENT THROUGH cPANEL FILE MANAGER
 
 7. POST-DEPLOYMENT CHECKS (5 minutes)
    - Homepage: https://ariakianzad.ir/ shows the large hero heading.
-   - Navigation: Disciplines / Approach / Rexo / About scroll to sections.
-     In a phone-sized window a Menu button appears and opens a fullscreen
-     list (Escape or a link tap closes it).
+   - Navigation: Expertise / Method / Rexo / Writing / About links point to
+     the current homepage sections or blog. On a phone-sized window, the
+     Menu button opens the navigation; Escape or a link tap closes it.
    - Font: headings and body use the Estedad variable font. In the
      browser's Network tab, filter by "Font" - the Estedad woff2 must load
      with status 200 (or simply compare with the design: the display
      typeface is a quiet, wide grotesque).
-   - Social links: YouTube, Instagram, LinkedIn, X, Unsplash, and Medium
-     icons open the correct profiles; the Rexo section links to
+   - Social links: YouTube, Instagram, LinkedIn, X, Unsplash, and Telegram
+     icons open the configured profiles; the Rexo section links to
      https://rexo.agency/.
-   - Email: the "COPY ADDRESS" button copies kianzadaria@gmail.com and
+   - Email: the "Copy email" button copies kianzadaria@gmail.com and
      shows a confirmation message (JavaScript enabled; the mailto link
      always works as a fallback).
    - Error page: visit /does-not-exist - the styled 404 page must appear.
