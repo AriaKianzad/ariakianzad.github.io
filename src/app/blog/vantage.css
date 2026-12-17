@@ -819,10 +819,22 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 
 
 
-/* Dusk type system and editorial controls: one display weight, one body weight, one metadata weight. */
-.blog-theme :is(p,span,li,a,small,label,summary,button,strong,b,h1,h2,h3,h4,h5,h6) { font-weight:400 !important; }
-.blog-theme :is(h1) { font-weight:600 !important; }
-.blog-theme :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button,.blog-card-meta span,.blog-featured-label,.blog-reading-tools-label,.blog-toc-summary,.blog-section-label,.blog-card-bottom>a,.blog-contact-field label,.blog-tags span) { font-weight:500 !important; }
+/* Dusk type hierarchy: weights follow semantic roles instead of resetting every descendant. */
+.blog-theme .blog-intro h1,
+.blog-theme .blog-category-heading h1,
+.blog-theme .blog-article-copy h1 { font-weight:600; }
+.blog-theme .blog-section-heading h2,
+.blog-theme .blog-prose-content h2,
+.blog-theme .blog-prose-content h3,
+.blog-theme .blog-prose-content strong,
+.blog-theme .blog-reading-tools-label,
+.blog-theme .blog-toc-summary,
+.blog-theme .blog-section-label,
+.blog-theme .blog-card-meta span,
+.blog-theme .blog-featured-label,
+.blog-theme .blog-card-bottom>a,
+.blog-theme .blog-contact-field label,
+.blog-theme .blog-tags span { font-weight:500; }
 .blog-theme .blog-category-filters button[aria-pressed="true"] {
   background:transparent !important;
   color:var(--color-accent) !important;
@@ -951,4 +963,22 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-prose-content h2,
 .blog-theme .blog-prose-content h3 {
   font-weight: 500;
+}
+
+/* Dusk reader accents override legacy rose/burgundy values in the original theme layer. */
+.blog-theme.theme-paper,
+.blog-theme:has(.blog-article-main[data-reader-theme="dark"]) {
+  --blog-accent:var(--reader-dark-accent);
+  --blog-accent-soft:var(--reader-dark-accent-soft);
+  --blog-accent-dark:var(--reader-dark-accent-soft);
+  --blog-signal:var(--color-accent-2);
+}
+.blog-theme.theme-white,
+.blog-theme.theme-warm,
+.blog-theme:has(.blog-article-main[data-reader-theme="light"]),
+.blog-theme:has(.blog-article-main[data-reader-theme="paper"]) {
+  --blog-accent:var(--reader-light-accent);
+  --blog-accent-soft:var(--reader-light-accent-soft);
+  --blog-accent-dark:var(--reader-light-accent-dark);
+  --blog-signal:var(--color-accent-2);
 }
