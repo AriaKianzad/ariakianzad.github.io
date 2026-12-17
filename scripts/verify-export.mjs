@@ -12,21 +12,14 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { createHash } from "node:crypto";
+import { walkHtmlFiles, decodeHtmlEntities } from "./lib/static-html.mjs";
 
 const outDir = join(process.cwd(), "out");
 const problems = [];
 
-const walk = (dir) => {
-  const files = [];
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) files.push(...walk(path));
-    else if (name.endsWith(".html")) files.push(path);
-  }
-  return files;
-};
 
-const files = walk(outDir);
+
+const files = walkHtmlFiles(outDir);
 
 /** The canonical link defines which absolute URLs are this site's own. */
 const indexHtml = readFileSync(join(outDir, "index.html"), "utf8");
@@ -225,18 +218,7 @@ for (const file of files) {
 
   const cspTag = html.match(/<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i)?.[0];
   const rawCspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
-  const decodeHtmlEntities = (value) => {
-    let decoded = value;
-    for (let pass = 0; pass < 3; pass += 1) {
-      decoded = decoded
-        .replace(/&amp;/gi, "&")
-        .replace(/&#x27;|&#39;/gi, "'")
-        .replace(/&quot;/gi, '"')
-        .replace(/&lt;/gi, "<")
-        .replace(/&gt;/gi, ">");
-    }
-    return decoded;
-  };
+
   const cspContent = rawCspContent === null ? null : decodeHtmlEntities(rawCspContent);
   if (cspContent === null) {
     problems.push(rel + ": Content-Security-Policy meta tag is missing");
