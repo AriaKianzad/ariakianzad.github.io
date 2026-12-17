@@ -581,8 +581,8 @@ assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-8") &&
   adminBlogDashboard.includes("vantage.css?v=20261216-dusk-4"),
   "standalone book, admin dashboard and admin editor must cache-bust their final Dusk stylesheet revisions");
 
-assert.ok(page.includes("about.paragraphs.map") && content.includes("I work across research, positioning and language") && content.includes("My background in programming taught me to look for patterns"),
-  "homepage about copy must preserve the three key parts of Aria's background in a concise visible form");
+assert.ok(page.includes("about.paragraphs.map") && content.includes("My work connects research, positioning and language") && content.includes("I also work on personal brands") && content.includes("I started out in technology and programming"),
+  "homepage about copy must preserve the established research, personal-brand and programming context");
 
 assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && vantageStyles.includes("position:absolute;") && vantageStyles.includes("width:100%;") && vantageStyles.includes(".home-page .hero__copy::before"),
   "home hero scene must span the section behind the foreground copy");
@@ -591,5 +591,5 @@ assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && van
 assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }"),
   "homepage section rhythm must provide the intended editorial breathing room");
 
-assert.ok(content.includes("find a credible difference and express it through positioning") && content.includes("audience, the category and the alternatives a brand needs to stand apart from") && content.includes("audience insight, positioning, identity and content through one clear strategy") && content.includes("Brand strategist & creative copywriter"),
+assert.ok(content.includes("I help businesses identify what sets them apart") && content.includes("the people it wants to reach, the category it competes in and the alternatives already available") && content.includes("Brand identity, messaging and content work best when they express the same strategic idea") && content.includes("Brand strategist & creative copywriter"),
   "homepage copy must stay concise while retaining its strategy-first positioning");
