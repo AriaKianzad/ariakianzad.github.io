@@ -1408,7 +1408,10 @@ assert.ok(blogRedesignCss.includes("--reader-dark-accent: oklch(77% 0.10 274)") 
 assert.ok(blogVantageCss.includes("--blog-accent:var(--reader-dark-accent)") &&
   blogVantageCss.includes("--blog-accent:var(--blog-accent-light)") &&
   blogVantageCss.includes("--blog-paper:var(--blog-paper-base)") &&
-  blogVantageCss.includes("--blog-paper:var(--blog-paper-white)"),
+  blogVantageCss.includes("--blog-paper:var(--blog-paper-white)") &&
+  blogVantageCss.includes("--color-accent:var(--reader-dark-accent)") &&
+  blogVantageCss.includes("--color-accent:var(--blog-accent-light)") &&
+  blogVantageCss.includes("--color-accent-ink:var(--reader-dark-accent-ink)"),
   "legacy blog chrome and reader controls must inherit Dusk surfaces and periwinkle accents in both themes");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual::before") && blogVantageCss.includes("background:transparent !important") && blogVantageCss.includes("max-height:none !important"), "archive hero must be unframed and all article/card imagery must preserve native 16:9 framing");
 assert.ok(blogVantageCss.includes(".blog-table-scroll") && blogVantageCss.includes(".blog-code-header") && blogVantageCss.includes("border-block:0 !important"), "article reading tools, tables, code blocks and related sections must not add horizontal dividers");
