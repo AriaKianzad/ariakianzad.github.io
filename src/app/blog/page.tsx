@@ -51,16 +51,12 @@ export default function BlogIndexPage() {
           <div className="blog-intro-copy">
             <h1 id="blog-intro-title">{settings.tagline || "یادداشت‌هایی درباره برند، معنا و ارتباط"}</h1>
             <p className="blog-intro-lede">{settings.intro_title || "از استراتژی برند تا ارتباطات روزمره"}</p>
+            {settings.description ? <p className="blog-intro-description">{settings.description}</p> : null}
           </div>
           <div className="blog-intro-visual" aria-hidden="true">
             <HeroVisual variant="blog" />
           </div>
         </section>
-        {settings.description ? (
-          <section className="blog-container blog-archive-description" aria-label="دربارۀ وبلاگ">
-            <p className="blog-intro-description">{settings.description}</p>
-          </section>
-        ) : null}
         {featured ? (
           <section className="blog-featured-section blog-container" aria-label="نوشتۀ منتخب">
             <div className="blog-section-label"><span>01</span> نوشتۀ منتخب</div>
