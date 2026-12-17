@@ -1,11 +1,13 @@
 /* Hallmark · v2.0.0 · redesign: restyle · theme: Dusk (by request) · dusk: fog/periwinkle-apricot/glass · scope: page · posture: restrained · motion: quiet */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, keep the existing cover and download hierarchy primary without turning the book page into a dashboard. */
 /* Hallmark · waive 29 · smoked navigation surface on slate · Dusk's restrained glass navigation treatment */
+/* Hallmark · waive 23 · only the compact hero CTA receives a filled accent · the action is the sole primary button and remains below the 5% viewport cap. */
+/* Hallmark · answered F7 · shared borderless resets are structural only; explanatory panels, bone credits and open FAQ rows receive distinct surfaces. */
 :root {
   --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(25% 0.017 268);
   --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
   --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(39% 0.016 266);
-  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --color-accent: oklch(77% 0.10 274); --color-accent-hi: oklch(84% 0.085 274); --color-accent-ink: oklch(19% 0.035 274); --color-focus: oklch(80% 0.10 274); --color-accent-2: oklch(83% 0.095 62); --color-well: oklch(95.5% 0.008 75); --color-well-ink: oklch(21% 0.016 268); --color-well-muted: oklch(47% 0.016 265); --color-well-rule: oklch(87.5% 0.009 75); --glass: oklch(22% 0.018 268 / 0.68); --glass-blur: 22px; --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.10), inset 0 0 0 1px oklch(100% 0 0 / 0.06);
   --point-lo: oklch(42% 0.035 268); --point-mid: oklch(70% 0.025 262); --point-hi: oklch(94% 0.008 75); --color-slot: oklch(21% 0.016 268);
   --mask-solid: oklch(96% 0.006 75); --column-gap:clamp(1.5rem,3vw,3rem); --shadow-card:0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 32px 72px -36px oklch(8% 0.02 268 / 0.72); --tracking-display:-.022em; --display-weight:500;
   --paper:var(--color-paper); --paper-light:var(--color-paper-2); --paper-deep:var(--color-paper-3);
@@ -26,12 +28,12 @@ body { font-family:var(--font-vantage); font-weight:400; line-height:1.6; font-s
 .site-header,.header-inner { background:var(--color-paper); color:var(--color-ink); border-color:var(--color-rule); box-shadow:none; }
 .site-header { backdrop-filter:none; }
 .brand-copy strong,.main-nav a { color:var(--color-ink); font-family:var(--font-vantage); font-weight:400; letter-spacing:0; }
-.brand-copy small,.eyebrow,.hero-note,.hero-index,.visual-caption,.section-kicker,.credit-label,.font-credit { color:var(--color-muted); font-family:var(--font-vantage); font-size:.78rem; font-weight:300; letter-spacing:0; text-transform:none; }
+.brand-copy small,.eyebrow,.hero-note,.hero-index,.visual-caption,.section-kicker,.credit-label,.font-credit { color:var(--color-muted); font-family:var(--font-vantage); font-size:.78rem; font-weight:400; letter-spacing:0; text-transform:none; }
 .brand-mark { border-radius:2px; background:var(--color-paper-3); border-color:var(--color-rule); }
 .main-nav a:hover { color:var(--color-accent); }
 .hero { min-height:min(800px,calc(100svh - 72px)); padding-block:clamp(2.5rem,6vw,5rem); background:var(--color-paper); color:var(--color-ink); }
 .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:var(--column-gap); align-items:center; }
-.hero h1 { max-width:11ch; font-size:clamp(2.6rem,5.8vw,5.25rem); font-weight:300; line-height:1.08; letter-spacing:-.04em; }
+.hero h1 { max-width:11ch; font-size:clamp(2.6rem,5.8vw,5.25rem); font-weight:400; line-height:1.08; letter-spacing:-.04em; }
 .hero-subtitle,.hero-description,.section-lead,.about-copy p,.audience-list li,.not-box p { color:var(--color-ink-2); }
 .hero-description { max-width:58ch; line-height:1.9; }
 .hero-actions { gap:.8rem 1rem; }
@@ -56,10 +58,21 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .fact strong { color:var(--color-ink); font-size:1.15rem; font-weight:400; font-variant-numeric:tabular-nums; }
 .section { padding-block:clamp(4rem,8vw,7rem); background:var(--color-paper); color:var(--color-ink); }
 .section-kicker { color:var(--color-muted); }
-.section-heading { max-width:17ch; font-size:clamp(2rem,3.6vw,3.25rem); font-weight:300; }
+.section-heading { max-width:17ch; font-size:clamp(2rem,3.6vw,3.25rem); font-weight:400; }
 .section-lead { max-width:64ch; }
 .about-grid,.audience-grid,.faq-grid { gap:var(--column-gap); }
-.about-aside,.not-box,.credits-panel,.credit-item,.download-panel,.faq-list details { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:transparent; color:var(--color-ink); box-shadow:none; }
+.about-aside,.not-box,.credits-panel,.credit-item,.download-panel,.faq-list details {
+  border:0;
+  border-radius:0;
+  color:var(--color-ink);
+  box-shadow:none;
+}
+.about-aside { padding:clamp(1.25rem,2vw,2rem); background:var(--color-paper-2); }
+.not-box { padding:clamp(1.25rem,2vw,2rem); border-inline-start:2px solid var(--color-accent-2); background:var(--color-paper-2); }
+.credits-panel { background:var(--color-well-rule); }
+.credit-item { background:var(--color-well); }
+.download-panel { background:var(--color-paper-2); color:var(--color-ink); }
+.faq-list details { background:transparent; }
 .about-aside h3,.not-box h3,.credit-item h3,.topic-card h3 { color:var(--color-ink); font-weight:400; }
 .about-aside p,.credit-item p,.topic-card p,.note-small { color:var(--color-ink-2); }
 .topics-section { background:var(--color-paper-2); color:var(--color-ink); }
@@ -72,8 +85,16 @@ a.button-primary:hover,button.button-primary:hover { background:var(--color-acce
 .download-section,.book-cta,.site-footer { background:var(--color-paper-2); color:var(--color-ink); border-color:var(--color-rule); }
 .download-panel { padding:clamp(1.5rem,3vw,2.5rem); }
 .download-panel :is(h2,h3,p,strong) { color:var(--color-ink); }
-.download-panel .button-primary { background:var(--color-accent) !important; border-color:var(--color-accent) !important; color:var(--color-accent-ink) !important; }
-.download-panel .button-primary:hover { background:var(--color-accent-hi) !important; border-color:var(--color-accent-hi) !important; color:var(--color-accent-ink) !important; }
+.download-panel .button-primary {
+  background:transparent !important;
+  border-color:var(--color-accent) !important;
+  color:var(--color-accent) !important;
+}
+.download-panel .button-primary:hover {
+  background:transparent !important;
+  border-color:var(--color-accent-hi) !important;
+  color:var(--color-accent-hi) !important;
+}
 .faq-list { border-top:1px solid var(--color-rule-2); }
 .faq-list details { padding-block:1rem; }
 .faq-list summary { color:var(--color-ink); }
@@ -129,3 +150,109 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 /* Dusk display hierarchy and surfaces. */
 :where(.login-card h1,.dashboard-heading h1,.view-heading h1,.page-heading h1,.hero h1) { font-weight:500; }
+
+/* Credit wells use Dusk's bone surface with its paired ink, never pale text on bone. */
+.credits-panel {
+  border:0;
+  background:var(--color-well-rule);
+}
+.credits-panel .credit-item {
+  min-height:160px;
+  padding:clamp(1.25rem,2.4vw,1.75rem);
+  border:0;
+  background:var(--color-well);
+  color:var(--color-well-ink);
+  color-scheme:light;
+}
+.credits-panel .credit-item :is(h3,a) { color:var(--color-well-ink) !important; }
+.credits-panel .credit-item :is(.credit-label,p) { color:var(--color-well-muted) !important; }
+.credits-panel .credit-item a:hover { color:var(--color-accent) !important; }
+
+
+/* Screenshot follow-up: legacy specificity must not leave dark-green copy on slate. */
+.about-copy p:not(.section-lead),
+.faq-list details p {
+  color:var(--color-ink-2) !important;
+}
+
+/* Reduce repeated separators; whitespace and type carry the section structure. */
+.fact { border-inline-start:0 !important; }
+.topics-grid {
+  border-top:0 !important;
+  gap:clamp(1.5rem,3vw,2.5rem);
+}
+.topic-card {
+  border:0 !important;
+  padding-block:1.25rem;
+}
+.audience-list li { border:0 !important; }
+.faq-list { border:0 !important; }
+.faq-list details {
+  border:0 !important;
+  padding-block:1.1rem;
+}
+
+
+/* Hallmark render follow-up: keep keyboard navigation and primary actions legible on Dusk. */
+.skip-link {
+  background:var(--color-accent) !important;
+  color:var(--color-accent-ink) !important;
+}
+.hero-actions > .button-primary {
+  background:var(--color-accent) !important;
+  border-color:var(--color-accent) !important;
+  color:var(--color-accent-ink) !important;
+}
+.analytics-consent__copy p { color:var(--color-ink-2) !important; }
+:where(a,button,input,textarea,select,summary):focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.credits-panel :where(a,button):focus-visible {
+  outline-color:var(--color-well-ink) !important;
+  box-shadow:0 0 0 1px var(--color-well) !important;
+}
+
+
+
+/* Dusk hierarchy: keep the book to display, body and metadata weights. */
+.hero h1 { font-weight:600; }
+.section-heading { font-weight:500; }
+.about-aside h3,
+.not-box h3,
+.credit-item h3,
+.topic-card h3,
+.faq-list summary { font-weight:500; }
+
+/* Keep one filled primary action; the repeated download action is an outline variant. */
+.download-panel .button-primary {
+  background:transparent !important;
+  border-color:var(--color-accent) !important;
+  color:var(--color-accent) !important;
+}
+.download-panel .button-primary:hover {
+  background:transparent !important;
+  border-color:var(--color-accent-hi) !important;
+  color:var(--color-accent-hi) !important;
+}
+.hero .hero-actions .button-primary {
+  width:max-content !important;
+  max-width:100%;
+  display:inline-flex !important;
+}
+
+/* Four facts belong in one row, then two, then one; never leave a 3+1 orphan. */
+.quick-facts,.facts-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.about-copy p:not(.section-lead) { max-width:64ch; }
+@media (max-width:60rem) {
+  .quick-facts,.facts-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:40rem) {
+  .quick-facts,.facts-grid { grid-template-columns:minmax(0,1fr); }
+}
+
+
+
+/* Book navigation links retain a full touch target while keeping the quiet treatment. */
+.text-link { min-height:44px; }

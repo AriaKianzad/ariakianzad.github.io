@@ -20,11 +20,12 @@ body { font-family:var(--font-ui); font-weight:400; line-height:1.6; font-synthe
 .shell { max-width:1360px; }
 .topbar { border-color:var(--color-rule); background:var(--color-paper); color:var(--color-ink); }
 .brand strong { color:var(--color-ink) !important; font-weight:400; }
-.brand small,.eyebrow,.card-kicker,.muted,.section-subtitle,.intro-note,.metric-foot,.source-note,.analytics-note { color:var(--color-muted) !important; font-family:var(--font-ui); font-weight:300; letter-spacing:0; text-transform:none; }
+.brand small,.eyebrow,.card-kicker,.muted,.section-subtitle,.intro-note,.metric-foot,.source-note,.analytics-note { color:var(--color-muted) !important; font-family:var(--font-ui); font-weight:400; letter-spacing:0; text-transform:none; }
 .brand-mark { border:1px solid var(--color-rule); border-radius:2px; background:var(--color-paper-2); color:var(--color-accent); }
 .site-link { color:var(--color-ink-2); }
 .site-link:hover { color:var(--color-accent); }
 .login-layout { gap:clamp(2rem,6vw,6rem); }
+/* Hallmark · answered F7 · login forms and grouped data panels use distinct surfaces; metrics remain open ruled rows. */
 .login-card,.panel,.metric,.stat-card,.content-panel,.chart-panel,.realtime-panel,.table-panel,.source-panel { border:0; border-top:1px solid var(--color-rule); border-radius:0; background:var(--color-paper-2); color:var(--color-ink); box-shadow:none; }
 .login-card { padding:clamp(1.5rem,3vw,2.5rem); }
 .login-card label { color:var(--color-ink-2); }
@@ -66,7 +67,7 @@ td { color:var(--color-ink-2); }
 .actions { gap:.6rem; }
 .range-switch { color:var(--color-ink); display:flex; gap:.2rem; padding:.2rem; border:1px solid var(--color-rule-2); border-radius:999px; background:transparent; }
 .range-switch button { min-height:34px; padding:.35rem .8rem; border:0; border-radius:999px; background:transparent; color:var(--color-ink-2); font-family:var(--font-ui); }
-.range-switch button[aria-pressed="true"],.range-switch button.active { background:var(--color-accent); color:var(--color-accent-ink); }
+.range-switch button[aria-pressed="true"],.range-switch button.active { background:transparent; border:1px solid var(--color-accent); color:var(--color-accent); }
 .chart-wrap,.table-scroll,.attribution-chart { color:var(--color-ink); overflow-x:auto; border:0; border-block:1px solid var(--color-rule); border-radius:0; background:transparent; }
 .chart-empty,.empty-cell { color:var(--color-muted); }
 .positive { color:var(--color-accent); }
@@ -102,7 +103,7 @@ td { color:var(--color-ink-2); }
 
 
 /* Audit follow-up: preserve data density without rendering labels below readable sizes. */
-.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count { font-size:max(12px, .82em); }
+.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count { font-size:max(12px, .82em); font-variant-numeric:tabular-nums; }
 th,td,td.number { font-size:12px; }
 .funnel-stage-index,.funnel-stage small,.funnel-stage-rate { font-size:12px; }
 .range-switch button { min-height:40px; font-size:12px; }
@@ -149,3 +150,46 @@ button[type="submit"],
 :where(.metric-top,.metric-foot,.section-subtitle,.status-pill,.integration-message,.realtime-note,.source-note,.analytics-note,.source-panel dt,.source-panel dd,.release-link,.dashboard-footer,.page-footer,.chart-legend,.chart-labels,.empty-cell,.panel-count,.metric-value,.number,.numeric,.count,.category-manager-count,.editor-word-count,.article-analytics-metric,.article-analytics-summary,.article-analytics-metrics) {
   font-variant-numeric:tabular-nums;
 }
+
+
+/* Hallmark render follow-up: login controls and keyboard focus need a stronger non-text boundary. */
+.login-card input,
+.login-card :is(input,select,textarea),
+.field-label :is(input,textarea,select),
+.search-input input {
+  border-color:var(--color-muted) !important;
+}
+:where(a,button,input,select,textarea):focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.topbar :where(a,button):focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.login-card button.button.primary:focus-visible,
+.login-card button[type="submit"]:focus-visible {
+  outline:3px solid var(--color-ink) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 1px var(--color-paper) !important;
+}
+.page-footer span,
+.dashboard-footer span,
+.source-panel dd { color:var(--color-ink) !important; }
+
+
+
+/* Dusk control states: dark ink on the accent fill, outline for selected range controls. */
+button[type="submit"],.button-primary,.primary-button,.button.primary,.actions .primary {
+  color:var(--color-accent-ink) !important;
+}
+.range-switch button[aria-pressed="true"],
+.range-switch button.active {
+  background:transparent !important;
+  color:var(--color-accent) !important;
+  border:1px solid var(--color-accent) !important;
+}
+.metric-top,.metric-foot,.section-subtitle { font-variant-numeric:tabular-nums; }
+

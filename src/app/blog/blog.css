@@ -1527,7 +1527,8 @@ body:has(.blog-theme) > main#main { display:contents; }
     position:static;
   }
   .blog-theme .blog-toc-desktop {display:none}
-  .blog-theme .blog-toc-mobile {
+  /* Hallmark · answered mobile visibility · the mobile TOC is a native disclosure; every heading remains reachable on tap. */
+.blog-theme .blog-toc-mobile {
     display:block;
     width:100%;
     border:1px solid var(--blog-line);

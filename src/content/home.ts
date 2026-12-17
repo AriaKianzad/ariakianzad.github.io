@@ -4,11 +4,11 @@
  */
 
 export const hero = {
-  eyebrow: "Brand strategy / Brand positioning / Creative copywriting",
+  eyebrow: "Brand strategist & creative copywriter",
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
+    "I help businesses define a position they can credibly own, then express it through identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
@@ -22,75 +22,73 @@ export const manifesto = {
   eyebrow: "A point of view",
   heading: "A brand needs a clear reason to be remembered.",
   body:
-    "That reason starts with understanding the people it wants to reach, the category it competes in and the alternatives already available. From there, a brand can make deliberate choices about what it stands for and how it communicates.",
+    "Understand the audience, category and alternatives first. Then decide what the brand stands for and how it communicates.",
   closing: "Brands grow when they communicate with intention, not volume.",
 } as const;
 
 export const expertise = {
   eyebrow: "Where I work",
   heading: "Strategy first. Everything else follows.",
-  intro:
-    "Brand identity, messaging and content work best when they express the same strategic idea. I connect the decisions behind them, from audience insight and positioning to how a brand looks, sounds and communicates.",
+  intro: "Research guides brand communication.",
   items: [
     {
       number: "01",
       code: "Discover",
       title: "Research & audience insight",
       body:
-        "I look at customer behaviour, category expectations and competitors to understand what people need, what the market already offers and where a credible opportunity for difference exists.",
-      tags: ["Consumer insight", "Market research", "Competitive analysis"],
+        "I study customers, categories and competitors to find unmet needs and credible differences.",
+      tags: ["Consumer insight"],
     },
     {
       number: "02",
       code: "Define",
       title: "Positioning & brand identity",
       body:
-        "I define the space a business or personal brand can credibly occupy, who it needs to matter to and what makes that position relevant. That direction guides the brand's identity, voice and place in the market.",
-      tags: ["Brand positioning", "Brand identity", "Personal branding"],
+        "I position businesses and personal brands around a credible difference, shaping identity and voice.",
+      tags: ["Brand positioning"],
     },
     {
       number: "03",
       code: "Express",
       title: "Content & communication",
       body:
-        "I translate the strategy into a coherent communication system: core messaging, storytelling, content planning and copy that carries the brand's position across its channels.",
-      tags: ["Content strategy", "Brand messaging", "SEO content strategy"],
+        "I turn strategy into messaging, storytelling, content planning and copy for the right channels.",
+      tags: ["Content strategy"],
     },
   ],
 } as const;
 
 export const method = {
   eyebrow: "How I work",
-  heading: "The most important work happens before the first line.",
-  intro:
-    "Before recommending a direction, I need to understand the business, its audience and the decision the work needs to support. That context gives the strategy a sound basis before the first line, visual or campaign takes shape.",
+  heading: "The important work happens before the first line.",
+  intro: "I start with the business, its audience and the decision at stake.",
   steps: [
     {
       number: "01",
       title: "Listen",
       body:
-        "Understand the business, what it is trying to change, the constraints around it and the question the project needs to answer.",
+        "Clarify the business, its goal, constraints and core question.",
       output: "The real problem",
     },
     {
       number: "02",
       title: "Investigate",
       body:
-        "Examine audience behaviour, category conventions and competitors. Separate what the team assumes from what the evidence supports.",
+        "Study audiences, categories and competitors. Test assumptions against evidence.",
       output: "A sharper view",
     },
     {
       number: "03",
       title: "Position",
       body:
-        "Define the difference the brand can credibly own, who it matters to and the reasons that make it relevant.",
+        "Define a credible difference and who it matters to.",
       output: "A clear direction",
     },
     {
       number: "04",
       title: "Express",
       body:
-        "Translate that position into identity, messaging and communication the audience can recognise and understand.",
+        "Turn the position into identity, messaging and communication.",
       output: "A coherent system",
     },
   ],

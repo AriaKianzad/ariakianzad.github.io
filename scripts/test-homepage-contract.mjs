@@ -126,7 +126,7 @@ for (const heading of [
   "Find the difference.",
   "Make it matter.",
   "Strategy first. Everything else follows.",
-  "The most important work happens before the first line.",
+  "The important work happens before the first line.",
 ]) {
   assert.ok(content.includes(heading), `new homepage copy must include: ${heading}`);
 }
@@ -352,6 +352,9 @@ assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visua
   blogVantageStyles.includes("background: transparent") &&
   blogVantageStyles.includes("mask-image: radial-gradient"),
   "blog hero artwork must sit unframed as a transparent background layer");
+const bookVantageStyles = await read("public/Mian-e-Ma/vantage.css");
+assert.ok(vantageStyles.includes("body :is(h1) { font-weight:600 !important; }") && vantageStyles.includes("body :is(h2,h3,h4,h5,h6,strong,b,button,summary,.button) { font-weight:500 !important; }") && vantageStyles.includes(".rexo-section { background:var(--color-paper);") && vantageStyles.includes(".site-footer { background:var(--color-paper);"), "homepage Dusk headings, Rexo band and footer must share the same slate hierarchy");
+assert.ok(bookVantageStyles.includes("--color-well-muted: oklch(47% 0.016 265)") && bookVantageStyles.includes(".credits-panel .credit-item :is(h3,a) { color:var(--color-well-ink)"), "book credit wells must use accessible Dusk bone and ink pairs");
 assert.ok(vantageStyles.includes("--color-accent: oklch(77% 0.10 274)") &&
   vantageStyles.includes("--color-paper: oklch(17.5% 0.014 268)") &&
   vantageStyles.includes("--color-control-border: oklch(49% 0.016 266)") &&
@@ -515,3 +518,87 @@ assert.ok(!/unsafe-inline|unsafe-eval/.test(layout), "CSP must not allow unsafe 
 assert.ok(!/eval\s*\(|new Function\s*\(/.test(heroScene), "3D scene must not use dynamic code execution");
 
 console.log("Homepage redesign contract passed: semantic SEO, AI-readable copy, 3D hero, responsive and reduced-motion fallbacks, CSP, and no-JavaScript navigation.");
+
+
+assert.ok(bookVantageStyles.includes(".about-copy p:not(.section-lead)") &&
+  bookVantageStyles.includes("color:var(--color-ink-2) !important;") &&
+  bookVantageStyles.includes(".faq-list details p"),
+  "book explanatory copy must use Dusk's readable ink pair instead of legacy dark green");
+assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;") &&
+  bookVantageStyles.includes(".topic-card {\n  border:0 !important;") &&
+  bookVantageStyles.includes(".audience-list li { border:0 !important; }"),
+  "book topic and audience sections must avoid repetitive horizontal dividers");
+
+
+assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div className="hero__actions"'),
+  "the homepage descriptor must follow the hero actions instead of creating a third pre-action text block");
+assert.ok(!bookPage.includes('<p class="hero-subtitle">') &&
+  bookPage.includes('<p class="hero-description">این کتاب به شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی می‌پردازه،'),
+  "book hero must lead with its title, one concise subject sentence and the download action");
+assert.ok(notFoundContent.includes('<h1 id="not-found-title"><span className="not-found-number" aria-hidden="true">404</span> That page doesn&apos;t exist.</h1>') &&
+  !notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
+  "the English 404 state must combine its decorative status number with the heading instead of stacking redundant labels");
+assert.ok(bookVantageStyles.includes(".skip-link {") &&
+  bookVantageStyles.includes("background:var(--color-accent) !important;") &&
+  bookVantageStyles.includes("color:var(--color-accent-ink) !important;"),
+  "book skip navigation must use a contrasting Dusk surface and label pair");
+assert.ok(bookVantageStyles.includes(".hero .hero-actions .button-primary") &&
+  bookVantageStyles.includes(".analytics-consent__copy p { color:var(--color-ink-2) !important; }"),
+  "book primary CTA and analytics consent copy must meet Dusk text contrast");
+assert.ok(bookVantageStyles.includes(".credits-panel :where(a,button):focus-visible") &&
+  bookVantageStyles.includes("outline-color:var(--color-well-ink) !important;") &&
+  bookVantageStyles.includes(".download-panel .button-primary") &&
+  bookVantageStyles.includes("background:transparent !important;") &&
+  bookVantageStyles.includes(".quick-facts,.facts-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }") &&
+  bookVantageStyles.includes("max-width:64ch;"),
+  "book secondary CTA, facts grid and prose measure must preserve hierarchy and readable line length");
+assert.ok(vantageStyles.includes(".expertise .section-index,") &&
+  vantageStyles.includes("color:var(--color-muted);"),
+  "homepage section indices must be legible on the slate canvas");
+const sectionsStyles = await read("src/app/sections.css");
+assert.ok(page.includes('<p className="method-step__output">{step.output}</p>') && !page.includes('<span>The output</span>'),
+  "method outcomes must remain visible without repeating a label on every step");
+
+assert.ok(page.includes('<p className="expertise-card__body">{item.body}</p>') &&
+  page.includes("<p>{step.body}</p>") &&
+  !page.includes('<details className="expertise-card__details">') &&
+  !page.includes('<details className="method-step__details">'),
+  "homepage expertise and method copy must remain directly visible without an extra interaction");
+
+
+
+const adminVantageStyles = await read("public/admin/vantage.css");
+const adminBlogVantageStyles = await read("public/admin/blog/vantage.css");
+assert.ok(adminBlogVantageStyles.includes(".editor-richtext blockquote,") &&
+  adminBlogVantageStyles.includes("color:var(--color-ink);"),
+  "admin editor blockquotes must use readable text on the dark quote surface");
+assert.ok(adminVantageStyles.includes("border-color:var(--color-muted) !important;") &&
+  adminVantageStyles.includes(".login-card button.button.primary:focus-visible") &&
+  adminVantageStyles.includes("outline:3px solid var(--color-ink) !important;") &&
+  adminVantageStyles.includes("color:var(--color-accent-ink) !important;") &&
+  adminVantageStyles.includes("background:transparent !important;") &&
+  adminVantageStyles.includes("font-variant-numeric:tabular-nums;"),
+  "admin fields, filled actions, selected ranges, numeric metrics and keyboard focus must meet Dusk contrast and alignment rules");
+assert.ok(bookPage.includes("vantage.css?v=20261216-dusk-8") &&
+  adminDashboard.includes("redesign.css?v=20261216-dusk-3") &&
+  adminDashboard.includes("vantage.css?v=20261216-dusk-6") &&
+  adminBlogDashboard.includes("vantage.css?v=20261216-dusk-4"),
+  "standalone book, admin dashboard and admin editor must cache-bust their final Dusk stylesheet revisions");
+
+assert.ok(page.includes("about.paragraphs.map") && content.includes("My work connects research, positioning and language") && content.includes("I also work on personal brands") && content.includes("I started out in technology and programming"),
+  "homepage about copy must preserve the established research, personal-brand and programming context");
+
+assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && vantageStyles.includes("position:absolute;") && vantageStyles.includes("width:100%;") && vantageStyles.includes(".home-page .hero__copy::before"),
+  "home hero scene must span the section behind the foreground copy");
+
+
+assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }"),
+  "homepage section rhythm must provide the intended editorial breathing room");
+
+assert.ok(content.includes("I help businesses define a position they can credibly own") && content.includes("Understand the audience, category and alternatives first.") && content.includes("Research guides brand communication.") && content.includes("I study customers, categories and competitors to find unmet needs and credible differences.") && content.includes("Brand strategist & creative copywriter"),
+  "homepage copy must stay concise while retaining its strategy-first positioning");
+
+
+assert.ok(vantageStyles.includes(".site-nav__list { background:transparent; border-color:transparent; }") &&
+  vantageStyles.includes("background:var(--color-paper-2);"),
+  "desktop navigation must sit directly on the Dusk header while the expanded mobile menu keeps a distinct surface");

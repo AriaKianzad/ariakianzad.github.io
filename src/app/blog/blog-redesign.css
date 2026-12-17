@@ -4,35 +4,34 @@
 /* Hallmark · waived 59 · contact intro and form are one task flow; a short transition is more usable than an editorial section gap. */
 /* Hallmark · waived 77 · tags and share actions are utility controls; their shallow row keeps the reading flow primary. */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, preserve the article reader controls while reshaping the archive and reading surface */
-/* Hallmark · waive 49b · two lines maximum · Persian article headlines remain verbatim at card width */
-/* Hallmark · dismissed F25 · the mobile table of contents stays collapsed until a reader opens the disclosure */
+/* Hallmark · answered F7 · archive cards intentionally share open editorial framing; the featured role is distinguished by media/copy composition and scale. */
 /* Hallmark · answered F15 · archive, article and contact columns share one measure; mobile stacks remain narrow. */
 
 html, body { overflow-x: clip; }
 :root {
   --blog-column-gap: clamp(2rem, 4vw, 4rem);
-  --reader-dark-paper: oklch(16% 0.020 245);
-  --reader-dark-surface: oklch(21% 0.018 245);
-  --reader-dark-deep: oklch(24% 0.018 245);
-  --reader-dark-ink: oklch(93.5% 0.008 245);
-  --reader-dark-ink-soft: oklch(84% 0.012 245);
-  --reader-dark-muted: oklch(73% 0.013 240);
-  --reader-dark-line: oklch(73% 0.013 240 / 0.22);
-  --reader-dark-line-strong: oklch(73% 0.013 240 / 0.42);
-  --reader-dark-accent: oklch(62% 0.170 350);
-  --reader-dark-accent-soft: oklch(72% 0.140 350);
-  --reader-dark-panel: oklch(12% 0.018 245);
-  --reader-light-paper: oklch(91% 0.018 80);
-  --reader-light-surface: oklch(95% 0.010 80);
-  --reader-light-deep: oklch(86% 0.022 80);
-  --reader-light-ink: oklch(20% 0.018 245);
-  --reader-light-ink-soft: oklch(29% 0.018 245);
-  --reader-light-muted: oklch(43% 0.016 245);
-  --reader-light-line: oklch(52% 0.018 80 / 0.22);
-  --reader-light-line-strong: oklch(36% 0.018 80 / 0.48);
-  --reader-light-accent: oklch(45% 0.180 350);
-  --reader-light-accent-soft: oklch(55% 0.160 350);
-  --reader-light-accent-dark: oklch(37% 0.160 350);
+  --reader-dark-paper: oklch(17.5% 0.014 268);
+  --reader-dark-surface: oklch(21% 0.016 268);
+  --reader-dark-deep: oklch(25% 0.017 268);
+  --reader-dark-ink: oklch(96% 0.006 75);
+  --reader-dark-ink-soft: oklch(85% 0.010 262);
+  --reader-dark-muted: oklch(70% 0.016 262);
+  --reader-dark-line: oklch(30% 0.016 266);
+  --reader-dark-line-strong: oklch(39% 0.016 266);
+  --reader-dark-accent: oklch(77% 0.10 274);
+  --reader-dark-accent-soft: oklch(84% 0.085 274);
+  --reader-dark-panel: oklch(21% 0.016 268);
+  --reader-light-paper: oklch(95.5% 0.008 75);
+  --reader-light-surface: oklch(99.5% 0.003 75);
+  --reader-light-deep: oklch(92% 0.010 75);
+  --reader-light-ink: oklch(21% 0.016 268);
+  --reader-light-ink-soft: oklch(34% 0.018 266);
+  --reader-light-muted: oklch(47% 0.016 265);
+  --reader-light-line: oklch(87.5% 0.009 75);
+  --reader-light-line-strong: oklch(62% 0.018 265);
+  --reader-light-accent: oklch(48% 0.12 274);
+  --reader-light-accent-soft: oklch(42% 0.12 274);
+  --reader-light-accent-dark: oklch(35% 0.11 274);
 }
 
 /* Hallmark theme tokens for the Persian editorial experience. */
@@ -94,33 +93,33 @@ html, body { overflow-x: clip; }
 :root {
   --legacy-color-144: var(--reader-dark-ink-soft);
   --legacy-color-145: var(--reader-dark-ink);
-  --legacy-color-146: oklch(80% 0.012 245);
+  --legacy-color-146: var(--reader-dark-deep);
   --legacy-color-147: var(--reader-dark-paper);
   --legacy-color-148: var(--reader-dark-deep);
-  --legacy-color-149: oklch(38% 0.016 245);
-  --legacy-color-150: oklch(73% 0.013 240 / 0.8);
-  --legacy-color-151: oklch(32% 0.018 240 / 0.65);
+  --legacy-color-149: var(--reader-dark-muted);
+  --legacy-color-150: var(--reader-dark-line);
+  --legacy-color-151: var(--reader-dark-line-strong);
   --legacy-color-152: var(--reader-light-accent);
   --legacy-color-153: var(--reader-light-accent-soft);
   --legacy-color-154: var(--reader-light-accent-dark);
   --legacy-color-155: var(--reader-dark-muted);
-  --legacy-color-156: var(--panel-line);
+  --legacy-color-156: var(--reader-dark-line-strong);
   --legacy-font-001: var(--font-estedad), Estedad, Tahoma, sans-serif;
   --legacy-color-157: var(--reader-dark-surface);
-  --legacy-color-158: oklch(73% 0.013 240 / 0.28);
-  --legacy-color-159: oklch(73% 0.013 240 / 0.55);
-  --legacy-color-160: oklch(62% 0.17 350);
-  --legacy-color-161: oklch(68% 0.14 350);
+  --legacy-color-158: var(--reader-dark-line);
+  --legacy-color-159: var(--reader-dark-line-strong);
+  --legacy-color-160: oklch(77% 0.10 274);
+  --legacy-color-161: oklch(84% 0.085 274);
   --legacy-color-162: var(--reader-light-paper);
-  --legacy-color-163: oklch(95% 0.014 80);
-  --legacy-color-164: oklch(86% 0.018 80);
-  --legacy-color-165: oklch(23% 0.025 70);
-  --legacy-color-166: oklch(32% 0.022 70);
-  --legacy-color-167: oklch(43% 0.018 70);
-  --legacy-color-168: oklch(62% 0.018 70 / 0.35);
-  --legacy-color-169: oklch(35% 0.022 70 / 0.55);
-  --legacy-color-170: oklch(43% 0.13 350);
-  --legacy-color-171: oklch(36% 0.12 350);
+  --legacy-color-163: var(--reader-light-surface);
+  --legacy-color-164: var(--reader-light-deep);
+  --legacy-color-165: var(--reader-light-ink);
+  --legacy-color-166: var(--reader-light-ink-soft);
+  --legacy-color-167: var(--reader-light-muted);
+  --legacy-color-168: var(--reader-light-line);
+  --legacy-color-169: var(--reader-light-line-strong);
+  --legacy-color-170: var(--reader-light-accent);
+  --legacy-color-171: var(--reader-light-accent-dark);
 }
 
 /* Hallmark · Signal Studio redesign · Persian editorial archive and reading experience */
@@ -347,8 +346,8 @@ html, body { overflow-x: clip; }
 .blog-prose-content h2 {
   margin-top: 3.5rem;
   margin-bottom: 1.1rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--blog-line);
+  padding-top: 0;
+  border-top: 0;
   color: var(--blog-ink);
   font-size: clamp(1.75rem, 3vw, 2.6rem);
   font-weight: 700;
@@ -539,8 +538,8 @@ html, body { overflow-x: clip; }
 .blog-prose-content h2 {
   margin-top: 3.5rem;
   margin-bottom: 1.1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--blog-line);
+  padding-top: 0;
+  border-top: 0;
   color: var(--blog-ink);
   font-size: clamp(1.7rem, 3vw, 2.45rem);
   font-weight: 700;
@@ -696,15 +695,16 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
   grid-area: image;
   align-self: center;
   aspect-ratio: 16 / 9;
-  max-height: 360px;
+  max-height: none;
   margin: 0;
 }
 .blog-hero-image img {
+  display:block;
   width: 100%;
-  height: 100%;
-  max-height: 360px;
+  height: auto;
+  max-height: none;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
 }
 .blog-article-meta {
   grid-area: meta;
@@ -752,12 +752,12 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
 .blog-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .blog-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .blog-card-image {
-  aspect-ratio: 2.1 / 1;
-  max-height: 160px;
+  aspect-ratio: 16 / 9;
+  max-height: none;
   overflow: hidden;
 }
-.blog-card-image img { width: 100%; height: 100%; object-fit: cover; }
-.blog-featured-card .blog-card-image { max-height: 220px; }
+.blog-card-image img { width: 100%; height: 100%; object-fit: contain; }
+.blog-featured-card .blog-card-image { max-height: none; }
 .blog-reading-tools button { min-height: 40px; }
 .blog-search { min-height: 44px; }
 .blog-search input { min-height: 28px; }
@@ -770,11 +770,11 @@ button:disabled, input:disabled, select:disabled, textarea:disabled {
     grid-template-areas: "copy" "image" "meta";
     gap: 1.25rem;
   }
-  .blog-hero-image, .blog-article-visual-empty { max-height: 240px; }
-  .blog-hero-image img { max-height: 240px; }
+  .blog-hero-image, .blog-article-visual-empty { max-height: none; }
+  .blog-hero-image img { max-height: none; }
   .blog-article-sidebar { position: static; max-height: none; overflow: visible; }
   .blog-prose-content { max-width: 52ch; }
-  .blog-card-image { max-height: 140px; }
+  .blog-card-image { max-height: none; }
 }
 
 

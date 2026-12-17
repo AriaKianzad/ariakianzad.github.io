@@ -100,9 +100,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   outline-offset: 3px;
 }
 button[type="submit"], .button-primary, .primary-button {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--panel-ink);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 button[type="submit"]:hover, .button-primary:hover, .primary-button:hover {
   border-color: var(--text);
@@ -140,10 +140,15 @@ a:hover { color: var(--accent); }
 .range-switch button, .actions button, .quiet, .secondary {
   border-radius: 0;
 }
-.range-switch button[aria-pressed="true"], .actions .primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--panel-ink);
+.range-switch button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+}
+.actions .primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 .chart-line { stroke: var(--accent); }
 .status-pill { border: 1px solid var(--line); background: var(--raised); color: var(--soft); }

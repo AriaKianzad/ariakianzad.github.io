@@ -64,7 +64,6 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="hero__lede hero-intro hero-intro--four">{hero.lede}</p>
-              <p className="hero__descriptor">{hero.eyebrow}</p>
               <div className="hero__actions hero-intro hero-intro--five">
                 <a className="button button--primary" href={hero.primaryCta.href}>
                   {hero.primaryCta.label}
@@ -75,6 +74,7 @@ export default function HomePage() {
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
+              <p className="hero__descriptor">{hero.eyebrow}</p>
             </div>
 
           </div>
@@ -137,7 +137,7 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="expertise__footnote">
-            The deliverable isn&apos;t the starting point. Getting the question right is.
+            Start with the right question.
             <FlowArrow />
           </p>
         </div>
@@ -166,10 +166,7 @@ export default function HomePage() {
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
                 </div>
-                <p className="method-step__output">
-                  <span>The output</span>
-                  {step.output}
-                </p>
+                <p className="method-step__output">{step.output}</p>
               </li>
             ))}
           </ol>

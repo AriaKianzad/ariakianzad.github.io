@@ -67,6 +67,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogVantageCss = await read("src/app/blog/vantage.css");
+const blogRedesignCss = await read("src/app/blog/blog-redesign.css");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -1195,6 +1196,12 @@ assert.ok(blogCss.includes(".blog-article-meta {\n    display:flex !important;")
 
 console.log("Personal blog contract passed: secure CMS, rich paste, category SEO, accessible formatting, responsive reading and isolated Persian editorial chrome.");
 
+assert.ok(articlePage.includes('<details className="blog-toc-mobile">') &&
+  blogVantageCss.includes(".blog-theme .blog-hero-image figcaption") &&
+  blogVantageCss.includes("padding: max(4px,.3em) max(8px,.5em) 8px;"),
+  "the mobile TOC must remain an accessible disclosure and the article hero caption must have breathing room");
+
+
 assert.ok(blogCss.includes(".blog-theme .blog-article-sidebar {\n  position:sticky;") && blogCss.includes(".blog-theme .blog-article-sidebar .blog-toc {\n  position:static;") && blogCss.includes("@media(max-width:700px) {\n  .blog-theme .blog-article-sidebar {\n    position:static;") && articlePage.includes("sidebarAdBanners.map"), "desktop TOC and ad cards must share one sticky sidebar while mobile sidebar stays in document flow");
 
 
@@ -1394,3 +1401,103 @@ assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content hr\s*\{\s*displa
 assert.match(blogVantageCss, /\.blog-theme \.blog-card-image img\s*\{[\s\S]*?object-fit:\s*contain/);
 assert.match(blogVantageCss, /\.blog-theme \.blog-hero-image img\s*\{[\s\S]*?object-fit:\s*contain/);
 assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content img\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9[\s\S]*?object-fit:\s*contain/);
+
+const articleH2Rules = [...blogRedesignCss.matchAll(/\.blog-prose-content h2\s*\{([^}]*)\}/g)].map((match) => match[1]);
+const articleH2HasVisibleDivider = articleH2Rules.some((rule) => {
+  const border = rule.match(/border-top\s*:\s*([^;]+)/)?.[1]?.trim();
+  const padding = rule.match(/padding-top\s*:\s*([^;]+)/)?.[1]?.trim();
+  return (border && border !== "0" && border !== "none") || (padding && !["0", "0px"].includes(padding));
+});
+assert.ok(articleH2Rules.length >= 2 && !articleH2HasVisibleDivider, "article section headings must not reintroduce horizontal rules or top padding");
+assert.ok(blogRedesignCss.includes("--reader-dark-accent: oklch(77% 0.10 274)") && blogRedesignCss.includes("--reader-light-accent: oklch(48% 0.12 274)"), "reader modes must use Dusk periwinkle rather than the retired pink accent");
+
+assert.ok(blogVantageCss.includes("--blog-accent:var(--reader-dark-accent)") &&
+  blogVantageCss.includes("--blog-accent:var(--blog-accent-light)") &&
+  blogVantageCss.includes("--blog-paper:var(--blog-paper-base)") &&
+  blogVantageCss.includes("--blog-paper:var(--blog-paper-white)") &&
+  blogVantageCss.includes("--color-accent:var(--reader-dark-accent)") &&
+  blogVantageCss.includes("--color-accent:var(--blog-accent-light)") &&
+  blogVantageCss.includes("--color-accent-ink:var(--reader-dark-accent-ink)"),
+  "legacy blog chrome and reader controls must inherit Dusk surfaces and periwinkle accents in both themes");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual::before") && blogVantageCss.includes("background:transparent !important") && blogVantageCss.includes("max-height:none !important"), "archive hero must be unframed and all article/card imagery must preserve native 16:9 framing");
+assert.ok(blogVantageCss.includes(".blog-table-scroll") && blogVantageCss.includes(".blog-code-header") && blogVantageCss.includes("border-block:0 !important"), "article reading tools, tables, code blocks and related sections must not add horizontal dividers");
+
+
+assert.ok(blogVantageCss.includes("max-width:none !important;") &&
+  blogVantageCss.includes("max-height:none !important;") &&
+  blogVantageCss.includes("justify-self:stretch !important;"),
+  "the archive hero scene must escape the legacy 410px visual cap and fill the complete section");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-header { border-bottom:0 !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-article-meta { border-top:0 !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-article-main .blog-toc-heading::after { display:none !important; }"),
+  "article header, metadata and TOC must not reintroduce horizontal separators");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-card { border-top:0 !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-filter-bar,"),
+  "archive cards and filters should use spacing rather than repeated horizontal rules");
+
+
+assert.ok(listingPage.indexOf("blog-intro-description") > listingPage.indexOf("blog-intro-copy") &&
+  listingPage.indexOf("blog-intro-description") < listingPage.indexOf("blog-intro-visual"),
+  "the archive description must remain layered with the title and lede over the hero scene");
+assert.ok(categoryPage.indexOf("blog-category-count") > categoryPage.indexOf("blog-listing-section"),
+  "category post count belongs to the results context, not the category hero");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-search { border-color:var(--color-muted) !important; }") &&
+  blogVantageCss.includes(".blog-theme :is(input,textarea,select) { border-color:var(--color-muted) !important; }"),
+  "search and contact fields must use the higher-contrast muted token for their visible boundary");
+assert.ok(blogVantageCss.includes("outline:3px solid var(--color-ink) !important;") &&
+  blogVantageCss.includes("box-shadow:0 0 0 1px var(--color-paper) !important;"),
+  "blog keyboard focus must remain visible against both dark and light reader surfaces");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-card-meta > span { color:var(--color-accent) !important; }"),
+  "category labels must use the active high-contrast accent rather than the retired dark accent");
+assert.ok(blogVantageCss.includes("grid-auto-rows:auto;") &&
+  blogVantageCss.includes(".blog-theme .blog-card-copy {\n  display:block !important;") &&
+  blogVantageCss.includes("max-height:none !important;") &&
+  blogVantageCss.includes(".blog-theme .blog-card-bottom {\n  position:static !important;"),
+  "archive card copy must use normal document flow and show complete excerpts before its CTA");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-card-image img,") &&
+  blogVantageCss.includes("object-fit:contain; object-position:center;"),
+  "archive and article imagery must preserve the complete 1920×1080 source frame");
+
+
+
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-copy h1") &&
+  blogVantageCss.includes("font-weight: 600;") &&
+  blogVantageCss.includes(".blog-theme .blog-prose-content h2"),
+  "blog H1 must lead internal headings with a distinct display weight");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-category-filters button[aria-pressed=\"true\"]") &&
+  blogVantageCss.includes("background:transparent !important;") &&
+  blogVantageCss.includes(".blog-theme .blog-reading-themes button.is-active"),
+  "selected blog filters and reader settings must use outlined states rather than competing filled primaries");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-reading-time-unit { font-size:12px !important; }") &&
+  blogVantageCss.includes(".blog-theme .blog-share-copy { min-height:44px !important; height:auto !important; }"),
+  "reading metadata and share controls must meet minimum legibility and touch-target sizes");
+
+
+// Dusk screenshot regressions: preserve image frames, heading hierarchy and accessible controls.
+const bookVantageCss = await read("public/Mian-e-Ma/vantage.css");
+
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-copy h1") &&
+  blogVantageCss.includes(".blog-theme .blog-prose-content h2") &&
+  blogVantageCss.includes("font-weight: 600;") &&
+  !blogVantageCss.includes(".blog-theme :is(p,span,li,a,small,label,summary,button,strong,b,h1,h2,h3,h4,h5,h6)"),
+  "blog H1 must lead internal headings without a blanket descendant weight reset");
+assert.ok(blogVantageCss.includes("object-fit:contain") && blogVantageCss.includes("aspect-ratio:16/9"),
+  "blog archive cards and article imagery must preserve native 16:9 artwork without cropping");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-reading-tools button { min-width:44px; min-height:44px; }"),
+  "article reading controls must meet the 44px touch-target minimum");
+assert.ok(blogVantageCss.includes(".blog-theme .blog-article-main .blog-prose-content :is(hr, .blog-divider)") &&
+  blogVantageCss.includes("display:none !important"),
+  "decorative horizontal rules must be removed from article reading content");
+assert.ok(bookVantageCss.includes(".hero h1 { font-weight:600; }") &&
+  bookVantageCss.includes(".section-heading { font-weight:500; }") &&
+  bookVantageCss.includes("color:var(--color-ink-2) !important"),
+  "book headings and body copy must use the Dusk hierarchy and readable slate text");
+assert.ok(!bookPageSource.includes('<p class="hero-subtitle">') &&
+  bookPageSource.includes('<p class="hero-description">این کتاب به شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی می‌پردازه،'),
+  "book hero must lead with its title, one concise subject sentence and the download action");
+
+assert.ok(blogVantageCss.includes(".blog-theme .blog-intro {") && blogVantageCss.includes("width:100% !important;") && blogVantageCss.includes("margin-inline:0 !important;") && blogVantageCss.includes(".blog-theme .blog-intro-visual > .hero-visual"),
+  "archive hero must use a full-bleed visual backdrop behind its copy");
+
+assert.ok(blogVantageCss.includes("min-height:min(52rem,calc(100svh - var(--header-h)));"),
+  "archive hero must fill the first viewport with its full-bleed visual backdrop");
