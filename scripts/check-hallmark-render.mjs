@@ -36,8 +36,10 @@ if (!Array.isArray(findings)) {
 // Editorial heuristics remain advisory. These gates are objective accessibility
 // and layout blockers and must not silently pass in CI.
 const blockingGates = new Set(["40", "41", "26a", "73"]);
+const blockingEvidence = /contrast|focus ring|input edge|button text|painted under|characters per line|\\b\\d+(?:\\.\\d+)?px\\b/i;
 const failures = findings.filter((finding) =>
-  finding.grade === "FAIL" && blockingGates.has(String(finding.gate))
+  finding.grade === "FAIL" &&
+  (blockingGates.has(String(finding.gate)) || blockingEvidence.test(finding.evidence || ""))
 );
 
 if (failures.length) {
