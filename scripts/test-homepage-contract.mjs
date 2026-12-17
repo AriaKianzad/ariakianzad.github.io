@@ -92,8 +92,8 @@ const [
   read("src/client/hero-visual.ts"),
   read("src/client/signal-scene.ts"),
   read("src/app/globals.css"),
-  read("src/app/vantage.css"),
-  read("src/app/blog/vantage.css"),
+  read("src/app/globals.css"),
+  read("src/app/blog/blog.css"),
   read("src/app/chrome.css"),
   read("src/app/sections.css"),
   read("public/ui.js"),
@@ -133,7 +133,7 @@ for (const heading of [
 assert.ok(page.includes("<HeroVisual />"), "the 3D hero must be mounted in the homepage");
 assert.ok(page.includes('data-reveal="up"'), "scroll-reveal hooks must exist in homepage sections");
 assert.ok(siteChrome.includes('href="/Mian-e-Ma/"'), "the Persian book remains discoverable from the portfolio footer");
-assert.ok(siteChrome.includes('src="/favicon.svg?v=20261216-1"') && siteChrome.includes('<img className="wordmark__mark"') &&
+assert.ok(siteChrome.includes('src="/favicon.svg?v=20261128-1"') && siteChrome.includes('<img className="wordmark__mark"') &&
   siteChrome.includes('className="wordmark__mark"') &&
   siteChrome.includes('<strong>Aria Kianzad</strong>') &&
   !siteChrome.includes('className="wordmark__mark" aria-hidden="true">AK'),
@@ -142,14 +142,14 @@ assert.ok(bookPage.includes('class="brand-mark" src="/brand-logo.png?v=20261128-
   !bookPage.includes('<svg class="brand-mark"') &&
   !bookPage.includes('>م</text>'),
   "the book header must use the original logo image with descriptive alt text instead of an SVG text monogram");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261216-1"') && metadata.includes('width: 1200') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261128-1"') && metadata.includes('width: 1200') &&
   metadata.includes('height: 630') && metadata.includes('type: "image/jpeg"'),
   "homepage must use its own 1200x630 JPEG social image");
 assert.ok(metadata.includes('card: "summary_large_image"'),
   "homepage must expose a large Twitter/X card");
 const bookOgImage = bookPage.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
 const bookTwitterImage = bookPage.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1] ?? "";
-assert.equal(bookOgImage, "https://ariakianzad.github.io/Mian-e-Ma/assets/mian-e-ma-social-preview.jpg?v=20261216-1",
+assert.equal(bookOgImage, "https://ariakianzad.github.io/Mian-e-Ma/assets/mian-e-ma-social-preview.jpg?v=20261128-1",
   "book page must use its own dedicated social image");
 assert.equal(bookTwitterImage, bookOgImage, "Open Graph and Twitter/X must use the same book preview image");
 assert.ok(bookPage.includes('<meta property="og:image:width" content="1200">') &&
@@ -218,25 +218,25 @@ assert.ok(socialGenerator.includes('join(root, "assets-src/Estedad-Regular.ttf")
   !socialGenerator.includes("data:font/ttf;base64"),
   "social previews must load the bundled Estedad faces directly instead of relying on unsupported embedded @font-face data");
 const homepageSvgSource = socialGenerator.split("const homepageSvg = `")[1]?.split("</svg>`")[0] ?? "";
-assert.ok(homepageSvgSource.includes('fill="#10171D"') &&
-  homepageSvgSource.includes('fill="#D6F55C"') &&
-  homepageSvgSource.includes('fill="#E6EDF1"'),
-  "homepage social preview must use the Vantage steel and signal palette");
+assert.ok(homepageSvgSource.includes('stop-color="#FBFBF7"') &&
+  homepageSvgSource.includes('stroke="#782C44"') &&
+  homepageSvgSource.includes('fill="#E3B72F"') &&
+  homepageSvgSource.includes('fill="#251B20"'),
+  "homepage social preview must use the warm paper, aubergine and brass palette");
 assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(homepageSvgSource),
   "homepage social preview must not retain the previous dark-lime palette");
 
 
 
-assert.ok(!faviconSource.includes('fill="#FBFBF7"') &&
-  faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#10171D"/>') &&
-  faviconSource.includes('stroke="#E6EDF1"') &&
-  faviconSource.includes('fill="#D6F55C"') &&
+assert.ok(faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#782C44"/>') &&
+  faviconSource.includes('stroke="#FBFBF7"') &&
+  faviconSource.includes('fill="#E3B72F"') &&
   faviconSource.includes('<path d="M108 356 181 155'),
-  "the shared favicon must have a transparent outer canvas, a dark steel tile, a pale steel monogram and a lime signal dot");
+  "the shared favicon must use the original burgundy tile, paper monogram and brass signal dot");
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261216-1"') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261128-1"') &&
   !layout.includes('/og/og.png'),
   "JSON-LD and social metadata must reference the same current JPEG preview");
 for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
@@ -245,8 +245,8 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     html.includes('href="/apple-icon.png'),
     "the shared favicon set must be used in every standalone page");
 }
-assert.ok(metadata.includes('url: "/favicon.svg?v=20261216-1"') &&
-  blogLayout.includes('url: "/favicon.svg?v=20261216-1"'),
+assert.ok(metadata.includes('url: "/favicon.svg?v=20261128-1"') &&
+  blogLayout.includes('url: "/favicon.svg?v=20261128-1"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
 assert.ok(!blogLayout.includes("blog-favicon.svg") &&
   !layout.includes("blog-favicon.svg"),
@@ -275,10 +275,10 @@ assert.ok(blogLayout.includes('/blog-listing.js') &&
 
 
 const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</svg>`;")[0] ?? "";
-const bookPreviewColors = ["#10171D", "#17232B", "#E6EDF1", "#D6F55C"];
+const bookPreviewColors = ["#FFFFFF", "#FBFBF7", "#782C44", "#E3B72F", "#5A4A51", "#4B1D2C"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
-  !bookSvgSource.includes("linearGradient") && !bookSvgSource.includes("filter id="),
-  "book social preview must use the current mineral, surface, ink and forest palette");
+  bookSvgSource.includes('linearGradient id="paper"') && bookSvgSource.includes('filter id="coverShadow"'),
+  "book social preview must retain its original paper, aubergine and brass editorial composition");
 assert.ok(!/(#36534f|#244241|#78958f)/i.test(bookSvgSource),
   "book social preview must not retain the previous teal palette");
 assert.equal(
@@ -342,31 +342,34 @@ assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual vari
 assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes("const across = 38") &&
   heroScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
-  heroScene.includes('new THREE.Color("#40515E")') &&
-  heroScene.includes('new THREE.Color("#D6F55C")') &&
+  heroScene.includes('new THREE.Color("#4B1D2C")') &&
+  heroScene.includes('new THREE.Color("#E3B72F")') &&
   heroScene.includes("new THREE.Points(geometry, material)") &&
   heroScene.includes("isBlog ? -0.55 : 1.05") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
-assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visual") &&
-  blogVantageStyles.includes("background: transparent") &&
-  blogVantageStyles.includes("mask-image: radial-gradient"),
-  "blog hero artwork must sit unframed as a transparent background layer");
-assert.ok(vantageStyles.includes("--color-accent: oklch(77% 0.10 274)") &&
-  vantageStyles.includes("--color-paper: oklch(17.5% 0.014 268)") &&
-  vantageStyles.includes("--color-control-border: oklch(49% 0.016 266)") &&
-  vantageStyles.includes("color-scheme: dark") &&
-  blogVantageStyles.includes('.blog-theme[data-reader-theme="paper"]') &&
-  blogVantageStyles.includes("--blog-accent-light: oklch(48% 0.12 274)"),
-  "Dusk palette and synchronized reader themes must use accessible slate, periwinkle and bone surfaces");
+assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
+  blogVantageStyles.includes(".blog-article-header h1") &&
+  blogVantageStyles.includes(".blog-prose h2") &&
+  blogVantageStyles.includes("object-fit:cover"),
+  "the blog must retain its original editorial heading hierarchy and image framing");
+assert.ok(vantageStyles.includes("--bg: #FBFBF7") &&
+  vantageStyles.includes("--ink: #251B20") &&
+  vantageStyles.includes("--accent: #782C44") &&
+  vantageStyles.includes("--signal: #E3B72F") &&
+  vantageStyles.includes("--panel-dark: #2A1921") &&
+  vantageStyles.includes("color-scheme: light") &&
+  blogVantageStyles.includes("--blog-paper:#FBFBF7") &&
+  blogVantageStyles.includes("--blog-accent:#782C44"),
+  "the active portfolio and blog styles must preserve the original warm editorial palette");
 assert.ok(!page.includes("home-scene-slot") && !page.includes("home-scenes.js") &&
   !packageJson.includes("src/client/home-scenes.ts"),
   "the two interstitial homepage scenes must be removed while the main hero remains");
 assert.ok(page.includes('import HeroVisual from "@/components/hero-visual"') &&
   page.includes('<HeroVisual />') && packageJson.includes("src/client/hero-visual.ts"),
   "the primary 3D hero remains loaded independently of the removed interstitial scenes");
-assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(vantageStyles + heroScene),
-  "the active Vantage layer and primary point-cloud scene must not retain the previous dark-lime palette");
+assert.ok(!/(#10171D|#D6F55C|#E6EDF1)/i.test(vantageStyles + heroScene),
+  "the active portfolio layer and primary point-cloud scene must not retain the removed Dusk palette");
 assert.ok(heroScene.includes("visibilitychange"), "scene animation must pause when the tab is hidden");
 assert.ok(heroScene.includes("renderer.dispose()"), "WebGL resources must be disposed during cleanup");
 assert.ok(heroEntry.includes("prefers-reduced-motion: reduce"), "entrypoint must enforce reduced-motion preference");
@@ -450,11 +453,11 @@ assert.ok(!chrome.includes("border: 1px solid transparent;") &&
 // The primary CTA stays in place on hover; only its arrow moves subtly.
 const primaryButtonCss = vantageStyles.split(".button--primary {")[1]?.split("}")[0] ?? "";
 const primaryButtonHoverCss = vantageStyles.split(".button--primary:hover {")[1]?.split("}")[0] ?? "";
-assert.ok(primaryButtonCss.includes("background:var(--color-accent)") &&
-  primaryButtonCss.includes("color:var(--color-accent-ink)") &&
-  primaryButtonHoverCss.includes("transform:none") &&
+assert.ok(primaryButtonCss.includes("background: var(--accent)") &&
+  primaryButtonCss.includes("color: var(--bg-raised)") &&
+  primaryButtonHoverCss.includes("background: var(--accent-dark)") &&
   globals.includes("transform: translate(2px, -2px);"),
-  "primary CTA must use the Vantage signal token, stay in place on hover and retain subtle arrow motion");
+  "primary CTA must use the burgundy brand accent, remain stable on hover and retain subtle arrow motion");
 
 // Keep canonical, robots, social and entity metadata intact.
 assert.ok(metadata.includes('alternates: { canonical: "/" }') &&
