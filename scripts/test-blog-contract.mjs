@@ -1471,7 +1471,7 @@ const bookVantageCss = await read("public/Mian-e-Ma/vantage.css");
 
 assert.ok(blogVantageCss.includes(".blog-theme .blog-article-copy h1") &&
   blogVantageCss.includes(".blog-theme .blog-prose-content h2") &&
-  blogVantageCss.includes("font-weight:600;") &&
+  blogVantageCss.includes("font-weight: 600;") &&
   !blogVantageCss.includes(".blog-theme :is(p,span,li,a,small,label,summary,button,strong,b,h1,h2,h3,h4,h5,h6)"),
   "blog H1 must lead internal headings without a blanket descendant weight reset");
 assert.ok(blogVantageCss.includes("object-fit:contain") && blogVantageCss.includes("aspect-ratio:16/9"),
