@@ -669,3 +669,13 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 }
 
 .blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus { outline:3px solid var(--color-focus); outline-offset:3px; }
+
+/* Keyboard and programmatic focus must remain visible after legacy focus resets. */
+.blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus,
+.blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible {
+  outline:3px solid var(--color-focus) !important;
+  outline-offset:3px !important;
+}
+/* Keep card actions after the excerpt instead of pushing them over its last line. */
+.blog-theme .blog-card-bottom { margin-top:16px !important; flex:0 0 auto; }
+.blog-theme .blog-card-featured .blog-card-copy { justify-content:flex-start !important; }
