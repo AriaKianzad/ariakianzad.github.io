@@ -179,13 +179,17 @@ jobs:
             --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
             --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
             --url http://127.0.0.1:4173/blog/contact/ \
-            --url http://127.0.0.1:4173/Mian-e-Ma/
+            --url http://127.0.0.1:4173/Mian-e-Ma/ > /tmp/hallmark-public.log
+          cat /tmp/hallmark-public.log
+          node scripts/check-hallmark-render.mjs /tmp/hallmark-public.log
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
             public/admin/vantage.css \
             public/admin/blog/vantage.css \
             --genre modern-minimal --scope app --render --json \
             --url http://127.0.0.1:4173/admin/ \
-            --url http://127.0.0.1:4173/admin/blog/
+            --url http://127.0.0.1:4173/admin/blog/ > /tmp/hallmark-admin.log
+          cat /tmp/hallmark-admin.log
+          node scripts/check-hallmark-render.mjs /tmp/hallmark-admin.log
 
       - name: Verify personal site, book page and sitemap
         shell: bash
