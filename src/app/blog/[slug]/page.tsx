@@ -61,7 +61,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     return (
       <>
         <BlogHeader />
-        <main id="main" tabIndex={-1} className="blog-article-main" lang="fa" dir="rtl">
+        <main id="main" tabIndex={-1} className="blog-article-main" dir="rtl">
           <section className="blog-container blog-category-heading">
             
             <h1>هنوز مقاله‌ای برای نمایش وجود نداره.</h1>
@@ -152,7 +152,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             </div>
             {post.hero_image_url ? (
               <figure className="blog-hero-image">
-                <img src={post.hero_image_url} alt={post.hero_image_alt?.trim() || "تصویر شاخص مقاله: " + post.title} fetchPriority="high" />
+                <img src={post.hero_image_url} alt={post.hero_image_alt?.trim() || "تصویر شاخص مقاله: " + post.title} width={1200} height={675} fetchPriority="high" />
                 {post.hero_image_caption ? <figcaption>{post.hero_image_caption}</figcaption> : null}
               </figure>
             ) : <div className="blog-article-visual-empty" aria-hidden="true" />}
