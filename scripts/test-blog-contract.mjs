@@ -1196,9 +1196,6 @@ assert.ok(blogCss.includes(".blog-article-meta {\n    display:flex !important;")
 
 console.log("Personal blog contract passed: secure CMS, rich paste, category SEO, accessible formatting, responsive reading and isolated Persian editorial chrome.");
 
-assert.ok(listingPage.includes('<p className="blog-intro-description">{settings.description}</p>') &&
-  listingPage.indexOf("blog-intro-description") < listingPage.indexOf("blog-intro-visual"),
-  "the blog description must remain in the full-bleed hero copy layer");
 assert.ok(articlePage.includes('<details className="blog-toc-mobile">') &&
   blogVantageCss.includes(".blog-theme .blog-hero-image figcaption") &&
   blogVantageCss.includes("padding: max(4px,.3em) max(8px,.5em) 8px;"),
@@ -1439,8 +1436,9 @@ assert.ok(blogVantageCss.includes(".blog-theme .blog-card { border-top:0 !import
   "archive cards and filters should use spacing rather than repeated horizontal rules");
 
 
-assert.ok(listingPage.indexOf("blog-archive-description") > listingPage.indexOf("</section>"),
-  "the archive description must sit outside the hero so the hero keeps a two-block text hierarchy");
+assert.ok(listingPage.indexOf("blog-intro-description") > listingPage.indexOf("blog-intro-copy") &&
+  listingPage.indexOf("blog-intro-description") < listingPage.indexOf("blog-intro-visual"),
+  "the archive description must remain layered with the title and lede over the hero scene");
 assert.ok(categoryPage.indexOf("blog-category-count") > categoryPage.indexOf("blog-listing-section"),
   "category post count belongs to the results context, not the category hero");
 assert.ok(blogVantageCss.includes(".blog-theme .blog-search { border-color:var(--color-muted) !important; }") &&
