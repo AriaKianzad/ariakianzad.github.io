@@ -170,9 +170,13 @@ for (const file of files) {
       problems.push(rel + ": private admin pages must expose a working main-content skip link");
     }
   }
-  if (rel.startsWith("blog/") &&
-      (!/\blang=["']fa["']/i.test(htmlTag) || !/\bdir=["']rtl["']/i.test(htmlTag))) {
-    problems.push(rel + ": Persian blog pages must declare lang=fa and dir=rtl on the document element");
+  if (rel.startsWith("blog/")) {
+    const documentLanguage = htmlTag.match(/\blang=["']([^"']+)["']/i)?.[1];
+    const documentDirection = htmlTag.match(/\bdir=["']([^"']+)["']/i)?.[1];
+    const expectedDirection = documentLanguage === "fa" ? "rtl" : "ltr";
+    if (!["fa", "en"].includes(documentLanguage) || documentDirection !== expectedDirection) {
+      problems.push(rel + ": blog document language and direction must match the rendered content");
+    }
   }
   if (rel === "index.html" && !/\blang=["']en["']/i.test(htmlTag)) {
     problems.push("index.html: the English homepage must declare lang=en on the document element");
