@@ -206,3 +206,8 @@ td.positive{color:var(--accent)}
   .brand small{font-size:8px;letter-spacing:.03em}
   .site-link{font-size:11px;white-space:nowrap}
 }
+
+
+.skip-link{position:fixed;z-index:10000;top:12px;inset-inline-start:12px;transform:translateY(-160%);padding:10px 14px;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none}
+.skip-link:focus{transform:translateY(0);outline:2px solid currentColor;outline-offset:3px}
+#main:focus{outline:none}
