@@ -29,32 +29,31 @@ export const manifesto = {
 export const expertise = {
   eyebrow: "Where I work",
   heading: "Strategy first. Everything else follows.",
-  intro:
-    "Brand identity, messaging and content work best when they express the same strategic idea. I connect the decisions behind them, from audience insight and positioning to how a brand looks, sounds and communicates.",
+  intro: "Research guides brand communication.",
   items: [
     {
       number: "01",
       code: "Discover",
       title: "Research & audience insight",
       body:
-        "I look at customer behaviour, category expectations and competitors to understand what people need, what the market already offers and where a credible opportunity for difference exists.",
-      tags: ["Consumer insight", "Market research", "Competitive analysis"],
+        "I study customers, categories and competitors to find unmet needs and credible differences.",
+      tags: ["Consumer insight"],
     },
     {
       number: "02",
       code: "Define",
       title: "Positioning & brand identity",
       body:
-        "I define the space a business or personal brand can credibly occupy, who it needs to matter to and what makes that position relevant. That direction guides the brand's identity, voice and place in the market.",
-      tags: ["Brand positioning", "Brand identity", "Personal branding"],
+        "I position businesses and personal brands around a credible difference, shaping identity and voice.",
+      tags: ["Brand positioning"],
     },
     {
       number: "03",
       code: "Express",
       title: "Content & communication",
       body:
-        "I translate the strategy into a coherent communication system: core messaging, storytelling, content planning and copy that carries the brand's position across its channels.",
-      tags: ["Content strategy", "Brand messaging", "SEO content strategy"],
+        "I turn strategy into messaging, storytelling, content planning and copy for the right channels.",
+      tags: ["Content strategy"],
     },
   ],
 } as const;
