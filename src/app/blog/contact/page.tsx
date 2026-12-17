@@ -28,7 +28,7 @@ export default function BlogContactPage() {
   return (
     <>
       <BlogHeader />
-      <main id="main" tabIndex={-1} className="blog-main" dir="rtl">
+      <main id="main" tabIndex={-1} className="blog-main" lang="fa" dir="rtl">
         <section className="blog-container blog-contact-intro">
           <div className="blog-contact-intro-copy">
             
