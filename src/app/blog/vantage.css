@@ -913,3 +913,42 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
     background:radial-gradient(ellipse at 80% 50%,var(--color-paper) 0%,color-mix(in srgb,var(--color-paper) 92%,transparent) 60%,transparent 100%);
   }
 }
+
+/* Screenshot regression guards: preserve authored image framing and remove article separators. */
+.blog-theme .blog-prose-content hr {
+  display: none !important;
+}
+.blog-theme .blog-card-image {
+  aspect-ratio: 16 / 9;
+}
+.blog-theme .blog-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.blog-theme .blog-card-featured .blog-card-image {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  align-self: start;
+}
+.blog-theme .blog-prose-content img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.blog-theme .blog-intro h1,
+.blog-theme .blog-category-heading h1,
+.blog-theme .blog-article-copy h1 {
+  font-weight: 600;
+}
+.blog-theme .blog-section-heading h2,
+.blog-theme .blog-prose-content h2,
+.blog-theme .blog-prose-content h3 {
+  font-weight: 500;
+}
