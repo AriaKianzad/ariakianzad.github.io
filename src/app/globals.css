@@ -1,7 +1,54 @@
 /* ==========================================================================
-   Aria Kianzad / Base styles
-   Resets and shared primitives. Theme tokens are owned by vantage.css.
+   Aria Kianzad / Design system
+   Warm editorial paper, aubergine ink and a measured brass signal.
    ========================================================================== */
+
+:root {
+  --bg: #FBFBF7;
+  --bg-raised: #FFFFFF;
+  --bg-soft: #F0E8EB;
+  --ink: #251B20;
+  --ink-soft: #5A4A51;
+  --muted: #7D6D74;
+  --line: rgba(37, 27, 32, 0.13);
+  --line-strong: rgba(37, 27, 32, 0.27);
+  --accent: #782C44;
+  --accent-soft: #A45A70;
+  --accent-dark: #4B1D2C;
+  --signal: #E3B72F;
+  --signal-soft: #F4D976;
+  --signal-dark: #72530B;
+  --panel-dark: #2A1921;
+  --panel-dark-soft: #3B222D;
+  --panel-ink: #FBFBF7;
+  --panel-ink-soft: #E9DFE3;
+  --panel-muted: #C9B6BE;
+  --panel-line: rgba(251, 251, 247, 0.18);
+
+  --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --step-xs: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
+  --step-sm: clamp(0.84rem, 0.8rem + 0.16vw, 0.94rem);
+  --step-base: clamp(1rem, 0.96rem + 0.18vw, 1.12rem);
+  --step-lg: clamp(1.2rem, 1.08rem + 0.55vw, 1.55rem);
+  --step-xl: clamp(1.55rem, 1.28rem + 1.2vw, 2.25rem);
+  --step-2xl: clamp(2.1rem, 1.65rem + 2.25vw, 3.5rem);
+  --step-3xl: clamp(2.8rem, 1.8rem + 4.3vw, 5.4rem);
+  --step-display: clamp(3.7rem, 2.1rem + 6.6vw, 7.8rem);
+
+  --shell: 1360px;
+  --gutter: clamp(1.2rem, 4.7vw, 5rem);
+  --header-h: 82px;
+  --section-space: clamp(5.4rem, 8.6vw, 9rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 180ms;
+  --duration: 340ms;
+  --duration-slow: 800ms;
+
+  color-scheme: light;
+}
 
 *,
 *::before,
@@ -42,8 +89,8 @@ body::before {
   pointer-events: none;
   opacity: 0.22;
   background-image:
-    linear-gradient(rgba(49, 91, 67, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(49, 91, 67, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(120, 44, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 44, 68, 0.035) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
@@ -117,7 +164,7 @@ ol {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(49, 91, 67, 0.1);
+  box-shadow: 0 0 0 4px rgba(120, 44, 68, 0.1);
   content: "";
 }
 
@@ -180,7 +227,7 @@ ol {
 .button--primary {
   background: var(--accent);
   color: var(--bg-raised);
-  box-shadow: 0 8px 28px rgba(49, 91, 67, 0.16);
+  box-shadow: 0 8px 28px rgba(120, 44, 68, 0.16);
 }
 
 .button--primary:hover {
@@ -243,7 +290,11 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 
 @media (max-width: 700px) {
-  
+  :root {
+    --header-h: 72px;
+    --section-space: clamp(4.8rem, 14vw, 6.8rem);
+    --gutter: clamp(1.1rem, 5vw, 1.7rem);
+  }
 
   body::before {
     background-size: 54px 54px;
@@ -272,9 +323,15 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
   }
 }
 
+
 /* --------------------------------------------------------------------------
    Cross-page refinement: clearer reading rhythm and resilient interaction
    -------------------------------------------------------------------------- */
+:root {
+  --gutter: clamp(1.15rem, 4vw, 4.5rem);
+  --section-space: clamp(4.5rem, 7.6vw, 8rem);
+  --reading-measure: 68ch;
+}
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
@@ -296,7 +353,10 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 
 @media (max-width: 760px) {
-  
+  :root {
+    --gutter: clamp(1rem, 5vw, 1.5rem);
+    --section-space: clamp(3.8rem, 12vw, 5.5rem);
+  }
 
   .section-heading {
     max-width: 18ch;

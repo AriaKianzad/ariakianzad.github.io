@@ -801,3 +801,9 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 .skip-link{position:fixed;z-index:10000;top:12px;inset-inline-start:12px;transform:translateY(-160%);padding:10px 14px;background:var(--accent);color:var(--paper);font-weight:700;text-decoration:none}
 .skip-link:focus{transform:translateY(0);outline:2px solid currentColor;outline-offset:3px}
 #main:focus{outline:none}
+
+
+/* Keyboard skip link retained from the accessibility audit. */
+.skip-link{position:fixed;z-index:10000;top:12px;inset-inline-start:12px;transform:translateY(-160%);padding:10px 14px;background:var(--accent);color:var(--surface);font-weight:700;text-decoration:none}
+.skip-link:focus{transform:translateY(0);outline:2px solid currentColor;outline-offset:3px}
+#main:focus{outline:none}
