@@ -129,10 +129,7 @@ export default function HomePage() {
                   <span className="expertise-card__graphic-line" />
                 </div>
                 <h3>{item.title}</h3>
-                <details className="expertise-card__details">
-                  <summary aria-label={`Read more about ${item.title}`}>Read more</summary>
-                  <p className="expertise-card__body">{item.body}</p>
-                </details>
+                <p className="expertise-card__body">{item.body}</p>
                 <ul className="expertise-card__tags" aria-label={`${item.title} topics`}>
                   {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
@@ -167,10 +164,7 @@ export default function HomePage() {
                 </div>
                 <div className="method-step__main">
                   <h3>{step.title}</h3>
-                  <details className="method-step__details">
-                    <summary aria-label={`Read more about ${step.title}`}>Read more</summary>
-                    <p className="method-step__body">{step.body}</p>
-                  </details>
+                  <p>{step.body}</p>
                 </div>
                 <p className="method-step__output">
                   <span>The output</span>
