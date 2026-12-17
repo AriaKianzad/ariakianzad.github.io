@@ -238,3 +238,5 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 
 /* Accessible skip link and stable contrast for the Dusk book surfaces. */
 .skip-link { background:var(--color-accent) !important; color:var(--color-accent-ink) !important; }
+
+:where(a,button,input,textarea,select,summary):focus { outline:3px solid var(--color-ink); outline-offset:4px; }
