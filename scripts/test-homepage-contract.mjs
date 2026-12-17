@@ -535,8 +535,8 @@ assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div 
 assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
   bookPage.includes('<p class="hero-description">«میانِ ما» درباره شناخت رابطه و مسئولیت عاطفیه؛'),
   "book hero must preserve its separate subtitle and descriptive paragraph");
-assert.ok(!notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
-  "the root 404 hero must not repeat its status label before the main heading");
+assert.ok(notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
+  "the English 404 page must retain its established status label");
 assert.ok(bookVantageStyles.includes(".skip-link {") &&
   bookVantageStyles.includes("background:var(--color-accent) !important;") &&
   bookVantageStyles.includes("color:var(--color-accent-ink) !important;"),
