@@ -67,8 +67,8 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `public`
 
-- [~] `public/.htaccess` — structural triage complete; full review pending
-- [~] `public/_headers` — structural triage complete; full review pending
+- [x] `public/.htaccess` — fully reviewed
+- [x] `public/_headers` — fully reviewed
 - [x] `public/analytics-consent.js` — read
 - [x] `public/blog-ad-click.js` — reviewed
 - [x] `public/blog-contact.js` — reviewed
@@ -107,7 +107,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 - [~] `public/admin/blog/app.js` — structural triage complete; full review pending
 - [~] `public/admin/blog/blog.css` — structural triage complete; full review pending
-- [~] `public/admin/blog/editor-core.js` — structural triage complete; full review pending
+- [x] `public/admin/blog/editor-core.js` — fully reviewed
 - [~] `public/admin/blog/index.html` — structural triage complete; full review pending
 
 ### `public/blog/category/برند-و-کسب‌وکار`
@@ -124,12 +124,12 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [x] `scripts/fetch-blog-content.mjs` — read
 - [x] `scripts/generate-assets.mjs` — reviewed
 - [x] `scripts/generate-blog-og.mjs` — reviewed
-- [~] `scripts/generate-social-previews.mjs` — structural triage complete; full review pending
+- [x] `scripts/generate-social-previews.mjs` — fully reviewed
 - [x] `scripts/image-alt-validation.mjs` — read
-- [~] `scripts/inspect-zip.ps1` — structural triage complete; full review pending
-- [~] `scripts/make-hosting-bundle.mjs` — structural triage complete; full review pending
-- [~] `scripts/make-zip.ps1` — structural triage complete; full review pending
-- [~] `scripts/publish-to-github.ps1` — structural triage complete; full review pending
+- [x] `scripts/inspect-zip.ps1` — fully reviewed
+- [x] `scripts/make-hosting-bundle.mjs` — fully reviewed
+- [x] `scripts/make-zip.ps1` — fully reviewed
+- [x] `scripts/publish-to-github.ps1` — fully reviewed
 - [x] `scripts/serve.mjs` — reviewed
 - [x] `scripts/strip-next-runtime.mjs` — reviewed
 - [~] `scripts/test-analytics-consent.mjs` — structural triage complete; full review pending
@@ -143,8 +143,8 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [~] `scripts/test-supabase-contract.mjs` — structural triage complete; full review pending
 - [x] `scripts/verify-brand-logo.mjs` — reviewed
 - [~] `scripts/verify-export.mjs` — structural triage complete; full review pending
-- [~] `scripts/verify-secrets.mjs` — structural triage complete; full review pending
-- [~] `scripts/verify-sitemap.py` — structural triage complete; full review pending
+- [x] `scripts/verify-secrets.mjs` — fully reviewed
+- [x] `scripts/verify-sitemap.py` — fully reviewed
 
 ### `src/app`
 
@@ -152,10 +152,10 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [~] `src/app/chrome.css` — structural triage complete; full review pending
 - [x] `src/app/fonts.ts` — fully reviewed; local font sources and variable weights verified
 - [~] `src/app/globals.css` — structural triage complete; full review pending
-- [~] `src/app/layout.tsx` — structural triage complete; full review pending
+- [x] `src/app/layout.tsx` — fully reviewed
 - [~] `src/app/not-found.css` — structural triage complete; full review pending
 - [x] `src/app/not-found.tsx` — reviewed
-- [~] `src/app/page.tsx` — structural triage complete; full review pending
+- [x] `src/app/page.tsx` — fully reviewed
 - [x] `src/app/robots.ts` — fully reviewed; route metadata and static output contracts preserved
 - [~] `src/app/sections.css` — structural triage complete; full review pending
 - [x] `src/app/sitemap.ts` — fully reviewed; route metadata and static output contracts preserved
@@ -173,11 +173,11 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `src/app/blog/[slug]`
 
-- [~] `src/app/blog/[slug]/page.tsx` — structural triage complete; full review pending
+- [x] `src/app/blog/[slug]/page.tsx` — fully reviewed
 
 ### `src/app/blog/category/[category]`
 
-- [~] `src/app/blog/category/[category]/page.tsx` — structural triage complete; full review pending
+- [x] `src/app/blog/category/[category]/page.tsx` — fully reviewed
 
 ### `src/app/blog/contact`
 
@@ -226,7 +226,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 ### `supabase/functions/blog-ad-click`
 
 - [x] `supabase/functions/blog-ad-click/deno.json` — reviewed
-- [~] `supabase/functions/blog-ad-click/index.ts` — structural triage complete; full review pending
+- [x] `supabase/functions/blog-ad-click/index.ts` — fully reviewed
 
 ### `supabase/functions/blog-admin`
 
@@ -235,7 +235,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `supabase/functions/blog-contact`
 
-- [~] `supabase/functions/blog-contact/index.ts` — structural triage complete; full review pending
+- [x] `supabase/functions/blog-contact/index.ts` — fully reviewed
 
 ### `supabase/functions/download-stats`
 
@@ -406,7 +406,7 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - **LOW — dependency advisory:** CI npm installation reports one moderate-severity advisory; the configured audit threshold does not fail on moderate severity. Exact advisory details were not available from the successful audit step, so no package or fix is asserted. Run a focused dependency audit before changing the lockfile.
 - **RESOLVED — unbounded public click body read:** `supabase/functions/blog-ad-click/index.ts` now consumes the request stream with a 1 KB cap, cancels oversized streams, and returns 413 for a confirmed size violation. A source-contract guard was added. This closes the missing-Content-Length path without changing valid beacon payloads.
 - CI run [#1386](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50091109246) passed after the inventory was fully triaged.
-- Latest security-fix commits: `035e7df` / `e9f5936` (contact error redaction and contract test), `1024a74` / `63ca7fa` (streaming size guard and contract test). Latest full CI for the final branch head is pending; earlier runs were cancelled by newer pushes, not failures.
+- Latest security-fix commits: `035e7df` / `e9f5936` (contact error redaction and contract test), `1024a74` / `63ca7fa` (streaming size guard and contract test). Full CI run [#1398](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50092995090) passed on the updated PR head, including Supabase contract tests, type-check, lint, static build, export/sitemap verification, local preview smoke test and Pages artifact upload. Deployment is skipped for pull requests.
 ### Deep review closure — documentation, hero and rendering boundaries
 
 - Fully read the architecture, security, design, hosting, Supabase and Gmail-relay documentation. Corrected two documentation inaccuracies: the cPanel checklist's obsolete navigation/social labels and the Supabase README's overbroad claim that every Edge Function has a Deno import map.
@@ -432,3 +432,11 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - Fully read `src/lib/blog-markdown.ts` and `public/admin/blog/editor-core.js`; retained the existing URL allow-list, HTML escaping, editor history, selection restoration, undo/redo, and sanitizer boundaries. No architectural extraction was justified.
 - Fully read the root metadata/site configuration, homepage composition, shared chrome and icon components, RSS route, robots/sitemap generation, contact form structure and book page source. No design, route, or editorial content changes were introduced.
 - The book microsite remains a standalone static HTML/CSS surface. Its schema, PDF release link, canonical metadata, accessible landmarks and progressive enhancement were reviewed; its typography and visual styling were not rewritten.
+
+
+### Batch 5 verification — complete
+
+- CI run #1398 passed on commit `56299a3ad7117fbc38115370e9781ae9ac9c76c9`.
+- The new source-contract assertions passed for the contact endpoint's typed error boundary and the click endpoint's streaming body-size limit.
+- TypeScript, ESLint, all repository contract tests, static export, sitemap validation and local preview smoke test passed.
+- GitHub Pages artifact was prepared and uploaded successfully. The deployment job is intentionally skipped for pull-request events; production deployment has not yet been triggered.
