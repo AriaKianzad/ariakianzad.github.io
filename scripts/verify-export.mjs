@@ -163,12 +163,31 @@ for (const file of files) {
   if (!html.includes('href="/favicon.svg')) {
     problems.push(rel + ": the shared site favicon is missing");
   }
+
+  const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] || "";
+  if (rel.startsWith("blog/") &&
+      (!/\blang=["']fa["']/i.test(htmlTag) || !/\bdir=["']rtl["']/i.test(htmlTag))) {
+    problems.push(rel + ": Persian blog pages must declare lang=fa and dir=rtl on the document element");
+  }
+  if (rel === "index.html" && !/\blang=["']en["']/i.test(htmlTag)) {
+    problems.push("index.html: the English homepage must declare lang=en on the document element");
+  }
+  if (rel === "Mian-e-Ma/index.html" &&
+      (!/\blang=["']fa["']/i.test(htmlTag) || !/\bdir=["']rtl["']/i.test(htmlTag))) {
+    problems.push("Mian-e-Ma/index.html: the Persian book page must declare lang=fa and dir=rtl on the document element");
+  }
   for (const imageMatch of html.matchAll(/<img\b[^>]*>/gi)) {
     const tag = imageMatch[0];
     const alt = tag.match(/\balt\s*=\s*(["'])(.*?)\1/i)?.[2];
     if (!alt || !alt.trim()) {
       const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
       problems.push(rel + ": image requires non-empty descriptive alt text: " + src);
+    }
+    const width = tag.match(/\bwidth\s*=\s*(["'])(\d+)\1/i)?.[2];
+    const height = tag.match(/\bheight\s*=\s*(["'])(\d+)\1/i)?.[2];
+    if (!width || !height) {
+      const src = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2] || "unknown image";
+      problems.push(rel + ": image requires explicit width and height to reserve layout space: " + src);
     }
   }
 
@@ -206,7 +225,7 @@ for (const file of files) {
     const directives = cspContent.split(";").map((value) => value.trim()).filter(Boolean);
     const directiveNames = new Set();
     for (const directive of directives) {
-      const [name, ...sources] = directive.split(/\\s+/);
+      const [name, ...sources] = directive.split(/\s+/);
       if (!/^[a-z][a-z0-9-]*$/i.test(name)) {
         problems.push(rel + ": malformed CSP directive name: " + name);
         continue;
@@ -224,8 +243,8 @@ for (const file of files) {
         }
       }
     }
-    const styleDirective = directives.find((value) => value.split(/\\s+/)[0].toLowerCase() === "style-src");
-    if (!styleDirective || !styleDirective.split(/\\s+/).includes("'self'")) {
+    const styleDirective = directives.find((value) => value.split(/\s+/)[0].toLowerCase() === "style-src");
+    if (!styleDirective || !styleDirective.split(/\s+/).includes("'self'")) {
       problems.push(rel + ": CSP style-src must explicitly allow same-origin stylesheets");
     }
   }
