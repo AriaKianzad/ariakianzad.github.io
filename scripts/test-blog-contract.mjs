@@ -71,8 +71,6 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 ]);
 
 const staticHtmlUtils = await read("scripts/lib/static-html.mjs");
-const legacyCategoryRedirect = await read("public/blog/category/برند-و-کسب‌وکار/index.html");
-const legacyCategoryRedirectCss = await read("public/blog/category/legacy-redirect.css");
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
 const blogVantageCss = await read("src/app/blog/blog.css");
 const blogChromeCss = await read("src/app/chrome.css");
@@ -374,6 +372,7 @@ const notFoundCss = await read("src/app/not-found.css");
 const blogNotFound = await read("src/app/blog/not-found.tsx");
 const legacyCategoryMigration = await read("supabase/migrations/20261123202602_cleanup_legacy_persian_blog_category.sql");
 const legacyCategoryRedirect = await read("public/blog/category/برند-و-کسب‌وکار/index.html");
+const legacyCategoryRedirectCss = await read("public/blog/category/legacy-redirect.css");
 new Script(contactBrowserScript, { filename: "public/blog-contact.js" });
 new Script(googleContactScript, { filename: "integrations/google-apps-script/blog-contact.gs" });
 const scripts = JSON.parse(packageJson).scripts;
