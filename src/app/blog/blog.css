@@ -2999,8 +2999,8 @@ body:has(.blog-theme) .analytics-preferences:hover {
   .blog-contact-field small,.blog-contact-policy,.blog-share-copy,.blog-copy-toast,
   .blog-share-manual-copy small
 ) {
-  font-size: max(12px, .82em);
+  font-size: max(12px, .82em) !important;
 }
 .blog-theme .blog-intro > .blog-intro-description {
-  font-size: max(14px, .9em);
+  font-size: max(14px, .9em) !important;
 }
