@@ -70,17 +70,17 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [ ] `public/.htaccess` — pending review
 - [ ] `public/_headers` — pending review
 - [x] `public/analytics-consent.js` — read
-- [ ] `public/blog-ad-click.js` — pending review
-- [ ] `public/blog-contact.js` — pending review
-- [ ] `public/blog-copy.js` — pending review
+- [x] `public/blog-ad-click.js` — reviewed
+- [x] `public/blog-contact.js` — reviewed
+- [x] `public/blog-copy.js` — reviewed
 - [x] `public/blog-listing.js` — read
 - [x] `public/blog-reading-tools.js` — read
-- [ ] `public/boot.js` — pending review
+- [x] `public/boot.js` — reviewed
 - [ ] `public/brand-logo.png` — pending review
 - [ ] `public/favicon.svg` — pending review
 - [ ] `public/hero-signal-fallback.svg` — pending review
 - [ ] `public/llms.txt` — pending review
-- [ ] `public/ui.js` — pending review
+- [x] `public/ui.js` — reviewed
 
 ### `public/Mian-e-Ma/assets`
 
@@ -99,7 +99,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 - [ ] `public/admin/admin.css` — pending review
 - [ ] `public/admin/app.js` — pending review
-- [ ] `public/admin/config.js` — pending review
+- [x] `public/admin/config.js` — reviewed
 - [ ] `public/admin/image-placeholder.svg` — pending review
 - [ ] `public/admin/index.html` — pending review
 
@@ -112,7 +112,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `public/blog/category/برند-و-کسب‌وکار`
 
-- [ ] `public/blog/category/برند-و-کسب‌وکار/index.html` — pending review
+- [x] `public/blog/category/برند-و-کسب‌وکار/index.html` — reviewed
 
 ### `public/og/blog`
 
@@ -202,7 +202,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 - [x] `src/components/SiteChrome.tsx` — reviewed
 - [x] `src/components/hero-visual.tsx` — reviewed
-- [ ] `src/components/icons.tsx` — pending review
+- [x] `src/components/icons.tsx` — reviewed
 
 ### `src/content`
 
@@ -279,6 +279,8 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `supabase/migrations/20261129061519_harden_security_definer_search_paths.sql` — reviewed; historical migration preserved
 
 - [x] `scripts/lib/static-html.mjs` — new shared helper, reviewed and covered by the blog contract test
+
+- [x] `public/blog/category/legacy-redirect.css` — new same-origin stylesheet; reviewed
 
 ## Baseline
 
@@ -359,3 +361,10 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - `tsconfig.json` explicitly excludes `supabase/functions/**`; the repository's npm type-check therefore does not type-check Edge Function sources. The Supabase contract test checks important source invariants, but this is not equivalent to `deno check`.
 - Four functions pin `@supabase/supabase-js` to `2.119.2` in `deno.json`; there are no per-function `deno.lock` files. The standalone `blog-contact` function has no external package import and no `deno.json`.
 - No runtime or dependency configuration was changed. A Deno lock/check workflow is a separate reproducibility/CI improvement and remains deferred until the Deno toolchain can be verified.
+### Batch 4 — type safety, icon ownership and legacy redirect CSP (LOW / MEDIUM defect fix)
+
+- `src/app/blog/BlogHeader.tsx` and `src/components/icons.tsx`: constrain social icon IDs to the `SocialId` union and require an exhaustive label map.
+- `src/components/icons.tsx` and `src/components/SiteChrome.tsx`: extract the inline GitHub profile glyph into the shared icon module; move the constant site-host parse out of the render path.
+- `tsconfig.json`: enable `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns` and `noFallthroughCasesInSwitch`. CI type-check and lint passed with these stricter checks in run #1378; the subsequent full run #1382 also passed.
+- Legacy category redirect: the inline `<style>` block was incompatible with its own `style-src 'self'` CSP. Move its styles and Estedad @font-face to a same-origin CSS file, remove the duplicate favicon declaration, and add regression assertions.
+- CI run #1381 stopped at a duplicate test-fixture declaration (not a site/build failure). The duplicate was removed; run [#1382](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50090323398) passed the full test suite, type-check, lint, build, export verification and smoke test.
