@@ -2987,3 +2987,20 @@ body:has(.blog-theme) .analytics-preferences:hover {
     margin-inline: auto;
   }
 }
+
+
+/* UI/UX audit: editorial metadata remains secondary without becoming microtext. */
+.blog-theme :where(
+  .blog-section-label,.blog-featured-label,.blog-card-meta,.blog-card-bottom,
+  .blog-category-filters button,.blog-results-line,.blog-results-line button,
+  .blog-breadcrumbs,.blog-article-meta,.blog-hero-image figcaption,.blog-toc li,
+  .blog-tags,.blog-share,.blog-footer-inner p,.blog-back-link,.blog-header-blog-link,
+  .blog-footer-kicker,.blog-footer-bottom,.blog-footer-bottom small,
+  .blog-contact-field small,.blog-contact-policy,.blog-share-copy,.blog-copy-toast,
+  .blog-share-manual-copy small
+) {
+  font-size: max(12px, .82em);
+}
+.blog-theme .blog-intro > .blog-intro-description {
+  font-size: max(14px, .9em);
+}
