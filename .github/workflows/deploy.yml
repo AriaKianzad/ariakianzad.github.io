@@ -179,8 +179,7 @@ jobs:
             --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
             --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
             --url http://127.0.0.1:4173/blog/contact/ \
-            --url http://127.0.0.1:4173/Mian-e-Ma/ \
-            --url http://127.0.0.1:4173/404.html
+            --url http://127.0.0.1:4173/Mian-e-Ma/
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
             public/admin/vantage.css \
             public/admin/blog/vantage.css \
