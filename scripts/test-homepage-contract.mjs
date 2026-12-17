@@ -595,7 +595,7 @@ assert.ok(vantageStyles.includes(".home-page .hero__grid > .hero-visual") && van
 assert.ok(vantageStyles.includes(".home-page { --section-space:clamp(5rem,8.35vw,7.5rem); }"),
   "homepage section rhythm must provide the intended editorial breathing room");
 
-assert.ok(content.includes("I help businesses identify what sets them apart") && content.includes("the people it wants to reach, the category it competes in and the alternatives already available") && content.includes("Research guides brand communication.") && content.includes("I study customers, categories and competitors to find unmet needs and credible differences.") && content.includes("Brand strategist & creative copywriter"),
+assert.ok(content.includes("I help businesses define a position they can credibly own") && content.includes("Understand the audience, category and alternatives first.") && content.includes("Research guides brand communication.") && content.includes("I study customers, categories and competitors to find unmet needs and credible differences.") && content.includes("Brand strategist & creative copywriter"),
   "homepage copy must stay concise while retaining its strategy-first positioning");
 
 
