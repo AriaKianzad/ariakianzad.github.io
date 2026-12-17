@@ -67,7 +67,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 ]);
 
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
-const blogVantageCss = await read("src/app/blog/vantage.css");
+const blogVantageCss = await read("src/app/blog/blog.css");
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -1037,11 +1037,11 @@ assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") &&
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && !heroVisualComponent.includes("hero-visual__label") && !listingPage.includes("showAnnotations"), "both hero instances must omit decorative labels and use the same visual component");
 assert.ok(blogCss.includes("display: grid;") && blogCss.includes('grid-template-areas: "visual copy"') && blogCss.includes("min(44vw, 190px)") && blogCss.includes("direction: rtl;") && blogCss.includes("text-align: right;") && blogCss.includes(".blog-theme .blog-load-more button") && blogCss.includes("min-height: 46px"), "mobile blog hero must keep the H1 on the right, a responsive animation on the left and a centered touch-friendly load-more button");
-assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#40515E")') && signalScene.includes('new THREE.Color("#D6F55C")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("isBlog ? -0.55 : 1.05") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
-assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#D6F55C")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
+assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#4B1D2C")') && signalScene.includes('new THREE.Color("#E3B72F")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("isBlog ? -0.55 : 1.05") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
+assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#E3B72F")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
-assert.ok(publicHeader.includes('src="/favicon.svg?v=20261216-1"') &&
+assert.ok(publicHeader.includes('src="/favicon.svg?v=20261128-1"') &&
   publicHeader.includes('className="blog-brand-mark"') &&
   !publicHeader.includes("<text") &&
   publicHeader.includes('<span>آریا کیانزاد</span>'),
@@ -1049,7 +1049,7 @@ assert.ok(publicHeader.includes('src="/favicon.svg?v=20261216-1"') &&
 assert.ok(blogCss.includes(".blog-theme .blog-header-blog-link {") && blogCss.includes('grid-template-areas:"visual copy"') && blogCss.includes("position:absolute;"), "blog header and hero must retain their desktop/mobile layout contracts");
 assert.ok(listingPage.includes("blog-intro-description") && listingPage.includes("settings.description"), "blog homepage must show the configured homepage description separately from its SEO description");
 assert.ok(blogCss.includes(".blog-theme .blog-intro > .blog-intro-description") && blogCss.includes("grid-column:1 / -1") && blogCss.includes("max-width:none"), "homepage description must have a full-width responsive row on mobile and desktop");
-assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261216-1"') && blogLayout.includes('themeColor: "#10171D"'), "blog must use the shared favicon and the Almanac browser theme colour");
+assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261128-1"') && blogLayout.includes('themeColor: "#FBFBF7"'), "blog must use the shared favicon and the Almanac browser theme colour");
 assert.ok(blogLayout.includes('lang={language}') && blogLayout.includes('dir={direction}'), "the blog shell must declare its active language and direction for all nested content");
 assert.ok(publicHeader.includes('className="blog-skip-link" href="#main"') && blogChromeCss.includes(".blog-skip-link:focus-visible"), "blog header must provide keyboard-visible skip navigation");
 assert.ok((listingPage.match(/<main id="main"/g)||[]).length===1 && (articlePage.match(/<main id="main"/g)||[]).length===2 && (categoryPage.match(/<main id="main"/g)||[]).length===2 && contactPage.includes('<main id="main"') && blogNotFound.includes('<main id="main"') && notFoundContent.includes('<main id="main"'), "all public blog routes and blog 404 states must provide a main landmark target");
@@ -1349,23 +1349,23 @@ assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes
 
 
 
-// The public blog now shares the homepage Vantage token system, with light reader variants.
+// The public blog keeps its original warm editorial token set and reader variants.
 const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("src/app/robots.ts"),
   read("scripts/generate-blog-og.mjs"),
 ]);
 for (const token of [
-  "--blog-paper:var(--color-paper)",
-  "--blog-surface:var(--color-paper-2)",
-  "--blog-deep:var(--color-paper-3)",
-  "--blog-ink:var(--color-ink)",
-  "--blog-ink-soft:var(--color-ink-2)",
-  "--blog-muted:var(--color-muted)",
-  "--blog-accent:var(--color-accent)",
-  "--blog-panel-dark:var(--color-paper-2)",
-  "--blog-panel-ink:var(--color-ink)",
+  "--blog-paper:#FBFBF7",
+  "--blog-surface:#FFFFFF",
+  "--blog-deep:#F0E8EB",
+  "--blog-ink:#251B20",
+  "--blog-ink-soft:#5A4A51",
+  "--blog-muted:#7D6D74",
+  "--blog-accent:#782C44",
+  "--blog-signal:#E3B72F",
+  "--blog-panel-dark:#2A1921",
 ]) {
-  assert.ok(blogVantageCss.includes(token), "blog Vantage layer must inherit the shared identity token " + token);
+  assert.ok(blogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
@@ -1373,11 +1373,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#D6F55C"') &&
-  blogOgSource.includes('fill="#10171D"') &&
-  blogOgSource.includes('fill="#17232B"') &&
-  blogOgSource.includes('fill="#E6EDF1"'),
-  "fallback blog social previews must use the same Vantage steel and signal palette");
+assert.ok(blogOgSource.includes('const accent="#782C44"') &&
+  blogOgSource.includes('fill="#FBFBF7"') &&
+  blogOgSource.includes('fill="#251B20"') &&
+  blogOgSource.includes('fill="#E3B72F"'),
+  "fallback blog social previews must use the warm paper, aubergine and brass palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
@@ -1404,9 +1404,9 @@ assert.ok(heroVisualComponent.includes('data-hero-visual={variant}') &&
   listingPage.includes('<HeroVisual variant="blog" />') &&
   signalScene.includes('host.dataset.heroVisual === "blog"'),
   "the blog hero must identify its scene variant explicitly instead of relying only on DOM ancestry");
-assert.match(blogVantageCss, /\.blog-theme \.blog-intro h1[\s\S]*?font-weight:\s*500/);
-assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content h2,\s*\.blog-theme \.blog-prose-content h3\s*\{\s*font-weight:\s*400/);
-assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content hr\s*\{\s*display:\s*none\s*!important/);
-assert.match(blogVantageCss, /\.blog-theme \.blog-card-image img\s*\{[\s\S]*?object-fit:\s*contain/);
-assert.match(blogVantageCss, /\.blog-theme \.blog-hero-image img\s*\{[\s\S]*?object-fit:\s*contain/);
-assert.match(blogVantageCss, /\.blog-theme \.blog-prose-content img\s*\{[\s\S]*?aspect-ratio:\s*16\s*\/\s*9[\s\S]*?object-fit:\s*contain/);
+assert.match(blogVantageCss, /\.blog-intro h1,\.blog-category-heading h1[\s\S]*?font-weight:800/);
+assert.match(blogVantageCss, /\.blog-prose h2,\.blog-prose h3,\.blog-prose h4[\s\S]*?font-weight:800/);
+assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:1px solid var\(--blog-line\)/);
+assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:cover/);
+assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:16\/9;object-fit:cover/);
+assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:100%;height:auto[\s\S]*?object-fit:contain/);
