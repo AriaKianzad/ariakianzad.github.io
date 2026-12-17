@@ -1105,6 +1105,11 @@ assert.ok(stripRuntime.includes('relativeFile.startsWith("blog/")') &&
   stripRuntime.includes("const themeLanguage = themeTag.match") &&
   stripRuntime.includes("lang=\"' + language + '\" dir=\"' + direction + '\""),
   "static export must copy the rendered blog language and direction to the document element");
+assert.ok(listingPage.includes('lang={settings.default_language === "en" ? "en" : "fa"}') &&
+  (categoryPage.match(/lang="fa" dir="rtl"/g) || []).length === 2 &&
+  contactPage.includes('lang="fa" dir="rtl"') &&
+  articlePage.includes("lang={language} dir={direction}"),
+  "every blog route template must declare the language and direction of its main content");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") &&
   !blogStyleVariables.includes("post.accent_color") &&
   blogStyleVariables.includes("createHash(\"sha256\")") &&
