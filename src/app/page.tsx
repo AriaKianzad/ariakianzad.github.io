@@ -137,7 +137,7 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="expertise__footnote">
-            The deliverable isn&apos;t the starting point. Getting the question right is.
+            Start with the right question.
             <FlowArrow />
           </p>
         </div>
