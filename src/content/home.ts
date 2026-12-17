@@ -8,7 +8,7 @@ export const hero = {
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I help businesses find a credible difference and express it through positioning, identity, messaging and content.",
+    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
@@ -22,7 +22,7 @@ export const manifesto = {
   eyebrow: "A point of view",
   heading: "A brand needs a clear reason to be remembered.",
   body:
-    "It starts with the audience, the category and the alternatives a brand needs to stand apart from.",
+    "That reason starts with understanding the people it wants to reach, the category it competes in and the alternatives already available. From there, a brand can make deliberate choices about what it stands for and how it communicates.",
   closing: "Brands grow when they communicate with intention, not volume.",
 } as const;
 
@@ -30,7 +30,7 @@ export const expertise = {
   eyebrow: "Where I work",
   heading: "Strategy first. Everything else follows.",
   intro:
-    "I connect audience insight, positioning, identity and content through one clear strategy.",
+    "Brand identity, messaging and content work best when they express the same strategic idea. I connect the decisions behind them, from audience insight and positioning to how a brand looks, sounds and communicates.",
   items: [
     {
       number: "01",
@@ -136,9 +136,9 @@ export const about = {
   eyebrow: "A little context",
   heading: "Interested in how people make sense of things.",
   paragraphs: [
-    "I work across research, positioning and language: finding what a brand can credibly stand for and making that direction clear.",
-    "I also help people shape personal brands and communicate what they want to be known for.",
-    "My background in programming taught me to look for patterns, question assumptions and understand the system before changing it.",
+    "I'm Aria Kianzad, a brand strategist and creative copywriter. My work connects research, positioning and language: understanding how people see a business, deciding what it should stand for and making that direction clear in the way it communicates.",
+    "I also work on personal brands, helping people clarify what they want to be known for and make their public communication consistent with that direction.",
+    "I started out in technology and programming. That experience shaped how I approach problems: I look for patterns, question assumptions and try to understand the system before changing one of its parts. I bring the same habit of investigation to brand work.",
   ],
 } as const;
 
