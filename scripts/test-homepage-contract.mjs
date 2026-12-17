@@ -345,7 +345,7 @@ assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes('new THREE.Color("#40515E")') &&
   heroScene.includes('new THREE.Color("#D6F55C")') &&
   heroScene.includes("new THREE.Points(geometry, material)") &&
-  heroScene.includes("isBlog ? -0.55 : -1.05") &&
+  heroScene.includes("isBlog ? -0.55 : 1.05") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
 assert.ok(blogVantageStyles.includes(".blog-theme .blog-intro-visual .hero-visual") &&
