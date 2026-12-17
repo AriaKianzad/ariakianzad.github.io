@@ -667,3 +667,5 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   .blog-theme .blog-card-copy { min-height:270px; }
   .blog-theme .blog-card-featured .blog-card-copy { min-height:310px; }
 }
+
+.blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus { outline:3px solid var(--color-focus); outline-offset:3px; }
