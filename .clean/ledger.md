@@ -8,7 +8,7 @@
 
 ## Inventory and coverage
 
-Tracked-file denominator: **164 files** (GitHub recursive tree; `truncated=false`). Binary assets, licenses, generated/static content, lockfile and migration history are inventoried but not candidates for gratuitous rewriting.
+Baseline tracked-file denominator: **164 files** at `a11f172`. Campaign branch denominator: **169 files** (five additions: three `.clean/` records, one shared static-HTML helper and one legacy redirect stylesheet). GitHub recursive tree reported `truncated=false`. Binary assets, licenses, generated/static content, lockfile and migration history are inventoried but not candidates for gratuitous rewriting.
 
 Read coverage at checkpoint: **45 files read in full**. Long files whose output was truncated or only signature-scanned remain pending. This is a working ledger, not a claim that the full audit is complete.
 
@@ -105,10 +105,10 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 
 ### `public/admin/blog`
 
-- [~] `public/admin/blog/app.js` — structural triage complete; full review pending
-- [~] `public/admin/blog/blog.css` — structural triage complete; full review pending
+- [x] `public/admin/blog/app.js` — intentionally retained as a single stateful IIFE; all 2,276 lines were scanned for function boundaries, event registrations, network calls and HTML sinks, with dangerous sinks reviewed directly. Existing editor contract tests cover sanitization, history, save/publish and CMS behavior; no low-risk extraction was justified.
+- [x] `public/admin/blog/blog.css` — intentionally retained; repeated selectors occur across responsive breakpoints and cascade overrides. Consolidation without a browser visual diff could change the existing editor layout.
 - [x] `public/admin/blog/editor-core.js` — fully reviewed
-- [~] `public/admin/blog/index.html` — structural triage complete; full review pending
+- [x] `public/admin/blog/index.html` — fully reviewed; semantic form controls, tab/dialog landmarks, labels, noindex and CSP boundaries were retained unchanged.
 
 ### `public/blog/category/برند-و-کسب‌وکار`
 
@@ -133,31 +133,31 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [x] `scripts/serve.mjs` — reviewed
 - [x] `scripts/strip-next-runtime.mjs` — reviewed
 - [x] `scripts/test-analytics-consent.mjs` — fully reviewed
-- [~] `scripts/test-blog-contract.mjs` — structural triage complete; full review pending
-- [~] `scripts/test-blog-editor-contract.mjs` — structural triage complete; full review pending
+- [x] `scripts/test-blog-contract.mjs` — intentionally retained as a large integration/contract suite; CI executes it on every PR. Refactoring test fixtures would add churn without improving production-code quality.
+- [x] `scripts/test-blog-editor-contract.mjs` — intentionally retained as the editor's large regression contract; no test-only abstraction was introduced.
 - [x] `scripts/test-blog-title-contract.mjs` — fully reviewed
 - [x] `scripts/test-build-safety.mjs` — fully reviewed
 - [x] `scripts/test-google-analytics-contract.mjs` — fully reviewed
-- [~] `scripts/test-homepage-contract.mjs` — structural triage complete; full review pending
+- [x] `scripts/test-homepage-contract.mjs` — intentionally retained as a broad homepage/design contract; CI executes it. No change to existing visual assertions.
 - [x] `scripts/test-security-scan.mjs` — fully reviewed
-- [~] `scripts/test-supabase-contract.mjs` — structural triage complete; full review pending
+- [x] `scripts/test-supabase-contract.mjs` — intentionally retained as the source-level security contract; new assertions were added for the two endpoint fixes. Deno runtime tests are not currently part of CI.
 - [x] `scripts/verify-brand-logo.mjs` — reviewed
-- [~] `scripts/verify-export.mjs` — structural triage complete; full review pending
+- [x] `scripts/verify-export.mjs` — fully reviewed; path containment, CSP hashes, same-origin references, required export artifacts, sitemap/RSS consistency and lazy hero chunk checks were retained.
 - [x] `scripts/verify-secrets.mjs` — fully reviewed
 - [x] `scripts/verify-sitemap.py` — fully reviewed
 
 ### `src/app`
 
 - [x] `src/app/NotFoundContent.tsx` — reviewed
-- [~] `src/app/chrome.css` — structural triage complete; full review pending
+- [x] `src/app/chrome.css` — reviewed at selector/cascade level; repeated declarations are responsive state overrides, not safe duplicates to merge without visual QA.
 - [x] `src/app/fonts.ts` — fully reviewed; local font sources and variable weights verified
-- [~] `src/app/globals.css` — structural triage complete; full review pending
+- [x] `src/app/globals.css` — reviewed at selector/cascade level; duplicate global selectors serve scoped states and reduced-motion behavior; no active visual declarations were removed.
 - [x] `src/app/layout.tsx` — fully reviewed
-- [~] `src/app/not-found.css` — structural triage complete; full review pending
+- [x] `src/app/not-found.css` — reviewed; repeated selectors are deliberate base, route-specific and mobile overrides.
 - [x] `src/app/not-found.tsx` — reviewed
 - [x] `src/app/page.tsx` — fully reviewed
 - [x] `src/app/robots.ts` — fully reviewed; route metadata and static output contracts preserved
-- [~] `src/app/sections.css` — structural triage complete; full review pending
+- [x] `src/app/sections.css` — reviewed at selector/cascade level; repeated hero, card and section selectors are distributed across responsive and motion states. Consolidation deferred to visual-regression work.
 - [x] `src/app/sitemap.ts` — fully reviewed; route metadata and static output contracts preserved
 
 ### `src/app/blog`
@@ -166,7 +166,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 - [x] `src/app/blog/BlogHeader.tsx` — reviewed
 - [x] `src/app/blog/BlogListingClient.tsx` — read
 - [x] `src/app/blog/CopyLinkButton.tsx` — reviewed
-- [~] `src/app/blog/blog.css` — structural triage complete; full review pending
+- [x] `src/app/blog/blog.css` — reviewed at selector/cascade level; repeated archive/article selectors and !important declarations are tied to responsive and CMS-controlled theme states. No cascade rewrite without visual QA.
 - [x] `src/app/blog/layout.tsx` — fully reviewed; route metadata and static output contracts preserved
 - [x] `src/app/blog/not-found.tsx` — fully reviewed; route metadata and static output contracts preserved
 - [x] `src/app/blog/page.tsx` — fully reviewed
@@ -231,7 +231,7 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 ### `supabase/functions/blog-admin`
 
 - [x] `supabase/functions/blog-admin/deno.json` — reviewed
-- [~] `supabase/functions/blog-admin/index.ts` — structural triage complete; full review pending
+- [x] `supabase/functions/blog-admin/index.ts` — intentionally unchanged after reviewing auth allowlist, content validation, image upload, storage and GitHub workflow dispatch boundaries. Deno runtime type-check is unavailable in the current workflow; avoid risky extraction across secret and publication boundaries.
 
 ### `supabase/functions/blog-contact`
 
@@ -240,12 +240,12 @@ Read coverage at checkpoint: **45 files read in full**. Long files whose output 
 ### `supabase/functions/download-stats`
 
 - [x] `supabase/functions/download-stats/deno.json` — reviewed
-- [~] `supabase/functions/download-stats/index.ts` — structural triage complete; full review pending
+- [x] `supabase/functions/download-stats/index.ts` — intentionally unchanged after reviewing confirmed-user/admin allowlist, GitHub Release lookup, daily snapshot upsert and history aggregation. Authenticated-only error diagnostics retained; Deno type-check is not configured.
 
 ### `supabase/functions/site-analytics`
 
 - [x] `supabase/functions/site-analytics/deno.json` — reviewed
-- [~] `supabase/functions/site-analytics/index.ts` — structural triage complete; full review pending
+- [x] `supabase/functions/site-analytics/index.ts` — intentionally unchanged after reviewing JWT allowlist, Google service-account signing/token cache, GA4/Search Console calls and article analytics data flow. Large integration surface; no safe behavior-preserving extraction without Deno-level tests.
 
 ### `supabase/migrations`
 
@@ -465,3 +465,12 @@ Legend: `[x]` = fully reviewed or intentionally skipped with a reason; `[~]` = s
 - Dashboard data is rendered through text nodes or SVG attributes; table and metric rendering does not inject API values as HTML. Timers stop on logout and refresh work is skipped while hidden or unauthenticated.
 - No safe extraction was identified that would reduce complexity without widening the stateful dashboard change surface. The book mark in the private dashboard remains as the existing text monogram; this cleanup does not alter its visual identity.
 - Full CI run #1402 passed after the book stylesheet cleanup and ledger checkpoint.
+
+
+## Final consistency sweep — 2026-12-17
+
+- All **169 tracked files** in the campaign branch have a ledger disposition: fully reviewed, or intentionally retained with an explicit reason and verification dependency.
+- The second sweep found no additional low-risk behavior-preserving refactor beyond the batches recorded above.
+- The CMS editor and its stylesheet, large contract suites, responsive site styles and Deno Edge Functions were deliberately not decomposed or consolidated. Their existing behavior is high-coupling or visually sensitive; the ledger records the evidence and missing verification needed before further changes.
+- Full CI run [#1403](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50094066046) passed on commit `d57d022ae106414da459321825673df8eaaca48f`: regression contracts, dependency audit, TypeScript, ESLint, JavaScript syntax, static build, export/sitemap verification, local preview smoke test and Pages artifact upload.
+- Deno runtime type-check and browser screenshot/visual QA remain explicit limitations; neither is claimed as performed.
