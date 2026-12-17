@@ -810,17 +810,6 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-card-image img,
 .blog-theme .blog-hero-image img,
 .blog-theme .blog-prose-content img { object-fit:contain; object-position:center; }
-.blog-theme .blog-archive-description {
-  width:min(1440px,calc(100% - clamp(2rem,7vw,8rem)));
-  margin:0 auto clamp(2rem,4vw,3rem);
-}
-.blog-theme .blog-archive-description p {
-  max-width:72ch;
-  margin:0;
-  color:var(--color-ink-2);
-  font-size:clamp(.95rem,1.1vw,1.08rem);
-  line-height:1.8;
-}
 .blog-theme .blog-category-count { margin:0 0 1.5rem; color:var(--color-muted); }
 
 
