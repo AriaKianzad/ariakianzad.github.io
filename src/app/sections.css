@@ -1883,5 +1883,5 @@ html[data-js] .hero-intro {
 
 /* UI/UX audit: raise meaningful labels and navigational cues to a readable floor. */
 :where(.hero-signal__note,.hero__scroll-cue,.expertise-card__tags li,.method-step__output span) {
-  font-size: max(12px, .82em);
+  font-size: max(12px, .82em) !important;
 }
