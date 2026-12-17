@@ -823,7 +823,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 /* Dusk type hierarchy: weights follow semantic roles instead of resetting every descendant. */
 .blog-theme .blog-intro h1,
 .blog-theme .blog-category-heading h1,
-.blog-theme .blog-article-copy h1 { font-weight:600; }
+.blog-theme .blog-article-copy h1 { font-weight: 600; }
 .blog-theme .blog-section-heading h2,
 .blog-theme .blog-prose-content h2,
 .blog-theme .blog-prose-content h3,
@@ -835,7 +835,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
 .blog-theme .blog-featured-label,
 .blog-theme .blog-card-bottom>a,
 .blog-theme .blog-contact-field label,
-.blog-theme .blog-tags span { font-weight:500; }
+.blog-theme .blog-tags span { font-weight: 500; }
 .blog-theme .blog-category-filters button[aria-pressed="true"] {
   background:transparent !important;
   color:var(--color-accent) !important;
