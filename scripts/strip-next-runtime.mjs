@@ -115,6 +115,19 @@ for (const file of files) {
   const original = readFileSync(file, "utf8");
   const before = Buffer.byteLength(original);
   let html = original;
+  const relativeFile = file.slice(outDir.length + 1).replace(/\\/g, "/");
+
+  // Next's root layout is English, while the Persian blog is a separate
+  // document language. Stamp the correct language into the exported HTML
+  // itself so assistive technology and non-JS crawlers receive it too.
+  if (relativeFile.startsWith("blog/")) {
+    html = html.replace(/<html\b([^>]*)>/i, (_tag, attributes) => {
+      const clean = attributes
+        .replace(/\s+lang=(["']).*?\1/i, "")
+        .replace(/\s+dir=(["']).*?\1/i, "");
+      return '<html' + clean + ' lang="fa" dir="rtl">';
+    });
+  }
 
   const pageHashes = new Set();
   for (const match of html.matchAll(STYLE_BLOCK)) {
