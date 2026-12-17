@@ -2887,3 +2887,103 @@ body:has(.blog-theme) .analytics-preferences:hover {
     font-size:10px;
   }
 }
+
+/* Screenshot remediation · centered reading measure and balanced archive masthead */
+@media (min-width: 761px) {
+  .blog-theme .blog-container {
+    width: min(1160px, calc(100% - clamp(40px, 7vw, 112px)));
+    margin-inline: auto;
+  }
+
+  .blog-theme .blog-intro {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-block: clamp(52px, 6vw, 84px) 48px;
+  }
+
+  .blog-theme .blog-intro-visual {
+    width: 100%;
+    max-width: 500px;
+    height: clamp(320px, 34vw, 430px);
+    justify-self: stretch;
+  }
+
+  .blog-theme .blog-intro-copy {
+    width: 100%;
+    max-width: 620px;
+    justify-self: end;
+  }
+
+  .blog-theme .blog-intro-copy h1 {
+    max-width: 15ch;
+    font-size: clamp(42px, 4.25vw, 62px);
+    line-height: 1.3;
+  }
+
+  .blog-theme .blog-intro-lede {
+    max-width: 44ch;
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.9;
+  }
+
+  .blog-theme .blog-article-grid.no-sidebar,
+  .blog-theme .blog-article-grid.no-sidebar.content-wide {
+    display: block;
+    width: min(100% - 56px, 900px);
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .blog-theme .blog-article-grid.no-sidebar .blog-prose {
+    width: 100%;
+    max-width: 72ch;
+    margin-inline: auto;
+  }
+
+  .blog-theme .blog-article-grid.has-sidebar,
+  .blog-theme .blog-article-grid.has-sidebar.content-wide {
+    width: min(100% - 56px, 1160px);
+    max-width: 1160px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: clamp(32px, 4vw, 64px);
+  }
+}
+
+@media (max-width: 760px) {
+  .blog-theme .blog-intro {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    grid-template-areas: "visual copy";
+    gap: clamp(10px, 2.8vw, 20px);
+    align-items: center;
+    padding-block: 34px 28px;
+  }
+
+  .blog-theme .blog-intro-visual {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+
+  .blog-theme .blog-intro-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .blog-theme .blog-intro-copy h1 {
+    font-size: clamp(25px, 6.4vw, 38px);
+    line-height: 1.42;
+  }
+
+  .blog-theme .blog-article-grid.no-sidebar,
+  .blog-theme .blog-article-grid.no-sidebar.content-wide,
+  .blog-theme .blog-article-grid.has-sidebar,
+  .blog-theme .blog-article-grid.has-sidebar.content-wide {
+    width: min(100% - 32px, 720px);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+}
