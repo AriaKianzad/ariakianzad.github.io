@@ -21,11 +21,11 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [ ] `README.md` — pending review
 - [ ] `SECURITY.md` — pending review
 - [ ] `design.md` — pending review
-- [ ] `eslint.config.mjs` — pending review
+- [x] `eslint.config.mjs` — reviewed
 - [ ] `next-env.d.ts` — pending review
-- [ ] `next.config.ts` — pending review
+- [x] `next.config.ts` — reviewed
 - [ ] `package-lock.json` — pending review
-- [ ] `package.json` — pending review
+- [x] `package.json` — reviewed
 - [ ] `tsconfig.json` — pending review
 
 ### `.github`
@@ -34,7 +34,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `.github/workflows`
 
-- [ ] `.github/workflows/deploy.yml` — pending review
+- [x] `.github/workflows/deploy.yml` — reviewed
 
 ### `LICENSES`
 
@@ -120,18 +120,18 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `scripts`
 
-- [ ] `scripts/extract-social-paths.mjs` — pending review
+- [x] `scripts/extract-social-paths.mjs` — reviewed
 - [x] `scripts/fetch-blog-content.mjs` — read
-- [ ] `scripts/generate-assets.mjs` — pending review
-- [ ] `scripts/generate-blog-og.mjs` — pending review
+- [x] `scripts/generate-assets.mjs` — reviewed
+- [x] `scripts/generate-blog-og.mjs` — reviewed
 - [ ] `scripts/generate-social-previews.mjs` — pending review
 - [x] `scripts/image-alt-validation.mjs` — read
 - [ ] `scripts/inspect-zip.ps1` — pending review
 - [ ] `scripts/make-hosting-bundle.mjs` — pending review
 - [ ] `scripts/make-zip.ps1` — pending review
 - [ ] `scripts/publish-to-github.ps1` — pending review
-- [ ] `scripts/serve.mjs` — pending review
-- [ ] `scripts/strip-next-runtime.mjs` — pending review
+- [x] `scripts/serve.mjs` — reviewed
+- [x] `scripts/strip-next-runtime.mjs` — reviewed
 - [ ] `scripts/test-analytics-consent.mjs` — pending review
 - [ ] `scripts/test-blog-contract.mjs` — pending review
 - [ ] `scripts/test-blog-editor-contract.mjs` — pending review
@@ -141,20 +141,20 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [ ] `scripts/test-homepage-contract.mjs` — pending review
 - [ ] `scripts/test-security-scan.mjs` — pending review
 - [ ] `scripts/test-supabase-contract.mjs` — pending review
-- [ ] `scripts/verify-brand-logo.mjs` — pending review
+- [x] `scripts/verify-brand-logo.mjs` — reviewed
 - [ ] `scripts/verify-export.mjs` — pending review
 - [ ] `scripts/verify-secrets.mjs` — pending review
 - [ ] `scripts/verify-sitemap.py` — pending review
 
 ### `src/app`
 
-- [ ] `src/app/NotFoundContent.tsx` — pending review
+- [x] `src/app/NotFoundContent.tsx` — reviewed
 - [ ] `src/app/chrome.css` — pending review
 - [ ] `src/app/fonts.ts` — pending review
 - [ ] `src/app/globals.css` — pending review
 - [ ] `src/app/layout.tsx` — pending review
 - [ ] `src/app/not-found.css` — pending review
-- [ ] `src/app/not-found.tsx` — pending review
+- [x] `src/app/not-found.tsx` — reviewed
 - [ ] `src/app/page.tsx` — pending review
 - [ ] `src/app/robots.ts` — pending review
 - [ ] `src/app/sections.css` — pending review
@@ -163,9 +163,9 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 ### `src/app/blog`
 
 - [x] `src/app/blog/ArticleReadingTools.tsx` — read
-- [ ] `src/app/blog/BlogHeader.tsx` — pending review
+- [x] `src/app/blog/BlogHeader.tsx` — reviewed
 - [x] `src/app/blog/BlogListingClient.tsx` — read
-- [ ] `src/app/blog/CopyLinkButton.tsx` — pending review
+- [x] `src/app/blog/CopyLinkButton.tsx` — reviewed
 - [ ] `src/app/blog/blog.css` — pending review
 - [ ] `src/app/blog/layout.tsx` — pending review
 - [ ] `src/app/blog/not-found.tsx` — pending review
@@ -200,8 +200,8 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ### `src/components`
 
-- [ ] `src/components/SiteChrome.tsx` — pending review
-- [ ] `src/components/hero-visual.tsx` — pending review
+- [x] `src/components/SiteChrome.tsx` — reviewed
+- [x] `src/components/hero-visual.tsx` — reviewed
 - [ ] `src/components/icons.tsx` — pending review
 
 ### `src/content`
@@ -213,9 +213,9 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - [x] `src/lib/blog-category-utils.ts` — read
 - [x] `src/lib/blog-data.ts` — read
 - [ ] `src/lib/blog-markdown.ts` — pending review
-- [ ] `src/lib/blog-style-variables.ts` — pending review
-- [ ] `src/lib/metadata.ts` — pending review
-- [ ] `src/lib/site.ts` — pending review
+- [x] `src/lib/blog-style-variables.ts` — reviewed
+- [x] `src/lib/metadata.ts` — reviewed
+- [x] `src/lib/site.ts` — reviewed
 - [ ] `src/lib/social-icons.json` — pending review
 
 ### `supabase`
@@ -290,7 +290,7 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 - `public/blog-listing.js`: the filtered card collection was stored in an outer mutable variable although it is only consumed inside `render`. Move it to a render-local `const` to reduce shared mutable state and make ownership explicit.
 - Commit: `6c920d5db677ae6cf9c7341397eba6c0ebaeda60`.
-- Verification: pending PR CI; do not mark complete until the workflow passes.
+- Verification: PR CI run [#1362](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50083843559) passed all checks, including build, export verification and smoke test.
 
 ### Pending audit / batches
 
@@ -309,3 +309,22 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - No local npm commands were run because the repository could not be cloned in this environment.
 - No Supabase migration was changed or applied; production schema history remains untouched.
 - No visual browser QA has been performed in this campaign.
+## Audit checkpoint — 2026-12-17
+
+- Current branch inventory: **168 tracked files** (the original 164-file baseline plus campaign records and the shared helper); **28 SQL migrations**; **10 binary font/image assets**; the rest include source, tests, static content, documentation and configuration.
+- Full-read/review checkboxes are updated only for files actually read in full. Additional files were structurally triaged but remain unchecked until their full review is completed.
+- The 28 existing migrations were inspected for schema changes, RLS, grants/revokes, SECURITY DEFINER functions, search paths and data backfills. No historical migration was edited or applied.
+- The five Edge Function sources were structurally reviewed. No auth, rate-limit, CORS, token, or RPC behavior was changed.
+- Documentation confirms existing non-code constraints: no committed Deno lockfiles yet; Supabase leaked-password protection is unavailable on the documented Free plan; GitHub Pages does not apply the repository's response-header files. These are recorded as operational/dependency follow-ups, not silently changed in a code-only cleanup.
+- `scripts/lib/static-html.mjs` now owns the duplicate recursive HTML-file traversal and HTML-entity decoding previously duplicated by `strip-next-runtime.mjs` and `verify-export.mjs`.
+- The first CI run after that extraction failed because `test-blog-contract.mjs` asserted the old function's source location. The test was updated to check the shared helper import and its actual decoding/traversal behavior. The failed run did not indicate a production build failure; its pipeline stopped at the source-contract test.
+- `src/lib/blog-style-variables.ts` now reuses its existing bounded-number helper for Persian article line-height, eliminating duplicate clamping logic without changing numeric bounds or fallback.
+- `src/app/not-found.tsx` no longer imports `not-found.css` a second time; `NotFoundContent.tsx` remains the single owner of that stylesheet import.
+- Batch 2 and later changes await CI run [#1367](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50087036899). The earlier successful run #1362 covers only Batch 1.
+
+## Confirmed findings / deferred decisions
+
+- **LOW — formatting inconsistency:** `src/lib/blog-data.ts` and parts of the standalone CMS scripts are densely formatted. A formatting-only rewrite would create a large diff across behavior-sensitive content and editor logic; defer until the file-specific contract tests are isolated and a formatter convention is agreed within the repo.
+- **MEDIUM — reproducibility:** the Supabase Edge Functions pin direct dependencies but the repository does not yet contain per-function `deno.lock` files. Generating them requires a verified Deno toolchain and should be handled as a separate dependency-locking batch, not guessed here.
+- **INFO — hosting limitation:** `public/_headers` and `.htaccess` are used for compatible hosting targets, but GitHub Pages does not apply them. The current CSP meta policy remains; this cannot be corrected by source refactoring alone.
+- **INFO — platform limitation:** leaked-password protection is documented as unavailable on the project's current Supabase Free plan. No plan, authentication or password policy changes are made by this campaign.
