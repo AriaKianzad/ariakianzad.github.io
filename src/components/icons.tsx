@@ -1,5 +1,6 @@
 import type { SVGProps } from "react";
 import paths from "@/lib/social-icons.json";
+import type { SocialId } from "@/lib/site";
 
 /**
  * Social glyphs use Simple Icons geometry (24x24 viewBox, filled, CC0):
@@ -15,7 +16,7 @@ type IconProps = SVGProps<SVGSVGElement>;
 
 const socialPaths = paths as unknown as Record<string, string | null>;
 
-export function SocialIcon({ id, ...rest }: { id: string } & IconProps) {
+export function SocialIcon({ id, ...rest }: { id: SocialId } & IconProps) {
   const d = socialPaths[id];
   if (!d) return null;
   return (
