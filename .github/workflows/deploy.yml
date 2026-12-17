@@ -179,7 +179,7 @@ jobs:
             --url "http://127.0.0.1:4173${BLOG_PATHS[0]}" \
             --url "http://127.0.0.1:4173${BLOG_PATHS[1]}" \
             --url http://127.0.0.1:4173/blog/contact/ \
-            --url http://127.0.0.1:4173/Mian-e-Ma/ > /tmp/hallmark-public.log
+            --url http://127.0.0.1:4173/Mian-e-Ma/ > /tmp/hallmark-public.log 2>&1
           cat /tmp/hallmark-public.log
           node scripts/check-hallmark-render.mjs /tmp/hallmark-public.log
           HALLMARK_PUPPETEER=/tmp/hallmark node /tmp/sloplint-render.mjs \
@@ -187,7 +187,7 @@ jobs:
             public/admin/blog/vantage.css \
             --genre modern-minimal --scope app --render --json \
             --url http://127.0.0.1:4173/admin/ \
-            --url http://127.0.0.1:4173/admin/blog/ > /tmp/hallmark-admin.log
+            --url http://127.0.0.1:4173/admin/blog/ > /tmp/hallmark-admin.log 2>&1
           cat /tmp/hallmark-admin.log
           node scripts/check-hallmark-render.mjs /tmp/hallmark-admin.log
 
