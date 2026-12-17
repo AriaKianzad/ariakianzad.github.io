@@ -532,11 +532,12 @@ assert.ok(bookVantageStyles.includes(".topics-grid {\n  border-top:0 !important;
 
 assert.ok(page.indexOf('<p className="hero__descriptor">') > page.indexOf('<div className="hero__actions"'),
   "the homepage descriptor must follow the hero actions instead of creating a third pre-action text block");
-assert.ok(bookPage.includes('<p class="hero-subtitle">شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی</p>') &&
-  bookPage.includes('<p class="hero-description">«میانِ ما» درباره شناخت رابطه و مسئولیت عاطفیه؛'),
-  "book hero must preserve its separate subtitle and descriptive paragraph");
-assert.ok(notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
-  "the English 404 page must retain its established status label");
+assert.ok(!bookPage.includes('<p class="hero-subtitle">') &&
+  bookPage.includes('<p class="hero-description">این کتاب به شناخت رابطه، صمیمیت و مسئولیت‌پذیری عاطفی می‌پردازه،'),
+  "book hero must lead with its title, one concise subject sentence and the download action");
+assert.ok(notFoundContent.includes('<h1 id="not-found-title"><span className="not-found-number" aria-hidden="true">404</span> That page doesn&apos;t exist.</h1>') &&
+  !notFoundContent.includes('<p className="not-found-meta">Page not found</p>'),
+  "the English 404 state must combine its decorative status number with the heading instead of stacking redundant labels");
 assert.ok(bookVantageStyles.includes(".skip-link {") &&
   bookVantageStyles.includes("background:var(--color-accent) !important;") &&
   bookVantageStyles.includes("color:var(--color-accent-ink) !important;"),
