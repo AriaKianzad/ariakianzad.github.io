@@ -8,7 +8,7 @@ export const hero = {
   titleLead: "Find the difference.",
   titleAccent: "Make it matter.",
   lede:
-    "I'm Aria Kianzad, a brand strategist and creative copywriter. I help businesses identify what sets them apart, define a position they can credibly own, and express it through brand identity, messaging and content.",
+    "I help businesses define a position they can credibly own, then express it through identity, messaging and content.",
   primaryCta: { label: "Start a conversation", href: "mailto:kianzadaria@gmail.com" },
   secondaryCta: { label: "Explore my approach", href: "/#method" },
   signals: [
@@ -22,7 +22,7 @@ export const manifesto = {
   eyebrow: "A point of view",
   heading: "A brand needs a clear reason to be remembered.",
   body:
-    "That reason starts with understanding the people it wants to reach, the category it competes in and the alternatives already available. From there, a brand can make deliberate choices about what it stands for and how it communicates.",
+    "Understand the audience, category and alternatives first. Then decide what the brand stands for and how it communicates.",
   closing: "Brands grow when they communicate with intention, not volume.",
 } as const;
 
