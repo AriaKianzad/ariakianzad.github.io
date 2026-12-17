@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { Script, runInNewContext } from "node:vm";
 import ts from "typescript";
+import { decodeHtmlEntities, walkHtmlFiles } from "./lib/static-html.mjs";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+assert.equal(decodeHtmlEntities("&amp;&quot;&#39;&lt;&gt;"), "&\"'<>", "shared HTML entity decoding must preserve the previous exporter behavior");
+assert.ok(walkHtmlFiles("public").includes("public/admin/index.html"), "shared HTML traversal must find nested static HTML documents");
 const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
   listingPage, articlePage, categoryPage, rssRoute, blogCss, adminHtml, adminCss,
