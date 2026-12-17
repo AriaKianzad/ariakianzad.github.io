@@ -45,7 +45,7 @@ td { color:var(--color-ink-2); }
 .editor-richtext,.markdown-preview article { color:var(--color-ink-2); }
 .editor-richtext :where(h1,h2,h3),.markdown-preview article :where(h1,h2,h3) { color:var(--color-ink); font-weight:400; }
 .editor-richtext a,.markdown-preview article a { color:var(--color-accent); }
-.editor-richtext blockquote,.markdown-preview article blockquote { border-inline-start:2px solid var(--color-accent); background:var(--color-paper-3); }
+.editor-richtext blockquote,.markdown-preview article blockquote { border-inline-start:2px solid var(--color-accent); background:var(--color-paper-3); color:var(--color-ink); }
 .media-preview,.image-insert-dialog-preview { color:var(--color-ink); border:0; border-top:1px solid var(--color-rule); border-radius:4px; background:var(--color-paper-3); }
 .image-insert-dialog { border:0; border-top:1px solid var(--color-rule-2); border-radius:4px; background:var(--color-paper-2); color:var(--color-ink); }
 .image-insert-dialog::backdrop { background:var(--overlay); }
