@@ -10,7 +10,7 @@
 
 Tracked-file denominator: **164 files** (GitHub recursive tree; `truncated=false`). Binary assets, licenses, generated/static content, lockfile and migration history are inventoried but not candidates for gratuitous rewriting.
 
-Read coverage at checkpoint: **9 source/config files read in full**; additional long-file reads were partial and are not counted as reviewed. This is a working ledger, not a claim that the full audit is complete.
+Read coverage at checkpoint: **45 files read in full**. Long files whose output was truncated or only signature-scanned remain pending. This is a working ledger, not a claim that the full audit is complete.
 
 ### `/`
 
@@ -284,7 +284,9 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 ## Baseline
 
-- Latest base-commit workflow: GitHub Actions run [#1361](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50032732072), completed with conclusion `success` on commit `a11f17246398b4b83e7b8cf7f0bc43b7a47cf019`.
+- Base-commit workflow: GitHub Actions run [#1361](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50032732072), success.
+- First PR workflow: run [#1362](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50083843559), conclusion **success** for the initial PR head; deploy job was skipped as expected for a pull request.
+- The latest helper-extraction commit is newer than run #1362 and requires its own CI run.
 - The workflow includes credential scan, regression contracts, npm audit, TypeScript, ESLint, JavaScript syntax checks, static export verification, and local preview smoke tests.
 - A fresh local baseline could not be run in this execution environment: the container has no network access and cannot clone the repository. The successful base-commit CI run is recorded as baseline evidence, not represented as a locally executed test.
 
@@ -294,19 +296,31 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 
 - `public/blog-listing.js`: the filtered card collection was stored in an outer mutable variable although it is only consumed inside `render`. Move it to a render-local `const` to reduce shared mutable state and make ownership explicit.
 - Commit: `6c920d5db677ae6cf9c7341397eba6c0ebaeda60`.
-- Verification: PR CI run [#1362](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50083843559) passed all checks, including build, export verification and smoke test.
+- Verification: run #1362 passed type-check, lint, all repository regression contracts, dependency audit, static export, sitemap checks and local preview smoke test.
+
+### Batch 2 — ad-link rel policy (LOW)
+
+- `src/app/blog/[slug]/page.tsx`: identical external ad-link rel allow-list and token assembly existed in sidebar and article-end placements.
+- Added one typed helper, `getAdLinkRel`, and reused it in both render paths. It preserves the same allow-list, default `follow` behavior, and `noopener noreferrer` tokens.
+- Commit: `b1d6d20b573e04daa08a7c985863c42b788d964a`.
+- Verification: pending CI for this commit.
 
 ### Pending audit / batches
 
 - Review remaining source modules, scripts, standalone HTML/CSS/JS, Edge Functions, and SQL for confirmed smells and true duplication.
+- Large files with partial inspection (CMS app/editor, dashboard app, hosting bundle script, postbuild strip script, test suites, and Supabase functions) are not marked reviewed.
 - Inspect security-sensitive and stateful modules at reduced refactor depth unless tests characterize existing behavior.
 - Review every inventoried file or explicitly mark generated/binary/immutable-by-contract files as reviewed-and-skipped with a reason.
 - Run a second consistency sweep and full CI after all batches.
 
 ## Found but not fixed
 
-- The codebase has large standalone CMS/editor modules and a substantial Markdown renderer; size alone is not evidence that splitting them is safe. Structural extraction is deferred until callers and regression coverage are fully mapped.
-- Existing catch/fallback paths in build-time blog data loading may be intentional compatibility behavior; do not alter without tracing the build contract.
+- The article route had duplicated ad-link `rel` policy; addressed in batch 2.
+- `public/admin/blog/app.js` contains 118 top-level function declarations in a 2,276-line IIFE. This is a high-coupling editing surface, not proof of a defect. Do not split it without mapping event registration, mutable state, and CMS contract tests.
+- `public/admin/app.js` contains 36 top-level functions in a 795-line IIFE. Defer architectural extraction until the dashboard request lifecycle and timer cleanup are characterized.
+- `scripts/fetch-blog-content.mjs` and `supabase/functions/blog-admin/index.ts` independently validate Markdown image alt text. They run in different runtimes (Node build vs Deno publishing); avoid a cross-runtime abstraction unless a shared source can be validated by both toolchains.
+- The public click-tracking Edge Function reads the request body before enforcing the 1 KB limit when Content-Length is absent. This is a potential resource-boundary issue, not a behavior-preserving cleanup; log and address separately with streaming limits and dedicated tests.
+- `src/app/blog/[slug]/page.tsx` now centralizes the ad-link `rel` allow-list; no schema or rendering behavior was changed.
 
 ## Deferred / verification limits
 
