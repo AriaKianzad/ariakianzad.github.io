@@ -324,6 +324,14 @@ Read coverage at checkpoint: **9 source/config files read in full**; additional 
 - `src/app/not-found.tsx` no longer imports `not-found.css` a second time; `NotFoundContent.tsx` remains the single owner of that stylesheet import.
 - CI run [#1367](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50087036899) passed all checks after the shared helper extraction, test adaptation, typography-bound reuse and duplicate CSS import removal. The documentation-only ledger update is being checked by run [#1368](https://github.com/AriaKianzad/ariakianzad.github.io/actions/runs/50087275458).
 
+
+### Batch 3 — small pure refactors (LOW)
+
+- `public/blog-listing.js`: replace repeated `matches.includes(card)` checks with a `Set` lookup. The filtering path now avoids quadratic membership checks as card counts grow; DOM visibility behavior is unchanged.
+- `src/lib/blog-data.ts`: centralize repeated date parsing/validity checks in `parseBlogDate`, preserving the existing null/invalid fallbacks for both Persian date parts and localized date strings.
+- Commits: `6ede90e1ebfcbb21b5e4ad142b9283e1102be77b`, `fdb4591e11fc55afc5028867680ea30eac449238`.
+- Verification: CI run #1371 passed all checks, including blog contract tests, type-check, lint, static build, export validation and preview smoke test.
+
 ## Confirmed findings / deferred decisions
 
 - **LOW — formatting inconsistency:** `src/lib/blog-data.ts` and parts of the standalone CMS scripts are densely formatted. A formatting-only rewrite would create a large diff across behavior-sensitive content and editor logic; defer until the file-specific contract tests are isolated and a formatter convention is agreed within the repo.
