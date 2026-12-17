@@ -39,19 +39,19 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--color-ink); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --blog-accent:var(--blog-accent-light); --blog-signal:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--color-ink); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme.theme-warm {
   --color-paper:var(--blog-paper-warm); --color-paper-2:var(--blog-paper-warm-2); --color-paper-3:var(--blog-paper-warm-3);
   --color-ink:var(--blog-ink-warm); --color-ink-2:var(--blog-ink-warm-2); --color-muted:var(--blog-muted-warm);
   --color-rule:var(--blog-rule-warm); --color-rule-2:var(--blog-rule-warm-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --blog-accent:var(--blog-accent-light); --blog-signal:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--color-ink); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme[data-reader-theme="paper"] {
   --color-paper:var(--blog-reader-paper); --color-paper-2:var(--blog-reader-paper-2); --color-paper-3:var(--blog-reader-paper-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
+  --color-accent:var(--blog-accent-light); --blog-accent:var(--blog-accent-light); --blog-signal:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--color-ink); --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme :where(h1,h2,h3,h4) { color:var(--color-ink); font-family:var(--font-body); font-weight:300; letter-spacing:-.035em; text-wrap:balance; }
 .blog-theme :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible { outline:2px solid var(--color-focus); outline-offset:3px; }
@@ -241,7 +241,7 @@ html { scrollbar-color:var(--color-rule-2) var(--color-paper); }
   --color-paper:var(--blog-paper-white); --color-paper-2:var(--blog-paper-white-2); --color-paper-3:var(--blog-paper-white-3);
   --color-ink:var(--blog-reader-ink); --color-ink-2:var(--blog-reader-ink-2); --color-muted:var(--blog-reader-muted);
   --color-rule:var(--blog-reader-rule); --color-rule-2:var(--blog-reader-rule-2);
-  --color-accent:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--blog-accent-light);
+  --color-accent:var(--blog-accent-light); --blog-accent:var(--blog-accent-light); --blog-signal:var(--blog-accent-light); --color-accent-hi:var(--blog-accent-light-hi); --color-accent-ink:var(--blog-accent-light-ink); --color-focus:var(--color-ink);
   --color-control-border:var(--blog-control-border-light); --color-control-border-hover:var(--blog-control-border-light-hover); color-scheme:light;
 }
 .blog-theme .blog-prose-content { font-weight:400; line-height:1.88; }
