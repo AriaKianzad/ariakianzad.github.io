@@ -197,7 +197,7 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
   background:var(--color-accent) !important;
   color:var(--color-accent-ink) !important;
 }
-/* Hallmark · waived 23 · one compact primary CTA is the only filled accent; its footprint stays below the 5% viewport cap. */
+/* Hallmark · waive 23 · one compact primary CTA is the only filled accent; its footprint stays below the 5% viewport cap. */
 .hero .hero-actions .button-primary {
   background:var(--color-accent) !important;
   border-color:var(--color-accent) !important;
