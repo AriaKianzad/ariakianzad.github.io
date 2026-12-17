@@ -6,13 +6,13 @@ import { site, socials, primaryNav } from "@/lib/site";
 import { footer } from "@/content/home";
 import { ExtArrow, GitHubIcon, SocialIcon } from "@/components/icons";
 
+const siteHost = new URL(site.url).host;
+
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const isBlog = pathname === "/blog" || pathname.startsWith("/blog/");
 
   if (isBlog) return <>{children}</>;
-
-  const siteHost = new URL(site.url).host;
   return (
     <>
       <a className="skip-link" href="#main" lang="en">Skip to content</a>
