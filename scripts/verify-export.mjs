@@ -225,14 +225,19 @@ for (const file of files) {
 
   const cspTag = html.match(/<meta\b(?=[^>]*\bhttp-equiv=["']Content-Security-Policy["'])[^>]*>/i)?.[0];
   const rawCspContent = cspTag?.match(/\bcontent="([^"]+)"/i)?.[1] ?? null;
-  const cspContent = rawCspContent === null
-    ? null
-    : rawCspContent
+  const decodeHtmlEntities = (value) => {
+    let decoded = value;
+    for (let pass = 0; pass < 3; pass += 1) {
+      decoded = decoded
+        .replace(/&amp;/gi, "&")
         .replace(/&#x27;|&#39;/gi, "'")
         .replace(/&quot;/gi, '"')
-        .replace(/&amp;/gi, "&")
         .replace(/&lt;/gi, "<")
         .replace(/&gt;/gi, ">");
+    }
+    return decoded;
+  };
+  const cspContent = rawCspContent === null ? null : decodeHtmlEntities(rawCspContent);
   if (cspContent === null) {
     problems.push(rel + ": Content-Security-Policy meta tag is missing");
   } else {
