@@ -240,3 +240,7 @@ button.analytics-consent__reject,button.analytics-preferences { border:1px solid
 .skip-link { background:var(--color-accent) !important; color:var(--color-accent-ink) !important; }
 
 :where(a,button,input,textarea,select,summary):focus { outline:3px solid var(--color-ink); outline-offset:4px; }
+
+/* The legacy about-copy selector outranks the general Dusk paragraph rule. */
+.about-copy p:not(.section-lead) { color:var(--color-ink-2) !important; }
+.about-copy p:not(.section-lead) a { color:var(--color-accent) !important; text-decoration-color:var(--color-accent); }
