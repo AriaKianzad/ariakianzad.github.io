@@ -414,7 +414,7 @@ assert.ok(categoryPage.includes('{ category: "__empty__" }') && categoryPage.inc
 assert.ok(rssRoute.includes("application/rss+xml"), "the blog must publish an RSS feed");
 assert.ok(rssRoute.includes("post.canonical_url || site.url + \"/blog/\" + post.slug + \"/\"") && rssRoute.includes("settings.canonical_url || site.url + \"/blog/\""), "RSS item and channel links must stay aligned with the canonical blog URLs");
 assert.ok(rssRoute.includes("settings.description?.trim()") && rssRoute.includes("settings.default_meta_description?.trim()") && rssRoute.includes("xml(channelDescription)"), "RSS channel description must fall back to the configured meta description when the editorial description is empty");
-const compactBlogCss = blogCss.replace(/\s+/g, "");
+const compactBlogCss = blogCss.replace(/:\s+/g, ":").replace(/\s*([;,{}])\s*/g, "$1");
 assert.ok(compactBlogCss.includes("@media(prefers-reduced-motion:reduce)") && compactBlogCss.includes("animation-duration:.01ms") && compactBlogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
 assert.ok(adminCss.includes("@media(prefers-reduced-motion:reduce)") && adminCss.includes("animation-duration:.01ms") && adminCss.includes("transition-duration:.01ms"), "the blog CMS must honour reduced-motion preferences");
 const verifyExport = await read("scripts/verify-export.mjs");
@@ -573,7 +573,7 @@ assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('
   "the public Markdown renderer must provide copy and manual recovery controls");
 assert.ok(compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
   compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
-  compactBlogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif!important") &&
+  compactBlogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
   compactBlogCss.includes(".blog-prose .blog-code-block") &&
   compactBlogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
   compactBlogCss.includes("@media(max-width:700px)") &&
