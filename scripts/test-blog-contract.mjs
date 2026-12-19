@@ -573,7 +573,7 @@ assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('
   "the public Markdown renderer must provide copy and manual recovery controls");
 assert.ok(compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
   compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
-  compactBlogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
+  compactBlogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif!important") &&
   compactBlogCss.includes(".blog-prose .blog-code-block") &&
   compactBlogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
   compactBlogCss.includes("@media(max-width:700px)") &&
