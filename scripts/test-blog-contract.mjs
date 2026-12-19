@@ -571,16 +571,16 @@ assert.ok(renderedJavaScriptCode.includes('class="language-js"'),
   "actual source-code blocks must retain their language class");
 assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('data-code-copy-manual'),
   "the public Markdown renderer must provide copy and manual recovery controls");
-assert.ok(blogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
-  blogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
-  blogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
-  blogCss.includes(".blog-prose .blog-code-block") &&
-  blogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
-  blogCss.includes("@media(max-width:700px)") &&
-  blogCss.includes(".blog-prose .blog-code-manual textarea") &&
-  blogCss.includes("var(--font-estedad)") &&
-  blogCss.includes("max-height:320px") &&
-  blogCss.includes("max-height:240px"),
+assert.ok(compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
+  compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
+  compactBlogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
+  compactBlogCss.includes(".blog-prose .blog-code-block") &&
+  compactBlogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
+  compactBlogCss.includes("@media(max-width:700px)") &&
+  compactBlogCss.includes(".blog-prose .blog-code-manual textarea") &&
+  compactBlogCss.includes("var(--font-estedad)") &&
+  compactBlogCss.includes("max-height:320px") &&
+  compactBlogCss.includes("max-height:240px"),
   "copyable prompt cards must use the loaded Estedad font and compact scroll heights");
 
 
