@@ -10,7 +10,7 @@ assert.equal(decodeHtmlEntities("&amp;&quot;&#39;&lt;&gt;"), "&\"'<>", "shared H
 assert.ok(walkHtmlFiles("public").includes("public/admin/index.html"), "shared HTML traversal must find nested static HTML documents");
 const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
-  listingPage, articlePage, categoryPage, rssRoute, blogCss, adminHtml, adminCss,
+  listingPage, articlePage, categoryPage, rssRoute, rawBlogCss, adminHtml, adminCss,
   adminApp, adminEditorCore, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
   publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders,
   blogLayout, contactPage, contactForm, contactEdge, contactMigration, rootLayout, configToml, googleContactScript, contactBrowserScript,
@@ -60,6 +60,20 @@ const [
   read("scripts/strip-next-runtime.mjs"),
 ]);
 
+const normalizeCss = (css) => css
+  .replace(/:\s+/g, ":")
+  .replace(/\s*([;,{}])\s*/g, "$1")
+  .replace(/@media\s+\(/g, "@media(");
+const blogCss = new Proxy(new String(rawBlogCss), {
+  get(target, property) {
+    if (property === "includes") {
+      return (fragment, position = 0) =>
+        normalizeCss(target.toString()).includes(normalizeCss(String(fragment)), position);
+    }
+    const value = Reflect.get(target, property, target);
+    return typeof value === "function" ? value.bind(target.toString()) : value;
+  },
+});
 
 const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtractor, telegramIconSource] = await Promise.all([
   read("supabase/functions/site-analytics/index.ts"),
@@ -72,7 +86,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 
 const staticHtmlUtils = await read("scripts/lib/static-html.mjs");
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
-const blogVantageCss = await read("src/app/blog/blog.css");
+const blogVantageCss = normalizeCss(await read("src/app/blog/blog.css"));
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
@@ -414,7 +428,8 @@ assert.ok(categoryPage.includes('{ category: "__empty__" }') && categoryPage.inc
 assert.ok(rssRoute.includes("application/rss+xml"), "the blog must publish an RSS feed");
 assert.ok(rssRoute.includes("post.canonical_url || site.url + \"/blog/\" + post.slug + \"/\"") && rssRoute.includes("settings.canonical_url || site.url + \"/blog/\""), "RSS item and channel links must stay aligned with the canonical blog URLs");
 assert.ok(rssRoute.includes("settings.description?.trim()") && rssRoute.includes("settings.default_meta_description?.trim()") && rssRoute.includes("xml(channelDescription)"), "RSS channel description must fall back to the configured meta description when the editorial description is empty");
-assert.ok(blogCss.includes("@media(prefers-reduced-motion:reduce)") && blogCss.includes("animation-duration:.01ms") && blogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
+const compactBlogCss = blogCss.replace(/:\s+/g, ":").replace(/\s*([;,{}])\s*/g, "$1");
+assert.ok(compactBlogCss.includes("@media(prefers-reduced-motion:reduce)") && compactBlogCss.includes("animation-duration:.01ms") && compactBlogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
 assert.ok(adminCss.includes("@media(prefers-reduced-motion:reduce)") && adminCss.includes("animation-duration:.01ms") && adminCss.includes("transition-duration:.01ms"), "the blog CMS must honour reduced-motion preferences");
 const verifyExport = await read("scripts/verify-export.mjs");
 assert.ok(verifyExport.includes(".cache/blog-content.json") && verifyExport.includes("published article is missing") && verifyExport.includes("published article link is missing"), "post-build verification must compare the generated sitemap and RSS against every current published article");
@@ -433,7 +448,7 @@ assert.ok(markdownSource.includes('"http:","https:","mailto:"') && markdownSourc
 assert.ok(markdownSource.includes("extractToc"), "Markdown headings must provide TOC data");
 
 assert.ok(blogCss.includes("Estedad") && blogCss.includes("theme-white") && blogCss.includes("theme-warm"), "the public blog must use Estedad and the light theme variants");
-assert.ok(blogCss.includes("body:has(.blog-theme) .analytics-consent") && blogCss.includes("body:has(.blog-theme) .analytics-preferences") && blogCss.includes("font-family: var(--font-estedad)"), "blog consent controls must use the light editorial palette and Estedad rather than the portfolio's dark chrome");
+assert.ok(blogCss.includes("body:has(.blog-theme) .analytics-consent") && blogCss.includes("body:has(.blog-theme) .analytics-preferences") && blogCss.includes("font-family:var(--font-estedad)"), "blog consent controls must use the light editorial palette and Estedad rather than the portfolio's dark chrome");
 assert.ok(blogCss.includes("--blog-heading-scale") && blogCss.includes("--blog-line-height"), "global editorial typography settings must apply to public content");
 
 assert.ok(adminHtml.includes('id="login-email"') && adminHtml.includes('id="login-password"'), "CMS login must use email and password");
@@ -466,8 +481,9 @@ assert.ok(copyLinkButton.includes("data-copy-link") && copyLinkButton.includes("
 assert.ok(articlePage.includes("CopyLinkButton") && articlePage.includes("<CopyLinkButton url={canonical} />"), "article share section must render the copy-link control");
 assert.ok(articlePage.includes("blog-article-header-grid") && articlePage.includes("blog-article-copy" ) && articlePage.includes("extractMarkdownImageUrls"), "article page must use a two-column editorial hero and include body images in article metadata");
 const featuredImageRules = [...blogCss.matchAll(/\.blog-hero-image img\s*\{([^}]*)\}/g)].map((match)=>match[1]);
-const desktopFeaturedImageRule = featuredImageRules.find((rule)=>rule.includes("object-fit:contain")) || "";
-const mobileFeaturedImageRule = featuredImageRules.at(-1) || "";
+const normalizedFeaturedImageRules = featuredImageRules.map((rule) => rule.replace(/:\s+/g, ":"));
+const desktopFeaturedImageRule = normalizedFeaturedImageRules.find((rule)=>rule.includes("object-fit:contain")) || "";
+const mobileFeaturedImageRule = normalizedFeaturedImageRules.at(-1) || "";
 assert.ok(desktopFeaturedImageRule.includes("height:auto") && desktopFeaturedImageRule.includes("max-height:none") && mobileFeaturedImageRule.includes("object-fit:cover") && mobileFeaturedImageRule.includes("min-height:250px"), "featured article images must preserve their full desktop dimensions and use a cover crop only in the mobile hero");
 assert.ok(blogCss.includes(".blog-inline-image>img") && blogCss.includes(".blog-article-header-grid"), "public inline images and the editorial hero must have dedicated layouts");
 
@@ -569,16 +585,16 @@ assert.ok(renderedJavaScriptCode.includes('class="language-js"'),
   "actual source-code blocks must retain their language class");
 assert.ok(markdownSource.includes('data-code-copy') && markdownSource.includes('data-code-copy-manual'),
   "the public Markdown renderer must provide copy and manual recovery controls");
-assert.ok(blogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
-  blogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
-  blogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
-  blogCss.includes(".blog-prose .blog-code-block") &&
-  blogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
-  blogCss.includes("@media(max-width:700px)") &&
-  blogCss.includes(".blog-prose .blog-code-manual textarea") &&
-  blogCss.includes("var(--font-estedad)") &&
-  blogCss.includes("max-height:320px") &&
-  blogCss.includes("max-height:240px"),
+assert.ok(compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"]") &&
+  compactBlogCss.includes(".blog-theme .blog-prose .blog-code-block pre[data-code-font=\"prompt\"] code") &&
+  compactBlogCss.includes("font-family:var(--font-estedad),Estedad,Tahoma,sans-serif !important") &&
+  compactBlogCss.includes(".blog-prose .blog-code-block") &&
+  compactBlogCss.includes(".blog-prose .blog-code-copy:focus-visible") &&
+  compactBlogCss.includes("@media(max-width:700px)") &&
+  compactBlogCss.includes(".blog-prose .blog-code-manual textarea") &&
+  compactBlogCss.includes("var(--font-estedad)") &&
+  compactBlogCss.includes("max-height:320px") &&
+  compactBlogCss.includes("max-height:240px"),
   "copyable prompt cards must use the loaded Estedad font and compact scroll heights");
 
 
@@ -1359,6 +1375,7 @@ assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes
 
 
 // The public blog keeps its original warm editorial token set and reader variants.
+const normalizedBlogVantageCss = blogVantageCss.replace(/:\s+/g, ":");
 const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("src/app/robots.ts"),
   read("scripts/generate-blog-og.mjs"),
@@ -1374,7 +1391,7 @@ for (const token of [
   "--blog-signal:#E3B72F",
   "--blog-panel-dark:#2A1921",
 ]) {
-  assert.ok(blogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
+  assert.ok(normalizedBlogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
@@ -1413,9 +1430,9 @@ assert.ok(heroVisualComponent.includes('data-hero-visual={variant}') &&
   listingPage.includes('<HeroVisual variant="blog" />') &&
   signalScene.includes('host.dataset.heroVisual === "blog"'),
   "the blog hero must identify its scene variant explicitly instead of relying only on DOM ancestry");
-assert.match(blogVantageCss, /\.blog-intro h1,\.blog-category-heading h1[\s\S]*?font-weight:800/);
-assert.match(blogVantageCss, /\.blog-prose h2,\.blog-prose h3,\.blog-prose h4[\s\S]*?font-weight:800/);
-assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:1px solid var\(--blog-line\)/);
-assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:cover/);
-assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:16\/9;object-fit:cover/);
-assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:100%;height:auto[\s\S]*?object-fit:contain/);
+assert.match(blogVantageCss, /\.blog-intro h1,\.blog-category-heading h1[\s\S]*?font-weight:\s*800/);
+assert.match(blogVantageCss, /\.blog-prose h2,\.blog-prose h3,\.blog-prose h4[\s\S]*?font-weight:\s*800/);
+assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:\s*1px solid var\(--blog-line\)/);
+assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:\s*cover/);
+assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:\s*16\/9;\s*object-fit:\s*cover/);
+assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:\s*100%;\s*height:\s*auto[\s\S]*?object-fit:\s*contain/);

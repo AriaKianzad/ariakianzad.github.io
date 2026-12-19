@@ -349,10 +349,11 @@ assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes("isBlog ? -0.55 : 1.05") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
+const normalizedBlogVantageStyles = blogVantageStyles.replace(/:\s+/g, ":");
 assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
   blogVantageStyles.includes(".blog-article-header h1") &&
   blogVantageStyles.includes(".blog-prose h2") &&
-  blogVantageStyles.includes("object-fit:cover"),
+  normalizedBlogVantageStyles.includes("object-fit:cover"),
   "the blog must retain its original editorial heading hierarchy and image framing");
 assert.ok(vantageStyles.includes("--bg: #FBFBF7") &&
   vantageStyles.includes("--ink: #251B20") &&
@@ -360,8 +361,8 @@ assert.ok(vantageStyles.includes("--bg: #FBFBF7") &&
   vantageStyles.includes("--signal: #E3B72F") &&
   vantageStyles.includes("--panel-dark: #2A1921") &&
   vantageStyles.includes("color-scheme: light") &&
-  blogVantageStyles.includes("--blog-paper:#FBFBF7") &&
-  blogVantageStyles.includes("--blog-accent:#782C44"),
+  normalizedBlogVantageStyles.includes("--blog-paper:#FBFBF7") &&
+  normalizedBlogVantageStyles.includes("--blog-accent:#782C44"),
   "the active portfolio and blog styles must preserve the original warm editorial palette");
 assert.ok(!page.includes("home-scene-slot") && !page.includes("home-scenes.js") &&
   !packageJson.includes("src/client/home-scenes.ts"),
