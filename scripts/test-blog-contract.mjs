@@ -63,7 +63,7 @@ const [
 const normalizeCss = (css) => css
   .replace(/:\s+/g, ":")
   .replace(/\s*([;,{}])\s*/g, "$1")
-  .replace(/@media\s+\\(/g, "@media(");
+  .replace(/@media\s+\(/g, "@media(");
 const blogCss = normalizeCss(rawBlogCss);
 
 const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtractor, telegramIconSource] = await Promise.all([
