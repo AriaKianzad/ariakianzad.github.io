@@ -466,7 +466,7 @@ assert.ok(copyLinkButton.includes("data-copy-link") && copyLinkButton.includes("
 assert.ok(articlePage.includes("CopyLinkButton") && articlePage.includes("<CopyLinkButton url={canonical} />"), "article share section must render the copy-link control");
 assert.ok(articlePage.includes("blog-article-header-grid") && articlePage.includes("blog-article-copy" ) && articlePage.includes("extractMarkdownImageUrls"), "article page must use a two-column editorial hero and include body images in article metadata");
 const featuredImageRules = [...blogCss.matchAll(/\.blog-hero-image img\s*\{([^}]*)\}/g)].map((match)=>match[1]);
-const normalizedFeaturedImageRules = featuredImageRules.map((rule) => rule.replace(/:\\s+/g, ":"));
+const normalizedFeaturedImageRules = featuredImageRules.map((rule) => rule.replace(/:\s+/g, ":"));
 const desktopFeaturedImageRule = normalizedFeaturedImageRules.find((rule)=>rule.includes("object-fit:contain")) || "";
 const mobileFeaturedImageRule = normalizedFeaturedImageRules.at(-1) || "";
 assert.ok(desktopFeaturedImageRule.includes("height:auto") && desktopFeaturedImageRule.includes("max-height:none") && mobileFeaturedImageRule.includes("object-fit:cover") && mobileFeaturedImageRule.includes("min-height:250px"), "featured article images must preserve their full desktop dimensions and use a cover crop only in the mobile hero");
@@ -1360,7 +1360,7 @@ assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes
 
 
 // The public blog keeps its original warm editorial token set and reader variants.
-const normalizedBlogVantageCss = blogVantageCss.replace(/:\\s+/g, ":");
+const normalizedBlogVantageCss = blogVantageCss.replace(/:\s+/g, ":");
 const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("src/app/robots.ts"),
   read("scripts/generate-blog-og.mjs"),
@@ -1415,9 +1415,9 @@ assert.ok(heroVisualComponent.includes('data-hero-visual={variant}') &&
   listingPage.includes('<HeroVisual variant="blog" />') &&
   signalScene.includes('host.dataset.heroVisual === "blog"'),
   "the blog hero must identify its scene variant explicitly instead of relying only on DOM ancestry");
-assert.match(blogVantageCss, /\.blog-intro h1,\.blog-category-heading h1[\s\S]*?font-weight:800/);
-assert.match(blogVantageCss, /\.blog-prose h2,\.blog-prose h3,\.blog-prose h4[\s\S]*?font-weight:800/);
+assert.match(blogVantageCss, /\.blog-intro h1,\.blog-category-heading h1[\s\S]*?font-weight:\s*800/);
+assert.match(blogVantageCss, /\.blog-prose h2,\.blog-prose h3,\.blog-prose h4[\s\S]*?font-weight:\s*800/);
 assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:1px solid var\(--blog-line\)/);
-assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:cover/);
-assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:16\/9;object-fit:cover/);
-assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:100%;height:auto[\s\S]*?object-fit:contain/);
+assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:\s*cover/);
+assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:16\/9;object-fit:\s*cover/);
+assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:\s*100%;\s*height:\s*auto[\s\S]*?object-fit:\s*contain/);
