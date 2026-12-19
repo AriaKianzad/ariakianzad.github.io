@@ -23,33 +23,17 @@
   position: relative;
 }
 .hero__grid {
-  position: relative;
-  z-index: 1;
   display: grid;
   min-height: min(690px, calc(100svh - var(--header-h) - 150px));
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
   align-items: center;
-}
-.hero__visual-layer {
-  position: absolute;
-  z-index: 0;
-  inset: 0 auto 0 0;
-  width: 43%;
-  pointer-events: none;
-}
-.hero__visual-layer .hero-visual {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
+  gap: clamp(1rem, 2.5vw, 3rem);
 }
 .hero__copy {
   position: relative;
   z-index: 2;
-  width: min(52%, 700px);
-  max-width: 700px;
-  margin-inline-start: auto;
+  min-width: 0;
+  max-width: 770px;
   padding-block: 2.2rem;
 }
 .hero__eyebrow {
@@ -1746,4 +1730,67 @@ html[data-js] .hero-intro {
     animation: none !important;
     stroke-dashoffset: 0;
 }
+}
+
+
+/* Canonical hero composition: copy and artwork occupy separate grid tracks. */
+.hero__grid {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 3rem);
+}
+.hero__copy {
+  width: 100%;
+  max-width: 770px;
+  min-width: 0;
+  margin: 0;
+}
+.hero__descriptor {
+  margin: 0 0 clamp(1.25rem, 2vw, 2rem);
+}
+.hero__grid > .hero-visual {
+  width: 100%;
+  height: clamp(380px, 42vw, 580px);
+  min-height: 0;
+  margin: 0;
+  align-self: center;
+}
+.hero__grid > .hero-visual .signal-canvas,
+.hero__grid > .hero-visual .hero-visual__fallback {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 1024px) and (min-width: 761px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  .hero__grid > .hero-visual {
+    height: clamp(320px, 42vw, 460px);
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(2.8rem, 9vw, 4rem) 2rem;
+  }
+  .hero__grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .hero__copy {
+    max-width: 42rem;
+    padding-block: 0;
+  }
+  .hero__grid > .hero-visual {
+    width: min(100%, 520px);
+    height: clamp(220px, 58vw, 340px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 420px) {
+  .hero__grid > .hero-visual {
+    height: clamp(190px, 56vw, 250px);
+  }
 }
