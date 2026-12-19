@@ -1417,7 +1417,7 @@ assert.ok(heroVisualComponent.includes('data-hero-visual={variant}') &&
   "the blog hero must identify its scene variant explicitly instead of relying only on DOM ancestry");
 assert.match(blogVantageCss, /\.blog-intro h1,\.blog-category-heading h1[\s\S]*?font-weight:\s*800/);
 assert.match(blogVantageCss, /\.blog-prose h2,\.blog-prose h3,\.blog-prose h4[\s\S]*?font-weight:\s*800/);
-assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:1px solid var\(--blog-line\)/);
+assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:\s*1px solid var\(--blog-line\)/);
 assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:\s*cover/);
-assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:16\/9;object-fit:\s*cover/);
+assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:\s*16\/9;\s*object-fit:\s*cover/);
 assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:\s*100%;\s*height:\s*auto[\s\S]*?object-fit:\s*contain/);
