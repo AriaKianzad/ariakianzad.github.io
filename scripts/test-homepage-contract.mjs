@@ -118,7 +118,7 @@ const [
 ]);
 
 // The homepage remains a semantic, server-rendered page with one primary heading.
-assert.equal((page.match(/<h1\b/g) ?? []).length, 1, "homepage must have exactly one h1");
+assert.equal((page.match(/<h1(?:\s|>)/g) ?? []).length, 1, "homepage must have exactly one h1");
 for (const id of ["top", "perspective", "expertise", "method", "rexo", "notes", "about", "contact"]) {
   assert.ok(page.includes(`id="${id}"`), `homepage section #${id} must exist`);
 }
@@ -403,7 +403,7 @@ assert.ok(content.includes('copyright: "© 2027 Aria Kianzad. All rights reserve
   "the homepage footer year must be fixed to 2027");
 assert.ok(page.includes('<h3 className="note-card__title">{item.title}</h3>'),
   "the personal blog card title must be a semantic H3");
-assert.equal([...page.matchAll(/<h1[ >]/g)].length, 1, "the homepage must contain exactly one H1");
+assert.equal([...page.matchAll(/<h1(?:\s|>)/g)].length, 1, "the homepage must contain exactly one H1");
 assert.ok(page.includes('aria-label={`${hero.titleLead} ${hero.titleAccent}`}' ) && page.includes('{" "}\n                <span className="hero__title-line hero-intro hero-intro--three">'), "the split homepage H1 must preserve a complete, space-separated accessible name");
 const headingLevels = [...page.matchAll(/<h([1-6])[ >]/g)].map(([, level]) => Number(level));
 assert.ok(headingLevels.length > 0 && headingLevels[0] === 1 &&
