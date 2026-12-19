@@ -466,8 +466,9 @@ assert.ok(copyLinkButton.includes("data-copy-link") && copyLinkButton.includes("
 assert.ok(articlePage.includes("CopyLinkButton") && articlePage.includes("<CopyLinkButton url={canonical} />"), "article share section must render the copy-link control");
 assert.ok(articlePage.includes("blog-article-header-grid") && articlePage.includes("blog-article-copy" ) && articlePage.includes("extractMarkdownImageUrls"), "article page must use a two-column editorial hero and include body images in article metadata");
 const featuredImageRules = [...blogCss.matchAll(/\.blog-hero-image img\s*\{([^}]*)\}/g)].map((match)=>match[1]);
-const desktopFeaturedImageRule = featuredImageRules.find((rule)=>rule.includes("object-fit:contain")) || "";
-const mobileFeaturedImageRule = featuredImageRules.at(-1) || "";
+const normalizedFeaturedImageRules = featuredImageRules.map((rule) => rule.replace(/:\\s+/g, ":"));
+const desktopFeaturedImageRule = normalizedFeaturedImageRules.find((rule)=>rule.includes("object-fit:contain")) || "";
+const mobileFeaturedImageRule = normalizedFeaturedImageRules.at(-1) || "";
 assert.ok(desktopFeaturedImageRule.includes("height:auto") && desktopFeaturedImageRule.includes("max-height:none") && mobileFeaturedImageRule.includes("object-fit:cover") && mobileFeaturedImageRule.includes("min-height:250px"), "featured article images must preserve their full desktop dimensions and use a cover crop only in the mobile hero");
 assert.ok(blogCss.includes(".blog-inline-image>img") && blogCss.includes(".blog-article-header-grid"), "public inline images and the editorial hero must have dedicated layouts");
 
@@ -1359,6 +1360,7 @@ assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes
 
 
 // The public blog keeps its original warm editorial token set and reader variants.
+const normalizedBlogVantageCss = blogVantageCss.replace(/:\\s+/g, ":");
 const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("src/app/robots.ts"),
   read("scripts/generate-blog-og.mjs"),
@@ -1374,7 +1376,7 @@ for (const token of [
   "--blog-signal:#E3B72F",
   "--blog-panel-dark:#2A1921",
 ]) {
-  assert.ok(blogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
+  assert.ok(normalizedBlogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
 }
 assert.ok(!/(#1d3432|#405653|#f4f1e9|#e9e5da|#d8d5ca|#777f77|#7d9b7e|#b36f61)/i.test(blogCss),
   "the previous teal, green and warm-brown blog palette must not remain in the public blog stylesheet");
