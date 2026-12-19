@@ -309,14 +309,15 @@ assert.ok(chrome.includes(".analytics-preferences {\n  position: fixed;"), "anal
 assert.ok(chrome.includes(".analytics-consent[hidden]") && chrome.includes("display: none !important"), "hidden consent controls must respect the hidden attribute");
 assert.ok(chrome.includes("@media (max-width: 560px)"), "consent controls need a narrow-screen layout");
 assert.ok(globals.includes("overflow-x: clip"), "the document must clip accidental horizontal overflow");
-const mobileStyles = sections.split("@media (max-width: 760px)")[1]?.split("@media (max-width: 480px)")[0] ?? "";
-const mobileHeroStart = mobileStyles.indexOf(".hero-visual {");
-const mobileHeroEnd = mobileStyles.indexOf("}", mobileHeroStart);
-const mobileHeroRule = mobileHeroStart >= 0 && mobileHeroEnd > mobileHeroStart
-  ? mobileStyles.slice(mobileHeroStart, mobileHeroEnd)
-  : "";
-assert.ok(mobileHeroRule.includes("margin-block:"), "mobile hero spacing must use vertical margins");
-assert.ok(!mobileHeroRule.includes("margin-inline: -"), "mobile hero must not extend horizontally beyond its container");
+assert.ok(page.includes('className="hero__visual-layer"') && sections.includes(".hero__visual-layer {\n  position: absolute;"),
+  "homepage hero artwork must live in an independent background layer");
+assert.ok(sections.includes("@media (max-width: 760px)") &&
+  sections.includes(".hero__visual-layer {\n    width: 100%;\n    overflow: hidden;"),
+  "mobile hero artwork must stay inside the viewport without entering the copy flow");
+assert.ok(page.includes('className="manifesto__axis-track"') &&
+  sections.includes("@keyframes signal-journey") &&
+  sections.includes("stroke-dasharray: 1 13"),
+  "Noise-to-Signal must use an animated, non-linear SVG path");
 assert.ok(sections.includes("overflow-wrap: anywhere"), "long contact details must wrap on narrow screens");
 
 // The 3D scene is a standalone, same-origin progressive enhancement.

@@ -30,17 +30,36 @@
 }
 
 .hero__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   min-height: min(690px, calc(100svh - var(--header-h) - 150px));
-  grid-template-columns: minmax(0, 1.06fr) minmax(360px, 0.94fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(0.5rem, 2.5vw, 3rem);
+}
+
+.hero__visual-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 58%;
+  pointer-events: none;
+}
+
+.hero__visual-layer .hero-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
 }
 
 .hero__copy {
   position: relative;
   z-index: 2;
+  width: min(56%, 770px);
   max-width: 770px;
+  margin-inline-start: auto;
   padding-block: 2.2rem;
 }
 
@@ -466,27 +485,37 @@ html[data-js] .hero-intro {
   letter-spacing: 0.13em;
 }
 
-.manifesto__axis-line {
-  position: relative;
+.manifesto__axis-track {
+  display: block;
   width: min(44vw, 420px);
-  height: 1px;
-  overflow: hidden;
-  background: var(--line-strong);
+  height: clamp(38px, 5vw, 58px);
+  overflow: visible;
 }
 
-.manifesto__axis-line i {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, var(--signal), transparent);
-  transform: translateX(-100%);
+.manifesto__axis-path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
 }
 
-.manifesto__axis.is-visible .manifesto__axis-line i {
-  animation: axis-flow 2.8s var(--ease-in-out) infinite;
+.manifesto__axis-flow {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+  stroke-dashoffset: 0;
+  opacity: .9;
+  vector-effect: non-scaling-stroke;
 }
 
-@keyframes axis-flow {
-  to { transform: translateX(100%); }
+.manifesto__axis.is-visible .manifesto__axis-flow {
+  animation: signal-journey 5.2s linear infinite;
+}
+
+@keyframes signal-journey {
+  to { stroke-dashoffset: -140; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1362,25 +1391,35 @@ html[data-js] .hero-intro {
     padding-top: 1.6rem;
   }
 
-  .hero__grid {
-    display: flex;
-    min-height: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+  .hero {
+    min-height: clamp(680px, calc(100svh - var(--header-h)), 900px);
+    padding-block: 0;
   }
 
-  .hero-visual {
-    order: 0;
+  .hero__grid {
+    min-height: clamp(680px, calc(100svh - var(--header-h)), 900px);
+    align-items: flex-start;
+  }
+
+  .hero__visual-layer {
     width: 100%;
-    max-width: 100%;
-    height: clamp(260px, 68vw, 390px);
-    margin-block: -0.5rem -0.7rem;
+    overflow: hidden;
+    opacity: .38;
+  }
+
+  .hero__visual-layer .hero-visual {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transform: none;
   }
 
   .hero__copy {
-    order: 1;
-    padding-block: 0.7rem 1.2rem;
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: 0;
+    padding-block: clamp(4.5rem, 13vh, 7rem) 2rem;
   }
 
   .hero__eyebrow {
@@ -1884,4 +1923,25 @@ html[data-js] .hero-intro {
 /* UI/UX audit: raise meaningful labels and navigational cues to a readable floor. */
 :where(.hero-signal__note,.hero__scroll-cue,.expertise-card__tags li,.method-step__output span) {
   font-size: max(12px, .82em) !important;
+}
+
+
+/* Structural corrections: independent hero artwork and intentional section rhythm. */
+.hero__shell { min-height: 0; }
+.hero__visual-layer .hero-visual { max-width: none; }
+.manifesto__grid { align-items: start; }
+
+@media (max-width: 760px) {
+  .hero__shell { min-height: 0; }
+  .hero__visual-layer { overflow: hidden; }
+  .manifesto__axis-track { width: min(52vw, 300px); height: 42px; }
+}
+
+@media (max-width: 480px) {
+  .hero__visual-layer { width: 100%; }
+  .hero__visual-layer .hero-visual { height: 100%; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto__axis-flow { animation: none !important; stroke-dashoffset: 0; }
 }
