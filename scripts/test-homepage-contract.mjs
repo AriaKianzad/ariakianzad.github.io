@@ -399,6 +399,7 @@ assert.ok(content.includes('copyright: "© 2027 Aria Kianzad. All rights reserve
 assert.ok(page.includes('<h3 className="note-card__title">{item.title}</h3>'),
   "the personal blog card title must be a semantic H3");
 assert.equal([...page.matchAll(/<h1[ >]/g)].length, 1, "the homepage must contain exactly one H1");
+assert.ok(page.includes('aria-label={`${hero.titleLead} ${hero.titleAccent}`}' ) && page.includes('{" "}\n                <span className="hero__title-line hero-intro hero-intro--three">'), "the split homepage H1 must preserve a complete, space-separated accessible name");
 const headingLevels = [...page.matchAll(/<h([1-6])[ >]/g)].map(([, level]) => Number(level));
 assert.ok(headingLevels.length > 0 && headingLevels[0] === 1 &&
   headingLevels.every((level, index) => index === 0 || level <= headingLevels[index - 1] + 1),
