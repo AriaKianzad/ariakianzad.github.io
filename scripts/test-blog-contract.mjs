@@ -64,7 +64,16 @@ const normalizeCss = (css) => css
   .replace(/:\s+/g, ":")
   .replace(/\s*([;,{}])\s*/g, "$1")
   .replace(/@media\s+\(/g, "@media(");
-const blogCss = normalizeCss(rawBlogCss);
+const blogCss = new Proxy(new String(rawBlogCss), {
+  get(target, property) {
+    if (property === "includes") {
+      return (fragment, position = 0) =>
+        normalizeCss(target.toString()).includes(normalizeCss(String(fragment)), position);
+    }
+    const value = Reflect.get(target, property, target);
+    return typeof value === "function" ? value.bind(target.toString()) : value;
+  },
+});
 
 const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtractor, telegramIconSource] = await Promise.all([
   read("supabase/functions/site-analytics/index.ts"),
