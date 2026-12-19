@@ -309,11 +309,15 @@ assert.ok(chrome.includes(".analytics-preferences {\n  position: fixed;"), "anal
 assert.ok(chrome.includes(".analytics-consent[hidden]") && chrome.includes("display: none !important"), "hidden consent controls must respect the hidden attribute");
 assert.ok(chrome.includes("@media (max-width: 560px)"), "consent controls need a narrow-screen layout");
 assert.ok(globals.includes("overflow-x: clip"), "the document must clip accidental horizontal overflow");
-assert.ok(page.includes('className="hero__visual-layer"') && sections.includes(".hero__visual-layer {\n  position: absolute;"),
-  "homepage hero artwork must live in an independent background layer");
+assert.ok(page.includes("<HeroVisual />") &&
+  page.includes('<div className="hero__grid">') &&
+  sections.includes(".hero__grid {") &&
+  sections.includes("grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);"),
+  "homepage hero copy and artwork must occupy independent responsive grid tracks");
 assert.ok(sections.includes("@media (max-width: 760px)") &&
-  sections.includes(".hero__visual-layer {\n    width: 100%;\n    overflow: hidden;"),
-  "mobile hero artwork must stay inside the viewport without entering the copy flow");
+  sections.includes(".hero__grid > .hero-visual") &&
+  sections.includes("grid-template-columns: minmax(0, 1fr);"),
+  "mobile hero artwork must stack within the content flow without clipping or overlap");
 assert.ok(page.includes('className="manifesto__axis-track"') &&
   sections.includes("@keyframes signal-journey") &&
   sections.includes("stroke-dasharray: 1 13"),
