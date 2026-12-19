@@ -55,10 +55,15 @@ export default function HomePage() {
           <div className="hero__grid">
             <div className="hero__copy">
               <p className="eyebrow hero__eyebrow hero__descriptor">{hero.eyebrow}</p>
-              <h1 className="hero__title" id="hero-title">
+              <h1
+                className="hero__title"
+                id="hero-title"
+                aria-label={`${hero.titleLead} ${hero.titleAccent}`}
+              >
                 <span className="hero__title-line hero-intro hero-intro--two">
                   {hero.titleLead}
                 </span>
+                {" "}
                 <span className="hero__title-line hero-intro hero-intro--three">
                   {hero.titleAccent}
                 </span>
