@@ -52,8 +52,10 @@ export default function HomePage() {
     <div className="home-page">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero__shell">
-          <div className="hero__grid">
+          <div className="hero__visual-layer" aria-hidden="true">
             <HeroVisual />
+          </div>
+          <div className="hero__grid">
             <div className="hero__copy">
               <h1 className="hero__title" id="hero-title">
                 <span className="hero__title-line hero-intro hero-intro--two">
@@ -98,7 +100,10 @@ export default function HomePage() {
           </div>
           <div className="manifesto__axis" aria-hidden="true" data-reveal="up">
             <span>Noise</span>
-            <span className="manifesto__axis-line"><i /></span>
+            <svg className="manifesto__axis-track" viewBox="0 0 480 80" preserveAspectRatio="none" focusable="false">
+              <path className="manifesto__axis-path" d="M4 62 C42 62 34 18 82 18 S126 72 166 48 S214 10 252 34 S294 74 334 48 S390 8 476 18" />
+              <path className="manifesto__axis-flow" d="M4 62 C42 62 34 18 82 18 S126 72 166 48 S214 10 252 34 S294 74 334 48 S390 8 476 18" />
+            </svg>
             <span>Signal</span>
           </div>
         </div>
