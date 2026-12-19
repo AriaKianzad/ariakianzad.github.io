@@ -414,7 +414,8 @@ assert.ok(categoryPage.includes('{ category: "__empty__" }') && categoryPage.inc
 assert.ok(rssRoute.includes("application/rss+xml"), "the blog must publish an RSS feed");
 assert.ok(rssRoute.includes("post.canonical_url || site.url + \"/blog/\" + post.slug + \"/\"") && rssRoute.includes("settings.canonical_url || site.url + \"/blog/\""), "RSS item and channel links must stay aligned with the canonical blog URLs");
 assert.ok(rssRoute.includes("settings.description?.trim()") && rssRoute.includes("settings.default_meta_description?.trim()") && rssRoute.includes("xml(channelDescription)"), "RSS channel description must fall back to the configured meta description when the editorial description is empty");
-assert.ok(blogCss.includes("@media(prefers-reduced-motion:reduce)") && blogCss.includes("animation-duration:.01ms") && blogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
+const compactBlogCss = blogCss.replace(/\\s+/g, "");
+assert.ok(compactBlogCss.includes("@media(prefers-reduced-motion:reduce)") && compactBlogCss.includes("animation-duration:.01ms") && compactBlogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
 assert.ok(adminCss.includes("@media(prefers-reduced-motion:reduce)") && adminCss.includes("animation-duration:.01ms") && adminCss.includes("transition-duration:.01ms"), "the blog CMS must honour reduced-motion preferences");
 const verifyExport = await read("scripts/verify-export.mjs");
 assert.ok(verifyExport.includes(".cache/blog-content.json") && verifyExport.includes("published article is missing") && verifyExport.includes("published article link is missing"), "post-build verification must compare the generated sitemap and RSS against every current published article");
