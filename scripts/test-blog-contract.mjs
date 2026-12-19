@@ -10,7 +10,7 @@ assert.equal(decodeHtmlEntities("&amp;&quot;&#39;&lt;&gt;"), "&\"'<>", "shared H
 assert.ok(walkHtmlFiles("public").includes("public/admin/index.html"), "shared HTML traversal must find nested static HTML documents");
 const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
-  listingPage, articlePage, categoryPage, rssRoute, blogCss, adminHtml, adminCss,
+  listingPage, articlePage, categoryPage, rssRoute, rawBlogCss, adminHtml, adminCss,
   adminApp, adminEditorCore, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
   publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders,
   blogLayout, contactPage, contactForm, contactEdge, contactMigration, rootLayout, configToml, googleContactScript, contactBrowserScript,
@@ -60,6 +60,11 @@ const [
   read("scripts/strip-next-runtime.mjs"),
 ]);
 
+const normalizeCss = (css) => css
+  .replace(/:\\s+/g, ":")
+  .replace(/\\s*([;,{}])\\s*/g, "$1")
+  .replace(/@media\\s+\\(/g, "@media(");
+const blogCss = normalizeCss(rawBlogCss);
 
 const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtractor, telegramIconSource] = await Promise.all([
   read("supabase/functions/site-analytics/index.ts"),
@@ -72,7 +77,7 @@ const [analyticsEdge, adBannerMigration, siteConfig, socialIcons, socialIconExtr
 
 const staticHtmlUtils = await read("scripts/lib/static-html.mjs");
 const blogStyleVariables = await read("src/lib/blog-style-variables.ts");
-const blogVantageCss = await read("src/app/blog/blog.css");
+const blogVantageCss = normalizeCss(await read("src/app/blog/blog.css"));
 const blogChromeCss = await read("src/app/chrome.css");
 const siteChromeSource = await read("src/components/SiteChrome.tsx");
 const bookPageSource = await read("public/Mian-e-Ma/index.html");
