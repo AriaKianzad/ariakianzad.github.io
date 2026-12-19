@@ -349,7 +349,7 @@ assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes("isBlog ? -0.55 : 1.05") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
-const normalizedBlogVantageStyles = blogVantageStyles.replace(/:\\s+/g, ":");
+const normalizedBlogVantageStyles = blogVantageStyles.replace(/:\s+/g, ":");
 assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
   blogVantageStyles.includes(".blog-article-header h1") &&
   blogVantageStyles.includes(".blog-prose h2") &&
