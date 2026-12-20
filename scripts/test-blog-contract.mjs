@@ -1454,3 +1454,5 @@ assert.ok(contactEdge.includes("class PayloadTooLargeError extends PublicRequest
 assert.ok(adClickEdge.includes("error instanceof PayloadTooLargeError") && adClickEdge.includes("Request too large."), "oversized ad-click requests must retain HTTP 413 semantics");
 
 assert.ok(articlePage.includes("function toIsoDateTime") && articlePage.includes("modifiedTime: toIsoDateTime(post.updated_at || post.published_at)") && articlePage.includes("dateModified: toIsoDateTime(post.updated_at || post.published_at)"), "Open Graph and Article JSON-LD modification dates must be normalized to ISO 8601");
+
+assert.ok(dataSource.includes('background_theme:"paper"|"white"|"warm"') && dataSource.includes('const backgroundTheme = ["paper", "white", "warm"].includes(storedTheme) ? storedTheme : defaults.background_theme;'), "unsupported legacy CMS shell themes must fall back to a supported theme; article reader modes remain separate");
