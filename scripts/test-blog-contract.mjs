@@ -1449,3 +1449,6 @@ assert.ok(rssRoute.includes('Date.parse(settings.updated_at || "")'), "RSS lastB
 assert.ok(contactEdge.includes("async function readLimitedBody") && contactEdge.includes("const rawBody = await readLimitedBody(request)") && !contactEdge.includes("const rawBody = await request.text()"), "the public contact endpoint must enforce its body limit while streaming, before buffering the full request");
 
 assert.ok(publicSettingsTimestampMigration.includes("'updated_at', s.updated_at") && publicSettingsTimestampMigration.includes("set search_path = ''"), "the public settings timestamp must be exposed only through the hardened SECURITY DEFINER payload helper");
+
+assert.ok(contactEdge.includes("class PayloadTooLargeError extends PublicRequestError") && contactEdge.includes("error instanceof PayloadTooLargeError ? 413 : 400"), "oversized contact requests must be rejected with HTTP 413 while streaming");
+assert.ok(adClickEdge.includes("error instanceof PayloadTooLargeError") && adClickEdge.includes("Request too large."), "oversized ad-click requests must retain HTTP 413 semantics");
