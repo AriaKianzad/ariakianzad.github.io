@@ -1437,3 +1437,10 @@ assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:\s*1px solid var
 assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:\s*cover/);
 assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:\s*16\/9;\s*object-fit:\s*cover/);
 assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:\s*100%;\s*height:\s*auto[\s\S]*?object-fit:\s*contain/);
+
+
+// Settings changes (including category metadata edits) must advance sitemap lastmod and RSS lastBuildDate.
+assert.ok(dataSource.includes("updated_at:string"), "blog settings must preserve the database update timestamp");
+assert.ok(fetchScript.includes("updated_at:s.updated_at||\"\""), "the build-time snapshot must carry blog_settings.updated_at into the static export");
+assert.ok(sitemap.includes("latestModified(allPosts, settings.updated_at)") && sitemap.includes("latestModified(categoryPosts, settings.updated_at)"), "blog archive and category sitemap lastmod values must include settings changes");
+assert.ok(rssRoute.includes('Date.parse(settings.updated_at || "")'), "RSS lastBuildDate must advance when category or blog settings change, even if no article timestamp changes");
