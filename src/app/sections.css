@@ -1863,6 +1863,7 @@ html[data-js] .hero-intro {
 }
 .hero-visual__fallback-ring {
   position: absolute;
+  animation: none;
   inset: 10% 4%;
   border: 1px solid rgba(120, 44, 68, .28);
   border-radius: 50%;
@@ -1882,6 +1883,7 @@ html[data-js] .hero-intro {
 }
 .hero-visual__fallback-core {
   position: absolute;
+  animation: none;
   top: 50%;
   left: 50%;
   width: 15%;
