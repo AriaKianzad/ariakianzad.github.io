@@ -12,7 +12,7 @@ const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
   listingPage, articlePage, categoryPage, rssRoute, rawBlogCss, adminHtml, adminCss,
   adminApp, adminEditorCore, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
-  publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders,
+  publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders, publicSettingsTimestampMigration,
   blogLayout, contactPage, contactForm, contactEdge, contactMigration, rootLayout, configToml, googleContactScript, contactBrowserScript,
   adClickTracker, adClickEdge, adClickMigration, adClickExpansionMigration, adClickHardeningMigration, stripRuntime,
 ] = await Promise.all([
@@ -43,6 +43,7 @@ const [
   read("src/client/hero-visual.ts"),
   read("public/_headers"),
   read("public/.htaccess"),
+  read("supabase/migrations/20261220120000_include_blog_settings_updated_at_in_public_payload.sql"),
   read("src/app/blog/layout.tsx"),
   read("src/app/blog/contact/page.tsx"),
   read("src/app/blog/contact/ContactForm.tsx"),
@@ -1446,3 +1447,5 @@ assert.ok(sitemap.includes("latestModified(allPosts, settings.updated_at)") && s
 assert.ok(rssRoute.includes('Date.parse(settings.updated_at || "")'), "RSS lastBuildDate must advance when category or blog settings change, even if no article timestamp changes");
 
 assert.ok(contactEdge.includes("async function readLimitedBody") && contactEdge.includes("const rawBody = await readLimitedBody(request)") && !contactEdge.includes("const rawBody = await request.text()"), "the public contact endpoint must enforce its body limit while streaming, before buffering the full request");
+
+assert.ok(publicSettingsTimestampMigration.includes("'updated_at', s.updated_at") && publicSettingsTimestampMigration.includes("set search_path = ''"), "the public settings timestamp must be exposed only through the hardened SECURITY DEFINER payload helper");
