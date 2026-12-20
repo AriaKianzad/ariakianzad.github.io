@@ -1444,3 +1444,5 @@ assert.ok(dataSource.includes("updated_at:string"), "blog settings must preserve
 assert.ok(fetchScript.includes("updated_at:s.updated_at||\"\""), "the build-time snapshot must carry blog_settings.updated_at into the static export");
 assert.ok(sitemap.includes("latestModified(allPosts, settings.updated_at)") && sitemap.includes("latestModified(categoryPosts, settings.updated_at)"), "blog archive and category sitemap lastmod values must include settings changes");
 assert.ok(rssRoute.includes('Date.parse(settings.updated_at || "")'), "RSS lastBuildDate must advance when category or blog settings change, even if no article timestamp changes");
+
+assert.ok(contactEdge.includes("async function readLimitedBody") && contactEdge.includes("const rawBody = await readLimitedBody(request)") && !contactEdge.includes("const rawBody = await request.text()"), "the public contact endpoint must enforce its body limit while streaming, before buffering the full request");
