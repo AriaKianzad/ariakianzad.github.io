@@ -8,7 +8,7 @@ Palette source: Oxfords `Conservatory` (deep green, sky blue, clay). The palette
 
 - Lead: forest green `#293D25` — identity, emphasis, primary editorial markers.
 - Support: sky blue `#4A91BF` — secondary visual signal and selected graphic details. Use its darker ink `#315F7D` for text on light surfaces.
-- Pop: clay `#A97F62` — restrained visual punctuation, not status or error.
+- Pop: clay `#A97F62` — restrained visual punctuation, not status or error; use `#76523C` for text on light surfaces.
 - Neutrals: cool grey-green surfaces, near-black green ink, and low-contrast structural rules.
 - Semantic states remain separate from brand colors; destructive/error states must not borrow the lead or pop.
 
