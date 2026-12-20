@@ -11,7 +11,7 @@ import "./sections.css";
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#FBFBF7",
+  themeColor: "#F4F6F3",
   colorScheme: "light",
 };
 
