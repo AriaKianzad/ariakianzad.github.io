@@ -1,29 +1,29 @@
 /* ==========================================================================
-   Aria Kianzad / Design system
-   Warm editorial paper, aubergine ink and a measured brass signal.
+   Aria Kianzad / Conservatory editorial design system
+   Forest, sky and clay on a restrained neutral ground.
    ========================================================================== */
 
 :root {
-  --bg: #FBFBF7;
+  --bg: #F4F6F3;
   --bg-raised: #FFFFFF;
-  --bg-soft: #F0E8EB;
-  --ink: #251B20;
-  --ink-soft: #5A4A51;
-  --muted: #7D6D74;
-  --line: rgba(37, 27, 32, 0.13);
-  --line-strong: rgba(37, 27, 32, 0.27);
-  --accent: #782C44;
-  --accent-soft: #A45A70;
-  --accent-dark: #4B1D2C;
-  --signal: #E3B72F;
-  --signal-soft: #F4D976;
-  --signal-dark: #72530B;
-  --panel-dark: #2A1921;
-  --panel-dark-soft: #3B222D;
-  --panel-ink: #FBFBF7;
-  --panel-ink-soft: #E9DFE3;
-  --panel-muted: #C9B6BE;
-  --panel-line: rgba(251, 251, 247, 0.18);
+  --bg-soft: #E8EEE8;
+  --ink: #1D2A21;
+  --ink-soft: #435247;
+  --muted: #607065;
+  --line: rgba(29, 42, 33, 0.14);
+  --line-strong: rgba(29, 42, 33, 0.28);
+  --accent: #293D25;
+  --accent-soft: #4B6845;
+  --accent-dark: #1A2A18;
+  --signal: #4A91BF;
+  --signal-soft: #D7E7F1;
+  --signal-dark: #315F7D;
+  --panel-dark: #18241C;
+  --panel-dark-soft: #26372B;
+  --panel-ink: #EDF3ED;
+  --panel-ink-soft: #D5E1D6;
+  --panel-muted: #A9B9AC;
+  --panel-line: rgba(237, 243, 237, 0.18);
 
   --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -376,4 +376,31 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
     opacity: 1;
     transform: none;
   }
+}
+
+
+/* Conservatory system refinements */
+:root {
+  --radius-control: 4px;
+  --radius-surface: 8px;
+  --radius-feature: 12px;
+}
+::selection { color: #1D2A21; background: #D7E7F1; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal-dark);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bg-raised);
+}
+.button--primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+.button--primary:hover {
+  background: var(--accent-dark);
+  box-shadow: none;
+}
+.button:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
