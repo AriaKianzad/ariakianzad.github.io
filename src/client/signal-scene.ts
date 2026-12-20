@@ -48,9 +48,9 @@ export function initSignalScene(host: HTMLElement) {
   // the entire orbital structure to a single draw call.
   const segmentsPerOrbit = 180;
   const orbitRadii = [
-    { x: 2.08, y: 1.05, tilt: new THREE.Euler(1.08, 0.12, -0.34), color: new THREE.Color("#A45A70") },
-    { x: 1.78, y: 1.34, tilt: new THREE.Euler(0.52, 0.92, 0.18), color: new THREE.Color("#E3B72F") },
-    { x: 1.48, y: 1.72, tilt: new THREE.Euler(1.38, -0.58, 0.62), color: new THREE.Color("#E9DFE3") },
+    { x: 2.08, y: 1.05, tilt: new THREE.Euler(1.08, 0.12, -0.34), color: new THREE.Color("#4A91BF") },
+    { x: 1.78, y: 1.34, tilt: new THREE.Euler(0.52, 0.92, 0.18), color: new THREE.Color("#A97F62") },
+    { x: 1.48, y: 1.72, tilt: new THREE.Euler(1.38, -0.58, 0.62), color: new THREE.Color("#D5E1D6") },
   ];
   const segmentCount = segmentsPerOrbit * orbitRadii.length;
   const orbitPositions = new Float32Array(segmentCount * 2 * 3);
@@ -93,7 +93,7 @@ export function initSignalScene(host: HTMLElement) {
   // A quiet, pearl-like anchor keeps the moving paths visually coherent.
   const coreGeometry = new THREE.SphereGeometry(0.31, 32, 24);
   const coreMaterial = new THREE.MeshStandardMaterial({
-    color: "#F1E5CF",
+    color: "#DDE8DD",
     metalness: 0.48,
     roughness: 0.24,
   });
@@ -105,9 +105,9 @@ export function initSignalScene(host: HTMLElement) {
   const nodes = new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3);
   nodes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const nodeColors = [
-    new THREE.Color("#E3B72F"),
-    new THREE.Color("#A45A70"),
-    new THREE.Color("#F1E5CF"),
+    new THREE.Color("#A97F62"),
+    new THREE.Color("#4A91BF"),
+    new THREE.Color("#DDE8DD"),
   ];
   nodeColors.forEach((color, index) => nodes.setColorAt(index, color));
   if (nodes.instanceColor) nodes.instanceColor.needsUpdate = true;
