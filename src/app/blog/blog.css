@@ -4421,7 +4421,7 @@ body:has(.blog-theme) .analytics-preferences:hover {
 .blog-theme .blog-breadcrumbs a:hover { color: var(--blog-signal-dark); }
 @media (max-width: 700px) {
   .blog-article-excerpt { display: none; }
-  .blog-hero-image img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+  .blog-hero-image img { width: 100%; height: 100%; min-height: 250px; max-height: none; object-fit: cover; object-position: center; }
   .blog-reading-tools button { min-height: 40px; }
 }
 
