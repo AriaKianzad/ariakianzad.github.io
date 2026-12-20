@@ -218,21 +218,21 @@ assert.ok(socialGenerator.includes('join(root, "assets-src/Estedad-Regular.ttf")
   !socialGenerator.includes("data:font/ttf;base64"),
   "social previews must load the bundled Estedad faces directly instead of relying on unsupported embedded @font-face data");
 const homepageSvgSource = socialGenerator.split("const homepageSvg = `")[1]?.split("</svg>`")[0] ?? "";
-assert.ok(homepageSvgSource.includes('stop-color="#FBFBF7"') &&
-  homepageSvgSource.includes('stroke="#782C44"') &&
-  homepageSvgSource.includes('fill="#E3B72F"') &&
-  homepageSvgSource.includes('fill="#251B20"'),
+assert.ok(homepageSvgSource.includes('stop-color="#F4F6F3"') &&
+  homepageSvgSource.includes('stroke="#293D25"') &&
+  homepageSvgSource.includes('fill="#A97F62"') &&
+  homepageSvgSource.includes('fill="#1D2A21"'),
   "homepage social preview must use the warm paper, aubergine and brass palette");
 assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(homepageSvgSource),
   "homepage social preview must not retain the previous dark-lime palette");
 
 
 
-assert.ok(faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#782C44"/>') &&
-  faviconSource.includes('stroke="#FBFBF7"') &&
-  faviconSource.includes('fill="#E3B72F"') &&
+assert.ok(faviconSource.includes('<rect x="16" y="16" width="480" height="480" rx="132" fill="#293D25"/>') &&
+  faviconSource.includes('stroke="#F4F6F3"') &&
+  faviconSource.includes('fill="#A97F62"') &&
   faviconSource.includes('<path d="M108 356 181 155'),
-  "the shared favicon must use the original burgundy tile, paper monogram and brass signal dot");
+  "the shared favicon must use the forest tile, neutral monogram and clay signal dot");
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
@@ -275,10 +275,10 @@ assert.ok(blogLayout.includes('/blog-listing.js') &&
 
 
 const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</svg>`;")[0] ?? "";
-const bookPreviewColors = ["#FFFFFF", "#FBFBF7", "#782C44", "#E3B72F", "#5A4A51", "#4B1D2C"];
+const bookPreviewColors = ["#FFFFFF", "#F4F6F3", "#293D25", "#A97F62", "#435247", "#1A2A18"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
   bookSvgSource.includes('linearGradient id="paper"') && bookSvgSource.includes('filter id="coverShadow"'),
-  "book social preview must retain its original paper, aubergine and brass editorial composition");
+  "book social preview must use the Conservatory paper, forest and clay editorial composition");
 assert.ok(!/(#36534f|#244241|#78958f)/i.test(bookSvgSource),
   "book social preview must not retain the previous teal palette");
 assert.equal(
@@ -361,15 +361,15 @@ assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
   blogVantageStyles.includes(".blog-prose h2") &&
   normalizedBlogVantageStyles.includes("object-fit:cover"),
   "the blog must retain its original editorial heading hierarchy and image framing");
-assert.ok(vantageStyles.includes("--bg: #FBFBF7") &&
-  vantageStyles.includes("--ink: #251B20") &&
-  vantageStyles.includes("--accent: #782C44") &&
-  vantageStyles.includes("--signal: #E3B72F") &&
-  vantageStyles.includes("--panel-dark: #2A1921") &&
+assert.ok(vantageStyles.includes("--bg: #F4F6F3") &&
+  vantageStyles.includes("--ink: #1D2A21") &&
+  vantageStyles.includes("--accent: #293D25") &&
+  vantageStyles.includes("--signal: #4A91BF") &&
+  vantageStyles.includes("--panel-dark: #18241C") &&
   vantageStyles.includes("color-scheme: light") &&
-  normalizedBlogVantageStyles.includes("--blog-paper:#FBFBF7") &&
-  normalizedBlogVantageStyles.includes("--blog-accent:#782C44"),
-  "the active portfolio and blog styles must preserve the original warm editorial palette");
+  normalizedBlogVantageStyles.includes("--blog-paper:#F4F6F3") &&
+  normalizedBlogVantageStyles.includes("--blog-accent:#293D25"),
+  "the active portfolio and blog styles must use the Conservatory editorial palette");
 assert.ok(!page.includes("home-scene-slot") && !page.includes("home-scenes.js") &&
   !packageJson.includes("src/client/home-scenes.ts"),
   "the two interstitial homepage scenes must be removed while the main hero remains");
@@ -466,7 +466,7 @@ assert.ok(primaryButtonCss.includes("background: var(--accent)") &&
   primaryButtonCss.includes("color: var(--bg-raised)") &&
   primaryButtonHoverCss.includes("background: var(--accent-dark)") &&
   globals.includes("transform: translate(2px, -2px);"),
-  "primary CTA must use the burgundy brand accent, remain stable on hover and retain subtle arrow motion");
+  "primary CTA must use the forest brand accent, remain stable on hover and retain subtle arrow motion");
 
 // Keep canonical, robots, social and entity metadata intact.
 assert.ok(metadata.includes('alternates: { canonical: "/" }') &&
