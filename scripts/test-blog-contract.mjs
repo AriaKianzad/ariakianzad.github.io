@@ -1061,7 +1061,7 @@ assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") &&
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && !heroVisualComponent.includes("hero-visual__label") && !listingPage.includes("showAnnotations"), "both hero instances must omit decorative labels and use the same visual component");
 assert.ok(blogCss.includes(".blog-theme .blog-intro.blog-container") && blogCss.includes("position: absolute;") && blogCss.includes("pointer-events: none;") && blogCss.includes(".blog-theme .blog-intro-visual .hero-visual") && blogCss.includes(".blog-theme .blog-load-more button") && blogCss.includes("min-height: 46px"), "blog hero must use a full-section background animation without blocking content or touch controls");
-assert.ok(signalScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") && signalScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") && signalScene.includes("new THREE.SphereGeometry(0.31, 32, 24)") && signalScene.includes("orbitSystem.position.set(compact ? 0.08 : (isBlog ? -1.5 : 1.62), 0, 0)") && !signalScene.includes("pointermove"), "the blog and homepage must share the same responsive, non-interactive Thoughtful Orbit scene");
+assert.ok(signalScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") && signalScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") && signalScene.includes("new THREE.SphereGeometry(0.31, 32, 24)") && signalScene.includes("const horizontalProgress = THREE.MathUtils.clamp((aspect - 0.8) / 0.9, 0, 1)") && !signalScene.includes("pointermove"), "the blog and homepage must share the same responsive, non-interactive Thoughtful Orbit scene");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#E3B72F")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
@@ -1106,8 +1106,8 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") &&
   signalScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") &&
   signalScene.includes("camera.aspect = aspect") &&
-  signalScene.includes("orbitSystem.scale.setScalar(compact ? 0.76 : 1)") &&
-  signalScene.includes("orbitSystem.position.set(compact ? 0.08 : (isBlog ? -1.5 : 1.62), 0, 0)") &&
+  signalScene.includes("const scale = THREE.MathUtils.clamp(aspect / 1.15, 0.68, 1)") &&
+  signalScene.includes("orbitSystem.position.set(horizontalOffset, 0, 0)") &&
   !signalScene.includes("pointermove"),
   "shared Thoughtful Orbit geometry must adapt to the blog viewport without capturing pointer input");
 assert.ok(signalScene.includes("orbitGeometry.dispose()") && signalScene.includes("orbitMaterial.dispose()") && signalScene.includes("coreGeometry.dispose()") && signalScene.includes("nodeGeometry.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersection?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared orbital geometry, observers and WebGL resources must be disposed cleanly");
