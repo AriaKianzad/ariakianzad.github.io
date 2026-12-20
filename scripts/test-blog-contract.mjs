@@ -1452,3 +1452,5 @@ assert.ok(publicSettingsTimestampMigration.includes("'updated_at', s.updated_at"
 
 assert.ok(contactEdge.includes("class PayloadTooLargeError extends PublicRequestError") && contactEdge.includes("error instanceof PayloadTooLargeError ? 413 : 400"), "oversized contact requests must be rejected with HTTP 413 while streaming");
 assert.ok(adClickEdge.includes("error instanceof PayloadTooLargeError") && adClickEdge.includes("Request too large."), "oversized ad-click requests must retain HTTP 413 semantics");
+
+assert.ok(articlePage.includes("function toIsoDateTime") && articlePage.includes("modifiedTime: toIsoDateTime(post.updated_at || post.published_at)") && articlePage.includes("dateModified: toIsoDateTime(post.updated_at || post.published_at)"), "Open Graph and Article JSON-LD modification dates must be normalized to ISO 8601");
