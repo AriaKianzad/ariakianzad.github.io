@@ -95,6 +95,7 @@ function clientIp(request: Request): string | null {
 
 class PublicRequestError extends Error {}
 class ServiceUnavailableError extends PublicRequestError {}
+class PayloadTooLargeError extends PublicRequestError {}
 
 async function readLimitedBody(request: Request): Promise<string> {
   const reader = request.body?.getReader();
@@ -109,7 +110,7 @@ async function readLimitedBody(request: Request): Promise<string> {
       totalBytes += value.byteLength;
       if (totalBytes > MAX_BODY_BYTES) {
         try { await reader.cancel(); } catch { /* The size limit still takes precedence. */ }
-        throw new PublicRequestError("حجم درخواست بیش از حد مجازه.");
+        throw new PayloadTooLargeError("حجم درخواست بیش از حد مجازه.");
       }
       chunks.push(value);
     }
@@ -130,7 +131,7 @@ function handleRequestError(error: unknown): Response {
   if (error instanceof PublicRequestError) {
     return json(
       { error: error.message },
-      error instanceof ServiceUnavailableError ? 503 : 400,
+      error instanceof ServiceUnavailableError ? 503 : error instanceof PayloadTooLargeError ? 413 : 400,
     );
   }
 
