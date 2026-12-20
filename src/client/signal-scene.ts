@@ -1,7 +1,6 @@
 import * as THREE from "three";
 
 export function initSignalScene(host: HTMLElement) {
-  const isBlog = host.dataset.heroVisual === "blog" || host.closest<HTMLElement>(".blog-intro-visual") !== null;
   const canvas = host.querySelector<HTMLCanvasElement>("[data-signal-canvas]");
   if (!canvas) return;
 
