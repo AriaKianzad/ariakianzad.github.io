@@ -1106,7 +1106,8 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("const around = 300") &&
   signalScene.includes("const across = 38") &&
   signalScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
-  signalScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") &&\n   signalScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") &&
+  signalScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") &&
+  signalScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") &&
   signalScene.includes("camera.aspect = width / height") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry/.test(signalScene),
   "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");
