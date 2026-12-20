@@ -43,7 +43,7 @@ const [
   read("src/client/hero-visual.ts"),
   read("public/_headers"),
   read("public/.htaccess"),
-  read("supabase/migrations/20261220120000_include_blog_settings_updated_at_in_public_payload.sql"),
+  read("supabase/migrations/20261220120433_include_blog_settings_updated_at_in_public_payload.sql"),
   read("src/app/blog/layout.tsx"),
   read("src/app/blog/contact/page.tsx"),
   read("src/app/blog/contact/ContactForm.tsx"),
