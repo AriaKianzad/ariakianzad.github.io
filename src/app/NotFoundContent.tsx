@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import "./not-found.css";
 
 export default function NotFoundContent() {
@@ -14,7 +15,7 @@ export default function NotFoundContent() {
         <main id="main" tabIndex={-1} lang="fa" className="not-found-page not-found-blog" dir="rtl">
           <div className="not-found-topline">
             <a className="not-found-brand" href="/blog/">
-              <img className="not-found-mark" src="/brand-logo.png?v=20261128-2" alt="" width={38} height={38} />
+              <Image className="not-found-mark" src="/brand-logo.png?v=20261128-2" alt="" width={38} height={38} unoptimized />
               <span><strong>یادداشت‌ها</strong><small>وبلاگ آریا کیانزاد</small></span>
             </a>
             <a className="not-found-back" href="/">وب‌سایت اصلی <span aria-hidden="true">↗</span></a>
