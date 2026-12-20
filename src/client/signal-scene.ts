@@ -136,9 +136,13 @@ export function initSignalScene(host: HTMLElement) {
     renderer.setSize(width, height, false);
     camera.aspect = aspect;
     camera.position.z = compact ? 9.2 : 8.2;
-    orbitSystem.scale.setScalar(compact ? 0.76 : 1);
-    // Keep the visual away from the copy on wide screens; center it on mobile.
-    orbitSystem.position.set(compact ? 0.08 : (isBlog ? -1.5 : 1.62), 0, 0);
+    const scale = THREE.MathUtils.clamp(aspect / 1.15, 0.68, 1);
+    const horizontalProgress = THREE.MathUtils.clamp((aspect - 0.8) / 0.9, 0, 1);
+    const desktopOffset = isBlog ? -1.5 : 1.62;
+    const horizontalOffset = THREE.MathUtils.lerp(0.08, desktopOffset, horizontalProgress);
+    orbitSystem.scale.setScalar(scale);
+    // Move the composition away from the copy on wide screens and center it on phones.
+    orbitSystem.position.set(horizontalOffset, 0, 0);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   };
