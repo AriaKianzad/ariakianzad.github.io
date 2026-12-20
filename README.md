@@ -38,7 +38,7 @@ The Next.js application is exported as static files. The deployed website does n
 - /admin/blog/: authenticated editorial CMS. Its static frontend is public code; privileged actions are checked by Supabase.
 - /robots.txt, /sitemap.xml, /llms.txt: public discovery and metadata files.
 
-The homepage is organized around research and insight, positioning and identity, content and communication, a four-step method, Rexo, writing, about and contact. Its current visual system uses a quiet neutral base (`#F4F6F3`), forest green (`#293D25`), sky blue (`#4A91BF`) and clay (`#A97F62`) with Estedad typography. The blog reader provides light, paper and dark reading modes; the CMS can retain a separately configured editorial accent, while the code fallback uses the forest token. The hero and two floating in-section scenes use locally bundled, code-split Three.js. Scroll-triggered entrances and subtle interaction respect `prefers-reduced-motion`; CSS fallbacks keep the visuals non-essential to reading and navigation.
+The homepage is organized around research and insight, positioning and identity, content and communication, a four-step method, Rexo, writing, about and contact. Its current visual system uses a quiet neutral base (`#F4F6F3`), forest green (`#293D25`), sky blue (`#4A91BF`) and clay (`#A97F62`) with Estedad typography. The blog reader provides light, paper and dark reading modes independently of the CMS shell theme. Unsupported legacy shell values fall back to paper; the CMS can retain a separately configured editorial accent, while the code fallback uses the forest token. The hero and two floating in-section scenes use locally bundled, code-split Three.js. Scroll-triggered entrances and subtle interaction respect `prefers-reduced-motion`; CSS fallbacks keep the visuals non-essential to reading and navigation.
 
 The book download links point to the single PDF asset attached to GitHub Release mian-e-ma-v1. The duplicate PDF formerly copied into the GitHub Pages tree has been removed so there is no second public download path that bypasses the Release download counter. The Release download_count is the source of truth for total file downloads. It counts download requests reported by GitHub, not unique readers or confirmed reading sessions.
 
@@ -140,7 +140,7 @@ GitHub Actions builds and deploys the main branch to GitHub Pages. Pull requests
 - installs the locked dependency tree with npm ci;
 - scans the working tree for high-confidence credential patterns, including legacy Supabase service-role JWTs; the regression test exercises a synthetic JWT and confirms that token values are never printed;
 - runs synthetic-token and hosting-build safety regressions, plus the analytics-consent, homepage, Supabase and Google Analytics/Search Console contract tests;
-- runs npm audit, TypeScript and ESLint checks;
+- runs `npm audit --audit-level=moderate`, TypeScript and ESLint checks;
 - verifies the six social icon paths, checks the shared favicon source and runs the security, CSP, type, lint and static-export contracts;
 - creates and validates the static export;
 - smoke-tests the local preview, including a path-traversal request;
@@ -168,7 +168,7 @@ A CSP meta tag cannot set every HTTP response header. Directives such as frame-a
 
 The editorial CMS is backed by Supabase, but the public blog is a static export. Publishing an article writes an approved `published_snapshot` and dispatches the GitHub Pages workflow on `main`. Saving blog settings—including adding, renaming or changing categories—also dispatches a rebuild when the server-side `GITHUB_WORKFLOW_TOKEN` is configured. Draft-only saves do not change the public snapshot.
 
-Each build fetches the public payload through `get_public_blog_payload`, then Next.js generates article pages, category pages, `sitemap.xml` and `blog/feed.xml` from that same snapshot. The build verifies that every published, indexable article and category is represented correctly, that canonical URLs match exported pages, and that RSS contains the published article titles and links. A failed fetch, missing image alt text, invalid sitemap or broken local asset blocks deployment.
+Each build fetches the public payload through `get_public_blog_payload`, then Next.js generates article pages, category pages, `sitemap.xml` and `blog/feed.xml` from that same snapshot. The public settings timestamp is carried into the build: category/settings changes advance sitemap `lastmod` and RSS `lastBuildDate` even when no article timestamp changes. The build verifies that every published, indexable article and category is represented correctly, that canonical URLs match exported pages, and that RSS contains the published article titles and links. A failed fetch, missing image alt text, invalid sitemap or broken local asset blocks deployment.
 
 Do not edit generated files under `out/` or treat the static export as the CMS source of truth. To recover a missed automatic build, use the workflow's `workflow_dispatch` action after confirming the published snapshot and repository token configuration.
 
