@@ -312,12 +312,16 @@ assert.ok(globals.includes("overflow-x: clip"), "the document must clip accident
 assert.ok(page.includes("<HeroVisual />") &&
   page.includes('<div className="hero__grid">') &&
   sections.includes(".hero__grid {") &&
-  sections.includes("grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);"),
-  "homepage hero copy and artwork must occupy independent responsive grid tracks");
+  sections.includes("display: block;") &&
+  sections.includes('.hero-visual[data-hero-visual="home"]') &&
+  sections.includes("position: absolute;") &&
+  sections.includes(".hero__copy {") &&
+  sections.includes("z-index: 2;"),
+  "homepage hero artwork must sit behind the copy as a full-section background layer");
 assert.ok(sections.includes("@media (max-width: 760px)") &&
-  sections.includes(".hero__grid > .hero-visual") &&
-  sections.includes("grid-template-columns: minmax(0, 1fr);"),
-  "mobile hero artwork must stack within the content flow without clipping or overlap");
+  sections.includes("pointer-events: none;") &&
+  sections.includes("touch-action: auto;"),
+  "mobile hero artwork must not intercept touch, pointer or scroll interactions");
 assert.ok(page.includes('className="manifesto__axis-track"') &&
   sections.includes("@keyframes signal-journey") &&
   sections.includes("stroke-dasharray: 1 13"),
@@ -344,16 +348,13 @@ assert.ok(heroScene.includes('from "three"'), "Three.js must be bundled as a loc
 assert.ok(heroScene.includes("new THREE.WebGLRenderer"), "hero must render a real WebGL scene");
 assert.ok(page.includes("<HeroVisual />") && blogPage.includes('<HeroVisual variant="blog" />') && !blogPage.includes("showAnnotations"),
   "homepage and blog archive must mount the shared reusable hero with an explicit blog scene variant");
-assert.ok(heroScene.includes("const around = 300") &&
-  heroScene.includes("const across = 38") &&
-  heroScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
-  heroScene.includes('new THREE.Color("#4B1D2C")') &&
-  heroScene.includes('new THREE.Color("#E3B72F")') &&
-  heroScene.includes("new THREE.Points(geometry, material)") &&
-  heroScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") &&
-  heroScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") &&
-  !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
-  "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
+assert.ok(heroScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") &&
+  heroScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") &&
+  heroScene.includes("new THREE.SphereGeometry(0.31, 32, 24)") &&
+  heroScene.includes("renderer.setAnimationLoop(animate)") &&
+  heroScene.includes("prefers-reduced-motion: reduce") &&
+  heroScene.includes("pointer-events") === false,
+  "homepage and blog must share the lightweight Thoughtful Orbit scene with reduced-motion support");
 const normalizedBlogVantageStyles = blogVantageStyles.replace(/:\s+/g, ":");
 assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
   blogVantageStyles.includes(".blog-article-header h1") &&
