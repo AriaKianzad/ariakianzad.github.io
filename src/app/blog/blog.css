@@ -4235,7 +4235,12 @@ body:has(.blog-theme) .analytics-preferences:hover {
   overflow: hidden;
 }
 .blog-theme .blog-intro-visual .hero-visual::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
   background: linear-gradient(270deg, var(--blog-paper) 0%, color-mix(in srgb, var(--blog-paper) 82%, transparent) 34%, transparent 82%);
+  content: "";
+  pointer-events: none;
 }
 .blog-theme .blog-intro-visual .signal-canvas {
   pointer-events: none;
