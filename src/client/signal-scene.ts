@@ -33,6 +33,11 @@ export function initSignalScene(host: HTMLElement) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x49343d, 1.65));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(3.5, 4.5, 5);
+  scene.add(keyLight);
+
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
   camera.position.set(0, 0, 8.2);
 
