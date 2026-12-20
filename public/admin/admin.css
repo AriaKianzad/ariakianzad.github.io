@@ -229,3 +229,6 @@ td.positive{color:var(--accent)}
 
 /* Admin remains dark and operational, sharing the new identity accent. */
 :root { --accent: #A9C79D; }
+
+/* Keep the dashboard's dark surface neutral; the accent carries the new brand identity. */
+body { background: var(--bg); }
