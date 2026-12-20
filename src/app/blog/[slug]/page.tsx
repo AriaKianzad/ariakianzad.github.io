@@ -10,6 +10,12 @@ import { ArticleReadingTools } from "../ArticleReadingTools";
 import { BlogPostCard } from "../BlogListingClient";
 import { getBlogArticleStyles } from "@/lib/blog-style-variables";
 
+function toIsoDateTime(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : undefined;
+}
+
 const ALLOWED_AD_LINK_REL = new Set([
   "follow",
   "nofollow",
@@ -59,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article", siteName: "Aria Kianzad", url: canonical,
       title: post.og_title || post.title,
       description: post.og_description || settings.default_og_description || description,
-      publishedTime: post.published_at, modifiedTime: post.updated_at,
+      publishedTime: toIsoDateTime(post.published_at), modifiedTime: toIsoDateTime(post.updated_at || post.published_at),
       locale: post.language === "fa" ? "fa_IR" : "en_US",
       images: [{ url: image, width: 1200, height: 630, alt: post.hero_image_alt || post.title }],
     } : undefined,
@@ -109,7 +115,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   const schema = {
     "@context": "https://schema.org", "@type": settings.schema_type,
     headline: post.title, description: post.meta_description || post.excerpt,
-    datePublished: post.published_at, dateModified: post.updated_at,
+    datePublished: toIsoDateTime(post.published_at), dateModified: toIsoDateTime(post.updated_at || post.published_at),
     mainEntityOfPage: canonical,
     image: [...new Set([site.url + "/og/blog/" + post.slug + ".jpg", ...(post.hero_image_url ? [post.hero_image_url] : []), ...extractMarkdownImageUrls(post.content).map((url) => url.startsWith("/") ? site.url + url : url)])],
     author: { "@type": "Person", name: "Aria Kianzad", url: site.url },
