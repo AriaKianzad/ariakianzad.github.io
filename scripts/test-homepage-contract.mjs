@@ -353,7 +353,7 @@ assert.ok(heroScene.includes("new THREE.LineSegments(orbitGeometry, orbitMateria
   heroScene.includes("new THREE.SphereGeometry(0.31, 32, 24)") &&
   heroScene.includes("renderer.setAnimationLoop(animate)") &&
   heroScene.includes("prefers-reduced-motion: reduce") &&
-  heroScene.includes("pointer-events") === false,
+  !heroScene.includes("pointermove"),
   "homepage and blog must share the lightweight Thoughtful Orbit scene with reduced-motion support");
 const normalizedBlogVantageStyles = blogVantageStyles.replace(/:\s+/g, ":");
 assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
