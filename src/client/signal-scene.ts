@@ -133,9 +133,9 @@ export function initSignalScene(host: HTMLElement) {
     const height = Math.max(1, Math.round(bounds.height));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.position.z = isBlog
-      ? Math.max(6.6, 6.9 / Math.max(0.72, camera.aspect))
-      : Math.max(6.4, 6.9 / Math.max(0.82, camera.aspect));
+    // Fit the complete sculpture to the narrower viewport axis. Extra room
+    // prevents the ribbon from clipping at the sides or lower edge.
+    camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect));
     material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
