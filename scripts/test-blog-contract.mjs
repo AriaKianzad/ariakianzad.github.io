@@ -1103,14 +1103,13 @@ assert.ok(contactEdge.includes("GOOGLE_APPS_SCRIPT_URL") && contactEdge.includes
 assert.ok(googleContactScript.includes("MailApp.sendEmail") && googleContactScript.includes("BLOG_CONTACT_TOKEN") && googleContactScript.includes("BLOG_CONTACT_TO_EMAIL") && googleContactScript.includes("CacheService"), "Google Apps Script mail sender must protect its endpoint, use the owner's Gmail and deduplicate submissions");
 assert.ok(contactEdge.includes("consume_blog_contact_rate_limit") && contactEdge.includes("companyFax") && contactEdge.includes("SITE_ORIGIN"), "contact endpoint must enforce origin, honeypot and rate limits");
 assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && contactMigration.includes("SECURITY DEFINER") && contactMigration.includes("GRANT EXECUTE ON FUNCTION public.consume_blog_contact_rate_limit"), "contact rate limiting must use a private database function");
-assert.ok(signalScene.includes("const around = 300") &&
-  signalScene.includes("const across = 38") &&
-  signalScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
-  signalScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") &&
-  signalScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") &&
-  signalScene.includes("camera.aspect = width / height") &&
-  !/new THREE\\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry/.test(signalScene),
-  "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");
+assert.ok(signalScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") &&
+  signalScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") &&
+  signalScene.includes("camera.aspect = aspect") &&
+  signalScene.includes("orbitSystem.scale.setScalar(compact ? 0.76 : 1)") &&
+  signalScene.includes("orbitSystem.position.set(compact ? 0.08 : (isBlog ? -1.5 : 1.62), 0, 0)") &&
+  !signalScene.includes("pointermove"),
+  "shared Thoughtful Orbit geometry must adapt to the blog viewport without capturing pointer input");
 assert.ok(signalScene.includes("orbitGeometry.dispose()") && signalScene.includes("orbitMaterial.dispose()") && signalScene.includes("coreGeometry.dispose()") && signalScene.includes("nodeGeometry.dispose()") && signalScene.includes("resizeObserver?.disconnect()") && signalScene.includes("intersection?.disconnect()") && signalScene.includes("renderer.dispose()"), "shared orbital geometry, observers and WebGL resources must be disposed cleanly");
 assert.ok(rootLayout.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co;") && !rootLayout.includes("'unsafe-inline'"), "site CSP must allow contact form requests without permitting inline scripts");
 assert.ok(rootLayout.includes("style-src 'self';") &&
