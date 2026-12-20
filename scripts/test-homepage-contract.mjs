@@ -222,7 +222,7 @@ assert.ok(homepageSvgSource.includes('stop-color="#F4F6F3"') &&
   homepageSvgSource.includes('stroke="#293D25"') &&
   homepageSvgSource.includes('fill="#A97F62"') &&
   homepageSvgSource.includes('fill="#1D2A21"'),
-  "homepage social preview must use the warm paper, aubergine and brass palette");
+  "homepage social preview must use the Conservatory neutral, forest and clay palette");
 assert.ok(!/(#080d0b|#0b110e|#070b09|#c6e887|#879d63|#bdcba9)/i.test(homepageSvgSource),
   "homepage social preview must not retain the previous dark-lime palette");
 
