@@ -13,8 +13,10 @@ export function GET() {
   const settings = getBlogSettings();
   const blogUrl = settings.canonical_url || site.url + "/blog/";
   const posts = getBlogPosts();
-  const latestBuildTimestamp = posts
-    .map((post) => Date.parse(post.updated_at || post.published_at))
+  const latestBuildTimestamp = [
+    Date.parse(settings.updated_at || ""),
+    ...posts.map((post) => Date.parse(post.updated_at || post.published_at)),
+  ]
     .filter((timestamp) => Number.isFinite(timestamp))
     .reduce((latest, timestamp) => Math.max(latest, timestamp), 0);
   const lastBuildDate = new Date(latestBuildTimestamp || Date.now()).toUTCString();
