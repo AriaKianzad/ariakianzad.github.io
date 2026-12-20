@@ -23,7 +23,7 @@ export type BlogPost={
   faqs:BlogFaq[];published_at:string;updated_at:string;
 };
 export type BlogSettings={
-  title:string;tagline:string;description:string;canonical_url:string;background_theme:string;accent_color:string;card_style:string;
+  title:string;tagline:string;description:string;canonical_url:string;background_theme:"paper"|"white"|"warm";accent_color:string;card_style:string;
   layout_style:string;content_width:string;posts_per_page:number;show_search:boolean;show_categories:boolean;
   show_featured:boolean;show_reading_time:boolean;show_toc:boolean;show_related_posts:boolean;show_share:boolean;
   enable_rss:boolean;default_language:"fa"|"en";heading_scale:number;body_line_height:number;
@@ -33,12 +33,12 @@ export type BlogSettings={
   default_og_title:string;default_og_description:string;default_robots_index:boolean;default_robots_follow:boolean;
   noindex_empty_categories:boolean;sitemap_include_categories:boolean;sitemap_include_articles:boolean;
   schema_type:"Article"|"BlogPosting";breadcrumbs_enabled:boolean;breadcrumb_home_label:string;
-  open_graph_enabled:boolean;twitter_card_type:"summary"|"summary_large_image";ad_banners:BlogAdBanner[];
+  open_graph_enabled:boolean;twitter_card_type:"summary"|"summary_large_image";updated_at:string;ad_banners:BlogAdBanner[];
 };
 const defaults:BlogSettings={
   title:"نوشته‌ها",tagline:"یادداشت‌هایی درباره برند، معنا و ارتباط",
   description:"اینجا درباره استراتژی برند، جایگاه‌یابی، ارتباطات و پرسونال برندینگ می‌نویسم؛ با تمرکز بر معنا، رفتار آدم‌ها و تصمیم‌هایی که پشت برندها قرار دارن.",canonical_url:"https://ariakianzad.github.io/blog/",
-  background_theme:"paper",accent_color:"#782C44",card_style:"editorial",layout_style:"editorial",
+  background_theme:"paper",accent_color:"#293D25",card_style:"editorial",layout_style:"editorial",
   content_width:"reading",posts_per_page:9,show_search:true,show_categories:true,show_featured:true,
   show_reading_time:true,show_toc:true,show_related_posts:true,show_share:true,enable_rss:true,
   default_language:"fa",heading_scale:1,body_line_height:1.95,intro_title:"از استراتژی برند تا ارتباطات روزمره",
@@ -48,7 +48,7 @@ const defaults:BlogSettings={
   default_og_title:"",default_og_description:"",default_robots_index:true,default_robots_follow:true,
   noindex_empty_categories:true,sitemap_include_categories:true,sitemap_include_articles:true,
   schema_type:"Article",breadcrumbs_enabled:true,breadcrumb_home_label:"خانه",
-  open_graph_enabled:true,twitter_card_type:"summary_large_image",
+  open_graph_enabled:true,twitter_card_type:"summary_large_image",updated_at:"",
   ad_banners:[
     {id:"banner-1",enabled:false,label:"",image_url:"",alt:"",link_url:"",link_rel:"follow",show_on_mobile:true},
     {id:"banner-2",enabled:false,label:"",image_url:"",alt:"",link_url:"",link_rel:"follow",show_on_mobile:true},
@@ -64,9 +64,12 @@ function load():Payload{
     const storedAccent = typeof parsed.settings?.accent_color === "string" && /^#[0-9a-f]{6}$/i.test(parsed.settings.accent_color)
       ? parsed.settings.accent_color
       : defaults.accent_color;
-    const accentColor = ["#a86f54", "#7b3f58"].includes(storedAccent.toLowerCase()) ? "#782c44" : storedAccent;
+    const storedTheme = parsed.settings?.background_theme;
+    const backgroundTheme = ["paper", "white", "warm"].includes(storedTheme) ? storedTheme : defaults.background_theme;
+    const accentColor = ["#a86f54", "#7b3f58"].includes(storedAccent.toLowerCase()) ? "#293d25" : storedAccent;
     cache={
       settings:{...defaults,...(parsed.settings||{}),
+        background_theme:backgroundTheme,
         accent_color:accentColor,
         categories:Array.isArray(parsed.settings?.categories)?parsed.settings.categories:defaults.categories,
         category_seo:parsed.settings?.category_seo||{},

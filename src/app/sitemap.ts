@@ -12,16 +12,17 @@ const bookLastModified = new Date("2026-11-28T00:00:00.000Z");
 export default function sitemap(): MetadataRoute.Sitemap {
   const settings = getBlogSettings();
   const allPosts = getBlogPosts();
-  const latestModified = (items: typeof allPosts) => {
-    const timestamps = items
-      .map((post) => Date.parse(post.updated_at || post.published_at))
-      .filter((timestamp) => Number.isFinite(timestamp));
+  const latestModified = (items: typeof allPosts, settingsUpdatedAt = "") => {
+    const timestamps = [
+      Date.parse(settingsUpdatedAt),
+      ...items.map((post) => Date.parse(post.updated_at || post.published_at)),
+    ].filter((timestamp) => Number.isFinite(timestamp));
     return timestamps.length ? new Date(Math.max(...timestamps)) : undefined;
   };
   const posts = settings.sitemap_include_articles && settings.default_robots_index
     ? allPosts.filter((post) => post.robots_index !== false)
     : [];
-  const archiveLastModified = latestModified(allPosts);
+  const archiveLastModified = latestModified(allPosts, settings.updated_at);
   const categories = settings.sitemap_include_categories && settings.default_robots_index
     ? getBlogCategories().filter((category) => {
         const seo = settings.category_seo?.[category.slug];
@@ -49,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : [post.primary_category || post.category].filter(Boolean);
         return slugs.includes(category.slug);
       });
-      const categoryLastModified = latestModified(categoryPosts);
+      const categoryLastModified = latestModified(categoryPosts, settings.updated_at);
       return {
         url: settings.category_seo?.[category.slug]?.canonical_url ||
           new URL("/blog/category/" + encodeURIComponent(category.slug) + "/", site.url).toString(),

@@ -12,7 +12,7 @@ const [
   packageJson, fetchScript, imageScript, dataSource, markdownSource,
   listingPage, articlePage, categoryPage, rssRoute, rawBlogCss, adminHtml, adminCss,
   adminApp, adminEditorCore, adminEdge, publicRpcMigration, browserDenyMigration, snapshotMigration,
-  publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders,
+  publicHeader, workflow, sitemap, robots, heroVisualComponent, signalScene, heroBootstrap, staticHostHeaders, apacheHeaders, publicSettingsTimestampMigration,
   blogLayout, contactPage, contactForm, contactEdge, contactMigration, rootLayout, configToml, googleContactScript, contactBrowserScript,
   adClickTracker, adClickEdge, adClickMigration, adClickExpansionMigration, adClickHardeningMigration, stripRuntime,
 ] = await Promise.all([
@@ -43,6 +43,7 @@ const [
   read("src/client/hero-visual.ts"),
   read("public/_headers"),
   read("public/.htaccess"),
+  read("supabase/migrations/20261220120000_include_blog_settings_updated_at_in_public_payload.sql"),
   read("src/app/blog/layout.tsx"),
   read("src/app/blog/contact/page.tsx"),
   read("src/app/blog/contact/ContactForm.tsx"),
@@ -1437,3 +1438,21 @@ assert.match(blogVantageCss, /\.blog-prose hr[\s\S]*?border-top:\s*1px solid var
 assert.match(blogVantageCss, /\.blog-card-image img[\s\S]*?object-fit:\s*cover/);
 assert.match(blogVantageCss, /\.blog-hero-image img[\s\S]*?aspect-ratio:\s*16\/9;\s*object-fit:\s*cover/);
 assert.match(blogVantageCss, /\.blog-prose img[\s\S]*?max-width:\s*100%;\s*height:\s*auto[\s\S]*?object-fit:\s*contain/);
+
+
+// Settings changes (including category metadata edits) must advance sitemap lastmod and RSS lastBuildDate.
+assert.ok(dataSource.includes("updated_at:string"), "blog settings must preserve the database update timestamp");
+assert.ok(fetchScript.includes("updated_at:s.updated_at||\"\""), "the build-time snapshot must carry blog_settings.updated_at into the static export");
+assert.ok(sitemap.includes("latestModified(allPosts, settings.updated_at)") && sitemap.includes("latestModified(categoryPosts, settings.updated_at)"), "blog archive and category sitemap lastmod values must include settings changes");
+assert.ok(rssRoute.includes('Date.parse(settings.updated_at || "")'), "RSS lastBuildDate must advance when category or blog settings change, even if no article timestamp changes");
+
+assert.ok(contactEdge.includes("async function readLimitedBody") && contactEdge.includes("const rawBody = await readLimitedBody(request)") && !contactEdge.includes("const rawBody = await request.text()"), "the public contact endpoint must enforce its body limit while streaming, before buffering the full request");
+
+assert.ok(publicSettingsTimestampMigration.includes("'updated_at', s.updated_at") && publicSettingsTimestampMigration.includes("set search_path = ''"), "the public settings timestamp must be exposed only through the hardened SECURITY DEFINER payload helper");
+
+assert.ok(contactEdge.includes("class PayloadTooLargeError extends PublicRequestError") && contactEdge.includes("error instanceof PayloadTooLargeError ? 413 : 400"), "oversized contact requests must be rejected with HTTP 413 while streaming");
+assert.ok(adClickEdge.includes("error instanceof PayloadTooLargeError") && adClickEdge.includes("Request too large."), "oversized ad-click requests must retain HTTP 413 semantics");
+
+assert.ok(articlePage.includes("function toIsoDateTime") && articlePage.includes("modifiedTime: toIsoDateTime(post.updated_at || post.published_at)") && articlePage.includes("dateModified: toIsoDateTime(post.updated_at || post.published_at)"), "Open Graph and Article JSON-LD modification dates must be normalized to ISO 8601");
+
+assert.ok(dataSource.includes('background_theme:"paper"|"white"|"warm"') && dataSource.includes('const backgroundTheme = ["paper", "white", "warm"].includes(storedTheme) ? storedTheme : defaults.background_theme;'), "unsupported legacy CMS shell themes must fall back to a supported theme; article reader modes remain separate");

@@ -17,7 +17,7 @@ Palette source: Oxfords `Conservatory` (deep green, sky blue, clay). The palette
 - Paper: muted green-grey surface (`#F1F4ED`) with a warm-neutral, dark ink. It softens the white field without using a yellow/beige cast.
 - Dark: deep green-black surfaces (`#151D18`, `#202B23`) with lifted text and calmer chromatic accents. Designed as a separate theme, not an inverted light theme.
 
-These are user-selected presentation preferences, not claims that one mode is universally easier on the eyes. Font scaling and mode selection persist locally.
+These are user-selected presentation preferences, not claims that one mode is universally easier on the eyes. Font scaling and mode selection persist locally. The CMS shell theme is a separate setting; unsupported legacy shell values normalize to Paper and do not override the reader's independent Light/Paper/Dark control. A stored editorial accent can override the default accent, while the unset fallback remains forest green.
 
 ## Typography
 - Primary: Estedad variable, retained across Persian and English editorial content.

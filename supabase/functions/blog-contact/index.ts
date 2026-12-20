@@ -95,12 +95,43 @@ function clientIp(request: Request): string | null {
 
 class PublicRequestError extends Error {}
 class ServiceUnavailableError extends PublicRequestError {}
+class PayloadTooLargeError extends PublicRequestError {}
+
+async function readLimitedBody(request: Request): Promise<string> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BODY_BYTES) {
+        try { await reader.cancel(); } catch { /* The size limit still takes precedence. */ }
+        throw new PayloadTooLargeError("حجم درخواست بیش از حد مجازه.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
 
 function handleRequestError(error: unknown): Response {
   if (error instanceof PublicRequestError) {
     return json(
       { error: error.message },
-      error instanceof ServiceUnavailableError ? 503 : 400,
+      error instanceof ServiceUnavailableError ? 503 : error instanceof PayloadTooLargeError ? 413 : 400,
     );
   }
 
@@ -201,10 +232,7 @@ Deno.serve(async (request: Request) => {
     const declaredSize = Number(request.headers.get("content-length") || 0);
     if (declaredSize > MAX_BODY_BYTES) return json({ error: "حجم درخواست بیش از حد مجازه." }, 413);
 
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-      return json({ error: "حجم درخواست بیش از حد مجازه." }, 413);
-    }
+    const rawBody = await readLimitedBody(request);
 
     const parsed = JSON.parse(rawBody) as unknown;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
