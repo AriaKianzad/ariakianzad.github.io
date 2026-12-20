@@ -23,7 +23,7 @@ export type BlogPost={
   faqs:BlogFaq[];published_at:string;updated_at:string;
 };
 export type BlogSettings={
-  title:string;tagline:string;description:string;canonical_url:string;background_theme:string;accent_color:string;card_style:string;
+  title:string;tagline:string;description:string;canonical_url:string;background_theme:"paper"|"white"|"warm";accent_color:string;card_style:string;
   layout_style:string;content_width:string;posts_per_page:number;show_search:boolean;show_categories:boolean;
   show_featured:boolean;show_reading_time:boolean;show_toc:boolean;show_related_posts:boolean;show_share:boolean;
   enable_rss:boolean;default_language:"fa"|"en";heading_scale:number;body_line_height:number;
@@ -64,9 +64,12 @@ function load():Payload{
     const storedAccent = typeof parsed.settings?.accent_color === "string" && /^#[0-9a-f]{6}$/i.test(parsed.settings.accent_color)
       ? parsed.settings.accent_color
       : defaults.accent_color;
+    const storedTheme = parsed.settings?.background_theme;
+    const backgroundTheme = ["paper", "white", "warm"].includes(storedTheme) ? storedTheme : defaults.background_theme;
     const accentColor = ["#a86f54", "#7b3f58"].includes(storedAccent.toLowerCase()) ? "#293d25" : storedAccent;
     cache={
       settings:{...defaults,...(parsed.settings||{}),
+        background_theme:backgroundTheme,
         accent_color:accentColor,
         categories:Array.isArray(parsed.settings?.categories)?parsed.settings.categories:defaults.categories,
         category_seo:parsed.settings?.category_seo||{},
