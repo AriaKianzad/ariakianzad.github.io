@@ -1061,7 +1061,7 @@ assert.ok(!listingPage.includes("یادداشت‌ها و مقاله‌ها") &&
 assert.ok(listingPage.includes("blog-intro-copy") && listingPage.includes("blog-intro-visual"), "blog intro must separate its title from the animation area");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && !heroVisualComponent.includes("hero-visual__label") && !listingPage.includes("showAnnotations"), "both hero instances must omit decorative labels and use the same visual component");
 assert.ok(blogCss.includes("display: grid;") && blogCss.includes('grid-template-areas: "visual copy"') && blogCss.includes("min(44vw, 190px)") && blogCss.includes("direction: rtl;") && blogCss.includes("text-align: right;") && blogCss.includes(".blog-theme .blog-load-more button") && blogCss.includes("min-height: 46px"), "mobile blog hero must keep the H1 on the right, a responsive animation on the left and a centered touch-friendly load-more button");
-assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#4B1D2C")') && signalScene.includes('new THREE.Color("#E3B72F")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("isBlog ? -0.55 : 1.05") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
+assert.ok(signalScene.includes("const around = 300") && signalScene.includes("const across = 38") && signalScene.includes("const radius = 1.58 + v * Math.cos(half)") && signalScene.includes('new THREE.Color("#4B1D2C")') && signalScene.includes('new THREE.Color("#E3B72F")') && signalScene.includes("new THREE.Points(geometry, material)") && signalScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") && signalScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") && !/TubeGeometry|LineSegments|LineBasicMaterial/.test(signalScene), "the blog and homepage must share the same folded signal-ribbon point cloud");
 assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#E3B72F")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
@@ -1106,7 +1106,8 @@ assert.ok(contactMigration.includes("private.blog_contact_rate_limits") && conta
 assert.ok(signalScene.includes("const around = 300") &&
   signalScene.includes("const across = 38") &&
   signalScene.includes("const radius = 1.58 + v * Math.cos(half)") &&
-  signalScene.includes("isBlog ? -0.55 : 1.05") &&
+  signalScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") &&
+  signalScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") &&
   signalScene.includes("camera.aspect = width / height") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial|TubeGeometry/.test(signalScene),
   "shared folded signal-ribbon geometry must adapt to the blog viewport without an extra orbit system");

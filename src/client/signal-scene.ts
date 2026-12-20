@@ -27,7 +27,9 @@ export function initSignalScene(host: HTMLElement) {
   camera.position.set(0, 0, 6.9);
 
   const sculpture = new THREE.Group();
-  sculpture.position.set(isBlog ? -0.55 : 1.05, 0.02, 0);
+  // Keep the artwork centered inside both hero viewports. The previous per-page
+  // offsets pushed the point cloud beyond the canvas edges at common widths.
+  sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0);
   sculpture.rotation.set(0.22, -0.28, -0.12);
   scene.add(sculpture);
 
@@ -133,9 +135,9 @@ export function initSignalScene(host: HTMLElement) {
     const height = Math.max(1, Math.round(bounds.height));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.position.z = isBlog
-      ? Math.max(6.6, 6.9 / Math.max(0.72, camera.aspect))
-      : Math.max(6.4, 6.9 / Math.max(0.82, camera.aspect));
+    // Fit the complete sculpture to the narrower viewport axis. Extra room
+    // prevents the ribbon from clipping at the sides or lower edge.
+    camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect));
     material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);

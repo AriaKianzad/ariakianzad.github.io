@@ -350,7 +350,8 @@ assert.ok(heroScene.includes("const around = 300") &&
   heroScene.includes('new THREE.Color("#4B1D2C")') &&
   heroScene.includes('new THREE.Color("#E3B72F")') &&
   heroScene.includes("new THREE.Points(geometry, material)") &&
-  heroScene.includes("isBlog ? -0.55 : 1.05") &&
+  heroScene.includes("sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0)") &&
+  heroScene.includes("camera.position.z = 8.6 / Math.min(1, Math.max(0.72, camera.aspect))") &&
   !/new THREE\\.Mesh|LineSegments|LineBasicMaterial/.test(heroScene),
   "homepage and blog must share the folded signal-ribbon point cloud and restrained scan motion");
 const normalizedBlogVantageStyles = blogVantageStyles.replace(/:\s+/g, ":");
