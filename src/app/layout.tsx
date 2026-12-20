@@ -3,7 +3,7 @@ import { estedad, geistMono } from "./fonts";
 import { rootMetadata, socialImage } from "@/lib/metadata";
 import { site, socials, knowsAbout, rexo } from "@/lib/site";
 import { SiteChrome } from "@/components/SiteChrome";
-/* Base primitives → shared structure → retained page rules → canonical Vantage theme. */
+/* Base primitives → shared structure → retained page rules → Conservatory editorial system. */
 import "./globals.css";
 import "./chrome.css";
 import "./sections.css";
