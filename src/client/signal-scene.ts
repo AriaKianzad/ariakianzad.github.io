@@ -27,7 +27,7 @@ export function initSignalScene(host: HTMLElement) {
   camera.position.set(0, 0, 6.9);
 
   const sculpture = new THREE.Group();
-  sculpture.position.set(isBlog ? -0.55 : 1.05, 0.02, 0);
+  // Keep the artwork centered inside both hero viewports. The previous per-page\n  // offsets pushed the point cloud beyond the canvas edges at common widths.\n  sculpture.position.set(isBlog ? 0 : 0.08, 0.02, 0);
   sculpture.rotation.set(0.22, -0.28, -0.12);
   scene.add(sculpture);
 
