@@ -20,13 +20,13 @@ const failures = [];
 for (const mode of ["light", "dark"]) {
   const page = token(mode, "page");
   const surface = token(mode, "surface");
-  for (const name of ["text", "text-2", "text-3", "link", "link-hover"]) {
+  for (const name of ["text", "text-2", "text-3", "link", "link-hover", "link-pressed"]) {
     for (const ground of [page, surface]) {
       const ratio = contrast(token(mode, name), ground);
       if (ratio < 4.5) failures.push(`${mode} ${name} on ${ground}: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
     }
   }
-  for (const name of ["footer-link", "footer-link-hover"]) {
+  for (const name of ["footer-text", "footer-muted", "footer-link", "footer-link-hover"]) {
     const footer = token(mode, "footer");
     const ratio = contrast(token(mode, name), footer);
     if (ratio < 4.5) failures.push(`${mode} ${name} on footer: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
@@ -34,6 +34,12 @@ for (const mode of ["light", "dark"]) {
   for (const name of ["sun-icon", "moon-icon"]) {
     const ratio = contrast(token(mode, name), page);
     if (ratio < 3) failures.push(`${mode} ${name} on page: ${ratio.toFixed(2)}:1 (needs 3:1)`);
+  }
+  for (const name of ["danger", "success", "warning", "info"]) {
+    for (const ground of [page, surface]) {
+      const ratio = contrast(token(mode, name), ground);
+      if (ratio < 4.5) failures.push(`${mode} ${name} text on ${ground}: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
+    }
   }
   for (const name of ["border-control", "focus"]) {
     for (const ground of [page, surface]) {
