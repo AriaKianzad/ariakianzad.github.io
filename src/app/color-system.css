@@ -383,6 +383,44 @@ html[data-site-theme="dark"] .site-nav__list { background: var(--page); }
 .rexo-panel__links a:hover,
 .rexo-panel__home:hover { color: var(--footer-link-hover); }
 
+/* Pressed and validation states complete the interaction matrix. */
+.site-nav__link:active { color: var(--link-pressed); }
+.header-cta:active,
+.menu-btn:active,
+.analytics-consent__reject:active,
+.analytics-preferences:active,
+.copy-btn:active { background: var(--control-pressed); color: var(--text); }
+.site-footer__links a:active,
+.social-link:active,
+.back-to-top:active { color: var(--footer-link-hover); }
+.contact__email:active { color: var(--link-pressed); }
+:where(input, select, textarea)[aria-invalid="true"],
+.blog-theme .blog-contact-field :where(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+:where([role="alert"], .field-error, .form-error, .blog-contact-error) { color: var(--danger); }
+:where([role="status"], .form-success, .blog-contact-success) { color: var(--success); }
+.blog-theme .blog-header-nav a:active,
+.blog-theme .blog-back-link:active,
+.blog-theme .blog-footer-links a:active,
+.blog-theme .blog-prose a:active,
+.blog-theme .blog-breadcrumbs a:active,
+.blog-theme .blog-toc a:active { color: var(--blog-accent-dark); }
+.blog-theme .blog-contact-submit:active:not(:disabled) {
+  border-color: var(--action-pressed);
+  background: var(--action-pressed);
+  color: var(--on-action);
+}
+.blog-theme .blog-category-filters button:active,
+.blog-theme .blog-load-more button:active,
+.blog-theme .blog-share-copy:active,
+.blog-theme .blog-reading-tools button:active:not(:disabled),
+.blog-theme .blog-prose .blog-code-copy:active {
+  border-color: var(--blog-accent);
+  background: var(--blog-deep);
+  color: var(--blog-ink);
+}
+
 /* System feedback and consent surfaces */
 .analytics-consent,
 .analytics-preferences {
