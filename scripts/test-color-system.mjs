@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/app/color-system.css", import.meta.url), "utf8");
 const bookCss = readFileSync(new URL("../public/Mian-e-Ma/styles.css", import.meta.url), "utf8");
+const heroScene = readFileSync(new URL("../src/client/signal-scene.ts", import.meta.url), "utf8");
 
 function token(mode, name) {
   const declaration = css.split(String.fromCharCode(10)).find((line) => line.trimStart().startsWith(`--${mode}-${name}:`));
@@ -19,6 +20,23 @@ function contrast(a, b) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 const failures = [];
+
+for (const token of [
+  "--light-hero-orbit-primary: #2937D6",
+  "--light-hero-orbit-secondary: #A8C82A",
+  "--light-hero-orbit-tertiary: #E45436",
+  "--dark-hero-orbit-primary: #AAB2FF",
+  "--dark-hero-orbit-secondary: #D8F36A",
+  "--dark-hero-orbit-tertiary: #FF9B80",
+]) {
+  if (!css.includes(token)) failures.push(`missing theme-specific hero palette token: ${token}`);
+}
+for (const token of ["--hero-orbit-primary", "--hero-orbit-secondary", "--hero-orbit-tertiary", "--hero-core"]) {
+  if (!heroScene.includes(token)) failures.push(`WebGL hero scene does not read active CSS token: ${token}`);
+  if (!css.includes(token)) failures.push(`CSS fallback does not share active hero token: ${token}`);
+}
+if (!heroScene.includes('attributeFilter: ["data-site-theme"]')) failures.push("WebGL hero scene must observe site theme changes");
+if (!heroScene.includes("themeObserver?.disconnect()")) failures.push("WebGL hero scene must disconnect its theme observer on cleanup");
 function checkPair(label, foreground, background, minimum = 4.5) {
   const ratio = contrast(foreground, background);
   if (ratio < minimum) failures.push(`${label}: ${ratio.toFixed(2)}:1 (needs ${minimum}:1)`);
