@@ -21,6 +21,7 @@
     const next = value === "light" ? "light" : "dark";
     document.documentElement.dataset.siteTheme = next;
     document.documentElement.style.colorScheme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#151725" : "#F4F5F7");
   };
 
   apply(theme);
