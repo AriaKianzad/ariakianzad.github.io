@@ -107,7 +107,7 @@ export function initSignalScene(host: HTMLElement) {
   const nodeColors = [
     new THREE.Color("#D8F36A"),
     new THREE.Color("#3949FF"),
-    new THREE.Color("#DDE8DD"),
+    new THREE.Color("#F06445"),
   ];
   nodeColors.forEach((color, index) => nodes.setColorAt(index, color));
   if (nodes.instanceColor) nodes.instanceColor.needsUpdate = true;
