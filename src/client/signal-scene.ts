@@ -142,7 +142,8 @@ export function initSignalScene(host: HTMLElement) {
     const horizontalOffset = THREE.MathUtils.lerp(0.08, desktopOffset, horizontalProgress);
     orbitSystem.scale.setScalar(scale);
     // Move the composition away from the copy on wide screens and center it on phones.
-    orbitSystem.position.set(horizontalOffset, isBlog && compact ? -0.16 : 0, 0);
+    orbitSystem.position.set(horizontalOffset, 0, 0);
+    if (isBlog && compact) orbitSystem.position.y = -0.16;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   };
