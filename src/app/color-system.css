@@ -177,7 +177,7 @@
 
   /* Crisp hero-orbit accents for the light canvas. */
   --light-hero-orbit-primary: #2937D6;
-  --light-hero-orbit-secondary: #A8C82A;
+  --light-hero-orbit-secondary: #718F00;
   --light-hero-orbit-tertiary: #E45436;
   --light-hero-core: #F7F8FC;
   --hero-orbit-primary: var(--light-hero-orbit-primary);
@@ -924,13 +924,13 @@ html[data-site-theme="light"] .blog-theme { color-scheme: light; }
 
 /* The CSS fallback and WebGL canvas share the same theme-aware hero palette. */
 .hero-visual__fallback-ring {
-  border-color: color-mix(in srgb, var(--hero-orbit-primary) 68%, transparent);
+  border-color: color-mix(in srgb, var(--hero-orbit-primary) 88%, transparent);
 }
 .hero-visual__fallback-ring--two {
-  border-color: color-mix(in srgb, var(--hero-orbit-secondary) 78%, transparent);
+  border-color: color-mix(in srgb, var(--hero-orbit-secondary) 90%, transparent);
 }
 .hero-visual__fallback-ring--three {
-  border-color: color-mix(in srgb, var(--hero-orbit-tertiary) 72%, transparent);
+  border-color: color-mix(in srgb, var(--hero-orbit-tertiary) 86%, transparent);
 }
 .hero-visual__fallback-core {
   border-color: color-mix(in srgb, var(--hero-core) 78%, transparent);
