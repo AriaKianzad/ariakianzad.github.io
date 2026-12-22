@@ -4298,7 +4298,7 @@ body:has(.blog-theme) .analytics-preferences:hover {
 }
 
 
-/* Conservatory editorial palette and purpose-built reading modes.
+/* Signal / Ink palette and purpose-built reading modes.
    Light is the default reading surface; paper reduces the white field without
    introducing a yellow cast; dark is a low-luminance, green-neutral surface. */
 .blog-theme {
