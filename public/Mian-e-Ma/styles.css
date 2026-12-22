@@ -475,9 +475,6 @@ html {
   --panel-ink-soft: var(--book-footer-muted);
   --panel-muted: var(--book-footer-muted);
   --book-focus: var(--book-focus-color);
-  --book-action: var(--book-action);
-  --book-action-hover: var(--book-action-hover);
-  --book-action-pressed: var(--book-action-pressed);
 }
 
 html {
