@@ -27,10 +27,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </span>
           </a>
           <nav className="site-nav" aria-label="Primary" data-nav>
-            <button className="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list" data-menu-btn>
-              <span className="menu-btn__label">Menu</span>
-              <span className="menu-btn__icon" aria-hidden="true" />
-            </button>
             <ul className="site-nav__list" id="menu-list">
               {primaryNav.map((item, index) => (
                 <li key={item.href}>
