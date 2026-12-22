@@ -240,8 +240,8 @@ html[data-js] .hero-intro {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-  animation: signal-blink 2.4s ease-in-out infinite;
+  box-shadow: none;
+  animation: none;
 }
 .hero-visual__label--side {
   top: 41%;
@@ -291,11 +291,11 @@ html[data-js] .hero-intro {
 @keyframes signal-blink {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 12px var(--accent);
+    box-shadow: none;
 }
   50% {
     opacity: 0.42;
-    box-shadow: 0 0 3px var(--accent);
+    box-shadow: none;
 }
 }
 .hero__signal-list {
@@ -1948,7 +1948,7 @@ html[data-js] .hero-intro {
 .expertise-card::before { border-color: transparent; }
 .expertise-card:hover::before { border-color: var(--line-strong); }
 .hero-visual__fallback-core {
-  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.62), transparent 8%), radial-gradient(circle at 33% 30%, rgba(57,73,255,.22), transparent 31%), radial-gradient(circle at 65% 70%, rgba(57,73,255,.22), transparent 44%), radial-gradient(circle, #3949FF 0%, #3949FF 68%, #171A2B 100%);
+  background: var(--accent);
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual__fallback-core, .hero-visual__fallback-ring,
