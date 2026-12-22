@@ -351,3 +351,8 @@
 .topic-card:hover{border-color:var(--line-strong);background:var(--paper-light);box-shadow:none}
 .analytics-consent__accept:hover{background:var(--book-action-hover);color:#FCFCFD}
 .analytics-consent__reject:hover,.analytics-preferences:hover{border-color:var(--book-focus);background:var(--paper-deep);color:var(--accent)}
+
+
+.download-panel .button-primary:hover{border-color:var(--paper-light);background:var(--paper-light);color:var(--ink);box-shadow:none}
+.download-panel .button-primary:active{border-color:var(--paper-deep);background:var(--paper-deep);color:var(--ink)}
+.note-small,.credit-item p{color:var(--muted)}
