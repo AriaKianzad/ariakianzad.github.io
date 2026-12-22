@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description: homepageDescription,
     images: [
       {
-        url: "/og/og.jpg?v=20261128-1",
+        url: "/og/og.jpg?v=20261222-signal-ink-2",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: homepageTitle,
     description: homepageDescription,
-    images: ["/og/og.jpg?v=20261128-1"],
+    images: ["/og/og.jpg?v=20261222-signal-ink-2"],
   },
 };
 

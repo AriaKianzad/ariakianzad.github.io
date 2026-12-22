@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const settings = getBlogSettings();
   const savedBlogOgImage = settings.default_og_image || "";
   const blogOgImage = /(?:^|\/)og\/og\.png(?:[?#]|$)/i.test(savedBlogOgImage)
-    ? site.url + "/og/og.jpg"
-    : savedBlogOgImage || site.url + "/og/og.jpg";
+    ? site.url + "/og/og.jpg?v=20261222-signal-ink-2"
+    : savedBlogOgImage || site.url + "/og/og.jpg?v=20261222-signal-ink-2";
   const seo = settings.category_seo?.[category];
   const postCount = getPostsByCategory(category).length;
   const fallbackDescription = "یادداشت‌ها و مقاله‌های من دربارهٔ " + item.name + ".";

@@ -398,9 +398,11 @@ assert.ok(fetchScript.includes("/rest/v1/rpc/get_public_blog_payload"), "static 
 assert.ok(fetchScript.includes(".cache/blog-content.json"), "build payload must remain in the ignored cache");
 assert.ok(fetchScript.includes("getBlogImageAltIssues") && fetchScript.includes("انتشار متوقف شد") && imageAltValidationSource.includes("extractMarkdownImages"), "static generation must reject published content images and active banners without alt text");
 assert.ok(!fetchScript.includes("blog_posts"), "the public build must not query private CMS tables directly");
-assert.ok(/resize\(\s*1200\s*,\s*630\s*,/.test(imageScript), "social images must be 1200x630");
-assert.ok(imageScript.includes("sharp(") && imageScript.includes("jpeg({quality:88"), "social images must be optimized in the build");
-assert.ok(imageScript.includes("trustedMediaUrl") && imageScript.includes('url.origin!==MEDIA_ORIGIN') && imageScript.includes('url.protocol!=="https:"') && imageScript.includes('redirect:"error"') && imageScript.includes("MAX_MEDIA_BYTES"), "social preview generation must fetch only bounded images from the project's public blog-media bucket");
+assert.ok(/const width = 1200/.test(imageScript) && /const height = 630/.test(imageScript) && /resize\(width,\s*height,/.test(imageScript), "social images must be 1200x630");
+assert.ok(imageScript.includes("sharp(") && /jpeg\(\{\s*quality:\s*88/.test(imageScript) && imageScript.includes("mozjpeg: true"), "social images must be optimized in the build");
+assert.ok(imageScript.includes("trustedMediaUrl") && imageScript.includes("url.origin !== mediaOrigin") && imageScript.includes("url.protocol !== \"https:\"") && imageScript.includes("redirect: \"error\"") && imageScript.includes("maxMediaBytes") && imageScript.includes("readLimitedBody") && imageScript.includes("reader.read()"), "social preview generation must restrict remote media to the public blog-media bucket and enforce a streaming size limit");
+assert.ok(imageScript.includes("Resvg") && imageScript.includes("Estedad-Regular.ttf") && imageScript.includes("Estedad-SemiBold.ttf"), "Persian fallback social previews must use bundled Estedad fonts");
+assert.ok(imageScript.includes("safeSlug") && imageScript.includes("verifyPreview"), "social preview generation must validate output paths and JPEG dimensions");
 assert.ok(dataSource.includes("readFileSync"), "blog data must be loaded at build time, not per public request");
 assert.ok(legacyCategoryRedirect.includes('rel="stylesheet" href="/blog/category/legacy-redirect.css"') && !legacyCategoryRedirect.includes("<style>") && legacyCategoryRedirect.includes("style-src 'self'"), "legacy category redirect must load same-origin CSS compatible with its strict CSP");
 assert.ok(legacyCategoryRedirectCss.includes("@font-face") && legacyCategoryRedirectCss.includes("Mian-e-Ma/assets/estedad-variable.woff2"), "legacy category redirect styles must load the local Estedad font under the existing font-src policy");
@@ -416,8 +418,9 @@ assert.ok(articlePage.includes('"@context": "https://schema.org"') && articlePag
 assert.ok(articlePage.includes('"@type": "FAQPage"'), "FAQ schema must be available");
 assert.ok(articlePage.includes("canonical") && articlePage.includes("robots_index"), "article SEO must support canonical and robots directives");
 assert.ok(articlePage.includes("openGraph:") && articlePage.includes("twitter:"), "article metadata must include OG and X cards");
-assert.ok(articlePage.includes('const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261215-1"'), "article OG and X metadata must use the normalized 1200x630 build asset rather than the raw uploaded image");
-assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg", width: 1200, height: 630 }]') && contactPage.includes('card: "summary_large_image"'), "blog contact metadata must include a large social preview image");
+assert.ok(articlePage.includes('const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261222-signal-ink-2"'), "article OG and X metadata must use the normalized 1200x630 build asset rather than the raw uploaded image");
+assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg?v=20261222-signal-ink-2", width: 1200, height: 630 }]') && contactPage.includes('card: "summary_large_image"'), "blog contact metadata must include a large social preview image");
+assert.ok(listingPage.includes('site.url + "/og/og.jpg?v=20261222-signal-ink-2"') && categoryPage.includes('site.url + "/og/og.jpg?v=20261222-signal-ink-2"'), "blog archive and category fallback OG images must use the refreshed cache-busting version");
 assert.ok(listingPage.includes('locale: blogSettings.default_language === "fa" ? "fa_IR" : "en_US"'), "blog archive Open Graph locale must match its configured content language");
 assert.ok(categoryPage.includes('locale: settings.default_language === "fa" ? "fa_IR" : "en_US"'), "category Open Graph locale must match its configured content language");
 assert.ok(contactPage.includes('locale: "fa_IR"'), "the Persian contact page must declare its Open Graph locale");
@@ -1401,7 +1404,7 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#3949FF"') &&
+assert.ok(blogOgSource.includes('const accent = "#3949FF"') &&
   blogOgSource.includes('fill="#F4F5F7"') &&
   blogOgSource.includes('fill="#171A2B"') &&
   blogOgSource.includes('fill="#D8F36A"'),
