@@ -42,6 +42,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
           <a className="header-cta" href={"mailto:" + site.email}>
             <span>Let&apos;s talk</span>
             <ExtArrow />
