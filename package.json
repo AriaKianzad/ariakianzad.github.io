@@ -25,7 +25,8 @@
     "predev": "npm run assets && node scripts/fetch-blog-content.mjs && node scripts/generate-blog-og.mjs",
     "test:blog": "node scripts/test-blog-contract.mjs",
     "test:blog-titles": "node scripts/test-blog-title-contract.mjs",
-    "test:editor": "node scripts/test-blog-editor-contract.mjs"
+    "test:editor": "node scripts/test-blog-editor-contract.mjs",
+    "test:colors": "node scripts/test-color-system.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
