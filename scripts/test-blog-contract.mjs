@@ -1388,10 +1388,10 @@ for (const token of [
   "--blog-deep:#E9EBF1",
   "--blog-ink:#171A2B",
   "--blog-ink-soft:#41465A",
-  "--blog-muted:#526357",
+  "--blog-muted:#62677A",
   "--blog-accent:#3949FF",
   "--blog-signal:#D8F36A",
-  "--blog-panel-dark:#18241C",
+  "--blog-panel-dark:#171A2B",
 ]) {
   assert.ok(normalizedBlogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
 }
