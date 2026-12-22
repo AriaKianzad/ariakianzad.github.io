@@ -83,7 +83,7 @@ export function initSignalScene(host: HTMLElement) {
   const orbitMaterial = new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.62,
+    opacity: 0.84,
     depthWrite: false,
     blending: THREE.NormalBlending,
   });
@@ -100,7 +100,7 @@ export function initSignalScene(host: HTMLElement) {
   const core = new THREE.Mesh(coreGeometry, coreMaterial);
   orbitSystem.add(core);
 
-  const nodeGeometry = new THREE.SphereGeometry(0.078, 16, 12);
+  const nodeGeometry = new THREE.SphereGeometry(0.095, 16, 12);
   const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const nodes = new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3);
   nodes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
