@@ -841,3 +841,6 @@ body, body * { font-family: Estedad, Tahoma, sans-serif !important; }
 }
 
 :root{--paper:#F4F5F7;--surface:#FCFCFD;--deep:#E9EBF1;--ink:#171A2B;--soft:#41465A;--muted:#62677A;--line:#D9DBE7;--accent:#3949FF;--danger:#B7472E;--green:#287A50}
+
+/* The shared angular brand mark is a square tile, not a circular avatar. */
+.brand-seal{border:0;border-radius:9px;object-fit:contain}
