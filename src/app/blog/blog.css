@@ -4543,3 +4543,118 @@ body:has(.blog-theme) .analytics-preferences:hover {
 .blog-prose .blog-code-block { border-color: #41465A; background: #171A2B; color: #F4F5F7; }
 .blog-prose .blog-code-header { background: #2A2F46; color: #F4F5F7; border-color: rgba(244,245,247,.16); }
 .blog-prose .blog-code-language { color: #D8F36A; }
+
+
+/* Blog refinement — stronger orbital signal, aligned card actions, and intentional dark code surfaces. */
+.blog-theme .blog-intro-visual {
+  opacity: .9;
+  mask-image: radial-gradient(ellipse 86% 92% at 38% 50%, #000 34%, transparent 100%);
+}
+.blog-theme .blog-intro-visual .hero-visual::before {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 34% 46%, rgba(57,73,255,.22), transparent 66%),
+    radial-gradient(ellipse at 48% 58%, rgba(216,243,106,.13), transparent 58%);
+  filter: blur(26px);
+  opacity: .9;
+}
+.blog-theme .blog-intro-visual .signal-canvas {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .blog-theme .blog-intro-visual {
+    opacity: .52;
+    mask-image: radial-gradient(ellipse 94% 88% at 48% 52%, #000 30%, transparent 100%);
+  }
+  .blog-theme .blog-intro-visual .hero-visual::before {
+    opacity: .72;
+    filter: blur(18px);
+  }
+}
+
+/* Keep the reading-time label and continuation link on one shared baseline. */
+.blog-theme .blog-card-copy {
+  flex: 1 1 auto;
+}
+.blog-theme .blog-card-bottom {
+  flex: 0 0 auto;
+  min-height: 40px;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.blog-theme .blog-card-bottom > .blog-reading-time {
+  flex: 0 1 auto;
+  min-width: 0;
+  align-self: center;
+}
+.blog-theme .blog-card-bottom > a {
+  flex: 0 0 auto;
+  align-self: center;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+/* Dark reading mode: separate inline code from the copyable code-block surface. */
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-prose-content code {
+  border: 1px solid rgba(216,243,106,.18);
+  border-radius: 3px;
+  background: #343A52;
+  color: #E5F59A;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-block {
+  border-color: rgba(208,209,219,.24);
+  background: #10121E;
+  color: #F2F0E9;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-header {
+  border-color: rgba(208,209,219,.16);
+  background: #252A40;
+  color: #F2F0E9;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-language {
+  color: #D8F36A;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-copy {
+  border-color: rgba(208,209,219,.34);
+  background: rgba(255,255,255,.035);
+  color: #F2F0E9;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-copy:hover {
+  border-color: #D8F36A;
+  background: rgba(216,243,106,.1);
+  color: #F2F0E9;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-block pre {
+  background: transparent;
+  color: #F2F0E9;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-block pre code,
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-block pre code[class*="language-"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: inherit;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-feedback {
+  color: #D0D1DB;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-feedback.is-manual {
+  color: #F0D7A8;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-manual {
+  border-color: rgba(208,209,219,.16);
+  background: #252A40;
+  color: #F2F0E9;
+}
+.blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-manual textarea {
+  border-color: rgba(208,209,219,.28);
+  background: #151725;
+  color: #F2F0E9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-theme .blog-intro-visual .hero-visual::before {
+    filter: none;
+  }
+}
