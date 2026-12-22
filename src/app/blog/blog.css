@@ -4748,3 +4748,8 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
     transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   }
 }
+
+/* Article pages hide the theme control; keep the remaining brand link at the RTL edge. */
+.blog-theme:has(.blog-article-main) .blog-header-inner {
+  justify-content: flex-end;
+}
