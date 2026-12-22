@@ -624,6 +624,39 @@ html[data-site-theme="dark"] .site-nav__list { background: var(--page); }
 .not-found-main .not-found-primary:hover { border-color: var(--action-hover); background: var(--action-hover); color: var(--on-action); }
 .not-found-main .not-found-secondary:hover { border-color: var(--link-hover); color: var(--link-hover); }
 
+/* High-specificity editorial controls retain the same state and focus contract. */
+.blog-theme a:focus-visible,
+.blog-theme button:focus-visible,
+.blog-theme input:focus-visible,
+.blog-theme select:focus-visible,
+.blog-theme textarea:focus-visible,
+.blog-theme summary:focus-visible,
+.blog-theme [tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--blog-paper);
+}
+.blog-theme .blog-reading-tools button:focus-visible,
+.blog-theme .blog-prose .blog-code-copy:focus-visible,
+.blog-theme .blog-prose .blog-code-manual textarea:focus-visible,
+.blog-theme .blog-toc-desktop > .blog-toc-summary:focus-visible,
+.blog-theme .blog-toc-mobile > summary:focus-visible {
+  outline-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--blog-paper);
+}
+.blog-theme .blog-contact-form :focus-visible {
+  outline-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--blog-paper);
+}
+.blog-theme .blog-footer-kicker { color: var(--footer-link-hover); }
+.blog-theme .blog-footer-main p,
+.blog-theme[data-reader-theme] .blog-footer-main p,
+.blog-theme[data-reader-theme] .blog-footer-bottom { color: var(--footer-muted); }
+.blog-theme[data-reader-theme] .blog-footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
 /* Keep browser UI, form controls and utility surfaces in the active scheme. */
 html[data-site-theme="dark"] .analytics-consent,
 html[data-site-theme="dark"] .analytics-preferences {
