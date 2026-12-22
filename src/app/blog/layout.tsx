@@ -31,6 +31,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       className={"blog-theme theme-" + (settings.background_theme || "paper") + " layout-" + (settings.layout_style || "editorial") + " cards-" + (settings.card_style || "editorial")}
     >
       <style>{themeStyles}</style>
+      <script src="/theme-sync.js" />
       <script src="/admin/config.js" />
       <script src="/blog-ad-click.js" />
       <script src="/blog-listing.js" defer />
