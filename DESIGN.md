@@ -13,10 +13,13 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 | Surface 2 | `#E9EBF1` | `#2E334A` | Hover, grouped and recessed surfaces |
 | Text | `#171A2B` | `#F2F0E9` | Primary content |
 | Text 2 | `#41465A` | `#D0D1DB` | Supporting content |
-| Text 3 | `#62677A` | `#B2B5C4` | Metadata; still AA |
+| Text 3 | `#5D6274` | `#B2B5C4` | Metadata; still AA on raised surfaces |
 | Link | `#2937D6` | `#AAB2FF` | Text links and navigation |
+| Link hover | `#1F2AA8` | `#DCE0FF` | Explicit high-contrast hover state |
+| Link pressed | `#172080` | `#B0B8FF` | Explicit pressed state, including raised controls |
 | Primary action | `#3949FF` | `#D8F36A` | Primary CTA with mode-specific on-color |
 | Focus | `#2937D6` | `#D8F36A` | Keyboard focus indicator |
+| Control border | `#7B8091` | `#7A8098` | Visible boundaries on neutral controls |
 | Footer | `#171A2B` | `#10121E` | Persistent dark structural surface |
 
 ## Article Paper mode
@@ -25,8 +28,11 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 - Paper remains an article-only reading preference. Outside articles it maps to the shared Light mode.
 
 ## Semantic states
-- Every interactive control defines default, hover, pressed, focus-visible and disabled states.
+- Every interactive control defines default, hover, pressed, focus-visible and disabled states, including the header CTA and footer/social links.
 - Hover/pressed colors are explicit tokens; opacity and filters are not used to simulate disabled or hover states.
+- Neutral controls use a mode-aware surface ramp; link and action colors retain their own text/fill pairings in every state.
+- Status roles include semantic text, on-color, tinted surface and border tokens for danger, success, warning and information.
+- Browser details are themed too: text selection, caret, native scrollbars, form accent color and focus rings.
 - Primary actions use `--action` / `--on-action`; secondary controls remain neutral.
 - Danger, success, warning and info are independent semantic colors, never borrowed from the brand accent.
 - Footer links use a dedicated high-contrast link pair; hover uses the lime signal.
@@ -37,7 +43,7 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 - Normal text and links: WCAG AA 4.5:1 minimum.
 - Control boundaries and focus indicators: 3:1 minimum against adjacent surfaces.
 - Status colors always have a text label; color alone never communicates state.
-- `npm run test:colors` checks both theme palettes and their text, action, status, border and focus contrast pairs.
+- `npm run test:colors` checks Light, Dark and Paper text/link contrast on page, card, hover and recessed surfaces; control states; action/status pairings; footer links; borders; focus; and theme-toggle icons.
 - Responsive layout, focus visibility, reduced motion and 44px touch targets remain part of the production gate.
 
 ## Typography and geometry
