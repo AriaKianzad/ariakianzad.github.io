@@ -18,6 +18,7 @@ function readTheme(): Theme {
 function persistTheme(theme: Theme) {
   document.documentElement.dataset.siteTheme = theme;
   document.documentElement.style.colorScheme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#151725" : "#F4F5F7");
   try {
     window.localStorage.setItem(SITE_THEME_KEY, theme);
     const current = JSON.parse(window.localStorage.getItem(READING_KEY) || "{}");
