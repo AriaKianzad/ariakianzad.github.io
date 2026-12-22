@@ -846,7 +846,7 @@ html[data-site-theme="light"] .blog-theme { color-scheme: light; }
   border-bottom-color: var(--panel-line);
   background: var(--surface);
 }
-.blog-theme .blog-prose .blog-code-language { color: var(--footer-link-hover); }
+.blog-theme .blog-prose .blog-code-language { color: var(--blog-accent); }
 .blog-theme .blog-search input::placeholder { color: var(--blog-muted); opacity: 1; }
 .blog-theme .blog-article-title-highlight {
   color: var(--blog-ink);
