@@ -91,7 +91,7 @@ export function initSignalScene(host: HTMLElement) {
   orbitSystem.add(orbitLines);
 
   // A quiet, pearl-like anchor keeps the moving paths visually coherent.
-  const coreGeometry = new THREE.SphereGeometry(0.34, 32, 24);
+  const coreGeometry = new THREE.SphereGeometry(0.31, 32, 24);
   const coreMaterial = new THREE.MeshStandardMaterial({
     color: "#DDE8DD",
     metalness: 0.48,
