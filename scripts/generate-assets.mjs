@@ -54,18 +54,18 @@ console.log("wght axis and Latin coverage verified; generating assets");
 /* ------------------------------------------------------------------ */
 
 const iconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
-<rect x="16" y="16" width="480" height="480" rx="112" fill="${PLUM}"/>
-<g fill="none" stroke="${MARK}" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter">
-  <path d="M104 358 180 154 256 358"/>
-  <path d="M132 284H228"/>
-  <path d="M320 154V358"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="${PLUM}"/>
+  <g fill="none" stroke="${MARK}" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M104 358 180 154 256 358"/>
+    <path d="M132 284H228"/>
+    <path d="M320 154V358"/>
   <path d="M320 256 414 154"/>
   <path d="M320 256 414 358"/>
-</g>
-<path d="M388 108H428V148H388Z" fill="${BRASS}"/>
+  </g>
+  <path d="M388 108H428V148H388Z" fill="${BRASS}"/>
 </svg>`;
 
-const vectorIcon = iconSvg(512);
+const vectorIcon = iconSvg(512) + "\n";
 writeFileSync(join(ROOT, "public", "favicon.svg"), vectorIcon, "utf8");
 await sharp(Buffer.from(vectorIcon)).png().toFile(join(ROOT, "src", "app", "icon.png"));
 await sharp(Buffer.from(iconSvg(180))).png().toFile(join(ROOT, "src", "app", "apple-icon.png"));
