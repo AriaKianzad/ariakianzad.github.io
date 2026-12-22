@@ -705,6 +705,33 @@ html[data-site-theme="dark"] .blog-theme:not([data-reader-theme]) {
 .not-found-main .not-found-primary:hover { border-color: var(--action-hover); background: var(--action-hover); color: var(--on-action); }
 .not-found-main .not-found-secondary:hover { border-color: var(--link-hover); color: var(--link-hover); }
 
+/* Legacy blog selectors with higher specificity are deliberately normalized here. */
+.blog-theme .blog-toc a:hover,
+.blog-theme .blog-toc-mobile a:hover {
+  color: var(--blog-accent-soft);
+}
+.blog-theme .blog-toc-desktop > .blog-toc-summary:hover,
+.blog-theme .blog-toc-mobile > summary:hover {
+  background: var(--blog-deep);
+  color: var(--blog-accent-soft);
+}
+.blog-theme .blog-article-main[data-reader-theme="dark"] .blog-prose .blog-code-copy:hover {
+  border-color: var(--blog-accent);
+  background: var(--blog-deep);
+  color: var(--blog-accent-soft);
+}
+body:has(.blog-theme) .analytics-consent__accept:hover {
+  border-color: var(--action-hover);
+  background: var(--action-hover);
+  color: var(--on-action);
+}
+body:has(.blog-theme) .analytics-consent__reject:hover,
+body:has(.blog-theme) .analytics-preferences:hover {
+  border-color: var(--link);
+  background: var(--control-hover);
+  color: var(--link-hover);
+}
+
 /* High-specificity editorial controls retain the same state and focus contract. */
 .blog-theme a:focus-visible,
 .blog-theme button:focus-visible,
