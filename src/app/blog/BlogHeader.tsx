@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getBlogSettings } from "@/lib/blog-data";
 import { socials, type SocialId } from "@/lib/site";
 import { SocialIcon } from "@/components/icons";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 function BlogSocialIcon({ id }: { id: SocialId }) {
   if (id !== "telegram") return <SocialIcon id={id} />;
@@ -38,6 +39,7 @@ export function BlogHeader() {
             <img className="blog-brand-mark" src="/favicon.svg?v=20261222-1" alt="لوگوی آریا کیانزاد" width="38" height="38" decoding="async" />
             <span>آریا کیانزاد</span>
           </Link>
+          <ThemeToggle />
           <Link className="blog-back-link" href="/">
             وب‌سایت اصلی <span aria-hidden="true">↗</span>
           </Link>
