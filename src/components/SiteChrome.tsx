@@ -24,7 +24,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             <img className="wordmark__mark" src="/favicon.svg?v=20261222-1" alt="لوگوی آریا کیانزاد" lang="fa" width="42" height="42" decoding="async" />
             <span className="wordmark__copy">
               <strong>Aria Kianzad</strong>
-              <small>Brand strategy / Positioning / Communication</small>
             </span>
           </a>
           <nav className="site-nav" aria-label="Primary" data-nav>

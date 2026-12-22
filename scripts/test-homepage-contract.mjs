@@ -136,6 +136,8 @@ assert.ok(siteChrome.includes('src="/favicon.svg?v=20261222-1"') && siteChrome.i
   siteChrome.includes('<strong>Aria Kianzad</strong>') &&
   !siteChrome.includes('className="wordmark__mark" aria-hidden="true">AK'),
   "the portfolio header must render the original logo as an image while keeping the brand name as real text");
+assert.ok(!siteChrome.includes("Brand strategy / Positioning / Communication"),
+  "the portfolio header wordmark must show only the brand name, without the descriptor line");
 assert.ok(bookPage.includes('class="brand-mark" src="/favicon.svg?v=20261222-1" alt="لوگوی آریا کیانزاد"') &&
   !bookPage.includes('<svg class="brand-mark"') &&
   !bookPage.includes('>م</text>'),
