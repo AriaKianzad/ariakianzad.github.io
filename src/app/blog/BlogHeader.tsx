@@ -40,9 +40,6 @@ export function BlogHeader() {
             <span>آریا کیانزاد</span>
           </Link>
           <ThemeToggle />
-          <Link className="blog-back-link" href="/">
-            وب‌سایت اصلی <span aria-hidden="true">↗</span>
-          </Link>
         </div>
       </header>
     </>
