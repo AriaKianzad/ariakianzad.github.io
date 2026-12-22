@@ -23,7 +23,7 @@ const failures = [];
 
 for (const token of [
   "--light-hero-orbit-primary: #2937D6",
-  "--light-hero-orbit-secondary: #A8C82A",
+  "--light-hero-orbit-secondary: #718F00",
   "--light-hero-orbit-tertiary: #E45436",
   "--dark-hero-orbit-primary: #AAB2FF",
   "--dark-hero-orbit-secondary: #D8F36A",
