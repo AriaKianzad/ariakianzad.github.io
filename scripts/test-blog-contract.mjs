@@ -1065,10 +1065,10 @@ assert.ok(blogCss.includes(".blog-theme .blog-intro.blog-container") && blogCss.
 const thoughtfulOrbitBlogHero = blogCss.slice(blogCss.lastIndexOf("/* Thoughtful Orbit —"));
 assert.ok(thoughtfulOrbitBlogHero.includes("direction: ltr;") && thoughtfulOrbitBlogHero.includes("margin-left: auto;") && thoughtfulOrbitBlogHero.includes("direction: rtl;") && thoughtfulOrbitBlogHero.includes("text-align: right;"), "blog hero copy must be explicitly anchored to the right while keeping Persian text direction and alignment");
 assert.ok(signalScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") && signalScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") && signalScene.includes("new THREE.SphereGeometry(0.31, 32, 24)") && signalScene.includes("const horizontalProgress = THREE.MathUtils.clamp((aspect - 0.8) / 0.9, 0, 1)") && !signalScene.includes("pointermove"), "the blog and homepage must share the same responsive, non-interactive Thoughtful Orbit scene");
-assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#A97F62")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
+assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#D8F36A")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
-assert.ok(publicHeader.includes('src="/favicon.svg?v=20261128-1"') &&
+assert.ok(publicHeader.includes('src="/favicon.svg?v=20261222-1"') &&
   publicHeader.includes('className="blog-brand-mark"') &&
   !publicHeader.includes("<text") &&
   publicHeader.includes('<span>آریا کیانزاد</span>'),
@@ -1076,7 +1076,7 @@ assert.ok(publicHeader.includes('src="/favicon.svg?v=20261128-1"') &&
 assert.ok(blogCss.includes(".blog-theme .blog-header-blog-link {") && blogCss.includes('grid-template-areas:"visual copy"') && blogCss.includes("position:absolute;"), "blog header and hero must retain their desktop/mobile layout contracts");
 assert.ok(listingPage.includes("blog-intro-description") && listingPage.includes("settings.description"), "blog homepage must show the configured homepage description separately from its SEO description");
 assert.ok(blogCss.includes(".blog-theme .blog-intro > .blog-intro-description") && blogCss.includes("grid-column:1 / -1") && blogCss.includes("max-width:none"), "homepage description must have a full-width responsive row on mobile and desktop");
-assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261128-1"') && blogLayout.includes('themeColor: "#F4F6F3"'), "blog must use the shared favicon and the Almanac browser theme colour");
+assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261222-1"') && blogLayout.includes('themeColor: "#F4F5F7"'), "blog must use the shared favicon and the Almanac browser theme colour");
 assert.ok(blogLayout.includes('lang={language}') && blogLayout.includes('dir={direction}'), "the blog shell must declare its active language and direction for all nested content");
 assert.ok(publicHeader.includes('className="blog-skip-link" href="#main"') && blogChromeCss.includes(".blog-skip-link:focus-visible"), "blog header must provide keyboard-visible skip navigation");
 assert.ok((listingPage.match(/<main id="main"/g)||[]).length===1 && (articlePage.match(/<main id="main"/g)||[]).length===2 && (categoryPage.match(/<main id="main"/g)||[]).length===2 && contactPage.includes('<main id="main"') && blogNotFound.includes('<main id="main"') && notFoundContent.includes('<main id="main"'), "all public blog routes and blog 404 states must provide a main landmark target");
@@ -1376,21 +1376,21 @@ assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes
 
 
 
-// The public blog uses the shared Conservatory palette and three explicit reader variants.
+// The public blog uses the shared Signal / Ink palette and three explicit reader variants.
 const normalizedBlogVantageCss = blogVantageCss.replace(/:\s+/g, ":");
 const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("src/app/robots.ts"),
   read("scripts/generate-blog-og.mjs"),
 ]);
 for (const token of [
-  "--blog-paper:#F4F6F3",
-  "--blog-surface:#FFFFFF",
-  "--blog-deep:#E8EEE8",
-  "--blog-ink:#1D2A21",
-  "--blog-ink-soft:#435247",
+  "--blog-paper:#F4F5F7",
+  "--blog-surface:#FCFCFD",
+  "--blog-deep:#E9EBF1",
+  "--blog-ink:#171A2B",
+  "--blog-ink-soft:#41465A",
   "--blog-muted:#526357",
-  "--blog-accent:#293D25",
-  "--blog-signal:#A97F62",
+  "--blog-accent:#3949FF",
+  "--blog-signal:#D8F36A",
   "--blog-panel-dark:#18241C",
 ]) {
   assert.ok(normalizedBlogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
@@ -1401,11 +1401,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#293D25"') &&
-  blogOgSource.includes('fill="#F4F6F3"') &&
-  blogOgSource.includes('fill="#1D2A21"') &&
-  blogOgSource.includes('fill="#A97F62"'),
-  "fallback blog social previews must use the Conservatory paper, forest and clay palette");
+assert.ok(blogOgSource.includes('const accent="#3949FF"') &&
+  blogOgSource.includes('fill="#F4F5F7"') &&
+  blogOgSource.includes('fill="#171A2B"') &&
+  blogOgSource.includes('fill="#D8F36A"'),
+  "fallback blog social previews must use the Signal / Ink paper, cobalt and lime palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
