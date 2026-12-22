@@ -54,15 +54,15 @@ console.log("wght axis and Latin coverage verified; generating assets");
 /* ------------------------------------------------------------------ */
 
 const iconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
-<rect x="16" y="16" width="480" height="480" rx="132" fill="${PLUM}"/>
-<g fill="none" stroke="${MARK}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M108 356 181 155 Q188 136 196 155 L270 356"/>
-  <path d="M137 287H250"/>
-  <path d="M313 155V356"/>
-  <path d="M313 267 402 155"/>
-  <path d="M313 267 404 356"/>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="${PLUM}"/>
+<g fill="none" stroke="${MARK}" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter">
+  <path d="M104 358 180 154 256 358"/>
+  <path d="M132 284H228"/>
+  <path d="M320 154V358"/>
+  <path d="M320 256 414 154"/>
+  <path d="M320 256 414 358"/>
 </g>
-<circle cx="416" cy="110" r="26" fill="${BRASS}"/>
+<path d="M388 108H428V148H388Z" fill="${BRASS}"/>
 </svg>`;
 
 const vectorIcon = iconSvg(512);
