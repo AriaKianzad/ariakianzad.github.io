@@ -4658,3 +4658,18 @@ body:has(.blog-theme) .analytics-preferences:hover {
     filter: none;
   }
 }
+
+
+/* Equal-height listing cards keep their metadata row anchored to one baseline. */
+.blog-theme .blog-card:not(.blog-card-featured) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.blog-theme .blog-card:not(.blog-card-featured) > .blog-card-image {
+  flex: 0 0 auto;
+}
+.blog-theme .blog-card:not(.blog-card-featured) > .blog-card-copy {
+  flex: 1 1 auto;
+  width: 100%;
+}
