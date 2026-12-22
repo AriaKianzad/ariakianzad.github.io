@@ -243,6 +243,9 @@ for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
     html.includes('href="/apple-icon.png'),
     "the shared favicon set must be used in every standalone page");
 }
+assert.ok(adminDashboard.includes('class="brand-mark" src="/favicon.svg?v=20261222-1"') &&
+  adminBlogDashboard.includes('src="/favicon.svg?v=20261222-1"'),
+  "both private dashboard headers must use the shared angular AK brand mark");
 assert.ok(metadata.includes('url: "/favicon.svg?v=20261222-1"') &&
   blogLayout.includes('url: "/favicon.svg?v=20261222-1"'),
   "Next.js metadata must use the shared vector favicon on the homepage and blog");
