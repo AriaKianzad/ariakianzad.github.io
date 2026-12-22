@@ -150,7 +150,7 @@ assert.match(blogAdmin, /function validatePublishedImageAlts\(/,
   "the trusted blog-admin function must validate published hero and inline image alt text");
 assert.match(blogAdmin, /validatePublishedImageAlts\(current\)/,
   "the publish action must enforce image alt validation on the server");
-assert.match(blogAdmin, /hexColor\(input\.accent_color, "#293D25"\)/,
+assert.match(blogAdmin, /hexColor\(input\.accent_color, "#3949FF"\)/,
   "blog-admin must use the current site accent as its settings fallback");
 
 assert.ok(clientConfig.includes("https://bkohdqwecnvbmeaiuyyx.supabase.co"),
