@@ -27,46 +27,6 @@
   onScroll();
 
   /* ------------------------------------------------------------------
-     Menu: a full-screen list on small screens, toggled by a labelled
-     button. Escape, outside navigation, and link taps all close it.
-     ------------------------------------------------------------------ */
-  const nav = doc.querySelector("[data-nav]");
-  const btn = doc.querySelector("[data-menu-btn]");
-  const desktop = window.matchMedia("(min-width: 900px)");
-
-  const closeMenu = () => {
-    if (!nav || !btn) return;
-    nav.removeAttribute("data-open");
-    btn.setAttribute("aria-expanded", "false");
-  };
-  const openMenu = () => {
-    if (!nav || !btn) return;
-    nav.setAttribute("data-open", "");
-    btn.setAttribute("aria-expanded", "true");
-    const first = nav.querySelector(".site-nav__link");
-    if (first) first.focus({ preventScroll: true });
-  };
-
-  if (btn && nav) {
-    btn.addEventListener("click", () => {
-      if (nav.hasAttribute("data-open")) closeMenu();
-      else openMenu();
-    });
-    doc.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && nav.hasAttribute("data-open")) {
-        closeMenu();
-        btn.focus();
-      }
-    });
-    nav.addEventListener("click", (event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest("a")) closeMenu();
-    });
-    const onDesktop = () => { if (desktop.matches) closeMenu(); };
-    if (typeof desktop.addEventListener === "function") desktop.addEventListener("change", onDesktop);
-  }
-
-  /* ------------------------------------------------------------------
      Scroll spy: mark the nav link of the section near the viewport band.
      ------------------------------------------------------------------ */
   const links = Array.from(doc.querySelectorAll("[data-nav-link]"));

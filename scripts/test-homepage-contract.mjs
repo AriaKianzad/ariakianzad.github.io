@@ -487,17 +487,12 @@ assert.ok(sections.includes("@media (max-width: 760px)"), "tablet/mobile respons
 assert.ok(sections.includes("@media (max-width: 480px)"), "small phone responsive breakpoint missing");
 assert.ok(chrome.includes("html:not([data-js]) .site-nav__list"), "navigation needs a no-JavaScript fallback");
 const mobileNavigation = chrome.split("@media (max-width: 780px)")[1]?.split("@media (max-width: 480px)")[0] ?? "";
-assert.ok(mobileNavigation.includes("position: absolute;") && mobileNavigation.includes("top: 100%;"),
-  "mobile menu must open beneath the sticky header rather than inside its backdrop-filter containing block");
-assert.ok(mobileNavigation.includes("height: calc(100dvh - var(--header-h));") && mobileNavigation.includes("overflow-y: auto;"),
-  "mobile menu must use the available dynamic viewport height and remain scrollable");
-assert.ok(mobileNavigation.includes(".header-cta {") && mobileNavigation.includes("display: none;"),
-  "the Let's talk header action must be hidden at the mobile breakpoint");
-const narrowHeader = chrome.split("@media (max-width: 480px)")[1]?.split("@media (max-width: 360px)")[0] ?? "";
-assert.ok(narrowHeader.includes(".wordmark__copy small {\n    display: none;"),
-  "small screens must retain the compact wordmark lockup");
-assert.ok(ui.includes("first.focus({ preventScroll: true })"),
-  "opening the mobile menu must not scroll the page behind its overlay");
+assert.match(mobileNavigation, /\.site-nav\s*\{\s*display:\s*none;/,
+  "the homepage mobile header must not render a menu button or collapsed navigation");
+assert.ok(!siteChrome.includes('className="menu-btn"') && !ui.includes("[data-menu-btn]"),
+  "the mobile menu trigger and its obsolete interaction controller must be removed");
+assert.match(blogVantageStyles, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.blog-back-link\s*\{\s*display:\s*none;/,
+  "the main-website link must be absent from the blog mobile header");
 assert.ok(sections.includes(".expertise-card__graphic {\n  position: relative;\n  display: grid;\n  height: 190px;") &&
   sections.includes("margin-block: 0.7rem 1.3rem;\n  overflow: visible;"),
   "expertise card diagrams must have enough visible space for hover transforms");

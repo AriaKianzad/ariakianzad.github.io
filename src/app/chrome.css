@@ -306,7 +306,7 @@ nav[data-open] .menu-btn__icon::after {
     white-space: nowrap;
 }
   .site-nav {
-    flex: 0 0 auto;
+    display: none;
 }
   .header-cta {
     display: none;
