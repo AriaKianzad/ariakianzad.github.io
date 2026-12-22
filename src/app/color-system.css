@@ -276,9 +276,9 @@ body { color-scheme: inherit; }
 :where(.header-cta, .menu-btn, .analytics-consent__reject, .analytics-preferences,
   .copy-btn, .blog-back-link, .blog-load-more button, .blog-share-copy,
   .blog-reading-tools button, .blog-prose .blog-code-copy, .blog-category-filters button):hover:not(:disabled) {
-  border-color: var(--border-control);
+  border-color: var(--link);
   background: var(--control-hover);
-  color: var(--text);
+  color: var(--link-hover);
 }
 :where(.header-cta, .menu-btn, .analytics-consent__reject, .analytics-preferences,
   .copy-btn, .blog-back-link, .blog-load-more button, .blog-share-copy,
@@ -312,9 +312,9 @@ body { color-scheme: inherit; }
   color: var(--text);
 }
 .header-cta:hover {
-  border-color: var(--border-control);
+  border-color: var(--link);
   background: var(--control-hover);
-  color: var(--text);
+  color: var(--link-hover);
 }
 .header-cta svg { color: var(--link); }
 .menu-btn { border-color: var(--border-control); background: var(--control); color: var(--text); }
@@ -432,9 +432,9 @@ html[data-site-theme="dark"] .site-nav__list { background: var(--page); }
 .analytics-consent__copy p { color: var(--text-2); }
 .analytics-consent__reject:hover,
 .analytics-preferences:hover {
-  border-color: var(--border-control);
+  border-color: var(--link);
   background: var(--control-hover);
-  color: var(--text);
+  color: var(--link-hover);
 }
 .analytics-preferences { box-shadow: 0 8px 28px rgba(0,0,0,.12); }
 .not-found-main { background: var(--page); color: var(--text); }
@@ -571,7 +571,10 @@ html[data-site-theme="dark"] .blog-theme:not([data-reader-theme]) {
 .blog-back-link,
 .blog-footer-links a { color: var(--blog-ink-soft); }
 .blog-theme .blog-header-nav a:hover,
-.blog-theme .blog-back-link:hover,
+.blog-theme .blog-back-link:hover {
+  border-color: var(--blog-accent);
+  color: var(--blog-accent-soft);
+}
 .blog-theme .blog-footer-links a:hover,
 .blog-theme .blog-header-blog-link:hover { color: var(--blog-accent-soft); }
 .blog-card {
@@ -596,9 +599,13 @@ html[data-site-theme="dark"] .blog-theme:not([data-reader-theme]) {
   background: var(--blog-surface);
   color: var(--blog-ink-soft);
 }
-.blog-category-filters button:hover,
+.blog-category-filters button:hover {
+  border-color: var(--blog-accent);
+  background: var(--blog-deep);
+  color: var(--blog-accent-soft);
+}
 .blog-category-filters button.active {
-  border-color: var(--blog-line-strong);
+  border-color: var(--blog-accent);
   background: var(--blog-deep);
   color: var(--blog-ink);
 }
@@ -616,7 +623,7 @@ html[data-site-theme="dark"] .blog-theme:not([data-reader-theme]) {
 .blog-theme .blog-prose .blog-code-copy:hover {
   border-color: var(--blog-accent);
   background: var(--blog-deep);
-  color: var(--blog-ink);
+  color: var(--blog-accent-soft);
 }
 .blog-reading-tools button:disabled,
 .blog-contact-submit:disabled {
@@ -690,10 +697,10 @@ html[data-site-theme="dark"] .blog-theme:not([data-reader-theme]) {
 .blog-theme .blog-article-main[data-reader-theme] .blog-prose a:hover,
 .blog-theme .blog-article-main[data-reader-theme] .blog-breadcrumbs a:hover,
 .blog-theme .blog-article-main[data-reader-theme] .blog-toc a:hover { color: var(--blog-accent-soft); }
-.blog-theme .blog-category-filters button:hover,
-.blog-theme .blog-category-filters button.active { border-color: var(--blog-line-strong); background: var(--blog-deep); color: var(--blog-ink); }
+.blog-theme .blog-category-filters button:hover { border-color: var(--blog-accent); background: var(--blog-deep); color: var(--blog-accent-soft); }
+.blog-theme .blog-category-filters button.active { border-color: var(--blog-accent); background: var(--blog-deep); color: var(--blog-ink); }
 .blog-theme .blog-reading-tools button:hover:not(:disabled),
-.blog-theme .blog-prose .blog-code-copy:hover { border-color: var(--blog-accent); background: var(--blog-deep); color: var(--blog-ink); }
+.blog-theme .blog-prose .blog-code-copy:hover { border-color: var(--blog-accent); background: var(--blog-deep); color: var(--blog-accent-soft); }
 .not-found-main .not-found-back:hover { color: var(--link-hover); }
 .not-found-main .not-found-primary:hover { border-color: var(--action-hover); background: var(--action-hover); color: var(--on-action); }
 .not-found-main .not-found-secondary:hover { border-color: var(--link-hover); color: var(--link-hover); }
