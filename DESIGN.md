@@ -44,6 +44,6 @@ All three modes retain the same type scale, article measure, font-size control, 
 The shared AK monogram remains recognizable but is redrawn with a more angular, less ornamental stroke. The tile is ink, the letterforms are cool off-white, and the lime corner marker acts as the single distinctive accent. The same vector source drives the browser favicon, Apple icon rasterization and both public headers.
 
 ## Deliberate exceptions
-- Three.js orbit animation retains motion as a brand signature, with a reduced-motion static render.
+- Three.js orbit animation retains motion as a brand signature, with a reduced-motion static render. A restrained edge scrim remains behind hero copy solely to preserve text legibility.
 - Article reading controls remain visible because they change text size and reading surface.
 - Blog and portfolio retain distinct headers/footers because they serve different information architectures.
