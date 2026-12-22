@@ -65,6 +65,9 @@ jobs:
       - name: Test homepage design and content contract
         run: npm run test:homepage
 
+      - name: Test shared light and dark color contrast
+        run: npm run test:colors
+
       - name: Test Supabase security contract
         run: npm run test:supabase
 
