@@ -487,12 +487,11 @@ assert.ok(sections.includes("@media (max-width: 760px)"), "tablet/mobile respons
 assert.ok(sections.includes("@media (max-width: 480px)"), "small phone responsive breakpoint missing");
 assert.ok(chrome.includes("html:not([data-js]) .site-nav__list"), "navigation needs a no-JavaScript fallback");
 const mobileNavigation = chrome.split("@media (max-width: 780px)")[1]?.split("@media (max-width: 480px)")[0] ?? "";
-assert.ok(mobileNavigation.includes(".site-nav {\n    display: none;"),
+assert.match(mobileNavigation, /\.site-nav\s*\{\s*display:\s*none;/,
   "the homepage mobile header must not render a menu button or collapsed navigation");
 assert.ok(!siteChrome.includes('className="menu-btn"') && !ui.includes("[data-menu-btn]"),
   "the mobile menu trigger and its obsolete interaction controller must be removed");
-assert.ok(blogVantageStyles.includes("@media(max-width:720px)") &&
-  blogVantageStyles.includes(".blog-back-link {\n    display: none;"),
+assert.match(blogVantageStyles, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.blog-back-link\s*\{\s*display:\s*none;/,
   "the main-website link must be absent from the blog mobile header");
 assert.ok(sections.includes(".expertise-card__graphic {\n  position: relative;\n  display: grid;\n  height: 190px;") &&
   sections.includes("margin-block: 0.7rem 1.3rem;\n  overflow: visible;"),
