@@ -157,7 +157,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <>
       <BlogHeader />
       <style>{articleStyles}</style>
-      <main id="main" tabIndex={-1} className="blog-article-main" lang={language} dir={direction} data-reader-theme="light" data-reader-font-scale="1.00">
+      <main id="main" tabIndex={-1} className="blog-article-main" lang={language} dir={direction} data-reader-font-scale="1.00">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
         {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} /> : null}
         {settings.breadcrumbs_enabled ? (
