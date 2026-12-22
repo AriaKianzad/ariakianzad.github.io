@@ -13,7 +13,7 @@
   --light-selected: #E8EAFF;
   --light-text: #171A2B;
   --light-text-2: #41465A;
-  --light-text-3: #62677A;
+  --light-text-3: #5D6274;
   --light-text-disabled: #858A9B;
   --light-line: #D9DCE4;
   --light-line-strong: #B7BBC8;
@@ -57,7 +57,7 @@
   --dark-text-disabled: #A7ACBD;
   --dark-line: #42475B;
   --dark-line-strong: #747A92;
-  --dark-border-control: #747A92;
+  --dark-border-control: #7A8098;
   --dark-focus: #D8F36A;
   --dark-link: #AAB2FF;
   --dark-link-hover: #DCE0FF;
@@ -91,7 +91,7 @@
   --paper-surface-2: #E4E7ED;
   --paper-text: #202437;
   --paper-text-2: #454B60;
-  --paper-text-3: #626A7C;
+  --paper-text-3: #5D6577;
   --paper-line: #D2D7E1;
   --paper-line-strong: #7B8293;
   --paper-link: #3542D8;
