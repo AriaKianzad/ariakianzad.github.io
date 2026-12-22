@@ -3,7 +3,7 @@ import { estedad, geistMono } from "./fonts";
 import { rootMetadata, socialImage } from "@/lib/metadata";
 import { site, socials, knowsAbout, rexo } from "@/lib/site";
 import { SiteChrome } from "@/components/SiteChrome";
-/* Base primitives → shared structure → retained page rules → Conservatory editorial system. */
+/* Base primitives → shared structure → retained page rules → Signal / Ink editorial system. */
 import "./globals.css";
 import "./chrome.css";
 import "./sections.css";
@@ -11,7 +11,7 @@ import "./sections.css";
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#F4F6F3",
+  themeColor: "#F4F5F7",
   colorScheme: "light",
 };
 

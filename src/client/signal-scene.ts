@@ -48,9 +48,9 @@ export function initSignalScene(host: HTMLElement) {
   // the entire orbital structure to a single draw call.
   const segmentsPerOrbit = 180;
   const orbitRadii = [
-    { x: 2.08, y: 1.05, tilt: new THREE.Euler(1.08, 0.12, -0.34), color: new THREE.Color("#4A91BF") },
-    { x: 1.78, y: 1.34, tilt: new THREE.Euler(0.52, 0.92, 0.18), color: new THREE.Color("#A97F62") },
-    { x: 1.48, y: 1.72, tilt: new THREE.Euler(1.38, -0.58, 0.62), color: new THREE.Color("#D5E1D6") },
+    { x: 2.08, y: 1.05, tilt: new THREE.Euler(1.08, 0.12, -0.34), color: new THREE.Color("#3949FF") },
+    { x: 1.78, y: 1.34, tilt: new THREE.Euler(0.52, 0.92, 0.18), color: new THREE.Color("#D8F36A") },
+    { x: 1.48, y: 1.72, tilt: new THREE.Euler(1.38, -0.58, 0.62), color: new THREE.Color("#D9DBE7") },
   ];
   const segmentCount = segmentsPerOrbit * orbitRadii.length;
   const orbitPositions = new Float32Array(segmentCount * 2 * 3);
@@ -105,9 +105,9 @@ export function initSignalScene(host: HTMLElement) {
   const nodes = new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3);
   nodes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const nodeColors = [
-    new THREE.Color("#A97F62"),
-    new THREE.Color("#4A91BF"),
-    new THREE.Color("#DDE8DD"),
+    new THREE.Color("#D8F36A"),
+    new THREE.Color("#3949FF"),
+    new THREE.Color("#F06445"),
   ];
   nodeColors.forEach((color, index) => nodes.setColorAt(index, color));
   if (nodes.instanceColor) nodes.instanceColor.needsUpdate = true;

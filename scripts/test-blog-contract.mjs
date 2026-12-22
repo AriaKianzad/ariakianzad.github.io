@@ -1065,10 +1065,10 @@ assert.ok(blogCss.includes(".blog-theme .blog-intro.blog-container") && blogCss.
 const thoughtfulOrbitBlogHero = blogCss.slice(blogCss.lastIndexOf("/* Thoughtful Orbit —"));
 assert.ok(thoughtfulOrbitBlogHero.includes("direction: ltr;") && thoughtfulOrbitBlogHero.includes("margin-left: auto;") && thoughtfulOrbitBlogHero.includes("direction: rtl;") && thoughtfulOrbitBlogHero.includes("text-align: right;"), "blog hero copy must be explicitly anchored to the right while keeping Persian text direction and alignment");
 assert.ok(signalScene.includes("new THREE.LineSegments(orbitGeometry, orbitMaterial)") && signalScene.includes("new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3)") && signalScene.includes("new THREE.SphereGeometry(0.31, 32, 24)") && signalScene.includes("const horizontalProgress = THREE.MathUtils.clamp((aspect - 0.8) / 0.9, 0, 1)") && !signalScene.includes("pointermove"), "the blog and homepage must share the same responsive, non-interactive Thoughtful Orbit scene");
-assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#A97F62")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
+assert.ok(heroVisualComponent.includes("data-hero-visual") && signalScene.includes('new THREE.Color("#D8F36A")') && !signalScene.includes('getPropertyValue("--blog-accent")'), "shared hero scene must use the homepage palette consistently on the blog");
 assert.ok(heroBootstrap.includes("MutationObserver") && heroBootstrap.includes("syncRoots"), "hero scene must initialize after client-side route changes");
 assert.ok(publicHeader.includes("<span>آریا کیانزاد</span>"), "blog header brand must show the author's name");
-assert.ok(publicHeader.includes('src="/favicon.svg?v=20261128-1"') &&
+assert.ok(publicHeader.includes('src="/favicon.svg?v=20261222-1"') &&
   publicHeader.includes('className="blog-brand-mark"') &&
   !publicHeader.includes("<text") &&
   publicHeader.includes('<span>آریا کیانزاد</span>'),
@@ -1076,7 +1076,7 @@ assert.ok(publicHeader.includes('src="/favicon.svg?v=20261128-1"') &&
 assert.ok(blogCss.includes(".blog-theme .blog-header-blog-link {") && blogCss.includes('grid-template-areas:"visual copy"') && blogCss.includes("position:absolute;"), "blog header and hero must retain their desktop/mobile layout contracts");
 assert.ok(listingPage.includes("blog-intro-description") && listingPage.includes("settings.description"), "blog homepage must show the configured homepage description separately from its SEO description");
 assert.ok(blogCss.includes(".blog-theme .blog-intro > .blog-intro-description") && blogCss.includes("grid-column:1 / -1") && blogCss.includes("max-width:none"), "homepage description must have a full-width responsive row on mobile and desktop");
-assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261128-1"') && blogLayout.includes('themeColor: "#F4F6F3"'), "blog must use the shared favicon and the Almanac browser theme colour");
+assert.ok(blogLayout.includes('url: "/favicon.svg?v=20261222-1"') && blogLayout.includes('themeColor: "#F4F5F7"'), "blog must use the shared favicon and the Almanac browser theme colour");
 assert.ok(blogLayout.includes('lang={language}') && blogLayout.includes('dir={direction}'), "the blog shell must declare its active language and direction for all nested content");
 assert.ok(publicHeader.includes('className="blog-skip-link" href="#main"') && blogChromeCss.includes(".blog-skip-link:focus-visible"), "blog header must provide keyboard-visible skip navigation");
 assert.ok((listingPage.match(/<main id="main"/g)||[]).length===1 && (articlePage.match(/<main id="main"/g)||[]).length===2 && (categoryPage.match(/<main id="main"/g)||[]).length===2 && contactPage.includes('<main id="main"') && blogNotFound.includes('<main id="main"') && notFoundContent.includes('<main id="main"'), "all public blog routes and blog 404 states must provide a main landmark target");
@@ -1253,7 +1253,7 @@ assert.ok(adminApp.includes('relation="follow"') && adminApp.includes('"data-lin
 assert.ok(!adminApp.slice(adminApp.indexOf("function clipboardHeadingLevel"),adminApp.indexOf("function cleanClipboardNode")).includes('querySelectorAll?.("[style]")'), "Google Docs heading detection must not promote an entire paragraph based on a single styled child run");
 
 assert.ok(adminApp.includes('explicitRelation==="follow"') && adminApp.includes('if(relation!=="follow"||explicitRelation==="follow")'), "an explicitly selected follow relation must survive Markdown serialization and subsequent editing");
-assert.ok(adminHtml.includes('app.js?v=20261209-2') && adminHtml.includes('blog.css?v=20261217-editorial-1') && adminHtml.includes('editor-core.js?v=20261203-1'), "the admin editor assets must use current cache keys after code-block list preservation and prompt typography updates");
+assert.ok(adminHtml.includes('app.js?v=20261222-signal-ink-1') && adminHtml.includes('blog.css?v=20261222-signal-ink-1') && adminHtml.includes('editor-core.js?v=20261203-1'), "the admin editor assets must use current cache keys after code-block list preservation and prompt typography updates");
 assert.ok(adminApp.includes("function handleNumberedHeadingEnter(event)") && adminApp.includes('$("#post-content").addEventListener("keydown",handleNumberedHeadingEnter)') && adminApp.includes('list?.tagName!=="OL"') && adminApp.includes("numberedListItemHasHeading(item)") && adminApp.includes("trailing.extractContents()") && adminApp.includes('const nextItem=document.createElement("li")'), "Enter inside a numbered heading item must create continuation paragraphs in the same LI and only create the next LI from an empty continuation");
 assert.ok(blogCss.includes(".blog-prose li>h3") && blogCss.includes("display:block") && blogCss.includes(".blog-prose li>h3 + p") && adminCss.includes(".editor-richtext li>h3") && adminCss.includes(".editor-richtext li>h3 + p") && adminCss.includes("display:block"), "numbered H3 headings and their descriptions must remain separate visual blocks inside one list item");
 assert.ok(adminHtml.includes("وقتی به خط خالی رسیدی، یک Enter دیگه شمارۀ بعدی رو می‌سازه"), "the editor must explain how to continue the current numbered item and start the next one");
@@ -1370,28 +1370,28 @@ assert.ok(adminEdge.includes('action === "get_ad_click_counts"') && adminEdge.in
 assert.ok(adClickExpansionMigration.includes("banner-[1-9][0-9]*") && adClickExpansionMigration.includes("create or replace function public.record_blog_ad_click") && adClickExpansionMigration.includes("create or replace function public.reset_blog_ad_click_count") && adClickEdge.includes("/^banner-[1-9][0-9]*$/") && adClickTracker.includes("/^banner-[1-9][0-9]*$/") && adminEdge.includes("/^banner-[1-9][0-9]*$/"), "custom banner IDs must remain unique across repeated remove-and-add cycles without exceeding the eight simultaneously configured slots");
 assert.ok(adminApp.includes('api("get_ad_click_counts")') && adminApp.includes('api("reset_ad_click_count"') && adminApp.includes("data-ad-click-count") && adminApp.includes("data-reset-ad-clicks") && adminApp.includes("window.confirm(") && adminHtml.includes("به‌روزرسانی آمار"), "the ad workspace must display per-banner click totals and confirm independent resets");
 assert.ok(adminCss.includes(".ad-click-metrics") && adminCss.includes(".ad-click-stat") && adminCss.includes(".ad-reset-clicks") && adminCss.includes("@media(max-width:600px)"), "click metrics and reset controls must remain legible and operable on mobile");
-assert.ok(adminHtml.includes('id="ad-banners-form" class="ad-banners-form" novalidate') && adminHtml.includes('app.js?v=20261209-2'), "banner form must route validation through the admin handler and load the patched app asset");
+assert.ok(adminHtml.includes('id="ad-banners-form" class="ad-banners-form" novalidate') && adminHtml.includes('app.js?v=20261222-signal-ink-1'), "banner form must route validation through the admin handler and load the patched app asset");
 assert.ok(adminApp.includes("function validateAdBanners(banners)") && adminApp.includes("url.protocol!==\"https:\"") && adminApp.includes("function showAdBannerValidation(problem)"), "banner destinations and required enabled-banner fields must be validated explicitly with actionable field focus");
 assert.ok(adminApp.includes("state.adBannersChangeVersion") && adminApp.includes("تغییرات جدیدتری که بعد از شروع ذخیره انجام دادی هنوز ذخیره نشدن") && adminApp.includes("firstField?.focus({preventScroll:true})"), "banner edits made during saves must remain in the form and newly added placements must receive focus");
 
 
 
-// The public blog uses the shared Conservatory palette and three explicit reader variants.
+// The public blog uses the shared Signal / Ink palette and three explicit reader variants.
 const normalizedBlogVantageCss = blogVantageCss.replace(/:\s+/g, ":");
 const [blogRobotsSource, blogOgSource] = await Promise.all([
   read("src/app/robots.ts"),
   read("scripts/generate-blog-og.mjs"),
 ]);
 for (const token of [
-  "--blog-paper:#F4F6F3",
-  "--blog-surface:#FFFFFF",
-  "--blog-deep:#E8EEE8",
-  "--blog-ink:#1D2A21",
-  "--blog-ink-soft:#435247",
-  "--blog-muted:#526357",
-  "--blog-accent:#293D25",
-  "--blog-signal:#A97F62",
-  "--blog-panel-dark:#18241C",
+  "--blog-paper:#F4F5F7",
+  "--blog-surface:#FCFCFD",
+  "--blog-deep:#E9EBF1",
+  "--blog-ink:#171A2B",
+  "--blog-ink-soft:#41465A",
+  "--blog-muted:#62677A",
+  "--blog-accent:#3949FF",
+  "--blog-signal:#D8F36A",
+  "--blog-panel-dark:#171A2B",
 ]) {
   assert.ok(normalizedBlogVantageCss.includes(token), "blog stylesheet must retain the original editorial token " + token);
 }
@@ -1401,11 +1401,11 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#293D25"') &&
-  blogOgSource.includes('fill="#F4F6F3"') &&
-  blogOgSource.includes('fill="#1D2A21"') &&
-  blogOgSource.includes('fill="#A97F62"'),
-  "fallback blog social previews must use the Conservatory paper, forest and clay palette");
+assert.ok(blogOgSource.includes('const accent="#3949FF"') &&
+  blogOgSource.includes('fill="#F4F5F7"') &&
+  blogOgSource.includes('fill="#171A2B"') &&
+  blogOgSource.includes('fill="#D8F36A"'),
+  "fallback blog social previews must use the Signal / Ink paper, cobalt and lime palette");
 assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),

@@ -7,16 +7,16 @@ import "./blog.css";
 export const metadata: Metadata = {
   icons: {
     icon: [
-      { url: "/favicon.svg?v=20261128-1", type: "image/svg+xml" },
-      { url: "/icon.png?v=20261128-1", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.svg?v=20261222-1", type: "image/svg+xml" },
+      { url: "/icon.png?v=20261222-1", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/favicon.svg?v=20261128-1"],
-    apple: [{ url: "/apple-icon.png?v=20261128-1", type: "image/png", sizes: "180x180" }],
+    shortcut: ["/favicon.svg?v=20261222-1"],
+    apple: [{ url: "/apple-icon.png?v=20261222-1", type: "image/png", sizes: "180x180" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F6F3",
+  themeColor: "#F4F5F7",
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {

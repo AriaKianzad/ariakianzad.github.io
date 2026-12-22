@@ -38,7 +38,7 @@ export type BlogSettings={
 const defaults:BlogSettings={
   title:"نوشته‌ها",tagline:"یادداشت‌هایی درباره برند، معنا و ارتباط",
   description:"اینجا درباره استراتژی برند، جایگاه‌یابی، ارتباطات و پرسونال برندینگ می‌نویسم؛ با تمرکز بر معنا، رفتار آدم‌ها و تصمیم‌هایی که پشت برندها قرار دارن.",canonical_url:"https://ariakianzad.github.io/blog/",
-  background_theme:"paper",accent_color:"#293D25",card_style:"editorial",layout_style:"editorial",
+  background_theme:"paper",accent_color:"#3949FF",card_style:"editorial",layout_style:"editorial",
   content_width:"reading",posts_per_page:9,show_search:true,show_categories:true,show_featured:true,
   show_reading_time:true,show_toc:true,show_related_posts:true,show_share:true,enable_rss:true,
   default_language:"fa",heading_scale:1,body_line_height:1.95,intro_title:"از استراتژی برند تا ارتباطات روزمره",
@@ -66,7 +66,7 @@ function load():Payload{
       : defaults.accent_color;
     const storedTheme = parsed.settings?.background_theme;
     const backgroundTheme = ["paper", "white", "warm"].includes(storedTheme) ? storedTheme : defaults.background_theme;
-    const accentColor = ["#a86f54", "#7b3f58"].includes(storedAccent.toLowerCase()) ? "#293d25" : storedAccent;
+    const accentColor = ["#a86f54", "#7b3f58"].includes(storedAccent.toLowerCase()) ? "#3949ff" : storedAccent;
     cache={
       settings:{...defaults,...(parsed.settings||{}),
         background_theme:backgroundTheme,

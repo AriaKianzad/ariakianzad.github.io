@@ -1,30 +1,30 @@
 /* ==========================================================================
-   Aria Kianzad / Conservatory editorial design system
-   Forest, sky and clay on a restrained neutral ground.
+   Aria Kianzad / Signal / Ink editorial design system
+   Cobalt, acid lime and ink on a cool neutral ground.
    ========================================================================== */
 
 :root {
-  --bg: #F4F6F3;
-  --bg-raised: #FFFFFF;
-  --bg-soft: #E8EEE8;
-  --ink: #1D2A21;
-  --ink-soft: #435247;
-  --muted: #607065;
-  --line: rgba(29, 42, 33, 0.14);
-  --line-strong: rgba(29, 42, 33, 0.28);
-  --accent: #293D25;
-  --accent-soft: #4B6845;
-  --accent-dark: #1A2A18;
-  --signal: #4A91BF;
-  --signal-soft: #D7E7F1;
-  --signal-dark: #315F7D;
-  --pop: #A97F62;
-  --pop-ink: #76523C;
-  --panel-dark: #18241C;
-  --panel-dark-soft: #26372B;
-  --panel-ink: #EDF3ED;
-  --panel-ink-soft: #D5E1D6;
-  --panel-muted: #A9B9AC;
+  --bg: #F4F5F7;
+  --bg-raised: #FCFCFD;
+  --bg-soft: #E9EBF1;
+  --ink: #171A2B;
+  --ink-soft: #41465A;
+  --muted: #62677A;
+  --line: rgba(23, 26, 43, 0.14);
+  --line-strong: rgba(23, 26, 43, 0.28);
+  --accent: #3949FF;
+  --accent-soft: #5868FF;
+  --accent-dark: #2937D6;
+  --signal: #3949FF;
+  --signal-soft: #E6E9FF;
+  --signal-dark: #2937D6;
+  --pop: #D8F36A;
+  --pop-ink: #B7472E;
+  --panel-dark: #171A2B;
+  --panel-dark-soft: #2A2F46;
+  --panel-ink: #F4F5F7;
+  --panel-ink-soft: #D9DBE7;
+  --panel-muted: #B4B8CA;
   --panel-line: rgba(237, 243, 237, 0.18);
 
   --font-sans: var(--font-estedad), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -83,19 +83,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  opacity: 0.22;
-  background-image:
-    linear-gradient(rgba(120, 44, 68, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 44, 68, 0.035) 1px, transparent 1px);
-  background-size: 76px 76px;
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
-}
+body::before { content: none; }
 
 ::selection {
   color: var(--ink);
@@ -166,7 +154,7 @@ ol {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(120, 44, 68, 0.1);
+  box-shadow: 0 0 0 4px rgba(57, 73, 255, 0.1);
   content: "";
 }
 
@@ -229,7 +217,7 @@ ol {
 .button--primary {
   background: var(--accent);
   color: var(--bg-raised);
-  box-shadow: 0 8px 28px rgba(120, 44, 68, 0.16);
+  box-shadow: 0 8px 28px rgba(57, 73, 255, 0.16);
 }
 
 .button--primary:hover {
@@ -381,13 +369,13 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 
 
-/* Conservatory system refinements */
+/* Signal / Ink system refinements */
 :root {
   --radius-control: 4px;
   --radius-surface: 8px;
   --radius-feature: 12px;
 }
-::selection { color: #1D2A21; background: #D7E7F1; }
+::selection { color: #171A2B; background: #E6E9FF; }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--signal-dark);
   outline-offset: 3px;
@@ -395,7 +383,7 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 .button--primary {
   background: var(--accent);
-  color: #FFFFFF;
+  color: #FCFCFD;
   box-shadow: none;
 }
 .button--primary:hover {
@@ -406,3 +394,36 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Signal / Ink design tokens — shared portfolio foundation. */
+:root {
+  --bg: #F4F5F7;
+  --bg-raised: #FCFCFD;
+  --bg-soft: #E9EBF1;
+  --ink: #171A2B;
+  --ink-soft: #41465A;
+  --muted: #62677A;
+  --line: rgba(23, 26, 43, .14);
+  --line-strong: rgba(23, 26, 43, .30);
+  --accent: #3949FF;
+  --accent-soft: #5868FF;
+  --accent-dark: #2937D6;
+  --signal: #D8F36A;
+  --signal-soft: #E6E9FF;
+  --signal-dark: #2937D6;
+  --pop: #F06445;
+  --pop-ink: #B7472E;
+  --panel-dark: #171A2B;
+  --panel-dark-soft: #2A2F46;
+  --panel-ink: #F4F5F7;
+  --panel-ink-soft: #D9DBE7;
+  --panel-muted: #B4B8CA;
+  --panel-line: rgba(244, 245, 247, .18);
+  color-scheme: light;
+}
+body::before { opacity: 0; background: none; }
+::selection { color: #171A2B; background: #D8F36A; }
+.button--primary { background: var(--accent); color: #FCFCFD; box-shadow: none; }
+.button--primary:hover { background: var(--accent-dark); box-shadow: none; }
+.site-footer { background: var(--panel-dark); }
