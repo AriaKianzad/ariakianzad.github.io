@@ -9,16 +9,19 @@
     try {
       const value = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}");
       const fontScale = SCALES.includes(value.fontScale) ? value.fontScale : 1;
-      const theme = THEMES.includes(value.theme) ? value.theme : "light";
+      const storedSiteTheme = window.localStorage.getItem("aria-site-theme-v1");
+      const fallbackTheme = storedSiteTheme === "light" ? "light" : "dark";
+      const theme = THEMES.includes(value.theme) ? value.theme : fallbackTheme;
       return { fontScale, theme };
     } catch {
-      return { fontScale: 1, theme: "light" };
+      return { fontScale: 1, theme: document.documentElement?.dataset?.siteTheme === "light" ? "light" : "dark" };
     }
   }
 
   function savePreferences(preferences) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+      window.localStorage.setItem("aria-site-theme-v1", preferences.theme === "dark" ? "dark" : "light");
     } catch {
       // The controls still work for the current page when storage is unavailable.
     }
@@ -42,6 +45,10 @@
     function renderPreferences() {
       main.dataset.readerTheme = theme;
       if (blogShell) blogShell.dataset.readerTheme = theme;
+      if (document.documentElement) {
+        document.documentElement.dataset.siteTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+      }
       main.dataset.readerFontScale = fontScale.toFixed(2);
       fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(locale) + "٪";
 

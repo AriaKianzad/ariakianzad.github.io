@@ -2108,3 +2108,28 @@ html[data-js] .hero-intro {
   }
 }
 
+
+
+/* Signal labels and secondary copy remain legible on the dark canvas. */
+html[data-site-theme="dark"] .hero-visual__label,
+html[data-site-theme="dark"] .hero-visual__coordinate {
+  color: var(--muted);
+}
+html[data-site-theme="dark"] .hero-visual__label--bottom,
+html[data-site-theme="dark"] .hero-visual__coordinate {
+  color: #AEB3C5;
+}
+html[data-site-theme="dark"] .hero-visual__label--side {
+  border-left-color: rgba(170,178,255,.34);
+}
+html[data-site-theme="dark"] .hero-visual__label--touch {
+  color: var(--signal);
+}
+html[data-site-theme="dark"] .rexo-panel {
+  background: #10121E;
+}
+html[data-site-theme="dark"] .expertise-card,
+html[data-site-theme="dark"] .note-card,
+html[data-site-theme="dark"] .about-card {
+  border-color: var(--line);
+}

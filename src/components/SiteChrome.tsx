@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { site, socials, primaryNav } from "@/lib/site";
 import { footer } from "@/content/home";
 import { ExtArrow, GitHubIcon, SocialIcon } from "@/components/icons";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const siteHost = new URL(site.url).host;
 
@@ -42,6 +43,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
           <a className="header-cta" href={"mailto:" + site.email}>
             <span>Let&apos;s talk</span>
             <ExtArrow />

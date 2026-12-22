@@ -738,3 +738,130 @@ nav[data-open] .menu-btn__icon::after {
 
 .site-footer { background: var(--panel-dark); }
 .site-header,.site-header.is-scrolled { background: rgba(244,245,247,.96); }
+
+
+/* Animated, compact theme control in the shared navigation. */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  width: 48px;
+  height: 44px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-raised) 82%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  isolation: isolate;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms var(--ease-out);
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.theme-toggle:active { transform: scale(.96); }
+.theme-toggle__orbit {
+  position: relative;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+}
+.theme-toggle__orbit svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 260ms ease, transform 380ms var(--ease-out);
+}
+.theme-toggle__sun { color: #D89B35; }
+.theme-toggle__moon { color: var(--accent); opacity: 0; transform: rotate(-35deg) scale(.55); }
+html[data-site-theme="dark"] .theme-toggle__sun { opacity: 0; transform: rotate(65deg) scale(.55); }
+html[data-site-theme="dark"] .theme-toggle__moon { opacity: 1; transform: rotate(0) scale(1); }
+.theme-toggle__track {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+.theme-toggle__track span {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 15%, transparent);
+  transition: transform 280ms var(--ease-out), background-color 220ms ease;
+}
+html[data-site-theme="dark"] .theme-toggle__track span {
+  transform: translateY(8px);
+  background: var(--signal);
+  box-shadow: 0 0 0 2px rgba(216,243,106,.13);
+}
+@media (max-width: 780px) {
+  .theme-toggle { width: 44px; height: 44px; flex-basis: 44px; }
+}
+@media (max-width: 360px) {
+  .theme-toggle { width: 40px; flex-basis: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle, .theme-toggle * { transition: none !important; }
+}
+
+/* Dark-surface refinements for shared navigation and utility panels. */
+html[data-site-theme="dark"] .site-header,
+html[data-site-theme="dark"] .site-header.is-scrolled {
+  background: color-mix(in srgb, #151725 94%, transparent);
+  border-bottom-color: var(--line);
+}
+html[data-site-theme="dark"] .site-nav__list {
+  background: #151725;
+  border-color: var(--line);
+}
+html[data-site-theme="dark"] .site-nav__link:hover,
+html[data-site-theme="dark"] .site-nav__link.is-active { color: var(--ink); }
+html[data-site-theme="dark"] .header-cta:hover {
+  border-color: var(--accent);
+  background: rgba(170,178,255,.1);
+  color: var(--ink);
+}
+html[data-site-theme="dark"] .analytics-consent {
+  border-color: var(--line-strong);
+  background: rgba(34,38,58,.98);
+  color: var(--ink);
+}
+html[data-site-theme="dark"] .analytics-consent__copy strong,
+html[data-site-theme="dark"] .analytics-consent__copy p { color: var(--ink); }
+html[data-site-theme="dark"] .analytics-consent__reject,
+html[data-site-theme="dark"] .analytics-preferences {
+  border-color: var(--line-strong);
+  background: rgba(34,38,58,.96);
+  color: var(--ink-soft);
+}
+html[data-site-theme="dark"] .analytics-preferences:hover,
+html[data-site-theme="dark"] .analytics-consent__reject:hover {
+  border-color: var(--accent);
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+@media (max-width: 780px) {
+  html[data-site-theme="dark"] .site-nav__list {
+    background: rgba(21,23,37,.99);
+    border-color: var(--line);
+    box-shadow: 0 24px 40px rgba(0,0,0,.24);
+  }
+}
