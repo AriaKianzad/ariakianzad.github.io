@@ -273,7 +273,7 @@ assert.ok(blogLayout.includes('/blog-listing.js') &&
 
 
 const bookSvgSource = socialGenerator.split("const bookSvg = `")[1]?.split("</svg>`;")[0] ?? "";
-const bookPreviewColors = ["#FFFFFF", "#F4F6F3", "#293D25", "#A97F62", "#435247", "#1A2A18"];
+const bookPreviewColors = ["#FCFCFD", "#F4F5F7", "#3949FF", "#D8F36A", "#41465A", "#2937D6"];
 assert.ok(bookPreviewColors.every((color) => bookSvgSource.includes(color)) &&
   bookSvgSource.includes('linearGradient id="paper"') && bookSvgSource.includes('filter id="coverShadow"'),
   "book social preview must use the Signal / Ink paper, cobalt and lime editorial composition");
@@ -359,14 +359,14 @@ assert.ok(blogVantageStyles.includes(".blog-intro h1") &&
   blogVantageStyles.includes(".blog-prose h2") &&
   normalizedBlogVantageStyles.includes("object-fit:cover"),
   "the blog must retain its original editorial heading hierarchy and image framing");
-assert.ok(vantageStyles.includes("--bg: #F4F6F3") &&
-  vantageStyles.includes("--ink: #1D2A21") &&
-  vantageStyles.includes("--accent: #293D25") &&
-  vantageStyles.includes("--signal: #4A91BF") &&
-  vantageStyles.includes("--panel-dark: #18241C") &&
+assert.ok(vantageStyles.includes("--bg: #F4F5F7") &&
+  vantageStyles.includes("--ink: #171A2B") &&
+  vantageStyles.includes("--accent: #3949FF") &&
+  vantageStyles.includes("--signal: #D8F36A") &&
+  vantageStyles.includes("--panel-dark: #171A2B") &&
   vantageStyles.includes("color-scheme: light") &&
-  normalizedBlogVantageStyles.includes("--blog-paper:#F4F6F3") &&
-  normalizedBlogVantageStyles.includes("--blog-accent:#293D25"),
+  normalizedBlogVantageStyles.includes("--blog-paper:#F4F5F7") &&
+  normalizedBlogVantageStyles.includes("--blog-accent:#3949FF"),
   "the active portfolio and blog styles must use the Signal / Ink palette");
 assert.ok(!page.includes("home-scene-slot") && !page.includes("home-scenes.js") &&
   !packageJson.includes("src/client/home-scenes.ts"),
