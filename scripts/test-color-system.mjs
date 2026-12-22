@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/app/color-system.css", import.meta.url), "utf8");
+const bookCss = readFileSync(new URL("../public/Mian-e-Ma/styles.css", import.meta.url), "utf8");
 
 function token(mode, name) {
   const match = css.match(new RegExp(`--${mode}-${name}:\\s*(#[0-9a-fA-F]{6})`));
@@ -17,6 +18,20 @@ function contrast(a, b) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 const failures = [];
+for (const selector of [
+  ".button--primary:hover",
+  ".site-footer__links a:hover",
+  ".blog-theme .blog-footer-links a:hover",
+  "body:has(.blog-theme) .analytics-consent__accept:hover",
+  ".blog-theme .blog-toc-mobile a:hover",
+  ".blog-theme .blog-contact-status.error",
+  ".blog-theme .blog-contact-status.success",
+]) {
+  if (!css.includes(selector)) failures.push(`missing interaction-state rule: ${selector}`);
+}
+for (const selector of [".download-panel .button-primary:hover", ".footer-links a:hover"]) {
+  if (!bookCss.includes(selector)) failures.push(`missing light-only book state rule: ${selector}`);
+}
 for (const mode of ["light", "dark"]) {
   const page = token(mode, "page");
   const surface = token(mode, "surface");
