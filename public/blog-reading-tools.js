@@ -98,7 +98,7 @@
         if (THEMES.includes(selected)) theme = selected;
       } else if (resetButton) {
         fontScale = 1;
-        theme = "dark";
+        theme = "light";
       } else {
         return;
       }
