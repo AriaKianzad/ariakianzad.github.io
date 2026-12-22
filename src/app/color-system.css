@@ -470,6 +470,42 @@ html[data-site-theme="dark"] .site-nav__list { background: var(--page); }
   background: var(--blog-paper);
   color: var(--blog-ink);
 }
+/* Archive routes follow the shared site mode even when legacy CMS theme classes exist. */
+html[data-site-theme="light"] .blog-theme:not([data-reader-theme]) {
+  --blog-paper: var(--light-page);
+  --blog-surface: var(--light-surface);
+  --blog-deep: var(--light-surface-2);
+  --blog-ink: var(--light-text);
+  --blog-ink-soft: var(--light-text-2);
+  --blog-muted: var(--light-text-3);
+  --blog-line: var(--light-line);
+  --blog-line-strong: var(--light-border-control);
+  --blog-accent: var(--light-link);
+  --blog-accent-soft: var(--light-link-hover);
+  --blog-accent-dark: var(--light-link-pressed);
+  background: var(--blog-paper);
+  color: var(--blog-ink);
+}
+html[data-site-theme="dark"] .blog-theme:not([data-reader-theme]) {
+  --blog-paper: var(--dark-page);
+  --blog-surface: var(--dark-surface);
+  --blog-deep: var(--dark-surface-2);
+  --blog-ink: var(--dark-text);
+  --blog-ink-soft: var(--dark-text-2);
+  --blog-muted: var(--dark-text-3);
+  --blog-line: var(--dark-line);
+  --blog-line-strong: var(--dark-border-control);
+  --blog-accent: var(--dark-link);
+  --blog-accent-soft: var(--dark-link-hover);
+  --blog-accent-dark: var(--dark-link-pressed);
+  --blog-panel-dark: var(--dark-footer);
+  --blog-panel-ink: var(--dark-footer-text);
+  --blog-panel-ink-soft: var(--dark-footer-muted);
+  --blog-panel-muted: var(--dark-footer-muted);
+  background: var(--blog-paper);
+  color: var(--blog-ink);
+}
+
 .blog-theme[data-reader-theme="light"],
 .blog-article-main[data-reader-theme="light"] {
   --blog-paper: var(--light-page);
