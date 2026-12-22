@@ -180,7 +180,7 @@ nav[data-open] .menu-btn__icon::after {
   position: relative;
   padding-block: clamp(3.5rem, 6vw, 6rem) 2rem;
   border-top: 1px solid var(--panel-line);
-  background: radial-gradient(ellipse at 85% 0%, rgba(216, 243, 106, 0.16), transparent 42%), var(--panel-dark);
+  background: var(--panel-dark);
 }
 .site-footer__top {
   display: flex;
