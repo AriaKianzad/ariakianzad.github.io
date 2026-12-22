@@ -418,8 +418,9 @@ assert.ok(articlePage.includes('"@context": "https://schema.org"') && articlePag
 assert.ok(articlePage.includes('"@type": "FAQPage"'), "FAQ schema must be available");
 assert.ok(articlePage.includes("canonical") && articlePage.includes("robots_index"), "article SEO must support canonical and robots directives");
 assert.ok(articlePage.includes("openGraph:") && articlePage.includes("twitter:"), "article metadata must include OG and X cards");
-assert.ok(articlePage.includes('const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261215-1"'), "article OG and X metadata must use the normalized 1200x630 build asset rather than the raw uploaded image");
-assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg", width: 1200, height: 630 }]') && contactPage.includes('card: "summary_large_image"'), "blog contact metadata must include a large social preview image");
+assert.ok(articlePage.includes('const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261222-signal-ink-2"'), "article OG and X metadata must use the normalized 1200x630 build asset rather than the raw uploaded image");
+assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg?v=20261222-signal-ink-2", width: 1200, height: 630 }]') && contactPage.includes('card: "summary_large_image"'), "blog contact metadata must include a large social preview image");
+assert.ok(listingPage.includes('site.url + "/og/og.jpg?v=20261222-signal-ink-2"') && categoryPage.includes('site.url + "/og/og.jpg?v=20261222-signal-ink-2"'), "blog archive and category fallback OG images must use the refreshed cache-busting version");
 assert.ok(listingPage.includes('locale: blogSettings.default_language === "fa" ? "fa_IR" : "en_US"'), "blog archive Open Graph locale must match its configured content language");
 assert.ok(categoryPage.includes('locale: settings.default_language === "fa" ? "fa_IR" : "en_US"'), "category Open Graph locale must match its configured content language");
 assert.ok(contactPage.includes('locale: "fa_IR"'), "the Persian contact page must declare its Open Graph locale");
