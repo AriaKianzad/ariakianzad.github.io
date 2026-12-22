@@ -7,11 +7,12 @@ import { SiteChrome } from "@/components/SiteChrome";
 import "./globals.css";
 import "./chrome.css";
 import "./sections.css";
+import "./color-system.css";
 
 export const metadata: Metadata = rootMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#F4F5F7",
+  themeColor: "#151725",
   colorScheme: "dark light",
 };
 
