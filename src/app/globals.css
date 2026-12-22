@@ -427,3 +427,65 @@ body::before { opacity: 0; background: none; }
 .button--primary { background: var(--accent); color: #FCFCFD; box-shadow: none; }
 .button--primary:hover { background: var(--accent-dark); box-shadow: none; }
 .site-footer { background: var(--panel-dark); }
+
+
+/* Shared site themes — dark is the default; the book remains an isolated light document. */
+html[data-site-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151725;
+  --bg-raised: #22263A;
+  --bg-soft: #2E334A;
+  --ink: #F2F0E9;
+  --ink-soft: #D0D1DB;
+  --muted: #B2B5C4;
+  --line: rgba(242,240,233,.15);
+  --line-strong: rgba(242,240,233,.3);
+  --accent: #AAB2FF;
+  --accent-soft: #C0C7FF;
+  --accent-dark: #DCE0FF;
+  --signal: #D8F36A;
+  --signal-soft: rgba(216,243,106,.16);
+  --signal-dark: #D8F36A;
+  --pop: #F0A18D;
+  --pop-ink: #F0A18D;
+  --panel-dark: #10121E;
+  --panel-dark-soft: #22263A;
+  --panel-ink: #F2F0E9;
+  --panel-ink-soft: #D0D1DB;
+  --panel-muted: #B2B5C4;
+  --panel-line: rgba(242,240,233,.18);
+}
+html[data-site-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-site-theme="dark"] ::selection {
+  color: #151725;
+  background: #D8F36A;
+}
+html[data-site-theme="dark"] :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: #D8F36A;
+  box-shadow: 0 0 0 4px rgba(21,23,37,.9);
+}
+html[data-site-theme="dark"] .site-footer {
+  background: #10121E;
+}
+html[data-site-theme="light"] {
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .site-header,
+  .site-header__row,
+  .site-nav__link,
+  .header-cta,
+  .site-footer,
+  .expertise-card,
+  .method-card,
+  .note-card,
+  .about-card {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 220ms;
+    transition-timing-function: ease;
+  }
+}
