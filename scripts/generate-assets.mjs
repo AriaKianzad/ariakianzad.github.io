@@ -59,8 +59,8 @@ const iconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size
     <path d="M104 358 180 154 256 358"/>
     <path d="M132 284H228"/>
     <path d="M320 154V358"/>
-  <path d="M320 256 414 154"/>
-  <path d="M320 256 414 358"/>
+    <path d="M320 256 414 154"/>
+    <path d="M320 256 414 358"/>
   </g>
   <path d="M388 108H428V148H388Z" fill="${BRASS}"/>
 </svg>`;
