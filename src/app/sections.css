@@ -1901,7 +1901,7 @@ html[data-js] .hero-intro {
 }
 .hero-visual__fallback-node--one { top: 10%; left: 24%; }
 .hero-visual__fallback-node--two { right: 7%; bottom: 28%; background: #3949FF; }
-.hero-visual__fallback-node--three { bottom: 8%; left: 55%; background: #D9DBE7; }
+.hero-visual__fallback-node--three { bottom: 8%; left: 55%; background: #F06445; }
 @media (max-width: 760px) {
   .hero {
     min-height: min(780px, calc(100svh - var(--header-h)));
