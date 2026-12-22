@@ -4,7 +4,7 @@ const css = readFileSync(new URL("../src/app/color-system.css", import.meta.url)
 const bookCss = readFileSync(new URL("../public/Mian-e-Ma/styles.css", import.meta.url), "utf8");
 
 function token(mode, name) {
-  const declaration = css.split(/\\r?\\n/).find((line) => line.trimStart().startsWith(`--${mode}-${name}:`));
+  const declaration = css.split(String.fromCharCode(10)).find((line) => line.trimStart().startsWith(`--${mode}-${name}:`));
   const match = declaration?.match(/#[0-9a-fA-F]{6}/);
   if (!match) throw new Error(`Missing ${mode} token: ${name}`);
   return match[0];
