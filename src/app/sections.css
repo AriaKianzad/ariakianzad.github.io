@@ -968,7 +968,7 @@ html[data-js] .hero-intro {
   transform: translateY(-6px);
   border-color: rgba(57, 73, 255, 0.55);
   background: radial-gradient(ellipse at 100% 0%, rgba(216, 243, 106, 0.17), transparent 48%), linear-gradient(145deg, #FCFCFD, #F4F5F7);
-  box-shadow: 0 18px 54px rgba(75, 29, 44, 0.1);
+  box-shadow: 0 18px 54px rgba(23, 26, 43, 0.1);
 }
 .note-card:hover::before {
   transform: scale(1.08) rotate(12deg);
@@ -1891,7 +1891,7 @@ html[data-js] .hero-intro {
   aspect-ratio: 1;
   border: 1px solid rgba(255, 255, 255, .72);
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #fff 0%, #DDE8DD 38%, #3949FF 100%);
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #D9DBE7 38%, #3949FF 100%);
   box-shadow: 0 0 48px rgba(216, 243, 106, .22);
   transform: translate(-50%, -50%);
 }
@@ -1905,7 +1905,7 @@ html[data-js] .hero-intro {
 }
 .hero-visual__fallback-node--one { top: 10%; left: 24%; }
 .hero-visual__fallback-node--two { right: 7%; bottom: 28%; background: #3949FF; }
-.hero-visual__fallback-node--three { bottom: 8%; left: 55%; background: #DDE8DD; }
+.hero-visual__fallback-node--three { bottom: 8%; left: 55%; background: #D9DBE7; }
 @media (max-width: 760px) {
   .hero {
     min-height: min(780px, calc(100svh - var(--header-h)));
@@ -1948,7 +1948,7 @@ html[data-js] .hero-intro {
 .expertise-card::before { border-color: transparent; }
 .expertise-card:hover::before { border-color: var(--line-strong); }
 .hero-visual__fallback-core {
-  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.62), transparent 8%), radial-gradient(circle at 33% 30%, rgba(74,145,191,.22), transparent 31%), radial-gradient(circle at 65% 70%, rgba(57,73,255,.22), transparent 44%), radial-gradient(circle, #3949FF 0%, #3949FF 68%, #171A2B 100%);
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.62), transparent 8%), radial-gradient(circle at 33% 30%, rgba(57,73,255,.22), transparent 31%), radial-gradient(circle at 65% 70%, rgba(57,73,255,.22), transparent 44%), radial-gradient(circle, #3949FF 0%, #3949FF 68%, #171A2B 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual__fallback-core, .hero-visual__fallback-ring,
@@ -1958,3 +1958,17 @@ html[data-js] .hero-intro {
 }
 
 .hero::before { background: none; }
+
+/* Flat surfaces keep the new identity deliberate; the orbit canvas is the sole decorative motion layer. */
+.manifesto { background: none; }
+.expertise-card, .expertise-card:hover { background: var(--bg-raised); }
+.expertise-card__graphic-dot,
+.expertise-card:hover .expertise-card__graphic-dot { box-shadow: none; }
+.expertise-card__graphic-line { background: var(--line-strong); opacity: .42; }
+.method { background: none; }
+.rexo-panel { background: var(--panel-dark); }
+.note-card, .note-card:hover { background: var(--bg-raised); box-shadow: none; }
+.about { background: transparent; }
+.hero-visual[data-hero-visual="home"]::before { background: none; filter: none; }
+.hero-visual__fallback-core { background: var(--accent); box-shadow: none; }
+.hero-visual__fallback-node { box-shadow: none; }
