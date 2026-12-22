@@ -4,9 +4,10 @@ const css = readFileSync(new URL("../src/app/color-system.css", import.meta.url)
 const bookCss = readFileSync(new URL("../public/Mian-e-Ma/styles.css", import.meta.url), "utf8");
 
 function token(mode, name) {
-  const match = css.match(new RegExp(`--${mode}-${name}:\\\\s*(#[0-9a-fA-F]{6})`));
+  const declaration = css.split(/\\r?\\n/).find((line) => line.trimStart().startsWith(`--${mode}-${name}:`));
+  const match = declaration?.match(/#[0-9a-fA-F]{6}/);
   if (!match) throw new Error(`Missing ${mode} token: ${name}`);
-  return match[1];
+  return match[0];
 }
 function luminance(hex) {
   const rgb = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
