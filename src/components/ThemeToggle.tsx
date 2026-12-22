@@ -1,24 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const SITE_THEME_KEY = "aria-site-theme-v1";
 const READING_KEY = "aria-blog-reading-preferences-v1";
+const THEME_CHANGE_EVENT = "aria-theme-change";
 
 type Theme = "light" | "dark";
 
 function readTheme(): Theme {
-  try {
-    return window.localStorage.getItem(SITE_THEME_KEY) === "light" ? "light" : "dark";
-  } catch {
-    return document.documentElement.dataset.siteTheme === "light" ? "light" : "dark";
-  }
+  return document.documentElement.dataset.siteTheme === "light" ? "light" : "dark";
+}
+
+function subscribeToTheme(onStoreChange: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
 }
 
 function persistTheme(theme: Theme) {
   document.documentElement.dataset.siteTheme = theme;
   document.documentElement.style.colorScheme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#151725" : "#F4F5F7");
+
   try {
     window.localStorage.setItem(SITE_THEME_KEY, theme);
     const current = JSON.parse(window.localStorage.getItem(READING_KEY) || "{}");
@@ -29,21 +37,19 @@ function persistTheme(theme: Theme) {
   } catch {
     // The active page still changes theme when browser storage is unavailable.
   }
+
+  window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    const current = readTheme();
-    setTheme(current);
-    persistTheme(current);
-  }, []);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    readTheme,
+    () => "dark",
+  );
 
   function toggleTheme() {
-    const next = theme === "dark" ? "light" : "dark";
-    persistTheme(next);
-    setTheme(next);
+    persistTheme(theme === "dark" ? "light" : "dark");
   }
 
   return (
