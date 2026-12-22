@@ -143,9 +143,9 @@ assert.ok(bookPage.includes('class="brand-mark" src="/favicon.svg?v=20261222-1" 
   !bookPage.includes('>م</text>'),
   "the book header must use the original logo image with descriptive alt text instead of an SVG text monogram");
 assert.ok(metadata.includes('url: "/og/og.jpg?v=20261222-signal-ink-2"') && metadata.includes('width: 1200') &&
-assert.ok(page.includes('url: "/og/og.jpg?v=20261222-signal-ink-2"') && page.includes('images: ["/og/og.jpg?v=20261222-signal-ink-2"]'), "homepage Open Graph and X images must use the refreshed cache-busting version");
   metadata.includes('height: 630') && metadata.includes('type: "image/jpeg"'),
   "homepage must use its own 1200x630 JPEG social image");
+assert.ok(page.includes('url: "/og/og.jpg?v=20261222-signal-ink-2"') && page.includes('images: ["/og/og.jpg?v=20261222-signal-ink-2"]'), "homepage Open Graph and X images must use the refreshed cache-busting version");
 assert.ok(metadata.includes('card: "summary_large_image"'),
   "homepage must expose a large Twitter/X card");
 const bookOgImage = bookPage.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
