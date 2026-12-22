@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { site, socials, primaryNav } from "@/lib/site";
 import { footer } from "@/content/home";
 import { ExtArrow, GitHubIcon, SocialIcon } from "@/components/icons";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const siteHost = new URL(site.url).host;
 
