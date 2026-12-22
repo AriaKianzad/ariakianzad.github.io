@@ -19,6 +19,11 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 | Focus | `#2937D6` | `#D8F36A` | Keyboard focus indicator |
 | Footer | `#171A2B` | `#10121E` | Persistent dark structural surface |
 
+## Article Paper mode
+- Paper ground: `#EEF0F4`; raised surface: `#F8F9FB`; recessed surface: `#E4E7ED`.
+- Text roles: `#202437`, `#454B60`, and `#626A7C`; link: `#3542D8`.
+- Paper remains an article-only reading preference. Outside articles it maps to the shared Light mode.
+
 ## Semantic states
 - Every interactive control defines default, hover, pressed, focus-visible and disabled states.
 - Hover/pressed colors are explicit tokens; opacity and filters are not used to simulate disabled or hover states.
