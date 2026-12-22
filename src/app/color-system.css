@@ -934,7 +934,7 @@ html[data-site-theme="light"] .blog-theme { color-scheme: light; }
 }
 .hero-visual__fallback-core {
   border-color: color-mix(in srgb, var(--hero-core) 78%, transparent);
-  background: var(--hero-core);
+  background: var(--hero-orbit-primary);
 }
 .hero-visual__fallback-node--one { background: var(--hero-orbit-secondary); }
 .hero-visual__fallback-node--two { background: var(--hero-orbit-primary); }
