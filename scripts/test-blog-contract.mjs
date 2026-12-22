@@ -1403,7 +1403,7 @@ assert.ok(blogStyleVariables.includes("--blog-heading-scale") && !blogLayout.inc
   "the public blog palette must not be overridden by the CMS accent setting");
 assert.ok(blogStyleVariables.includes("--post-accent:var(--blog-accent)") && !articlePage.includes("const postAccent"),
   "article-level accents must inherit the shared brand accent without modifying stored post content");
-assert.ok(blogOgSource.includes('const accent="#3949FF"') &&
+assert.ok(blogOgSource.includes('const accent = "#3949FF"') &&
   blogOgSource.includes('fill="#F4F5F7"') &&
   blogOgSource.includes('fill="#171A2B"') &&
   blogOgSource.includes('fill="#D8F36A"'),
