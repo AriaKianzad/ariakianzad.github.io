@@ -2140,7 +2140,7 @@ body:has(.blog-theme) > main#main {
 }
   .blog-article-title-highlight {
     padding-inline: .08em;
-    background-image: linear-gradient( to top, color-mix(in srgb,var(--blog-accent) 50%,transparent) 0 48%, transparent 48% 100% );
+    background-image: none; border-bottom: 2px solid var(--blog-accent);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
 }
@@ -2363,7 +2363,7 @@ body:has(.blog-theme) > main#main {
     display: none
     }
   .blog-theme .blog-article-visual-empty {
-    background: radial-gradient(circle at 78% 18%,rgba(57, 73, 255,.42),transparent 46%),linear-gradient(135deg,#2937D6,#171A2B);
+    background: var(--blog-deep); border: 1px solid var(--blog-line-strong);
 }
   .blog-theme .blog-article-meta {
     grid-area: meta;
