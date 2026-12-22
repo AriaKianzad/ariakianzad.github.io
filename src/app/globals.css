@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Aria Kianzad / Conservatory editorial design system
-   Forest, sky and clay on a restrained neutral ground.
+   Aria Kianzad / Signal / Ink editorial design system
+   Cobalt, acid lime and ink on a cool neutral ground.
    ========================================================================== */
 
 :root {
@@ -381,7 +381,7 @@ html[data-js] [data-reveal].is-visible:nth-child(5) { transition-delay: 360ms; }
 }
 
 
-/* Conservatory system refinements */
+/* Signal / Ink system refinements */
 :root {
   --radius-control: 4px;
   --radius-surface: 8px;
