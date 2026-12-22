@@ -14,7 +14,7 @@
       const theme = THEMES.includes(value.theme) ? value.theme : fallbackTheme;
       return { fontScale, theme };
     } catch {
-      return { fontScale: 1, theme: document.documentElement.dataset.siteTheme === "light" ? "light" : "dark" };
+      return { fontScale: 1, theme: document.documentElement?.dataset?.siteTheme === "light" ? "light" : "dark" };
     }
   }
 
@@ -45,8 +45,10 @@
     function renderPreferences() {
       main.dataset.readerTheme = theme;
       if (blogShell) blogShell.dataset.readerTheme = theme;
-      document.documentElement.dataset.siteTheme = theme === "dark" ? "dark" : "light";
-      document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+      if (document.documentElement) {
+        document.documentElement.dataset.siteTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+      }
       main.dataset.readerFontScale = fontScale.toFixed(2);
       fontLabel.textContent = Math.round(fontScale * 100).toLocaleString(locale) + "٪";
 
