@@ -85,6 +85,17 @@
   --dark-sun-icon: #F0A18D;
   --dark-moon-icon: #AAB2FF;
 
+  /* Article-only Paper reading surface; maps to Light outside the article. */
+  --paper-page: #EEF0F4;
+  --paper-surface: #F8F9FB;
+  --paper-surface-2: #E4E7ED;
+  --paper-text: #202437;
+  --paper-text-2: #454B60;
+  --paper-text-3: #626A7C;
+  --paper-link: #3542D8;
+  --paper-link-hover: #2937D6;
+  --paper-border-control: #7B8293;
+
   /* Active semantic aliases — light is the safe pre-script fallback. */
   --page: var(--light-page);
   --surface: var(--light-surface);
@@ -440,16 +451,16 @@ html[data-site-theme="dark"] .site-nav__list { background: var(--page); }
 }
 .blog-theme[data-reader-theme="paper"],
 .blog-article-main[data-reader-theme="paper"] {
-  --blog-paper: #EEF0F4;
-  --blog-surface: #F8F9FB;
-  --blog-deep: #E4E7ED;
-  --blog-ink: #202437;
-  --blog-ink-soft: #454B60;
-  --blog-muted: #626A7C;
+  --blog-paper: var(--paper-page);
+  --blog-surface: var(--paper-surface);
+  --blog-deep: var(--paper-surface-2);
+  --blog-ink: var(--paper-text);
+  --blog-ink-soft: var(--paper-text-2);
+  --blog-muted: var(--paper-text-3);
   --blog-line: #D2D7E1;
-  --blog-line-strong: #7B8293;
-  --blog-accent: #3542D8;
-  --blog-accent-soft: #2937D6;
+  --blog-line-strong: var(--paper-border-control);
+  --blog-accent: var(--paper-link);
+  --blog-accent-soft: var(--paper-link-hover);
   --blog-accent-dark: #202B9D;
   --blog-signal-dark: #3542D8;
   background: var(--blog-paper);
