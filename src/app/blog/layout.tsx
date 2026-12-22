@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { getBlogSettings } from "@/lib/blog-data";
 import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
+import "../color-system.css";
 
 export const metadata: Metadata = {
   icons: {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F5F7",
+  themeColor: "#151725",
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
