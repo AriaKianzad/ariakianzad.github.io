@@ -289,11 +289,6 @@ html[data-js] .hero-intro {
 }
 }
 
-  50% {
-    opacity: 0.42;
-    box-shadow: none;
-}
-}
 .hero__signal-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
