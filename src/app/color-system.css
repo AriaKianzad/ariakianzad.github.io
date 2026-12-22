@@ -161,11 +161,6 @@
   --accent: var(--link);
   --accent-soft: var(--link-hover);
   --accent-dark: var(--link-pressed);
-  --signal: #D8F36A;
-  --signal-soft: #EAF3C8;
-  --signal-dark: #2937D6;
-  --pop: #F06445;
-  --pop-ink: #B7472E;
   --panel-dark: var(--footer-bg);
   --panel-dark-soft: var(--surface);
   --panel-ink: var(--footer-text);
@@ -863,13 +858,13 @@ html[data-site-theme="light"] .blog-theme { color-scheme: light; }
 
 /* Blog-specific edge cases: status messages, copy feedback and image-cover labels. */
 .blog-theme .blog-contact-status.success {
-  border-color: var(--success-border);
-  background: var(--success-surface);
+  border-color: color-mix(in srgb, var(--success) 54%, var(--blog-surface));
+  background: color-mix(in srgb, var(--success) 10%, var(--blog-surface));
   color: var(--success);
 }
 .blog-theme .blog-contact-status.error {
-  border-color: var(--danger-border);
-  background: var(--danger-surface);
+  border-color: color-mix(in srgb, var(--danger) 54%, var(--blog-surface));
+  background: color-mix(in srgb, var(--danger) 10%, var(--blog-surface));
   color: var(--danger);
 }
 .blog-theme .blog-copy-toast {
