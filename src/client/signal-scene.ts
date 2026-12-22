@@ -48,9 +48,9 @@ export function initSignalScene(host: HTMLElement) {
   // the entire orbital structure to a single draw call.
   const segmentsPerOrbit = 180;
   const orbitRadii = [
-    { x: 2.08, y: 1.05, tilt: new THREE.Euler(1.08, 0.12, -0.34), color: new THREE.Color("#3949FF") },
-    { x: 1.78, y: 1.34, tilt: new THREE.Euler(0.52, 0.92, 0.18), color: new THREE.Color("#D8F36A") },
-    { x: 1.48, y: 1.72, tilt: new THREE.Euler(1.38, -0.58, 0.62), color: new THREE.Color("#D9DBE7") },
+    { x: 2.08, y: 1.05, tilt: new THREE.Euler(1.08, 0.12, -0.34), color: new THREE.Color() },
+    { x: 1.78, y: 1.34, tilt: new THREE.Euler(0.52, 0.92, 0.18), color: new THREE.Color() },
+    { x: 1.48, y: 1.72, tilt: new THREE.Euler(1.38, -0.58, 0.62), color: new THREE.Color() },
   ];
   const segmentCount = segmentsPerOrbit * orbitRadii.length;
   const orbitPositions = new Float32Array(segmentCount * 2 * 3);
@@ -93,7 +93,7 @@ export function initSignalScene(host: HTMLElement) {
   // A quiet, pearl-like anchor keeps the moving paths visually coherent.
   const coreGeometry = new THREE.SphereGeometry(0.31, 32, 24);
   const coreMaterial = new THREE.MeshStandardMaterial({
-    color: "#DDE8DD",
+    color: "#F7F8FC",
     metalness: 0.48,
     roughness: 0.24,
   });
@@ -105,13 +105,48 @@ export function initSignalScene(host: HTMLElement) {
   const nodes = new THREE.InstancedMesh(nodeGeometry, nodeMaterial, 3);
   nodes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const nodeColors = [
-    new THREE.Color("#D8F36A"),
-    new THREE.Color("#3949FF"),
-    new THREE.Color("#F06445"),
+    new THREE.Color(),
+    new THREE.Color(),
+    new THREE.Color(),
   ];
   nodeColors.forEach((color, index) => nodes.setColorAt(index, color));
   if (nodes.instanceColor) nodes.instanceColor.needsUpdate = true;
   orbitSystem.add(nodes);
+
+  // Read the active site's semantic hero palette instead of baking colors into WebGL.
+  const heroColorTokens = [
+    "--hero-orbit-primary",
+    "--hero-orbit-secondary",
+    "--hero-orbit-tertiary",
+  ] as const;
+  const readThemeColor = (token: string, fallback: string) => {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+    return new THREE.Color(value || fallback);
+  };
+  const applyThemeColors = () => {
+    const palette = [
+      readThemeColor(heroColorTokens[0], "#2937D6"),
+      readThemeColor(heroColorTokens[1], "#A8C82A"),
+      readThemeColor(heroColorTokens[2], "#E45436"),
+    ];
+
+    orbitRadii.forEach((orbit, index) => orbit.color.copy(palette[index]));
+    let colorVertex = 0;
+    for (const color of palette) {
+      for (let segment = 0; segment < segmentsPerOrbit * 2; segment += 1) {
+        orbitColors[colorVertex * 3] = color.r;
+        orbitColors[colorVertex * 3 + 1] = color.g;
+        orbitColors[colorVertex * 3 + 2] = color.b;
+        colorVertex += 1;
+      }
+    }
+    orbitGeometry.attributes.color.needsUpdate = true;
+
+    coreMaterial.color.copy(readThemeColor("--hero-core", "#F7F8FC"));
+    palette.forEach((color, index) => nodes.setColorAt(index, color));
+    if (nodes.instanceColor) nodes.instanceColor.needsUpdate = true;
+  };
+  applyThemeColors();
 
   const nodeOrbits: OrbitSpec[] = [
     { radiusX: 2.08, radiusY: 1.05, speed: 0.19, phase: 0.4, tilt: orbitRadii[0].tilt },
@@ -225,6 +260,18 @@ export function initSignalScene(host: HTMLElement) {
   document.addEventListener("visibilitychange", onVisibility);
   motionQuery.addEventListener("change", onMotion);
 
+  // ThemeToggle updates data-site-theme on <html>; refresh the live scene immediately.
+  const themeObserver = typeof MutationObserver === "function"
+    ? new MutationObserver(() => {
+        applyThemeColors();
+        renderer.render(scene, camera);
+      })
+    : null;
+  themeObserver?.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-site-theme"],
+  });
+
   resize();
   host.classList.add("is-live");
   start();
@@ -236,6 +283,7 @@ export function initSignalScene(host: HTMLElement) {
     if (!resizeObserver) window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", onVisibility);
     motionQuery.removeEventListener("change", onMotion);
+    themeObserver?.disconnect();
     orbitGeometry.dispose();
     orbitMaterial.dispose();
     coreGeometry.dispose();
