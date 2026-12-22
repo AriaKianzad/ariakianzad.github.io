@@ -198,10 +198,6 @@
   --dark-hero-orbit-secondary: #D8F36A;
   --dark-hero-orbit-tertiary: #FF9B80;
   --dark-hero-core: #F2F0E9;
-  --hero-orbit-primary: var(--dark-hero-orbit-primary);
-  --hero-orbit-secondary: var(--dark-hero-orbit-secondary);
-  --hero-orbit-tertiary: var(--dark-hero-orbit-tertiary);
-  --hero-core: var(--dark-hero-core);
   --signal: var(--light-signal);
   --signal-soft: var(--light-signal-soft);
   --signal-dark: var(--light-signal-dark);
@@ -263,6 +259,11 @@ html[data-site-theme="dark"] {
   --panel-line: var(--dark-panel-line);
   --overlay: var(--dark-overlay);
   --shadow-2: var(--dark-shadow-2);
+
+  --hero-orbit-primary: var(--dark-hero-orbit-primary);
+  --hero-orbit-secondary: var(--dark-hero-orbit-secondary);
+  --hero-orbit-tertiary: var(--dark-hero-orbit-tertiary);
+  --hero-core: var(--dark-hero-core);
 }
 
 html[data-site-theme="light"] { color-scheme: light; }
