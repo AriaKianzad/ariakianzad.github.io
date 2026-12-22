@@ -4547,8 +4547,8 @@ body:has(.blog-theme) .analytics-preferences:hover {
 
 /* Blog refinement — stronger orbital signal, aligned card actions, and intentional dark code surfaces. */
 .blog-theme .blog-intro-visual {
-  opacity: .9;
-  mask-image: radial-gradient(ellipse 86% 92% at 38% 50%, #000 34%, transparent 100%);
+  opacity: 1;
+  mask-image: radial-gradient(ellipse 86% 92% at 36% 50%, #000 34%, transparent 100%);
 }
 .blog-theme .blog-intro-visual .hero-visual::before {
   z-index: 0;
@@ -4560,11 +4560,12 @@ body:has(.blog-theme) .analytics-preferences:hover {
 }
 .blog-theme .blog-intro-visual .signal-canvas {
   opacity: 1;
+  filter: contrast(1.16) saturate(1.18);
 }
 @media (max-width: 760px) {
   .blog-theme .blog-intro-visual {
-    opacity: .52;
-    mask-image: radial-gradient(ellipse 94% 88% at 48% 52%, #000 30%, transparent 100%);
+    opacity: .68;
+    mask-image: radial-gradient(ellipse 94% 88% at 48% 58%, #000 30%, transparent 100%);
   }
   .blog-theme .blog-intro-visual .hero-visual::before {
     opacity: .72;
