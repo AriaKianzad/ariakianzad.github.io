@@ -1,0 +1,45 @@
+import { readFileSync } from "node:fs";
+
+const css = readFileSync(new URL("../src/app/color-system.css", import.meta.url), "utf8");
+
+function token(mode, name) {
+  const match = css.match(new RegExp(`--${mode}-${name}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!match) throw new Error(`Missing ${mode} token: ${name}`);
+  return match[1];
+}
+function luminance(hex) {
+  const rgb = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+  const linear = rgb.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+function contrast(a, b) {
+  const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+const failures = [];
+for (const mode of ["light", "dark"]) {
+  const page = token(mode, "page");
+  const surface = token(mode, "surface");
+  for (const name of ["text", "text-2", "text-3", "link", "link-hover"]) {
+    for (const ground of [page, surface]) {
+      const ratio = contrast(token(mode, name), ground);
+      if (ratio < 4.5) failures.push(`${mode} ${name} on ${ground}: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
+    }
+  }
+  for (const name of ["border-control", "focus"]) {
+    for (const ground of [page, surface]) {
+      const ratio = contrast(token(mode, name), ground);
+      if (ratio < 3) failures.push(`${mode} ${name} on ${ground}: ${ratio.toFixed(2)}:1 (needs 3:1)`);
+    }
+  }
+  for (const state of ["action", "action-hover", "action-pressed", "danger", "success", "warning", "info"]) {
+    const ratio = contrast(token(mode, `on-${state === "action" || state.startsWith("action-") ? "action" : state}`), token(mode, state));
+    if (ratio < 4.5) failures.push(`${mode} on-${state} on ${state}: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
+  }
+}
+if (failures.length) {
+  console.error("Color-system contrast check failed:\n" + failures.map((item) => `- ${item}`).join("\n"));
+  process.exitCode = 1;
+} else {
+  console.log("Color-system contrast check passed: text/link, controls/focus, and action/status pairs meet WCAG AA thresholds in both modes.");
+}
