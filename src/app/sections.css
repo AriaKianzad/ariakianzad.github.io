@@ -1963,3 +1963,148 @@ html[data-js] .hero-intro {
 .hero-visual[data-hero-visual="home"]::before { background: none; filter: none; }
 .hero-visual__fallback-core { background: var(--accent); box-shadow: none; }
 .hero-visual__fallback-node { box-shadow: none; }
+
+/* Homepage rhythm refinement — tighten section transitions without changing shared site spacing. */
+.home-page > .hero {
+  min-height: min(820px, calc(100svh - var(--header-h)));
+  padding-bottom: 1.5rem;
+}
+
+.home-page > .hero .hero__grid {
+  min-height: min(640px, calc(100svh - var(--header-h) - 120px));
+}
+
+.home-page > .section {
+  padding-block: clamp(3.75rem, 5.4vw, 5.75rem);
+}
+
+.home-page > .manifesto {
+  padding-top: clamp(4rem, 5.8vw, 6rem);
+  padding-bottom: clamp(3rem, 4vw, 4rem);
+}
+
+.home-page .manifesto__grid {
+  padding-top: clamp(1.8rem, 3.2vw, 3.4rem);
+}
+
+.home-page .manifesto__axis {
+  margin-top: clamp(2.4rem, 4vw, 3.8rem);
+}
+
+.home-page > .expertise {
+  padding-top: 0;
+  padding-bottom: clamp(3.5rem, 5vw, 5rem);
+}
+
+.home-page .expertise__intro,
+.home-page .method__intro,
+.home-page .notes__intro {
+  padding-block: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.home-page > .method {
+  padding-top: clamp(3.5rem, 5vw, 5rem);
+  padding-bottom: 0;
+}
+
+.home-page .method__intro {
+  padding-bottom: clamp(2rem, 3.2vw, 3rem);
+}
+
+.home-page > .rexo-section {
+  padding-block: clamp(3.5rem, 5vw, 5rem);
+}
+
+.home-page > .notes {
+  padding-block: clamp(3.75rem, 5.4vw, 5.75rem);
+}
+
+.home-page .notes__intro {
+  padding-bottom: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.home-page > .about {
+  padding-block: clamp(3.75rem, 5.4vw, 5.75rem);
+}
+
+.home-page .about__grid {
+  padding-top: clamp(1.8rem, 3.2vw, 3.4rem);
+}
+
+.home-page .about__signature {
+  margin-top: clamp(2.2rem, 3.8vw, 3.4rem);
+}
+
+.home-page > .contact {
+  padding-top: clamp(3.75rem, 5.4vw, 5.75rem);
+  padding-bottom: clamp(5rem, 8vw, 8rem);
+}
+
+.home-page .contact__content {
+  padding-top: clamp(1.8rem, 3.2vw, 3.4rem);
+}
+
+@media (max-width: 760px) {
+  .home-page > .hero {
+    min-height: min(740px, calc(100svh - var(--header-h)));
+  }
+
+  .home-page > .hero .hero__grid {
+    min-height: min(660px, calc(100svh - var(--header-h) - 72px));
+  }
+
+  .home-page > .section,
+  .home-page > .notes,
+  .home-page > .about,
+  .home-page > .contact {
+    padding-block: clamp(3.1rem, 9vw, 4.2rem);
+  }
+
+  .home-page > .manifesto {
+    padding-top: clamp(3.2rem, 9vw, 4.2rem);
+    padding-bottom: clamp(2.8rem, 7vw, 3.5rem);
+  }
+
+  .home-page .manifesto__grid,
+  .home-page .about__grid {
+    padding-top: 1.8rem;
+  }
+
+  .home-page .manifesto__axis {
+    margin-top: 2rem;
+  }
+
+  .home-page > .expertise {
+    padding-top: 0;
+    padding-bottom: 3.5rem;
+  }
+
+  .home-page > .method {
+    padding-top: 3.5rem;
+    padding-bottom: 0;
+  }
+
+  .home-page > .rexo-section {
+    padding-block: 3.2rem;
+  }
+
+  .home-page .expertise__intro,
+  .home-page .method__intro,
+  .home-page .notes__intro {
+    padding-block: 1.7rem 2rem;
+  }
+
+  .home-page .method__intro {
+    padding-bottom: 1.8rem;
+  }
+
+  .home-page .about__signature {
+    margin-top: 2.5rem;
+  }
+
+  .home-page > .contact {
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+  }
+}
+
