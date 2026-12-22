@@ -356,3 +356,66 @@
 .download-panel .button-primary:hover{border-color:var(--paper-light);background:var(--paper-light);color:var(--ink);box-shadow:none}
 .download-panel .button-primary:active{border-color:var(--paper-deep);background:var(--paper-deep);color:var(--ink)}
 .note-small,.credit-item p{color:var(--muted)}
+
+
+/* Final light-only semantic pass: text, browser chrome and structural details. */
+html {
+  color-scheme: light;
+  scrollbar-color: var(--line-strong) var(--paper);
+}
+:where(input, textarea) { caret-color: var(--accent); }
+:where(button, input, select, textarea) { accent-color: var(--book-action); }
+::selection { color: var(--ink); background: var(--signal-soft); }
+
+.hero-description,
+.about-copy p:not(.section-lead),
+.section-lead,
+.topic-card p,
+.audience-list li,
+.not-box p,
+.faq-list details p {
+  color: var(--ink-soft);
+}
+.note-small,
+.credit-item p { color: var(--muted); }
+.download-panel { color: var(--panel-ink); }
+.download-copy p { color: var(--panel-ink-soft); }
+.site-footer { color: var(--panel-ink); }
+.footer-brand p,
+.footer-bottom { color: var(--panel-muted); }
+.footer-links a,
+.font-credit { color: var(--panel-ink-soft); }
+.credit-item a { color: var(--accent); }
+.footer-top { border-bottom-color: var(--panel-line); }
+.download-panel::before,
+.download-panel::after { border-color: var(--panel-line); }
+.analytics-consent,
+.analytics-preferences {
+  border-color: var(--line-strong);
+  background: var(--paper-light);
+  color: var(--ink);
+}
+.analytics-consent__copy strong { color: var(--ink); }
+.analytics-consent__copy p { color: var(--ink-soft); }
+.analytics-consent__accept {
+  border-color: var(--book-action);
+  background: var(--book-action);
+  color: #FCFCFD;
+}
+.analytics-consent__accept:hover {
+  border-color: var(--book-action-hover);
+  background: var(--book-action-hover);
+  color: #FCFCFD;
+}
+.analytics-consent__reject,
+.analytics-preferences {
+  border-color: var(--line-strong);
+  background: var(--paper-light);
+  color: var(--ink-soft);
+}
+.analytics-consent__reject:hover,
+.analytics-preferences:hover {
+  border-color: var(--book-focus);
+  background: var(--paper-deep);
+  color: var(--accent);
+}
