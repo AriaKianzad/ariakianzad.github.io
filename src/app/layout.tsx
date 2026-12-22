@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           httpEquiv="Content-Security-Policy"
           content={contentSecurityPolicy}
         />
-        <script src="/theme-sync.js" />
+        <script src="/theme-sync.js?v=2" />
       </head>
       <body>
         <script src="/boot.js" />
