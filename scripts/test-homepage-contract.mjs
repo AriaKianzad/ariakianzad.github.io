@@ -142,7 +142,8 @@ assert.ok(bookPage.includes('class="brand-mark" src="/favicon.svg?v=20261222-1" 
   !bookPage.includes('<svg class="brand-mark"') &&
   !bookPage.includes('>م</text>'),
   "the book header must use the original logo image with descriptive alt text instead of an SVG text monogram");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261222-1"') && metadata.includes('width: 1200') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261222-signal-ink-2"') && metadata.includes('width: 1200') &&
+assert.ok(page.includes('url: "/og/og.jpg?v=20261222-signal-ink-2"') && page.includes('images: ["/og/og.jpg?v=20261222-signal-ink-2"]'), "homepage Open Graph and X images must use the refreshed cache-busting version");
   metadata.includes('height: 630') && metadata.includes('type: "image/jpeg"'),
   "homepage must use its own 1200x630 JPEG social image");
 assert.ok(metadata.includes('card: "summary_large_image"'),
@@ -236,7 +237,7 @@ assert.ok(faviconSource.includes('<rect x="16" y="16" width="480" height="480" r
 assert.ok(assetGenerator.includes('writeFileSync(join(ROOT, "public", "favicon.svg")') &&
   !assetGenerator.includes('public", "og", "og.png'),
   "favicon source must be generated centrally and the legacy PNG social card must not return");
-assert.ok(metadata.includes('url: "/og/og.jpg?v=20261222-1"') &&
+assert.ok(metadata.includes('url: "/og/og.jpg?v=20261222-signal-ink-2"') &&
   !layout.includes('/og/og.png'),
   "JSON-LD and social metadata must reference the same current JPEG preview");
 for (const html of [adminDashboard, adminBlogDashboard, bookPage]) {
