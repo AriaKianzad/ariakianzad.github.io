@@ -54,11 +54,16 @@ for (const mode of ["light", "dark"]) {
 }
 const paperPairs = [
   ["paper-text", "paper-page", 4.5],
+  ["paper-text", "paper-surface", 4.5],
   ["paper-text-2", "paper-page", 4.5],
+  ["paper-text-2", "paper-surface", 4.5],
   ["paper-text-3", "paper-page", 4.5],
+  ["paper-text-3", "paper-surface", 4.5],
   ["paper-link", "paper-page", 4.5],
+  ["paper-link", "paper-surface", 4.5],
   ["paper-link-hover", "paper-surface", 4.5],
   ["paper-border-control", "paper-page", 3],
+  ["paper-border-control", "paper-surface", 3],
 ];
 for (const [foreground, background, minimum] of paperPairs) {
   const ratio = contrast(token("paper", foreground.replace(/^paper-/, "")), token("paper", background.replace(/^paper-/, "")));
@@ -68,5 +73,5 @@ if (failures.length) {
   console.error("Color-system contrast check failed:\n" + failures.map((item) => `- ${item}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Color-system contrast check passed: text/link, controls/focus, and action/status pairs meet WCAG AA thresholds in both modes.");
+  console.log("Color-system contrast check passed: Light, Dark and Paper text/link, control/focus, action and status pairs meet their WCAG AA thresholds.");
 }
