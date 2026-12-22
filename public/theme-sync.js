@@ -10,7 +10,7 @@
       theme = stored;
     } else {
       const reading = JSON.parse(window.localStorage.getItem(READING_KEY) || "{}");
-      theme = reading.theme === "dark" ? "dark" : "dark";
+      theme = reading.theme === "dark" ? "dark" : (reading.theme === "light" || reading.theme === "paper" ? "light" : "dark");
       window.localStorage.setItem(SITE_THEME_KEY, theme);
     }
   } catch {
