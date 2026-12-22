@@ -83,7 +83,7 @@ export function initSignalScene(host: HTMLElement) {
   const orbitMaterial = new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.84,
+    opacity: 0.96,
     depthWrite: false,
     blending: THREE.NormalBlending,
   });
@@ -138,11 +138,11 @@ export function initSignalScene(host: HTMLElement) {
     camera.position.z = compact ? 9.2 : 8.2;
     const scale = THREE.MathUtils.clamp(aspect / 1.15, 0.68, 1);
     const horizontalProgress = THREE.MathUtils.clamp((aspect - 0.8) / 0.9, 0, 1);
-    const desktopOffset = isBlog ? -1.5 : 1.62;
+    const desktopOffset = isBlog ? -1.68 : 1.62;
     const horizontalOffset = THREE.MathUtils.lerp(0.08, desktopOffset, horizontalProgress);
     orbitSystem.scale.setScalar(scale);
     // Move the composition away from the copy on wide screens and center it on phones.
-    orbitSystem.position.set(horizontalOffset, 0, 0);
+    orbitSystem.position.set(horizontalOffset, isBlog && compact ? -0.16 : 0, 0);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   };
