@@ -16,8 +16,8 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: #FBFBF7;
-  color: #251B20;
+  background: #F4F5F7;
+  color: #171A2B;
   font: 16px/2 "Estedad", Tahoma, sans-serif;
 }
 
@@ -27,15 +27,24 @@ main {
 }
 
 p {
-  color: #5A4A51;
+  color: #41465A;
 }
 
 a {
   display: inline-flex;
   margin-top: 12px;
   padding: 10px 18px;
-  background: #782C44;
+  background: #3949FF;
   color: #FFFFFF;
   text-decoration: none;
   font-size: 13px;
+}
+
+a:hover {
+  background: #2937D6;
+}
+
+a:focus-visible {
+  outline: 3px solid #2937D6;
+  outline-offset: 3px;
 }
