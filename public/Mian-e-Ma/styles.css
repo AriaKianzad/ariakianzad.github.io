@@ -419,3 +419,186 @@ html {
   background: var(--paper-deep);
   color: var(--accent);
 }
+
+
+/* Signal / Ink bridge: the standalone book microsite intentionally uses Light tokens. */
+:root {
+  --book-page: #F4F5F7;
+  --book-surface: #FCFCFD;
+  --book-surface-2: #E9EBF1;
+  --book-surface-3: #E0E3EB;
+  --book-text: #171A2B;
+  --book-text-2: #41465A;
+  --book-text-3: #5D6274;
+  --book-line: #D9DCE4;
+  --book-line-strong: #B7BBC8;
+  --book-link: #2937D6;
+  --book-link-hover: #1F2AA8;
+  --book-link-pressed: #172080;
+  --book-action: #3949FF;
+  --book-action-hover: #4656F5;
+  --book-action-pressed: #2937D6;
+  --book-on-action: #FCFCFD;
+  --book-control: #FCFCFD;
+  --book-control-hover: #E9EBF1;
+  --book-control-pressed: #E0E3EB;
+  --book-focus-color: #2937D6;
+  --book-footer: #171A2B;
+  --book-footer-text: #F2F0E9;
+  --book-footer-muted: #D0D1DB;
+  --book-footer-link: #D0D1DB;
+  --book-footer-link-hover: #D8F36A;
+  --book-signal: #D8F36A;
+  --book-signal-soft: #EAF3C8;
+
+  /* Legacy page variables resolve through the same semantic roles. */
+  --bg: var(--book-page);
+  --paper: var(--book-page);
+  --paper-light: var(--book-surface);
+  --paper-deep: var(--book-surface-2);
+  --bg-raised: var(--book-surface);
+  --bg-soft: var(--book-surface-2);
+  --ink: var(--book-text);
+  --ink-soft: var(--book-text-2);
+  --muted: var(--book-text-3);
+  --line: var(--book-line);
+  --line-strong: var(--book-line-strong);
+  --accent: var(--book-link);
+  --accent-soft: var(--book-link-hover);
+  --accent-dark: var(--book-link-pressed);
+  --signal: var(--book-signal);
+  --signal-soft: var(--book-signal-soft);
+  --signal-dark: var(--book-link);
+  --panel-dark: var(--book-footer);
+  --panel-dark-soft: var(--book-footer);
+  --panel-ink: var(--book-footer-text);
+  --panel-ink-soft: var(--book-footer-muted);
+  --panel-muted: var(--book-footer-muted);
+  --book-focus: var(--book-focus-color);
+}
+
+html {
+  color-scheme: light;
+  scrollbar-color: var(--book-line-strong) var(--book-page);
+}
+
+body {
+  background: var(--book-page);
+  color: var(--book-text);
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline-color: var(--book-focus-color);
+  box-shadow: 0 0 0 3px var(--book-page);
+}
+
+.site-header {
+  border-bottom-color: var(--book-line);
+  background: color-mix(in srgb, var(--book-page) 92%, transparent);
+}
+
+.hero-description,
+.section-lead,
+.about-copy p:not(.section-lead),
+.topic-card p,
+.audience-list li,
+.not-box p,
+.faq-list details p {
+  color: var(--book-text-2);
+}
+
+.button-primary,
+.analytics-consent__accept {
+  border-color: var(--book-action);
+  background: var(--book-action);
+  color: var(--book-on-action);
+  box-shadow: none;
+}
+
+.button-primary:hover,
+.analytics-consent__accept:hover {
+  border-color: var(--book-action-hover);
+  background: var(--book-action-hover);
+  color: var(--book-on-action);
+  box-shadow: none;
+}
+
+.button-primary:active,
+.analytics-consent__accept:active {
+  border-color: var(--book-action-pressed);
+  background: var(--book-action-pressed);
+  color: var(--book-on-action);
+}
+
+.art-frame,
+.not-box {
+  background: var(--book-surface-2);
+}
+
+.visual-caption,
+.analytics-consent,
+.analytics-preferences {
+  border-color: var(--book-line-strong);
+  background: var(--book-surface);
+  color: var(--book-text);
+}
+
+.quick-facts {
+  background: color-mix(in srgb, var(--book-surface) 48%, transparent);
+}
+
+.topic-card {
+  border-color: var(--book-line);
+  background: color-mix(in srgb, var(--book-surface) 66%, transparent);
+}
+
+.topic-card:hover {
+  border-color: var(--book-line-strong);
+  background: var(--book-surface);
+  box-shadow: none;
+}
+
+.download-panel,
+.site-footer {
+  background: var(--book-footer);
+  color: var(--book-footer-text);
+}
+
+.download-copy p,
+.footer-links a,
+.font-credit {
+  color: var(--book-footer-link);
+}
+
+.footer-brand p,
+.footer-bottom {
+  color: var(--book-footer-muted);
+}
+
+.footer-links a:hover,
+.font-credit:hover {
+  color: var(--book-footer-link-hover);
+}
+
+.download-panel .button-primary {
+  border-color: var(--book-surface);
+  background: var(--book-surface);
+  color: var(--book-text);
+}
+
+.download-panel .button-primary:hover {
+  border-color: var(--book-surface-2);
+  background: var(--book-surface-2);
+  color: var(--book-text);
+}
+
+.analytics-consent__copy strong { color: var(--book-text); }
+.analytics-consent__copy p { color: var(--book-text-2); }
+.analytics-consent__reject,
+.analytics-preferences { color: var(--book-text-2); }
+.analytics-consent__reject:hover,
+.analytics-preferences:hover {
+  border-color: var(--book-link);
+  background: var(--book-control-hover);
+  color: var(--book-link-hover);
+}
