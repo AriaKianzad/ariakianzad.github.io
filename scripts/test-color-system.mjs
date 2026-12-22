@@ -26,6 +26,15 @@ for (const mode of ["light", "dark"]) {
       if (ratio < 4.5) failures.push(`${mode} ${name} on ${ground}: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
     }
   }
+  for (const name of ["footer-link", "footer-link-hover"]) {
+    const footer = token(mode, "footer");
+    const ratio = contrast(token(mode, name), footer);
+    if (ratio < 4.5) failures.push(`${mode} ${name} on footer: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
+  }
+  for (const name of ["sun-icon", "moon-icon"]) {
+    const ratio = contrast(token(mode, name), page);
+    if (ratio < 3) failures.push(`${mode} ${name} on page: ${ratio.toFixed(2)}:1 (needs 3:1)`);
+  }
   for (const name of ["border-control", "focus"]) {
     for (const ground of [page, surface]) {
       const ratio = contrast(token(mode, name), ground);
@@ -36,6 +45,18 @@ for (const mode of ["light", "dark"]) {
     const ratio = contrast(token(mode, `on-${state === "action" || state.startsWith("action-") ? "action" : state}`), token(mode, state));
     if (ratio < 4.5) failures.push(`${mode} on-${state} on ${state}: ${ratio.toFixed(2)}:1 (needs 4.5:1)`);
   }
+}
+const paperPairs = [
+  ["paper-text", "paper-page", 4.5],
+  ["paper-text-2", "paper-page", 4.5],
+  ["paper-text-3", "paper-page", 4.5],
+  ["paper-link", "paper-page", 4.5],
+  ["paper-link-hover", "paper-surface", 4.5],
+  ["paper-border-control", "paper-page", 3],
+];
+for (const [foreground, background, minimum] of paperPairs) {
+  const ratio = contrast(token("paper", foreground.replace(/^paper-/, "")), token("paper", background.replace(/^paper-/, "")));
+  if (ratio < minimum) failures.push(`paper ${foreground} on ${background}: ${ratio.toFixed(2)}:1 (needs ${minimum}:1)`);
 }
 if (failures.length) {
   console.error("Color-system contrast check failed:\n" + failures.map((item) => `- ${item}`).join("\n"));
