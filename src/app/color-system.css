@@ -792,3 +792,69 @@ html[data-site-theme="light"] .blog-theme { color-scheme: light; }
     transition-duration: 0.01ms !important;
   }
 }
+
+ 
+/* Decorative geometry and editorial utilities use the active palette too. */
+.hero-visual__fallback-core { border-color: color-mix(in srgb, var(--text) 42%, transparent); }
+.hero-visual__fallback-core::before { border-color: color-mix(in srgb, var(--signal) 54%, transparent); }
+.hero-visual__fallback-core::after { border-color: color-mix(in srgb, var(--text-2) 32%, transparent); }
+.hero-visual__fallback-ring,
+.expertise-card__graphic-ring,
+.expertise-card__graphic-ring::before,
+.note-card::before,
+.home-scene__fallback::before { border-color: color-mix(in srgb, var(--link) 38%, transparent); }
+.hero-visual__fallback-ring--two,
+.expertise-card__graphic-ring::after,
+.expertise-card:nth-child(2) .expertise-card__graphic-ring,
+.note-card::after,
+.home-scene__fallback::after,
+.home-scene--flow .home-scene__fallback::after { border-color: color-mix(in srgb, var(--signal) 48%, transparent); }
+.hero-visual__fallback-ring--three { border-color: color-mix(in srgb, var(--pop) 42%, transparent); }
+.expertise-card:hover::before { border-color: var(--link); }
+.note-card:hover { border-color: var(--link); }
+.home-scene__label,
+.home-scene__caption,
+.home-scene__hint { color: var(--text-3); }
+.home-scene__fallback-node { background: var(--signal); }
+.home-scene__fallback-node--two { background: var(--link); }
+.home-scene__fallback-node--three { background: var(--pop); }
+.rexo-panel__background { -webkit-text-stroke-color: color-mix(in srgb, var(--footer-text) 18%, transparent); }
+
+/* Blog-specific edge cases: status messages, copy feedback and image-cover labels. */
+.blog-theme .blog-contact-status.success {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--blog-surface));
+  color: var(--success);
+}
+.blog-theme .blog-contact-status.error {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--blog-surface));
+  color: var(--danger);
+}
+.blog-theme .blog-copy-toast {
+  border-color: var(--border-control);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+.blog-theme .blog-prose pre,
+.blog-theme .blog-prose .blog-code-block {
+  border-color: var(--border-control);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+.blog-theme .blog-prose .blog-code-header {
+  border-bottom-color: var(--panel-line);
+  background: var(--surface);
+}
+.blog-theme .blog-prose .blog-code-language { color: var(--footer-link-hover); }
+.blog-theme .blog-search input::placeholder { color: var(--blog-muted); opacity: 1; }
+.blog-theme .blog-article-title-highlight {
+  color: var(--blog-ink);
+  background: var(--blog-surface);
+  box-shadow: .13em 0 0 var(--blog-surface), -.13em 0 0 var(--blog-surface);
+}
+.blog-theme .blog-article-copy h1 { color: var(--blog-ink); }
+.blog-theme .blog-hero-image,
+.blog-theme .blog-article-visual-empty { background-color: var(--blog-deep); }
+
+/* Keep the book's download CTA legible when it inverts on hover. */
