@@ -58,10 +58,32 @@ const requiredRules = [
 for (const selector of requiredRules) {
   if (!css.includes(selector)) failures.push(`missing or inconsistent color-system rule: ${selector}`);
 }
-for (const selector of [".download-panel .button-primary:hover", ".footer-links a:hover"]) {
-  if (!bookCss.includes(selector)) failures.push(`missing light-only book state rule: ${selector}`);
+const bookTokenPairs = [
+  ["page", "light-page"], ["surface", "light-surface"], ["surface-2", "light-surface-2"],
+  ["surface-3", "light-surface-3"], ["text", "light-text"], ["text-2", "light-text-2"],
+  ["text-3", "light-text-3"], ["line", "light-line"], ["line-strong", "light-line-strong"],
+  ["link", "light-link"], ["link-hover", "light-link-hover"], ["link-pressed", "light-link-pressed"],
+  ["action", "light-action"], ["action-hover", "light-action-hover"], ["action-pressed", "light-action-pressed"],
+  ["on-action", "light-on-action"], ["control", "light-control"], ["control-hover", "light-control-hover"],
+  ["control-pressed", "light-control-pressed"], ["focus-color", "light-focus"],
+  ["footer", "light-footer"], ["footer-text", "light-footer-text"], ["footer-muted", "light-footer-muted"],
+  ["footer-link", "light-footer-link"], ["footer-link-hover", "light-footer-link-hover"],
+  ["signal", "light-signal"], ["signal-soft", "light-signal-soft"],
+];
+for (const [bookName, systemName] of bookTokenPairs) {
+  const match = bookCss.match(new RegExp(`--book-${bookName}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!match || match[1].toUpperCase() !== token("light", systemName.replace(/^light-/, "")).toUpperCase()) {
+    failures.push(`book token --book-${bookName} must match the shared light ${systemName} token`);
+  }
 }
-if (!bookCss.includes("color-scheme:light")) failures.push("book microsite must remain explicitly light-only");
+for (const selector of [
+  ".download-panel .button-primary:hover", ".footer-links a:hover",
+  "background: var(--book-page)", "color: var(--book-text)",
+  "background: var(--book-action-hover)", "color: var(--book-footer-link-hover)",
+]) {
+  if (!bookCss.includes(selector)) failures.push(`missing shared-token book style: ${selector}`);
+}
+if (!bookCss.includes("color-scheme: light")) failures.push("book microsite must remain explicitly light-only");
 
 for (const mode of ["light", "dark"]) {
   const surfaces = ["page", "surface", "surface-2", "surface-3"].map((name) => token(mode, name));
