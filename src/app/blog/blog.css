@@ -1274,6 +1274,7 @@ body:has(.blog-theme) > main#main {
     gap: 12px;
 }
   .blog-back-link {
+    display: none;
     margin-inline: 0;
     padding: 8px 10px;
     font-size: 11px;
