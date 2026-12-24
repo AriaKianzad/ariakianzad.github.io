@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 const css = readFileSync(new URL("../src/app/color-system.css", import.meta.url), "utf8");
 const bookCss = readFileSync(new URL("../public/Mian-e-Ma/styles.css", import.meta.url), "utf8");
 const heroScene = readFileSync(new URL("../src/client/signal-scene.ts", import.meta.url), "utf8");
+const themeSync = readFileSync(new URL("../public/theme-sync.js", import.meta.url), "utf8");
 
 function token(mode, name) {
   const declaration = css.split(String.fromCharCode(10)).find((line) => line.trimStart().startsWith(`--${mode}-${name}:`));
@@ -20,6 +21,25 @@ function contrast(a, b) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 const failures = [];
+
+for (const requirement of [
+  "document.startViewTransition",
+  "button.getBoundingClientRect()",
+  "--theme-reveal-x",
+  "--theme-reveal-y",
+  "--theme-reveal-radius",
+  "prefers-reduced-motion: reduce",
+]) {
+  if (!themeSync.includes(requirement)) failures.push(`theme transition is missing required behavior: ${requirement}`);
+}
+for (const requirement of [
+  "::view-transition-new(root)",
+  "theme-origin-reveal",
+  "clip-path: circle(0 at var(--theme-reveal-x",
+  "prefers-reduced-motion: no-preference",
+]) {
+  if (!css.includes(requirement)) failures.push(`origin reveal CSS is missing required behavior: ${requirement}`);
+}
 
 for (const token of [
   "--light-hero-orbit-primary: #2937D6",

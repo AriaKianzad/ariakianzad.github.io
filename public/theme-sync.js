@@ -57,14 +57,61 @@
 
   // Delegate from document so the control works without React hydration and
   // remains functional when Next.js replaces the header during navigation.
+  let themeTransitionPending = false;
+
+  function transitionThemeFrom(button, nextTheme) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || typeof document.startViewTransition !== "function") {
+      applyTheme(nextTheme, true);
+      return;
+    }
+
+    const bounds = button.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.ceil(Math.max(
+      Math.hypot(x, y),
+      Math.hypot(window.innerWidth - x, y),
+      Math.hypot(x, window.innerHeight - y),
+      Math.hypot(window.innerWidth - x, window.innerHeight - y),
+    ));
+
+    root.style.setProperty("--theme-reveal-x", `${x}px`);
+    root.style.setProperty("--theme-reveal-y", `${y}px`);
+    root.style.setProperty("--theme-reveal-radius", `${radius}px`);
+
+    try {
+      const transition = document.startViewTransition(() => applyTheme(nextTheme, true));
+      const cleanup = () => {
+        root.style.removeProperty("--theme-reveal-x");
+        root.style.removeProperty("--theme-reveal-y");
+        root.style.removeProperty("--theme-reveal-radius");
+        themeTransitionPending = false;
+      };
+      transition.finished.then(cleanup, cleanup);
+    } catch {
+      root.style.removeProperty("--theme-reveal-x");
+      root.style.removeProperty("--theme-reveal-y");
+      root.style.removeProperty("--theme-reveal-radius");
+      themeTransitionPending = false;
+      applyTheme(nextTheme, true);
+    }
+  }
+
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     const button = target?.closest("[data-theme-toggle]");
-    if (!button) return;
+    if (!button || themeTransitionPending) return;
 
     event.preventDefault();
     const current = root.dataset.siteTheme === "light" ? "light" : "dark";
-    applyTheme(current === "dark" ? "light" : "dark", true);
+    const nextTheme = current === "dark" ? "light" : "dark";
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        typeof document.startViewTransition === "function") {
+      themeTransitionPending = true;
+    }
+    transitionThemeFrom(button, nextTheme);
   });
 
   // Keep the control's accessible state correct after client-side navigation.
