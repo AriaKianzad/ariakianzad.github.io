@@ -430,7 +430,7 @@ assert.ok(categoryPage.includes("generateStaticParams"), "category archives must
 assert.ok(categoryPage.includes("settings.category_seo") && categoryPage.includes("meta_description"), "category archives must support separate metadata per category");
 assert.ok(categoryPage.includes('{ category: "__empty__" }') && categoryPage.includes("robots: { index: false, follow: false }"), "empty category fallback must remain noindex");
 assert.ok(rssRoute.includes("application/rss+xml"), "the blog must publish an RSS feed");
-assert.ok(rssRoute.includes("post.canonical_url || site.url + \"/blog/\" + post.slug + \"/\"") && rssRoute.includes("settings.canonical_url || site.url + \"/blog/\""), "RSS item and channel links must stay aligned with the canonical blog URLs");
+assert.ok(rssRoute.includes("normalizeBlogCanonicalUrl(post.canonical_url") && rssRoute.includes("normalizeBlogCanonicalUrl(settings.canonical_url"), "RSS item and channel links must stay aligned with normalized canonical blog URLs");
 assert.ok(rssRoute.includes("settings.description?.trim()") && rssRoute.includes("settings.default_meta_description?.trim()") && rssRoute.includes("xml(channelDescription)"), "RSS channel description must fall back to the configured meta description when the editorial description is empty");
 const compactBlogCss = blogCss.replace(/:\s+/g, ":").replace(/\s*([;,{}])\s*/g, "$1");
 assert.ok(compactBlogCss.includes("@media(prefers-reduced-motion:reduce)") && compactBlogCss.includes("animation-duration:.01ms") && compactBlogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
