@@ -52,8 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
       const categoryLastModified = latestModified(categoryPosts, settings.updated_at);
       return {
-        url: settings.category_seo?.[category.slug]?.canonical_url ||
-          new URL("/blog/category/" + encodeURIComponent(category.slug) + "/", site.url).toString(),
+        url: normalizeBlogCanonicalUrl(settings.category_seo?.[category.slug]?.canonical_url,
+          new URL("/blog/category/" + encodeURIComponent(category.slug) + "/", site.url).toString()),
         ...(categoryLastModified ? { lastModified: categoryLastModified } : {}),
       };
     }),
