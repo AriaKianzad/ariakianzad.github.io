@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { getBlogPost, getBlogPosts, getBlogSettings, readingTime, formatBlogDate, formatBlogDateParts, getBlogCategoryName, getPostCategorySlugs, getPrimaryCategorySlug } from "@/lib/blog-data";
+import { getBlogPost, getBlogPosts, getBlogSettings, readingTime, formatBlogDate, formatBlogDateParts, getBlogCategoryName, getPostCategorySlugs, getPrimaryCategorySlug, normalizeBlogCanonicalUrl } from "@/lib/blog-data";
 import { extractToc, extractMarkdownImageUrls, renderMarkdown } from "@/lib/blog-markdown";
 import { BlogHeader, BlogFooter } from "../BlogHeader";
 import { CopyLinkButton } from "../CopyLinkButton";
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return { title: "مقاله پیدا نشد | آریا کیانزاد", robots: { index: false, follow: false } };
   const settings = getBlogSettings();
-  const canonical = post.canonical_url || site.url + "/blog/" + post.slug + "/";
+  const canonical = normalizeBlogCanonicalUrl(post.canonical_url, site.url + "/blog/" + post.slug + "/");
   // The build normalizes an uploaded OG image or hero image to this 1200×630 JPEG.
   const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261222-signal-ink-2";
   const description = post.meta_description || post.excerpt || settings.default_meta_description;
