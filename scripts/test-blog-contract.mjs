@@ -670,7 +670,8 @@ const multiLineQuote = [
   "> رو تغییر بدید.",
   "",
   "این پاراگراف باید بیرون از نقل‌قول باقی بمونه.",
-].join("\n");
+].join("
+");
 const renderedMultiLineQuote = markdownRuntime.exports.renderMarkdown(multiLineQuote);
 assert.equal((renderedMultiLineQuote.match(/<blockquote>/g) || []).length, 1, "consecutive Markdown quote lines must render as one blockquote");
 const renderedQuoteBlock = renderedMultiLineQuote.slice(
@@ -685,14 +686,16 @@ assert.ok(
   "an inline link split across quoted source lines must stay inside the same quotation paragraph",
 );
 assert.ok(
-  renderedMultiLineQuote.includes("</blockquote>\n<p>این پاراگراف باید بیرون از نقل‌قول باقی بمونه.</p>"),
+  renderedMultiLineQuote.includes("</blockquote>
+<p>این پاراگراف باید بیرون از نقل‌قول باقی بمونه.</p>"),
   "a paragraph following a blockquote must remain outside the quotation",
 );
 const multiParagraphQuote = markdownRuntime.exports.renderMarkdown([
   "> بند اول نقل‌قول",
   ">",
   "> بند دوم نقل‌قول",
-].join("\n"));
+].join("
+"));
 assert.equal((multiParagraphQuote.match(/<blockquote>/g) || []).length, 1, "blank quoted lines must not split one blockquote into separate blocks");
 assert.equal((multiParagraphQuote.match(/<p>/g) || []).length, 2, "blank quoted lines must preserve paragraph boundaries inside the blockquote");
 
@@ -708,7 +711,8 @@ const quotePreviewContext = {
   safeHref: (value) => String(value || "#"),
   renderPreviewFigure: () => null,
 };
-new Script(quotePreviewSource + "\nthis.renderPreviewForTest=renderPreviewMarkdown;", { filename: "CMS blockquote preview" }).runInNewContext(quotePreviewContext);
+new Script(quotePreviewSource + "
+this.renderPreviewForTest=renderPreviewMarkdown;", { filename: "CMS blockquote preview" }).runInNewContext(quotePreviewContext);
 const cmsPreviewQuote = quotePreviewContext.renderPreviewForTest(multiLineQuote);
 assert.equal((cmsPreviewQuote.match(/<blockquote>/g) || []).length, 1, "the CMS live preview must group consecutive quote lines into one blockquote");
 assert.ok(cmsPreviewQuote.includes('<a href="https://ariakianzad.github.io/blog/category/brand-and-business/"'), "the CMS preview must keep the inline link inside the grouped quote");
@@ -718,7 +722,8 @@ const quoteSerializerEnd = adminApp.indexOf("function editorToMarkdown(editor)",
 assert.ok(quoteSerializerEnd > quoteSerializerStart, "CMS editor serializer source must be discoverable for regression testing");
 const quoteSerializerSource = adminApp.slice(quoteSerializerStart, quoteSerializerEnd);
 const quoteSerializerContext = { Node: { TEXT_NODE: 3, ELEMENT_NODE: 1 }, safeHref: (value) => String(value || "#") };
-new Script(quoteSerializerSource + "\nthis.serializeBlockForTest=blockToMarkdown;", { filename: "CMS blockquote serializer" }).runInNewContext(quoteSerializerContext);
+new Script(quoteSerializerSource + "
+this.serializeBlockForTest=blockToMarkdown;", { filename: "CMS blockquote serializer" }).runInNewContext(quoteSerializerContext);
 const textNode = (value) => ({ nodeType: 3, nodeValue: value });
 const elementNode = (tag, children = [], attributes = {}, dataset = {}) => ({
   nodeType: 1, tagName: tag.toUpperCase(), childNodes: children, dataset,
@@ -745,7 +750,9 @@ const multiParagraphEditorQuote = elementNode("blockquote", [
 ]);
 const serializedMultiParagraphQuote = quoteSerializerContext.serializeBlockForTest(multiParagraphEditorQuote);
 assert.ok(
-  serializedMultiParagraphQuote.includes("> بند اول نقل‌قول\n>\n> بند دوم نقل‌قول"),
+  serializedMultiParagraphQuote.includes("> بند اول نقل‌قول
+>
+> بند دوم نقل‌قول"),
   "the editor must preserve paragraph breaks inside one Markdown blockquote using a blank quote marker",
 );
 assert.ok(markdownSource.includes("function plainInline(") && markdownSource.includes("title:plainInline(title)") && markdownSource.includes("line.match(/^(#{1,4})"), "TOC extraction must convert Markdown heading labels to plain text and keep heading ID counters aligned with rendered headings");
@@ -754,7 +761,8 @@ const tocMarkdown = [
   "## **تیتر برجسته** با *تأکید* و \x60کد\x60",
   "### [**عنوان پیونددار**](https://example.com) و ~~خط‌خورده~~ و ++زیرخط++",
   "## تیتر تکراری",
-].join("\n");
+].join("
+");
 const extractedToc = markdownRuntime.exports.extractToc(tocMarkdown);
 assert.equal(extractedToc.length, 3, "the TOC must include level-two and level-three headings only");
 assert.equal(extractedToc[0].title, "تیتر برجسته با تأکید و کد", "TOC labels must remove bold, italic and inline-code Markdown markers");
@@ -771,7 +779,8 @@ const sampleTable = [
   "| --- | --- |",
   "| استراتژیست برند | تعیین جهت برند، جایگاه و تمایز |",
   "| طراح برند | تبدیل جهت استراتژیک به سیستم بصری |",
-].join("\n");
+].join("
+");
 const renderedTable = markdownRuntime.exports.renderMarkdown(sampleTable);
 assert.ok(renderedTable.includes('<div class="blog-table-scroll" role="region" aria-label="جدول مقاله" tabindex="0">'), "Markdown tables must be wrapped in a keyboard-focusable responsive region");
 assert.ok(renderedTable.includes('<table class="blog-table"><thead><tr><th><strong>نقش</strong></th><th><strong>تمرکز اصلی</strong></th></tr></thead>'), "Markdown table headers and inline emphasis must be rendered as semantic HTML");
@@ -786,7 +795,8 @@ const publishedListMarkdown = [
   "- چارچوب پیام، شخصیت و لحن برند؛",
   "",
   "- اصول راهنمای هویت بصری و کلامی؛",
-].join("\n");
+].join("
+");
 const renderedList = markdownRuntime.exports.renderMarkdown(publishedListMarkdown);
 assert.equal((renderedList.match(/<ul>/g) || []).length, 1, "blank lines between Markdown bullets must not split one list into separate unordered lists");
 assert.equal((renderedList.match(/<li>/g) || []).length, 4, "all blank-separated bullet items must remain inside one list");
@@ -803,7 +813,8 @@ const nestedListMarkdown = [
   "1. مرحلۀ اول",
   "",
   "2. مرحلۀ دوم",
-].join("\n");
+].join("
+");
 const renderedLists = markdownRuntime.exports.renderMarkdown(nestedListMarkdown);
 const normalizedLists = renderedLists.replace(/\s+(?=<)/g,"");
 assert.ok(normalizedLists.includes("<ul><li>مورد اصلی<ul><li>زیرمورد اول</li><li>زیرمورد دوم</li></ul></li><li>مورد بعدی</li></ul>"), "nested unordered lists must retain their hierarchy and close correctly: "+normalizedLists);
@@ -815,7 +826,8 @@ const persianDigitList = markdownRuntime.exports.renderMarkdown([
   "",
   "۲. **مرحلۀ دوم**",
   "   توضیح مرحلۀ دوم.",
-].join("\n")).replace(/\s+(?=<)/g,"");
+].join("
+")).replace(/\s+(?=<)/g,"");
 assert.equal((persianDigitList.match(/<ol>/g)||[]).length,1,"Persian-digit ordered markers must render as one ordered list");
 assert.equal((persianDigitList.match(/<ul>/g)||[]).length,0,"Persian-digit ordered markers must never be downgraded to bullets");
 assert.equal((persianDigitList.match(/<li>/g)||[]).length,2,"Persian-digit list items must remain separate");
@@ -826,7 +838,8 @@ const arabicIndicDigitList = markdownRuntime.exports.renderMarkdown([
   "",
   "٢. **المرحلة الثانية**",
   "   وصف المرحلة الثانية.",
-].join("\n")).replace(/\s+(?=<)/g,"");
+].join("
+")).replace(/\s+(?=<)/g,"");
 assert.equal((arabicIndicDigitList.match(/<ol>/g)||[]).length,1,"Arabic-Indic ordered markers must render as one ordered list");
 assert.equal((arabicIndicDigitList.match(/<ul>/g)||[]).length,0,"Arabic-Indic ordered markers must not be downgraded to bullets");
 
@@ -838,7 +851,8 @@ const numberedHeadingListMarkdown = [
   "3. ### مرحلۀ سوم",
   "",
   "4. ### مرحلۀ چهارم",
-].join("\n");
+].join("
+");
 const renderedNumberedHeadingList = markdownRuntime.exports.renderMarkdown(numberedHeadingListMarkdown);
 const normalizedNumberedHeadingList = renderedNumberedHeadingList.replace(/\s+(?=<)/g,"");
 assert.equal((normalizedNumberedHeadingList.match(/<ol>/g)||[]).length,1,"numbered H3 items must remain in one ordered list so the browser can count 1 through 4");
@@ -868,7 +882,8 @@ const malformedHeadingListMarkdown = [
   "۴. دسترسی فنی رو جداگانه بررسی کنید**",
   "",
   "پاراگراف چهارم توضیح این مورد.",
-].join("\n");
+].join("
+");
 const renderedMalformedHeadingList = markdownRuntime.exports.renderMarkdown(malformedHeadingListMarkdown);
 const normalizedMalformedHeadingList = renderedMalformedHeadingList.replace(/\s+(?=<)/g,"");
 assert.equal((normalizedMalformedHeadingList.match(/<ol/g)||[]).length,1,"split H3 title markers and Persian numerals must be repaired as one ordered list");
@@ -877,12 +892,14 @@ assert.equal((normalizedMalformedHeadingList.match(/<h3 id=/g)||[]).length,4,"al
 assert.equal((normalizedMalformedHeadingList.match(/<p>/g)||[]).length,4,"each recovered heading must retain its own explanatory paragraph inside the list item");
 const malformedHeadingToc=markdownRuntime.exports.extractToc(malformedHeadingListMarkdown);
 assert.equal(malformedHeadingToc.length,4,"recovered numbered H3 headings must appear in the table of contents");
-assert.equal(malformedHeadingToc.map((item)=>item.title).join("\n"),[
+assert.equal(malformedHeadingToc.map((item)=>item.title).join("
+"),[
   "یک مرجع روشن برای هویت برند بسازید",
   "اطلاعات برند رو در منابع مختلف هماهنگ نگه دارید",
   "محتوا رو برای سؤال واقعی مخاطب طراحی کنید",
   "دسترسی فنی رو جداگانه بررسی کنید",
-].join("\n"),"the TOC must restore the original Persian numbered H3 titles without their numbering glyphs");
+].join("
+"),"the TOC must restore the original Persian numbered H3 titles without their numbering glyphs");
 
 const continuedNumberedListMarkdown=[
   "1. **نرخ حضور:**",
@@ -896,7 +913,8 @@ const continuedNumberedListMarkdown=[
   "",
   "4. **اثر تجاری:**",
   " آیا این حضور به بازدید مرتبط یا اقدام معناداری منجر می‌شه؟",
-].join("\n");
+].join("
+");
 const renderedContinuedNumberedList=markdownRuntime.exports.renderMarkdown(continuedNumberedListMarkdown).replace(/\s+(?=<)/g,"");
 assert.equal((renderedContinuedNumberedList.match(/<ol>/g)||[]).length,1,"one-space continuation paragraphs must not split numbered lists");
 assert.equal((renderedContinuedNumberedList.match(/<li>/g)||[]).length,4,"continued numbered descriptions must stay in their original list items");
@@ -913,7 +931,8 @@ const continuedBulletListMarkdown=[
   "",
   "- **سطح سوم، معنای حضور:**",
   " برند در چه موقعیتی وارد پاسخ شده؟",
-].join("\n");
+].join("
+");
 const renderedContinuedBulletList=markdownRuntime.exports.renderMarkdown(continuedBulletListMarkdown).replace(/\s+(?=<)/g,"");
 assert.equal((renderedContinuedBulletList.match(/<ul>/g)||[]).length,1,"one-space continuation paragraphs must not split unordered lists");
 assert.equal((renderedContinuedBulletList.match(/<li>/g)||[]).length,3,"bullet headings and descriptions must remain together in three list items");
@@ -935,7 +954,8 @@ const formatMarkdown = [
   "\x60\x60\x60",
   "",
   "![شرح تصویر](https://example.com/image.png \"عنوان تصویر\")",
-].join("\n");
+].join("
+");
 const renderedFormats = markdownRuntime.exports.renderMarkdown(formatMarkdown);
 assert.ok(renderedFormats.includes('class="language-js" dir="auto">const answer = 42;</code>'), "fenced code must retain its language marker and exact source text inside the copyable code card");
 for (const [format, fragment] of [
@@ -967,13 +987,18 @@ assert.ok(renderedUnderscoredImage.includes('src="https://example.com/my_image_f
 
 const listSerializerSource = adminApp.slice(adminApp.indexOf("function inlineToMarkdown"),adminApp.indexOf("function blockToMarkdown"));
 const listSerializerContext = {Node:{TEXT_NODE:3,ELEMENT_NODE:1},safeHref:(value)=>value};
-new Script(listSerializerSource+"\nthis.testListToMarkdown=listToMarkdown;",{filename:"admin-list-serializer.js"}).runInNewContext(listSerializerContext);
+new Script(listSerializerSource+"
+this.testListToMarkdown=listToMarkdown;",{filename:"admin-list-serializer.js"}).runInNewContext(listSerializerContext);
 const makeTextNode=(value)=>({nodeType:3,nodeValue:value});
 const makeHeadingNode=(value)=>({nodeType:1,tagName:"H3",childNodes:[{nodeType:1,tagName:"STRONG",childNodes:[makeTextNode(value)]}]});
 const makeParagraphNode=(value)=>({nodeType:1,tagName:"P",childNodes:[makeTextNode(value)]});
 const makeListItem=(heading,paragraph)=>({nodeType:1,tagName:"LI",childNodes:[heading,paragraph],getAttribute:()=>null});
 const numberedHeadingDom={tagName:"OL",children:[makeListItem(makeHeadingNode("مرحلۀ اول"),makeParagraphNode("توضیح اول")),makeListItem(makeHeadingNode("مرحلۀ دوم"),makeParagraphNode("توضیح دوم"))],getAttribute:()=>null};
-assert.equal(listSerializerContext.testListToMarkdown(numberedHeadingDom,0),"1. ### **مرحلۀ اول**\n  توضیح اول\n\n2. ### **مرحلۀ دوم**\n  توضیح دوم","the editor serializer must retain heading style, bold text, sequential numbering and continued paragraphs when saving list items");
+assert.equal(listSerializerContext.testListToMarkdown(numberedHeadingDom,0),"1. ### **مرحلۀ اول**
+  توضیح اول
+
+2. ### **مرحلۀ دوم**
+  توضیح دوم","the editor serializer must retain heading style, bold text, sequential numbering and continued paragraphs when saving list items");
 assert.ok(adminApp.includes("editor.formatBlock(value)") && adminApp.includes("editor.formatBlock(value)") && adminApp.includes('$("#preview-content").dir=direction'),"H2-H4 formatting must be delegated to the editor engine, with the serializer preserving list structure and previews following the article language direction");
 const inlineSerializer = adminApp.slice(adminApp.indexOf("function inlineToMarkdown"),adminApp.indexOf("function listToMarkdown"));
 const blockSerializer = adminApp.slice(adminApp.indexOf("function blockToMarkdown"),adminApp.indexOf("function editorToMarkdown"));
@@ -982,7 +1007,9 @@ assert.ok(blockSerializer.includes('const blockTags=new Set(["DIV","SECTION","H2
   "paragraph wrappers containing a block list must serialize the list structurally rather than flattening its markers");
 
 const blockListSerializerContext={Node:{TEXT_NODE:3,ELEMENT_NODE:1},safeHref:(value)=>String(value||"#")};
-new Script(listSerializerSource+"\n"+blockSerializer+"\nthis.testBlockToMarkdown=blockToMarkdown;",{filename:"admin-list-roundtrip.js"}).runInNewContext(blockListSerializerContext);
+new Script(listSerializerSource+"
+"+blockSerializer+"
+this.testBlockToMarkdown=blockToMarkdown;",{filename:"admin-list-roundtrip.js"}).runInNewContext(blockListSerializerContext);
 const makeSerializerNode=(tag,children=[],attributes={})=>({
   nodeType:1,tagName:tag.toUpperCase(),childNodes:children,
   children:children.filter((child)=>child.nodeType===1),
@@ -1019,7 +1046,8 @@ const cmsInlineContext = {
   escapeHtml:(value)=>String(value).replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char])),
   safeHref:(value)=>String(value||"#"),
 };
-new Script(cmsInlineSource+"\nthis.testPreviewInline=previewInline;",{filename:"admin-inline-preview.js"}).runInNewContext(cmsInlineContext);
+new Script(cmsInlineSource+"
+this.testPreviewInline=previewInline;",{filename:"admin-inline-preview.js"}).runInNewContext(cmsInlineContext);
 const renderedCmsEmptyLabel = cmsInlineContext.testPreviewInline("[ ](https://www.justice.gov/usao-ndca/example){rel=follow}هولمز");
 assert.ok(renderedCmsEmptyLabel.includes(">مشاهده منبع</a> هولمز"), "the CMS editing preview must replace empty link labels with accessible visible text");
 const cmsPreviewRenderer = adminApp.slice(adminApp.indexOf("function renderPreviewMarkdown"),adminApp.indexOf("function inlineToMarkdown"));
@@ -1029,7 +1057,8 @@ const cmsPreviewContext = {
   previewInline:(value)=>String(value),
   renderPreviewFigure:()=>"",
 };
-new Script(cmsPreviewRenderer+"\nthis.testRenderPreviewMarkdown=renderPreviewMarkdown;",{filename:"admin-list-preview.js"}).runInNewContext(cmsPreviewContext);
+new Script(cmsPreviewRenderer+"
+this.testRenderPreviewMarkdown=renderPreviewMarkdown;",{filename:"admin-list-preview.js"}).runInNewContext(cmsPreviewContext);
 const renderedCmsNumberedHeadings = cmsPreviewContext.testRenderPreviewMarkdown(numberedHeadingListMarkdown).replace(/\s+(?=<)/g,"");
 assert.equal((renderedCmsNumberedHeadings.match(/<ol>/g)||[]).length,1,"the admin preview must keep all numbered headings in one OL");
 assert.equal((renderedCmsNumberedHeadings.match(/<li>/g)||[]).length,4,"the admin preview must keep all four list items");
@@ -1040,7 +1069,8 @@ const renderedCmsPersianList=cmsPreviewContext.testRenderPreviewMarkdown([
   "",
   "۲. **مرحلۀ دوم**",
   "   توضیح مرحلۀ دوم.",
-].join("\n")).replace(/\s+(?=<)/g,"");
+].join("
+")).replace(/\s+(?=<)/g,"");
 assert.equal((renderedCmsPersianList.match(/<ol>/g)||[]).length,1,"CMS preview must treat Persian-digit markers as an ordered list");
 assert.equal((renderedCmsPersianList.match(/<ul>/g)||[]).length,0,"CMS preview must not convert Persian-digit ordered lists into bullets");
 assert.equal((renderedCmsPersianList.match(/<li>/g)||[]).length,2,"CMS preview must preserve each Persian-digit list item");
@@ -1155,7 +1185,9 @@ assert.ok(!articlePage.includes("ARTICLE / ARCHIVE") && !categoryPage.includes("
 assert.ok(!adminHtml.includes("Google Docs") && !adminHtml.includes("Open Graph") && !adminHtml.includes(">English<"), "CMS visible interface copy must be Persian");
 assert.ok(blogCss.includes("body:has(.blog-theme)") && blogCss.includes("font-family:var(--font-estedad)"), "blog pages must keep their own shell and Estedad typography");
 assert.ok(blogCss.includes("min-height: clamp(340px, 36vw, 470px)") && blogCss.includes("min-height: clamp(320px, 82vw, 440px)") && blogCss.includes("mask-image: radial-gradient") && blogCss.includes("touch-action: auto;"), "desktop and mobile blog hero must keep the orbit framed behind copy without creating a touch or scroll surface");
-assert.ok(blogCss.includes(`grid-template-areas:"hero" "meta"`) && blogCss.includes("background:rgba(255, 255, 255,.82)") && blogCss.includes("filter:brightness(.83) saturate(.9)") && blogCss.includes(".blog-article-meta {\n    grid-area:meta;\n    direction:rtl;"), "mobile article cover must keep the title readable without obscuring the featured image");
+assert.ok(blogCss.includes(`grid-template-areas:"hero" "meta"`) && blogCss.includes("background:rgba(255, 255, 255,.82)") && blogCss.includes("filter:brightness(.83) saturate(.9)") && blogCss.includes(".blog-article-meta {
+    grid-area:meta;
+    direction:rtl;"), "mobile article cover must keep the title readable without obscuring the featured image");
 assert.ok(blogCss.includes("direction:rtl; text-align:right") && blogCss.includes(".blog-socials"), "blog footer must use RTL alignment and social icon links");
 assert.ok(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*?\.blog-footer-side\s*\{[^}]*width:\s*100%;[^}]*justify-items:\s*stretch;[\s\S]*?\.blog-footer-links,\s*\.blog-socials\s*\{[^}]*width:\s*100%;[^}]*justify-content:\s*center;/m.test(blogCss), "mobile blog footer navigation and social rows must be horizontally centered across the available viewport width");
 assert.ok(articlePage.indexOf("<h1>{post.title}</h1>") < articlePage.indexOf("<figure className=\"blog-hero-image\">"), "featured image must follow the article title");
@@ -1237,11 +1269,16 @@ assert.ok(dataSource.includes("export type BlogAdBanner") && dataSource.includes
 assert.ok(adminHtml.includes('data-view="ads"') && adminHtml.includes('id="view-ads"') && adminHtml.includes('id="ad-banners-form"') && adminHtml.includes('id="add-ad-banner"') && !adminHtml.includes('data-tab="ads"') && !adminHtml.includes('id="post-ad-banner-enabled"'), "advertising must live in its own workspace section, not in the article editor");
 assert.ok(adminApp.includes("function renderAdBannerSettings()") && adminApp.includes("function collectAdBannersFromForm()") && adminApp.includes('api("save_ad_banners"') && adminApp.includes('accept="image/jpeg,image/png,image/webp,image/gif"'), "workspace must manage multiple ad slots, their labels, images, destinations and link types");
 assert.ok(adminApp.includes("if(file.type===\"image/gif\")") && adminApp.includes("blob=file") && adminApp.includes("window.setInterval") && adminApp.includes("60*60*1000") && adminApp.includes("loadArticleAnalytics(true,true)"), "animated GIF uploads must remain unconverted and the article analytics report must refresh hourly while the admin session is active");
-assert.ok(blogCss.includes(".blog-article-meta {\n    display:flex !important;") && blogCss.includes("direction:inherit;") && articlePage.includes('dir={direction}') && !articlePage.includes("style={"), "desktop article metadata must use the article language direction without CSP-blocked style attributes");
+assert.ok(blogCss.includes(".blog-article-meta {
+    display:flex !important;") && blogCss.includes("direction:inherit;") && articlePage.includes('dir={direction}') && !articlePage.includes("style={"), "desktop article metadata must use the article language direction without CSP-blocked style attributes");
 
 console.log("Personal blog contract passed: secure CMS, rich paste, category SEO, accessible formatting, responsive reading and isolated Persian editorial chrome.");
 
-assert.ok(blogCss.includes(".blog-theme .blog-article-sidebar {\n  position:sticky;") && blogCss.includes(".blog-theme .blog-article-sidebar .blog-toc {\n  position:static;") && blogCss.includes("@media(max-width:700px) {\n  .blog-theme .blog-article-sidebar {\n    position:static;") && articlePage.includes("sidebarAdBanners.map"), "desktop TOC and ad cards must share one sticky sidebar while mobile sidebar stays in document flow");
+assert.ok(blogCss.includes(".blog-theme .blog-article-sidebar {
+  position:sticky;") && blogCss.includes(".blog-theme .blog-article-sidebar .blog-toc {
+  position:static;") && blogCss.includes("@media(max-width:700px) {
+  .blog-theme .blog-article-sidebar {
+    position:static;") && articlePage.includes("sidebarAdBanners.map"), "desktop TOC and ad cards must share one sticky sidebar while mobile sidebar stays in document flow");
 
 
 assert.ok(contactPage.includes("اسپانسری دوره‌ای و بنرهای تبلیغاتی") && contactPage.includes("جایگاه‌های مشخص صفحه‌های مقاله"), "the contact page must describe periodic sponsorship and article banner placements");
@@ -1413,7 +1450,15 @@ assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
   "robots.txt must advertise both the XML sitemap and the enabled RSS discovery feed");
-assert.ok(dataSource.includes("export function normalizeBlogCanonicalUrl") &&\n  articlePage.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&\n  categoryPage.includes("normalizeBlogCanonicalUrl(seo?.canonical_url") &&\n  sitemap.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&\n  rssRoute.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&\n  adminEdge.includes("function normalizeBlogCanonicalPath") &&\n  adminEdge.includes("canonical = normalizeBlogCanonicalPath(url)"),\n  "article, category, sitemap, RSS and CMS writes must normalize blog canonical paths to one trailing-slash URL");\nassert.ok(sitemap.includes("archiveLastModified") && sitemap.includes("categoryLastModified"),
+assert.ok(dataSource.includes("export function normalizeBlogCanonicalUrl") &&
+  articlePage.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&
+  categoryPage.includes("normalizeBlogCanonicalUrl(seo?.canonical_url") &&
+  sitemap.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&
+  rssRoute.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&
+  adminEdge.includes("function normalizeBlogCanonicalPath") &&
+  adminEdge.includes("canonical = normalizeBlogCanonicalPath(url)"),
+  "article, category, sitemap, RSS and CMS writes must normalize blog canonical paths to one trailing-slash URL");
+assert.ok(sitemap.includes("archiveLastModified") && sitemap.includes("categoryLastModified"),
   "the sitemap must expose verifiable last-modified timestamps for the archive and category pages");
 assert.ok(rssRoute.includes("<lastBuildDate>") && rssRoute.includes("lastBuildDate"),
   "the static RSS feed must publish a lastBuildDate for the latest published update");
