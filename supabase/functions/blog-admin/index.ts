@@ -103,7 +103,7 @@ function blogCanonicalUrl(value: unknown, fallback: string): string {
   if (url.origin !== SITE_ORIGIN || url.pathname !== "/blog/" || url.search || url.hash) {
     throw new Error("نشانی معیار صفحه اصلی باید دقیقاً به نشانی HTTPS صفحۀ اصلی همین وبلاگ اشاره کنه.");
   }
-  return url.href;
+  return normalizeBlogCanonicalPath(url);
 }
 
 function mediaUrl(value: unknown): string | null {
@@ -131,6 +131,7 @@ function categorySeoValue(value: unknown): Record<string, Record<string, unknown
       if (url.origin !== SITE_ORIGIN || !url.pathname.startsWith("/blog/category/")) {
         throw new Error("نشانی معیار دسته‌بندی باید در مسیر دسته‌بندی‌های همین وبلاگ باشه.");
       }
+      canonical = normalizeBlogCanonicalPath(url);
     }
     output[slug] = {
       description: textValue(item.description, 500, "توضیحات دسته‌بندی"),
@@ -226,6 +227,7 @@ function normalizePost(input: Record<string, unknown>) {
       url.username || url.password) {
       throw new Error("Canonical URL باید یک نشانی HTTPS از مسیر بلاگ همین دامنه، بدون پارامتر یا شناسهٔ اضافه باشه.");
     }
+    canonical = normalizeBlogCanonicalPath(url);
   }
   const legacyCategory = textValue(input?.category, 120, "دسته‌بندی");
   const rawCategories = Array.isArray(input?.categories) ? input.categories : [];
