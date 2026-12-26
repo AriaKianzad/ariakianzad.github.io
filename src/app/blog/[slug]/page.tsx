@@ -106,7 +106,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         || post.tags.some((tag) => item.tags.includes(tag))
       )).slice(0, 3)
     : [];
-  const canonical = post.canonical_url || site.url + "/blog/" + post.slug + "/";
+  const canonical = normalizeBlogCanonicalUrl(post.canonical_url, site.url + "/blog/" + post.slug + "/");
   const categoryName = primaryCategory ? getBlogCategoryName(primaryCategory) : "";
   const adBanners = (settings.ad_banners || []).filter((banner) => banner?.enabled === true && Boolean(banner.image_url));
   const sidebarAdBanners = adBanners.filter((banner) => banner.id !== "banner-3");
