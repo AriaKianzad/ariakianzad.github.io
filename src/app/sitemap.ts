@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { getBlogPosts, getBlogCategories, getBlogSettings } from "@/lib/blog-data";
+import { getBlogPosts, getBlogCategories, getBlogSettings, normalizeBlogCanonicalUrl } from "@/lib/blog-data";
 
 export const dynamic = "force-static";
 
@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: bookLastModified,
     },
     ...(settings.default_robots_index ? [{
-      url: settings.canonical_url || new URL("/blog/", site.url).toString(),
+      url: normalizeBlogCanonicalUrl(settings.canonical_url, new URL("/blog/", site.url).toString()),
       ...(archiveLastModified ? { lastModified: archiveLastModified } : {}),
     }] : []),
     { url: new URL("/blog/contact/", site.url).toString() },
@@ -52,13 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
       const categoryLastModified = latestModified(categoryPosts, settings.updated_at);
       return {
-        url: settings.category_seo?.[category.slug]?.canonical_url ||
-          new URL("/blog/category/" + encodeURIComponent(category.slug) + "/", site.url).toString(),
+        url: normalizeBlogCanonicalUrl(settings.category_seo?.[category.slug]?.canonical_url,
+          new URL("/blog/category/" + encodeURIComponent(category.slug) + "/", site.url).toString()),
         ...(categoryLastModified ? { lastModified: categoryLastModified } : {}),
       };
     }),
     ...posts.map((post) => ({
-      url: post.canonical_url || new URL("/blog/" + post.slug + "/", site.url).toString(),
+      url: normalizeBlogCanonicalUrl(post.canonical_url, new URL("/blog/" + post.slug + "/", site.url).toString()),
       lastModified: new Date(post.updated_at || post.published_at),
     })),
   ];

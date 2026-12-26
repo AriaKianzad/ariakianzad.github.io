@@ -1,4 +1,4 @@
-import { getBlogPosts, getBlogSettings, getBlogCategoryName, getPostCategorySlugs } from "@/lib/blog-data";
+import { getBlogPosts, getBlogSettings, getBlogCategoryName, getPostCategorySlugs, normalizeBlogCanonicalUrl } from "@/lib/blog-data";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -11,7 +11,7 @@ function xml(value: string) {
 
 export function GET() {
   const settings = getBlogSettings();
-  const blogUrl = settings.canonical_url || site.url + "/blog/";
+  const blogUrl = normalizeBlogCanonicalUrl(settings.canonical_url, site.url + "/blog/");
   const posts = getBlogPosts();
   const latestBuildTimestamp = [
     Date.parse(settings.updated_at || ""),
@@ -25,7 +25,7 @@ export function GET() {
     settings.default_meta_description?.trim() ||
     "یادداشت‌هایی درباره برند، معنا و ارتباط از آریا کیانزاد.";
   const items = posts.map((post) => {
-    const articleUrl = post.canonical_url || site.url + "/blog/" + post.slug + "/";
+    const articleUrl = normalizeBlogCanonicalUrl(post.canonical_url, site.url + "/blog/" + post.slug + "/");
     return [
     "<item>",
     "<title>" + xml(post.title) + "</title>",

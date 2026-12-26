@@ -430,13 +430,13 @@ assert.ok(categoryPage.includes("generateStaticParams"), "category archives must
 assert.ok(categoryPage.includes("settings.category_seo") && categoryPage.includes("meta_description"), "category archives must support separate metadata per category");
 assert.ok(categoryPage.includes('{ category: "__empty__" }') && categoryPage.includes("robots: { index: false, follow: false }"), "empty category fallback must remain noindex");
 assert.ok(rssRoute.includes("application/rss+xml"), "the blog must publish an RSS feed");
-assert.ok(rssRoute.includes("post.canonical_url || site.url + \"/blog/\" + post.slug + \"/\"") && rssRoute.includes("settings.canonical_url || site.url + \"/blog/\""), "RSS item and channel links must stay aligned with the canonical blog URLs");
+assert.ok(rssRoute.includes("normalizeBlogCanonicalUrl(post.canonical_url") && rssRoute.includes("normalizeBlogCanonicalUrl(settings.canonical_url"), "RSS item and channel links must stay aligned with normalized canonical blog URLs");
 assert.ok(rssRoute.includes("settings.description?.trim()") && rssRoute.includes("settings.default_meta_description?.trim()") && rssRoute.includes("xml(channelDescription)"), "RSS channel description must fall back to the configured meta description when the editorial description is empty");
 const compactBlogCss = blogCss.replace(/:\s+/g, ":").replace(/\s*([;,{}])\s*/g, "$1");
 assert.ok(compactBlogCss.includes("@media(prefers-reduced-motion:reduce)") && compactBlogCss.includes("animation-duration:.01ms") && compactBlogCss.includes("transition-duration:.01ms"), "the public blog must honour reduced-motion preferences");
 assert.ok(adminCss.includes("@media(prefers-reduced-motion:reduce)") && adminCss.includes("animation-duration:.01ms") && adminCss.includes("transition-duration:.01ms"), "the blog CMS must honour reduced-motion preferences");
 const verifyExport = await read("scripts/verify-export.mjs");
-assert.ok(verifyExport.includes(".cache/blog-content.json") && verifyExport.includes("published article is missing") && verifyExport.includes("published article link is missing"), "post-build verification must compare the generated sitemap and RSS against every current published article");
+assert.ok(verifyExport.includes(".cache/blog-content.json") && verifyExport.includes("published article is missing") && verifyExport.includes("published article link is missing") && verifyExport.includes("normalizeBlogCanonicalUrl(post.canonical_url"), "post-build verification must compare normalized sitemap and RSS canonical URLs against every current published article");
 assert.ok(verifyExport.includes("target has repeated slashes in its path") && verifyExport.includes("anchor"), "post-build verification must inspect internal anchor destinations and reject repeated slashes");
 assert.ok(verifyExport.includes("image requires non-empty descriptive alt text"), "the final static export must reject every img without a non-empty alt attribute");
 assert.ok(sitemap.includes("getBlogPosts()") && sitemap.includes("/blog/"), "sitemap must include published articles and blog archive");
@@ -1179,7 +1179,7 @@ assert.ok(dataSource.includes("categories:BlogCategory[]") && dataSource.include
 assert.ok(fetchScript.includes("categories:Array.isArray(s.categories)?s.categories:[]") && fetchScript.includes("default_robots_index"), "static build payload must include taxonomy and advanced SEO settings");
 assert.ok(categoryPage.includes("settings.noindex_empty_categories") && categoryPage.includes("settings.default_robots_follow") && categoryPage.includes("item.name"), "category pages must use display labels and global/category robots rules");
 assert.ok(sitemap.includes("settings.sitemap_include_categories") && sitemap.includes("settings.sitemap_include_articles") && sitemap.includes("category.count === 0"), "sitemap must respect global inclusion rules and empty-category noindex");
-assert.ok(sitemap.includes("settings.canonical_url ||") && sitemap.includes("post.canonical_url ||") && sitemap.includes("category_seo?.[category.slug]?.canonical_url"), "sitemap must use the configured canonical URL for the archive, articles and categories");
+assert.ok(sitemap.includes("normalizeBlogCanonicalUrl(settings.canonical_url") && sitemap.includes("normalizeBlogCanonicalUrl(post.canonical_url") && sitemap.includes("normalizeBlogCanonicalUrl(settings.category_seo?.[category.slug]?.canonical_url"), "sitemap must use normalized configured canonical URLs for the archive, articles and categories");
 assert.ok(sitemap.includes("settings.default_robots_index ?"), "a noindex blog archive must not be advertised in the sitemap");
 assert.ok(articlePage.includes("settings.schema_type") && articlePage.includes("settings.open_graph_enabled") && articlePage.includes("settings.twitter_card_type") && articlePage.includes("settings.breadcrumbs_enabled") && articlePage.includes("robotsIndex"), "article pages must apply global schema, social, breadcrumb and robots defaults");
 assert.ok(!articlePage.includes("mailto:") && !articlePage.includes(">ایمیل"), "article share row must not expose an email action");
@@ -1413,6 +1413,14 @@ assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
   "robots.txt must advertise both the XML sitemap and the enabled RSS discovery feed");
+assert.ok(dataSource.includes("export function normalizeBlogCanonicalUrl") &&
+  articlePage.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&
+  categoryPage.includes("normalizeBlogCanonicalUrl(seo?.canonical_url") &&
+  sitemap.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&
+  rssRoute.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&
+  adminEdge.includes("function normalizeBlogCanonicalPath") &&
+  adminEdge.includes("canonical = normalizeBlogCanonicalPath(url)"),
+  "article, category, sitemap, RSS and CMS writes must normalize blog canonical paths to one trailing-slash URL");
 assert.ok(sitemap.includes("archiveLastModified") && sitemap.includes("categoryLastModified"),
   "the sitemap must expose verifiable last-modified timestamps for the archive and category pages");
 assert.ok(rssRoute.includes("<lastBuildDate>") && rssRoute.includes("lastBuildDate"),

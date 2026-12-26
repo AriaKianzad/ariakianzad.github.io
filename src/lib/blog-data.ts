@@ -80,6 +80,14 @@ function load():Payload{
   }catch{cache={settings:defaults,posts:[]};}
   return cache;
 }
+export function normalizeBlogCanonicalUrl(value:string|null|undefined,fallback:string):string{
+  const candidate=typeof value==="string"&&value.trim()?value.trim():fallback;
+  try{
+    const url=new URL(candidate);
+    if(url.pathname.startsWith("/blog/")&&!url.pathname.endsWith("/"))url.pathname+="/";
+    return url.toString();
+  }catch{return candidate;}
+}
 export const getBlogSettings=()=>load().settings;
 export const getBlogPosts=()=>[...load().posts].sort((a,b)=>new Date(b.published_at).getTime()-new Date(a.published_at).getTime());
 export const getBlogPost=(slug:string)=>getBlogPosts().find((post)=>post.slug===slug);
