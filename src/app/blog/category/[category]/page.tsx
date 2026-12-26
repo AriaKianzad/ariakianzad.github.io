@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getBlogCategories, getBlogSettings, getPostsByCategory } from "@/lib/blog-data";
+import { getBlogCategories, getBlogSettings, getPostsByCategory, normalizeBlogCanonicalUrl } from "@/lib/blog-data";
 import { site } from "@/lib/site";
 import { BlogHeader, BlogFooter } from "../../BlogHeader";
 import { BlogPostCard } from "../../BlogListingClient";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const postCount = getPostsByCategory(category).length;
   const fallbackDescription = "یادداشت‌ها و مقاله‌های من دربارهٔ " + item.name + ".";
   const description = seo?.meta_description || seo?.description || fallbackDescription;
-  const canonical = seo?.canonical_url || site.url + "/blog/category/" + encodeURIComponent(category) + "/";
+  const canonical = normalizeBlogCanonicalUrl(seo?.canonical_url, site.url + "/blog/category/" + encodeURIComponent(category) + "/");
   const title = seo?.seo_title || item.name + " | نوشته‌های آریا کیانزاد";
   const ogTitle = seo?.og_title || settings.default_og_title || title;
   const ogDescription = seo?.og_description || settings.default_og_description || description;
