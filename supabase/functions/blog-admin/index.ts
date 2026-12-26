@@ -90,7 +90,7 @@ function hexColor(value: unknown, fallback: string) {
   return color;
 }
 
-function blogCanonicalUrl(value: unknown, fallback: string): string {
+function normalizeBlogCanonicalPath(url: URL): string {\n  if (url.pathname.startsWith("/blog/") && !url.pathname.endsWith("/")) url.pathname += "/";\n  return url.href;\n}\n\nfunction blogCanonicalUrl(value: unknown, fallback: string): string {
   const candidate = textValue(value, 500, "نشانی معیار صفحه اصلی وبلاگ");
   if (!candidate) return fallback;
   let url: URL;
@@ -119,7 +119,7 @@ function categorySeoValue(value: unknown): Record<string, Record<string, unknown
       throw new Error("شناسه یکی از دسته‌بندی‌ها معتبر نیست.");
     }
     const item = asRecord(rawItem);
-    const canonical = textValue(item.canonical_url, 500, "نشانی معیار دسته‌بندی");
+    let canonical = textValue(item.canonical_url, 500, "نشانی معیار دسته‌بندی");
     if (canonical) {
       let url: URL;
       try { url = new URL(canonical); } catch { throw new Error("نشانی معیار دسته‌بندی معتبر نیست."); }
@@ -212,7 +212,7 @@ function normalizePost(input: Record<string, unknown>) {
     throw new Error("نامک باید با حروف کوچک انگلیسی، عدد و خط تیره نوشته بشه.");
   }
   const language = input?.language === "en" ? "en" : "fa";
-  const canonical = textValue(input?.canonical_url, 500, "Canonical URL");
+  let canonical = textValue(input?.canonical_url, 500, "Canonical URL");
   if (canonical) {
     let url: URL;
     try { url = new URL(canonical); } catch { throw new Error("Canonical URL معتبر نیست."); }
