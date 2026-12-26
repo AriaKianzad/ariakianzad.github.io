@@ -90,7 +90,12 @@ function hexColor(value: unknown, fallback: string) {
   return color;
 }
 
-function normalizeBlogCanonicalPath(url: URL): string {\n  if (url.pathname.startsWith("/blog/") && !url.pathname.endsWith("/")) url.pathname += "/";\n  return url.href;\n}\n\nfunction blogCanonicalUrl(value: unknown, fallback: string): string {
+function normalizeBlogCanonicalPath(url: URL): string {
+  if (url.pathname.startsWith("/blog/") && !url.pathname.endsWith("/")) url.pathname += "/";
+  return url.href;
+}
+
+function blogCanonicalUrl(value: unknown, fallback: string): string {
   const candidate = textValue(value, 500, "نشانی معیار صفحه اصلی وبلاگ");
   if (!candidate) return fallback;
   let url: URL;
