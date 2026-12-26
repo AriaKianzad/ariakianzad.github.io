@@ -1413,7 +1413,7 @@ assert.ok(blogRobotsSource.includes('site.url + "/sitemap.xml"') &&
   blogRobotsSource.includes('site.url + "/blog/feed.xml"') &&
   blogRobotsSource.includes("settings.enable_rss"),
   "robots.txt must advertise both the XML sitemap and the enabled RSS discovery feed");
-assert.ok(sitemap.includes("archiveLastModified") && sitemap.includes("categoryLastModified"),
+assert.ok(dataSource.includes("export function normalizeBlogCanonicalUrl") &&\n  articlePage.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&\n  categoryPage.includes("normalizeBlogCanonicalUrl(seo?.canonical_url") &&\n  sitemap.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&\n  rssRoute.includes("normalizeBlogCanonicalUrl(post.canonical_url") &&\n  adminEdge.includes("function normalizeBlogCanonicalPath") &&\n  adminEdge.includes("canonical = normalizeBlogCanonicalPath(url)"),\n  "article, category, sitemap, RSS and CMS writes must normalize blog canonical paths to one trailing-slash URL");\nassert.ok(sitemap.includes("archiveLastModified") && sitemap.includes("categoryLastModified"),
   "the sitemap must expose verifiable last-modified timestamps for the archive and category pages");
 assert.ok(rssRoute.includes("<lastBuildDate>") && rssRoute.includes("lastBuildDate"),
   "the static RSS feed must publish a lastBuildDate for the latest published update");
