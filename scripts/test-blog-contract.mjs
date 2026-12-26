@@ -417,6 +417,9 @@ assert.ok(articlePage.includes('{ slug: "__empty__" }') && articlePage.includes(
 assert.ok(articlePage.includes('"@context": "https://schema.org"') && articlePage.includes('"@type": settings.schema_type'), "articles must use the configured structured data type");
 assert.ok(articlePage.includes('"@type": "FAQPage"'), "FAQ schema must be available");
 assert.ok(articlePage.includes("canonical") && articlePage.includes("robots_index"), "article SEO must support canonical and robots directives");
+assert.ok((articlePage.match(/normalizeBlogCanonicalUrl\(post\.canonical_url/g) || []).length >= 2 &&
+  articlePage.includes("mainEntityOfPage: canonical"),
+  "article metadata and Article JSON-LD must use the same normalized canonical URL");
 assert.ok(articlePage.includes("openGraph:") && articlePage.includes("twitter:"), "article metadata must include OG and X cards");
 assert.ok(articlePage.includes('const image = site.url + "/og/blog/" + post.slug + ".jpg?v=20261222-signal-ink-2"'), "article OG and X metadata must use the normalized 1200x630 build asset rather than the raw uploaded image");
 assert.ok(contactPage.includes('images: [{ url: site.url + "/og/og.jpg?v=20261222-signal-ink-2", width: 1200, height: 630 }]') && contactPage.includes('card: "summary_large_image"'), "blog contact metadata must include a large social preview image");
