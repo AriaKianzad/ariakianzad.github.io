@@ -380,6 +380,16 @@ if (existsSync(blogPayloadPath)) {
 const xmlEscape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;",
 })[character]);
+const normalizeBlogCanonicalUrl = (value, fallback) => {
+  const candidate = typeof value === "string" && value.trim() ? value.trim() : fallback;
+  try {
+    const url = new URL(candidate);
+    if (url.pathname.startsWith("/blog/") && !url.pathname.endsWith("/")) url.pathname += "/";
+    return url.toString();
+  } catch {
+    return candidate;
+  }
+};
 const robotsPath = join(outDir, "robots.txt");
 if (existsSync(robotsPath) && siteOrigin) {
   const robotsText = readFileSync(robotsPath, "utf8");
@@ -407,13 +417,13 @@ if (existsSync(sitemapPath)) {
   if (blogPayload && siteOrigin) {
     const settings = blogPayload.settings;
     if (settings.default_robots_index !== false) {
-      const blogUrl = settings.canonical_url || siteOrigin + "/blog/";
+      const blogUrl = normalizeBlogCanonicalUrl(settings.canonical_url, siteOrigin + "/blog/");
       if (!hasLocation(blogUrl)) problems.push("sitemap.xml: the canonical blog archive is missing");
     }
     if (settings.sitemap_include_articles !== false && settings.default_robots_index !== false) {
       for (const post of blogPayload.posts) {
         if (!post?.slug || post.robots_index === false) continue;
-        const url = post.canonical_url || siteOrigin + "/blog/" + post.slug + "/";
+        const url = normalizeBlogCanonicalUrl(post.canonical_url, siteOrigin + "/blog/" + post.slug + "/");
         if (!hasLocation(url)) problems.push("sitemap.xml: published article is missing: " + post.slug);
       }
     }
@@ -436,7 +446,7 @@ if (existsSync(sitemapPath)) {
         const count = categoryCounts.get(slug) || 0;
         const seo = settings.category_seo?.[slug] || {};
         if (seo.robots_index === false || (settings.noindex_empty_categories !== false && count === 0)) continue;
-        const url = seo.canonical_url || siteOrigin + "/blog/category/" + encodeURIComponent(slug) + "/";
+        const url = normalizeBlogCanonicalUrl(seo.canonical_url, siteOrigin + "/blog/category/" + encodeURIComponent(slug) + "/");
         if (!hasLocation(url)) problems.push("sitemap.xml: indexable category is missing: " + slug);
       }
     }
@@ -470,7 +480,7 @@ if (!existsSync(rssPath)) {
   }
   for (const post of blogPayload.posts) {
     if (!post?.slug) continue;
-    const url = post.canonical_url || (siteOrigin || "https://ariakianzad.github.io") + "/blog/" + post.slug + "/";
+    const url = normalizeBlogCanonicalUrl(post.canonical_url, (siteOrigin || "https://ariakianzad.github.io") + "/blog/" + post.slug + "/");
     if (!rss.includes("<link>" + xmlEscape(url) + "</link>")) {
       problems.push("blog/feed.xml: published article link is missing: " + post.slug);
     }
