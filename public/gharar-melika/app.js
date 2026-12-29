@@ -922,6 +922,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       });
       if (celebrationRing) celebrationRing.visible = false;
       if (celebrationLight) celebrationLight.intensity = 0;
+      resizeScene();
     }
   }
 
