@@ -1,95 +1,1094 @@
-(function(){
-"use strict";
-var questions=[
-{label:"حال‌وهوای پنج‌شنبه",title:"برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟",choices:[["☕","آروم و دنج باشه"],["🎈","پر از خنده و شیطنت"],["🧭","کمی ماجراجویی داشته باشه"],["🌷","از همه‌ش یه کم داشته باشه"]]},
-{label:"حدس سورپرایز",title:"فکر می‌کنی من برای پنج‌شنبه چی چیدم؟",choices:[["🗺️","یه جای تازه توی برنامه‌ست؟"],["🍰","یه برنامه‌ی خوشمزه‌ست؟"],["🎡","یه تجربه‌ی متفاوت چیدم؟"],["🤫","هیچ حدسی ندارم؛ خودت رو کن!"]]},
-{label:"باز کردن سورپرایز",title:"خب ملیکا… سورپرایز رو باز کنم؟",choices:[["💌","آره، دیگه کنجکاوم کردی!"],["🌸","یه راهنمایی کوچولو بده"],["🍃","نه، برای پنج‌شنبه نگهش دار"],["🧸","من فقط اومدم بازی کنم"]]}
-];
-var values=[null,null,null],step=0,noDodgeCount=0,lastDrawnStep=-1;var $=function(id){return document.getElementById(id)};
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function show(id){document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id===id)});document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"center"})}
-function draw(){
-if(step!==lastDrawnStep){noDodgeCount=0;lastDrawnStep=step}
-var q=questions[step];
-$("stepLabel").textContent=(step+1)+" از ۳";
-$("stepName").textContent=q.label;
-$("fill").style.width=(((step+1)/3)*100)+"%";
-$("question").textContent=q.title;
-$("error").textContent="";
-$("next").innerHTML=step===2?'دیدن سورپرایز <span class="arrow">←</span>':'مرحله‌ی بعد <span class="arrow">←</span>';
-$("back").style.visibility=step===0?"hidden":"visible";
-$("options").innerHTML=q.choices.map(function(c,i){
-return '<button class="option'+(values[step]===i?" selected":"")+'" type="button" data-choice="'+i+'" aria-pressed="'+(values[step]===i?'true':'false')+'"><span class="ico">'+c[0]+'</span><span><span class="otitle">'+esc(c[1])+'</span></span></button>';
-}).join("");
-$("noEscape").hidden=step!==2||noDodgeCount===0||values[2]!==null;
-show("game");
-}
-function dodgeNoButton(btn){
-if(noDodgeCount>=2)return;
-noDodgeCount++;
-var moves=[{x:"42px",y:"12px",r:"3deg"},{x:"-34px",y:"-13px",r:"-3deg"}];
-var move=moves[noDodgeCount-1];
-btn.style.setProperty("--dodge-x",move.x);
-btn.style.setProperty("--dodge-y",move.y);
-btn.style.setProperty("--dodge-r",move.r);
-btn.classList.add("is-dodging");
-$("noEscape").hidden=false;
-}
-$("options").addEventListener("pointerenter",function(e){
-var b=e.target.closest('[data-choice="2"]');
-if(step===2&&b&&e.pointerType==="mouse")dodgeNoButton(b);
-},true);
-$("options").addEventListener("click",function(e){
-var b=e.target.closest("[data-choice]");
-if(!b)return;
-var choice=Number(b.dataset.choice);
-if(step===2&&choice===2&&e.detail!==0&&noDodgeCount<2){dodgeNoButton(b);return;}
-values[step]=choice;
-draw();
-});
-$("honestNo").addEventListener("click",function(){values[2]=2;finish();});
-$("start").addEventListener("click",function(){step=0;draw()});
-$("back").addEventListener("click",function(){if(step>0){step--;draw()}else show("welcome")});
-$("next").addEventListener("click",function(){
-if(values[step]===null){$("error").textContent="یکی از گزینه‌ها رو انتخاب کن.";return;}
-if(step===2&&values[2]===2){finish();return;}
-if(step<2){step++;draw()}else finish();
-});
-function finish(){
-var reveal=values[2];
-var titles=[
-"پس اینم یه تیکه از سورپرایز من…",
-"باشه، یه راهنمایی کوچولو می‌دم…",
-"قبول؛ سورپرایز رو برای پنج‌شنبه نگه می‌دارم.",
-"تو برای بازی اومدی، منم فرصت رو غنیمت شمردم!"
-];
-var messages=[
-"من پنج‌شنبه رو از صبح تا شب برای خودمون کنار گذاشتم و برنامه‌ش رو چیدم. جزئیاتش رو نگه می‌دارم برای همون روز؛ دلم می‌خواد با هم کشفش کنیم. ❤️",
-"یه راهنمایی: پنج‌شنبه از صبح تا شب کنار همیم. برنامه‌ش رو چیدم، ولی قرار نیست همین الان همه‌چیز رو لو بدم. باقی‌ش برای خود روز.",
-"قبول، سورپرایز رو برای پنج‌شنبه نگه می‌دارم. فقط می‌خواستم یه کم کنجکاوت کنم؛ جزئیاتش بمونه برای وقتی که با همیم. ❤️",
-"یه خبر کوچیک از طرف من: پنج‌شنبه از صبح تا شب رو برای خودمون کنار گذاشتم. برنامه‌ش با منه؛ باقی‌ش سورپرایز."
-];
-$("resultTitle").textContent=titles[reveal];
-$("resultSub").textContent=messages[reveal];
-show("result");
-if(reveal===0)confetti();
-}
-$("restart").addEventListener("click",function(){
-values=[null,null,null];step=0;noDodgeCount=0;lastDrawnStep=-1;
-$("noEscape").hidden=true;
-show("welcome");
-});
-function confetti(){
-var root=$("confetti"),colors=["#d77b98","#efbdc9","#a94c70","#e7ae7b","#f7d9de"];
-root.innerHTML="";
-for(var i=0;i<38;i++){
-var el=document.createElement("i");
-el.style.left=Math.random()*100+"%";
-el.style.background=colors[i%colors.length];
-el.style.setProperty("--drift",(Math.random()*180-90)+"px");
-el.style.animationDelay=Math.random()*.65+"s";
-root.appendChild(el);
-}
-setTimeout(function(){root.innerHTML=""},3700);
-}
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js";
+
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const state = {
+    step: 0,
+    answers: [null, null, null],
+    progress: 0.025,
+    animation: null,
+    celebrating: false,
+    celebrationStarted: 0,
+    musicOn: false
+  };
+
+  const questions = [
+    {
+      title: "برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟",
+      choices: [
+        ["☕", "آروم و دنج باشه"],
+        ["🎈", "پر از خنده و شیطنت"],
+        ["🧭", "کمی ماجراجویی داشته باشه"],
+        ["🌷", "از همه‌ش یه کم داشته باشه"]
+      ]
+    },
+    {
+      title: "فکر می‌کنی من برای پنج‌شنبه چی چیدم؟",
+      choices: [
+        ["🗺️", "یه جای تازه توی برنامه‌ست؟"],
+        ["🍰", "یه برنامه‌ی خوشمزه‌ست؟"],
+        ["🎡", "یه تجربه‌ی متفاوت چیدم؟"],
+        ["🤫", "هیچ حدسی ندارم؛ خودت رو کن!"]
+      ]
+    },
+    {
+      title: "خب ملیکا… سورپرایز رو باز کنم؟",
+      choices: [
+        ["💌", "آره، دیگه کنجکاوم کردی!"],
+        ["🌸", "یه راهنمایی کوچولو بده"],
+        ["🍃", "نه، برای پنج‌شنبه نگهش دار"],
+        ["🧸", "من فقط اومدم بازی کنم"]
+      ]
+    }
+  ];
+  const progressTargets = [0.29, 0.61, 0.86];
+
+  let scene, camera, renderer, timer, pathCurve, boy, girl, cameraTarget;
+  let fireflies = [];
+  let confettiGroups = [];
+  let celebrationRing = null;
+  let celebrationLight = null;
+  let lastFrameTime = 0;
+  let audioContext = null;
+  let musicMaster = null;
+  let musicTimer = null;
+  let musicIndex = 0;
+
+  const dummy = new THREE.Object3D();
+  const scratchColor = new THREE.Color();
+
+  function randomGenerator(seed) {
+    let value = seed >>> 0;
+    return function () {
+      value = (value * 1664525 + 1013904223) >>> 0;
+      return value / 4294967296;
+    };
+  }
+  const random = randomGenerator(291229);
+
+  function material(color, roughness, extra) {
+    return new THREE.MeshStandardMaterial(Object.assign({
+      color,
+      roughness: roughness === undefined ? 0.78 : roughness
+    }, extra || {}));
+  }
+
+  function mesh(parent, geometry, mat, position, scale) {
+    const item = new THREE.Mesh(geometry, mat);
+    if (position) item.position.set(position[0], position[1], position[2]);
+    if (scale) item.scale.set(scale[0], scale[1], scale[2]);
+    item.castShadow = true;
+    item.receiveShadow = true;
+    parent.add(item);
+    return item;
+  }
+
+  function makeOffsetCurve(curve, side, distance) {
+    const points = [];
+    for (let i = 0; i <= 72; i++) {
+      const t = i / 72;
+      const point = curve.getPointAt(t);
+      const tangent = curve.getTangentAt(t);
+      const normal = new THREE.Vector3(tangent.z, 0, -tangent.x).normalize();
+      point.addScaledVector(normal, side * distance);
+      point.y = 0.045;
+      points.push(point);
+    }
+    return new THREE.CatmullRomCurve3(points, false, "catmullrom", 0.35);
+  }
+
+  function makeRibbonGeometry(curve, width, segments) {
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+    const total = segments || 160;
+    for (let i = 0; i <= total; i++) {
+      const t = i / total;
+      const point = curve.getPointAt(t);
+      const tangent = curve.getTangentAt(t);
+      const side = new THREE.Vector3(tangent.z, 0, -tangent.x).normalize();
+      const left = point.clone().addScaledVector(side, width * 0.5);
+      const right = point.clone().addScaledVector(side, -width * 0.5);
+      positions.push(left.x, 0.035, left.z, right.x, 0.035, right.z);
+      uvs.push(t, 0, t, 1);
+      if (i < total) {
+        const a = i * 2;
+        const b = a + 1;
+        const c = a + 2;
+        const d = a + 3;
+        indices.push(a, b, c, b, d, c);
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
+  function createFlower(position, scale, petalColor) {
+    const group = new THREE.Group();
+    group.position.set(position[0], position[1], position[2]);
+    group.scale.setScalar(scale || 1);
+    const stemMat = material(0x567b68, 0.9);
+    const leafMat = material(0x789777, 0.88);
+    const petalMat = material(petalColor || 0xe9a4b9, 0.55);
+    const centerMat = material(0xf2cc91, 0.5, { emissive: 0x7d4d24, emissiveIntensity: 0.12 });
+    mesh(group, new THREE.CylinderGeometry(0.018, 0.026, 0.48, 7), stemMat, [0, 0.25, 0]);
+    const leafA = mesh(group, new THREE.SphereGeometry(0.105, 10, 7), leafMat, [-0.08, 0.22, 0.015], [1.35, 0.42, 0.55]);
+    leafA.rotation.z = 0.38;
+    const leafB = mesh(group, new THREE.SphereGeometry(0.09, 10, 7), leafMat, [0.08, 0.34, -0.02], [1.3, 0.4, 0.55]);
+    leafB.rotation.z = -0.42;
+    for (let i = 0; i < 5; i++) {
+      const angle = (i / 5) * Math.PI * 2;
+      const petal = mesh(group, new THREE.SphereGeometry(0.095, 10, 8), petalMat, [
+        Math.cos(angle) * 0.105,
+        0.56 + Math.sin(angle) * 0.025,
+        Math.sin(angle) * 0.105
+      ], [1.05, 0.74, 0.78]);
+      petal.rotation.y = -angle;
+    }
+    mesh(group, new THREE.SphereGeometry(0.07, 12, 9), centerMat, [0, 0.57, 0], [1, 0.85, 1]);
+    return group;
+  }
+
+  function createBouquet(parent) {
+    const bouquet = new THREE.Group();
+    bouquet.position.set(0.015, -0.46, -0.13);
+    bouquet.rotation.z = -0.2;
+    const stemMat = material(0x61856a, 0.8);
+    const leafMat = material(0x83a077, 0.75);
+    const colors = [0xf0a6bc, 0xe98eab, 0xf6c0cd, 0xd989a8, 0xf3b5c3];
+    for (let i = 0; i < 5; i++) {
+      const offsetX = (i - 2) * 0.075;
+      const offsetZ = (i % 2 === 0 ? 0.035 : -0.035);
+      mesh(bouquet, new THREE.CylinderGeometry(0.009, 0.012, 0.38, 6), stemMat,
+        [offsetX * 0.48, 0.02, offsetZ]);
+      const leaf = mesh(bouquet, new THREE.SphereGeometry(0.07, 9, 7), leafMat,
+        [offsetX * 0.5 + (i % 2 ? 0.055 : -0.055), -0.01 + i * 0.018, offsetZ],
+        [1.5, 0.42, 0.55]);
+      leaf.rotation.z = i % 2 ? -0.55 : 0.55;
+
+      const blossom = new THREE.Group();
+      blossom.position.set(offsetX, 0.23 + (i % 2) * 0.045, offsetZ);
+      for (let p = 0; p < 5; p++) {
+        const angle = (p / 5) * Math.PI * 2;
+        mesh(blossom, new THREE.SphereGeometry(0.075, 9, 7), material(colors[i], 0.55), [
+          Math.cos(angle) * 0.075, 0, Math.sin(angle) * 0.075
+        ], [1.05, 0.75, 0.9]);
+      }
+      mesh(blossom, new THREE.SphereGeometry(0.042, 9, 7), material(0xf6d79e, 0.5), [0, 0.012, 0]);
+      bouquet.add(blossom);
+    }
+    parent.add(bouquet);
+    return bouquet;
+  }
+
+  function createPerson(kind) {
+    const isBoy = kind === "boy";
+    const root = new THREE.Group();
+    const skin = material(isBoy ? 0xdba982 : 0xe8b995, 0.86);
+    const outfit = material(isBoy ? 0x426176 : 0x9d526f, 0.68);
+    const outfitLight = material(isBoy ? 0x6e8fa0 : 0xc47a91, 0.68);
+    const hair = material(isBoy ? 0x382a2a : 0x30222b, 0.9);
+    const trouser = material(isBoy ? 0x28364c : 0x6a405d, 0.78);
+    const shoeMat = material(0x252a3b, 0.68);
+    const eyeMat = material(0x29212a, 0.48);
+    const whiteMat = material(0xfff4e8, 0.5);
+    const blushMat = material(0xd77d88, 0.72, { transparent: true, opacity: 0.5 });
+
+    if (isBoy) {
+      mesh(root, new THREE.CapsuleGeometry(0.27, 0.58, 5, 12), outfit, [0, 1.05, 0]);
+      mesh(root, new THREE.CylinderGeometry(0.24, 0.27, 0.14, 14), outfitLight, [0, 1.43, 0]);
+      mesh(root, new THREE.CapsuleGeometry(0.19, 0.18, 4, 10), skin, [0, 1.56, 0]);
+    } else {
+      mesh(root, new THREE.ConeGeometry(0.48, 0.95, 20), outfit, [0, 0.56, 0]);
+      mesh(root, new THREE.CylinderGeometry(0.23, 0.27, 0.15, 16), outfitLight, [0, 1.1, 0]);
+      mesh(root, new THREE.CapsuleGeometry(0.21, 0.37, 4, 10), outfit, [0, 1.31, 0]);
+      mesh(root, new THREE.SphereGeometry(0.055, 9, 7), material(0xf0c98e, 0.52, {
+        metalness: 0.2, emissive: 0x7b4c2b, emissiveIntensity: 0.1
+      }), [0, 0.78, 0.455], [0.8, 1.1, 0.45]);
+    }
+
+    const head = new THREE.Group();
+    head.position.set(0, isBoy ? 1.82 : 1.86, 0);
+    mesh(head, new THREE.SphereGeometry(0.305, 22, 18), skin, [0, 0, 0], [0.96, 1.05, 0.92]);
+    mesh(head, new THREE.SphereGeometry(0.31, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), hair,
+      [0, 0.105, -0.018], [1.04, 0.96, 1.03]);
+
+    if (isBoy) {
+      mesh(head, new THREE.SphereGeometry(0.16, 14, 10), hair, [0, 0.2, -0.13], [1.25, 0.55, 0.7]);
+      const fringe = mesh(head, new THREE.SphereGeometry(0.13, 12, 9), hair, [0.12, 0.17, 0.19], [1.25, 0.55, 0.65]);
+      fringe.rotation.z = -0.35;
+    } else {
+      mesh(head, new THREE.SphereGeometry(0.29, 16, 12), hair, [0, -0.08, -0.12], [1.07, 1.18, 0.72]);
+      mesh(head, new THREE.CapsuleGeometry(0.09, 0.34, 4, 8), hair, [-0.245, -0.17, -0.015], [1, 1, 0.85]);
+      mesh(head, new THREE.CapsuleGeometry(0.09, 0.34, 4, 8), hair, [0.245, -0.17, -0.015], [1, 1, 0.85]);
+      const bun = mesh(head, new THREE.SphereGeometry(0.16, 12, 10), hair, [0, 0.06, -0.28], [1, 0.92, 0.85]);
+      bun.rotation.z = -0.2;
+    }
+
+    for (const side of [-1, 1]) {
+      mesh(head, new THREE.SphereGeometry(0.047, 10, 8), whiteMat, [side * 0.105, 0.018, 0.267], [0.9, 1.1, 0.62]);
+      mesh(head, new THREE.SphereGeometry(0.024, 9, 7), eyeMat, [side * 0.105, 0.018, 0.292], [0.9, 1, 0.55]);
+      mesh(head, new THREE.SphereGeometry(0.039, 9, 7), blushMat, [side * 0.19, -0.082, 0.235], [1.2, 0.55, 0.42]);
+      mesh(head, new THREE.SphereGeometry(0.065, 10, 8), skin, [side * 0.298, -0.005, -0.005], [0.44, 0.72, 0.48]);
+    }
+    mesh(head, new THREE.SphereGeometry(0.034, 9, 7), skin, [0, -0.045, 0.293], [0.8, 0.72, 0.75]);
+    const smilePath = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.066, -0.112, 0.267),
+      new THREE.Vector3(0, -0.14, 0.282),
+      new THREE.Vector3(0.066, -0.112, 0.267)
+    ]);
+    mesh(head, new THREE.TubeGeometry(smilePath, 10, 0.009, 5, false), eyeMat);
+    root.add(head);
+
+    const arms = [];
+    for (const side of [-1, 1]) {
+      const arm = new THREE.Group();
+      arm.position.set(side * (isBoy ? 0.275 : 0.255), isBoy ? 1.34 : 1.43, 0);
+      mesh(arm, new THREE.CapsuleGeometry(0.077, 0.38, 4, 8), isBoy ? outfit : skin, [0, -0.22, 0]);
+      if (!isBoy) mesh(arm, new THREE.SphereGeometry(0.09, 10, 8), outfitLight, [0, -0.04, 0]);
+      mesh(arm, new THREE.SphereGeometry(0.083, 10, 8), skin, [0, -0.445, 0.035]);
+      root.add(arm);
+      arms.push(arm);
+    }
+
+    const legs = [];
+    for (const side of [-1, 1]) {
+      const leg = new THREE.Group();
+      leg.position.set(side * 0.135, 0.49, 0);
+      mesh(leg, new THREE.CapsuleGeometry(0.09, 0.39, 4, 8), trouser, [0, -0.22, 0]);
+      mesh(leg, new THREE.SphereGeometry(0.105, 10, 8), shoeMat, [0, -0.435, 0.095], [0.9, 0.68, 1.42]);
+      root.add(leg);
+      legs.push(leg);
+    }
+
+    let bouquet = null;
+    if (isBoy) bouquet = createBouquet(arms[1]);
+
+    root.userData = { head, arms, legs, bouquet, isBoy };
+    return root;
+  }
+
+  function createFlowerField() {
+    const count = 64;
+    const stems = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.018, 0.024, 0.52, 6),
+      material(0x567b68, 0.92), count
+    );
+    const petals = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.083, 9, 7),
+      material(0xe8a0b7, 0.58), count * 5
+    );
+    const centers = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.06, 9, 7),
+      material(0xf2cc91, 0.5, { emissive: 0x7d4d24, emissiveIntensity: 0.12 }), count
+    );
+    const leaves = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.085, 8, 7),
+      material(0x789777, 0.9), count * 2
+    );
+    [stems, petals, centers, leaves].forEach((item) => {
+      item.castShadow = false;
+      item.receiveShadow = true;
+    });
+
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const x = side * (1.45 + random() * 3.6);
+      const z = -5.8 + random() * 11.6;
+      const size = 0.52 + random() * 0.55;
+
+      dummy.position.set(x, 0.26 * size, z);
+      dummy.rotation.set(0, random() * Math.PI * 2, 0);
+      dummy.scale.setScalar(size);
+      dummy.updateMatrix();
+      stems.setMatrixAt(i, dummy.matrix);
+
+      dummy.position.set(x, 0.55 * size, z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(size, size * 0.85, size);
+      dummy.updateMatrix();
+      centers.setMatrixAt(i, dummy.matrix);
+
+      for (let p = 0; p < 5; p++) {
+        const angle = (p / 5) * Math.PI * 2;
+        dummy.position.set(
+          x + Math.cos(angle) * 0.095 * size,
+          0.55 * size,
+          z + Math.sin(angle) * 0.095 * size
+        );
+        dummy.rotation.set(0, -angle, 0);
+        dummy.scale.set(size, size * 0.72, size * 0.82);
+        dummy.updateMatrix();
+        petals.setMatrixAt(i * 5 + p, dummy.matrix);
+      }
+
+      for (let leaf = 0; leaf < 2; leaf++) {
+        const sideLeaf = leaf === 0 ? -1 : 1;
+        dummy.position.set(x + sideLeaf * 0.085 * size, (0.25 + leaf * 0.12) * size, z);
+        dummy.rotation.set(0, 0, sideLeaf * 0.5);
+        dummy.scale.set(size * 1.3, size * 0.42, size * 0.55);
+        dummy.updateMatrix();
+        leaves.setMatrixAt(i * 2 + leaf, dummy.matrix);
+      }
+    }
+
+    stems.instanceMatrix.needsUpdate = true;
+    petals.instanceMatrix.needsUpdate = true;
+    centers.instanceMatrix.needsUpdate = true;
+    leaves.instanceMatrix.needsUpdate = true;
+    scene.add(stems, leaves, petals, centers);
+  }
+
+  function createLantern(point, side) {
+    const group = new THREE.Group();
+    group.position.set(point.x + side * 1.22, 0, point.z);
+    const metal = material(0x435262, 0.6, { metalness: 0.48 });
+    const glass = new THREE.MeshStandardMaterial({
+      color: 0xf6d6aa, emissive: 0xf0b875, emissiveIntensity: 1.2,
+      roughness: 0.35, transparent: true, opacity: 0.92
+    });
+    mesh(group, new THREE.CylinderGeometry(0.035, 0.055, 0.72, 8), metal, [0, 0.36, 0]);
+    mesh(group, new THREE.CylinderGeometry(0.12, 0.14, 0.07, 8), metal, [0, 0.73, 0]);
+    mesh(group, new THREE.SphereGeometry(0.125, 12, 10), glass, [0, 0.89, 0], [0.88, 1.08, 0.88]);
+    mesh(group, new THREE.ConeGeometry(0.14, 0.12, 8), metal, [0, 1.04, 0]);
+    scene.add(group);
+    const lamp = new THREE.PointLight(0xffc98d, 0.62, 3.1, 2);
+    lamp.position.set(group.position.x, 0.9, group.position.z);
+    scene.add(lamp);
+    return lamp;
+  }
+
+  function createConfetti() {
+    const colors = [0xf1a5bd, 0xf2ce93, 0xc3a7d8, 0xf4e8dc];
+    const geometry = new THREE.BoxGeometry(0.065, 0.13, 0.035);
+    confettiGroups = colors.map((color) => {
+      const count = 48;
+      const mat = new THREE.MeshStandardMaterial({
+        color, roughness: 0.5, metalness: 0.08, emissive: color, emissiveIntensity: 0.12
+      });
+      const instanced = new THREE.InstancedMesh(geometry, mat, count);
+      instanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      instanced.frustumCulled = false;
+      const particles = [];
+      for (let i = 0; i < count; i++) {
+        const particle = {
+          position: new THREE.Vector3(0, -10, 0),
+          velocity: new THREE.Vector3(),
+          rotation: new THREE.Euler(),
+          spin: new THREE.Vector3(),
+          active: false
+        };
+        particles.push(particle);
+        dummy.position.set(0, -10, 0);
+        dummy.scale.setScalar(0);
+        dummy.updateMatrix();
+        instanced.setMatrixAt(i, dummy.matrix);
+      }
+      instanced.instanceMatrix.needsUpdate = true;
+      scene.add(instanced);
+      return { mesh: instanced, particles };
+    });
+  }
+
+  function burstConfetti() {
+    const colors = confettiGroups.length;
+    const center = new THREE.Vector3(0, 2.1, -4.7);
+    confettiGroups.forEach((group, colorIndex) => {
+      group.particles.forEach((p, index) => {
+        p.active = true;
+        p.position.set(
+          center.x + (random() - 0.5) * 0.8,
+          center.y + (random() - 0.5) * 0.55,
+          center.z + (random() - 0.5) * 0.8
+        );
+        p.velocity.set(
+          (random() - 0.5) * 4.1,
+          2.0 + random() * 4.2,
+          (random() - 0.5) * 2.3
+        );
+        p.rotation.set(random() * Math.PI, random() * Math.PI, random() * Math.PI);
+        p.spin.set((random() - 0.5) * 7, (random() - 0.5) * 7, (random() - 0.5) * 7);
+      });
+      group.mesh.visible = true;
+    });
+    state.celebrating = true;
+    state.celebrationStarted = performance.now();
+    if (celebrationRing) {
+      celebrationRing.visible = true;
+      celebrationRing.scale.setScalar(0.2);
+      celebrationRing.material.opacity = 0.9;
+    }
+    if (celebrationLight) celebrationLight.intensity = 4;
+  }
+
+  function createScene() {
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x121a2d);
+    scene.fog = new THREE.FogExp2(0x172239, 0.021);
+
+    camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 90);
+    camera.position.set(0, 9.5, 16.8);
+    camera.lookAt(0, 0.5, 1.8);
+
+    renderer = new THREE.WebGLRenderer({
+      canvas: $("scene"),
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance"
+    });
+    const mobile = window.matchMedia("(max-width: 700px)").matches;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.65));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene.add(new THREE.HemisphereLight(0xf6dce1, 0x263e42, 1.55));
+    const keyLight = new THREE.DirectionalLight(0xffd9c3, 2.2);
+    keyLight.position.set(-5.5, 11, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -10;
+    keyLight.shadow.camera.right = 10;
+    keyLight.shadow.camera.top = 11;
+    keyLight.shadow.camera.bottom = -11;
+    keyLight.shadow.bias = -0.00025;
+    scene.add(keyLight);
+    const fillLight = new THREE.PointLight(0xb9a9ef, 1.25, 15, 2);
+    fillLight.position.set(4.5, 4.2, -4.5);
+    scene.add(fillLight);
+    const warmLight = new THREE.PointLight(0xf4b99e, 0.9, 13, 2);
+    warmLight.position.set(-4, 2.7, 3.8);
+    scene.add(warmLight);
+
+    const ground = mesh(scene, new THREE.PlaneGeometry(34, 34), material(0x243b3d, 0.98), [0, -0.1, -0.2]);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+
+    const hillMat = material(0x1b303a, 0.98);
+    const hillPositions = [
+      [-8, -0.6, -7, 4.2, 1.7, 3.7], [8, -0.7, -8, 4.8, 1.8, 4.2],
+      [-9, -0.65, 3, 4.2, 1.8, 4], [9, -0.7, 4, 4.8, 2.1, 4.5],
+      [-4.6, -0.75, -11, 4.2, 1.6, 2.7], [5.5, -0.7, -12, 4.5, 1.8, 3]
+    ];
+    hillPositions.forEach((v) => mesh(scene, new THREE.SphereGeometry(1, 20, 14), hillMat,
+      [v[0], v[1], v[2]], [v[3], v[4], v[5]]));
+
+    const moon = mesh(scene, new THREE.SphereGeometry(0.95, 28, 22),
+      material(0xf0ddca, 0.55, { emissive: 0xd5a98e, emissiveIntensity: 0.35 }),
+      [-6.4, 7.3, -10.5]);
+    moon.castShadow = false;
+    const moonHalo = mesh(scene, new THREE.SphereGeometry(1.38, 24, 18),
+      new THREE.MeshBasicMaterial({ color: 0xb9a8d7, transparent: true, opacity: 0.09, depthWrite: false }),
+      [-6.4, 7.3, -10.5]);
+    moonHalo.castShadow = false;
+    moonHalo.receiveShadow = false;
+
+    const starPositions = new Float32Array(210 * 3);
+    for (let i = 0; i < 210; i++) {
+      starPositions[i * 3] = (random() - 0.5) * 28;
+      starPositions[i * 3 + 1] = 3.1 + random() * 10;
+      starPositions[i * 3 + 2] = -15 + random() * 25;
+    }
+    const starGeometry = new THREE.BufferGeometry();
+    starGeometry.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({
+      color: 0xf4dfd6, size: 0.045, transparent: true, opacity: 0.75, sizeAttenuation: true
+    }));
+    scene.add(stars);
+
+    pathCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.05, 0.035, 6.1),
+      new THREE.Vector3(-0.9, 0.035, 4.1),
+      new THREE.Vector3(0.75, 0.035, 2.0),
+      new THREE.Vector3(-0.62, 0.035, -0.25),
+      new THREE.Vector3(0.48, 0.035, -2.4),
+      new THREE.Vector3(0.05, 0.035, -5.1)
+    ], false, "catmullrom", 0.42);
+
+    mesh(scene, makeRibbonGeometry(pathCurve, 1.34, 190),
+      material(0x62706d, 0.94), [0, 0, 0]);
+    const centerLine = mesh(scene, new THREE.TubeGeometry(pathCurve, 190, 0.022, 6, false),
+      material(0xd4ad8b, 0.42, { emissive: 0xc28b69, emissiveIntensity: 0.55 }), [0, 0, 0]);
+    centerLine.castShadow = false;
+    [ -1, 1 ].forEach((side) => {
+      const curve = makeOffsetCurve(pathCurve, side, 0.64);
+      const edge = mesh(scene, new THREE.TubeGeometry(curve, 100, 0.025, 6, false),
+        material(0xb8a18e, 0.75), [0, 0, 0]);
+      edge.castShadow = false;
+    });
+
+    const pathLights = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.043, 8, 6),
+      material(0xf1c994, 0.38, { emissive: 0xe8a96d, emissiveIntensity: 1.1 }),
+      76
+    );
+    for (let i = 0; i < 76; i++) {
+      const p = pathCurve.getPointAt(0.025 + (i / 75) * 0.95);
+      dummy.position.set(p.x, 0.105, p.z);
+      dummy.scale.setScalar(i % 4 === 0 ? 1.18 : 0.78);
+      dummy.updateMatrix();
+      pathLights.setMatrixAt(i, dummy.matrix);
+    }
+    scene.add(pathLights);
+
+    for (let i = 0; i < 8; i++) {
+      const t = 0.1 + i * 0.112;
+      const point = pathCurve.getPointAt(t);
+      createLantern(point, i % 2 === 0 ? -1 : 1);
+    }
+
+    createFlowerField();
+
+    fireflies = [];
+    const fireflyMaterial = new THREE.MeshStandardMaterial({
+      color: 0xf2d6a0, emissive: 0xf5bd75, emissiveIntensity: 2.1, roughness: 0.3
+    });
+    for (let i = 0; i < 26; i++) {
+      const glow = new THREE.Mesh(new THREE.SphereGeometry(0.035 + random() * 0.022, 8, 6), fireflyMaterial);
+      glow.position.set((random() - 0.5) * 8, 0.45 + random() * 2.7, -6.5 + random() * 13);
+      scene.add(glow);
+      fireflies.push({
+        mesh: glow,
+        home: glow.position.clone(),
+        phase: random() * Math.PI * 2,
+        drift: 0.25 + random() * 0.42
+      });
+    }
+
+    boy = createPerson("boy");
+    girl = createPerson("girl");
+    const startPoint = pathCurve.getPointAt(0.025);
+    const endPoint = pathCurve.getPointAt(0.985);
+    boy.position.set(startPoint.x, 0.035, startPoint.z);
+    boy.rotation.y = Math.PI;
+    boy.userData.head.rotation.y = Math.PI;
+    girl.position.set(endPoint.x + 0.34, 0.035, endPoint.z);
+    girl.rotation.y = 0;
+    girl.scale.setScalar(0.98);
+    scene.add(boy, girl);
+
+    createConfetti();
+    celebrationRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.05, 0.022, 8, 64),
+      new THREE.MeshBasicMaterial({ color: 0xf2c98f, transparent: true, opacity: 0, depthWrite: false })
+    );
+    celebrationRing.rotation.x = Math.PI / 2;
+    celebrationRing.position.set(0, 1.35, -4.7);
+    celebrationRing.visible = false;
+    scene.add(celebrationRing);
+    celebrationLight = new THREE.PointLight(0xf4bad0, 0, 7, 2);
+    celebrationLight.position.set(0, 2.3, -4.65);
+    scene.add(celebrationLight);
+
+    timer = new THREE.Timer();
+    timer.connect(document);
+    resizeScene();
+    renderer.setAnimationLoop(frame);
+  }
+
+  function resizeScene() {
+    if (!renderer || !camera) return;
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    camera.aspect = width / height;
+    if (width < 700) {
+      camera.fov = 45;
+      camera.position.set(0, 11.2, 19.5);
+    } else {
+      camera.fov = 42;
+      camera.position.set(0, 9.5, 16.8);
+    }
+    cameraTarget = new THREE.Vector3(0, 0.5, 1.8);
+    camera.lookAt(cameraTarget);
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+  }
+
+  function ease(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function lerpAngle(a, b, t) {
+    return a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * t;
+  }
+
+  function setWalkPose(person, phase, amount) {
+    const data = person.userData;
+    const swing = Math.sin(phase * 10.5) * 0.54 * amount;
+    data.legs[0].rotation.x = swing;
+    data.legs[1].rotation.x = -swing;
+    data.arms[0].rotation.x = -swing * 0.52;
+    data.arms[1].rotation.x = swing * (data.isBoy ? 0.1 : 0.44);
+    data.arms[0].rotation.z = 0;
+    if (data.isBoy) data.arms[1].rotation.z = -0.18;
+  }
+
+  function resetCharacterPose() {
+    if (!boy || !girl) return;
+    [boy, girl].forEach((person) => {
+      person.userData.legs.forEach((leg) => { leg.rotation.set(0, 0, 0); });
+      person.userData.arms.forEach((arm) => { arm.rotation.set(0, 0, 0); });
+    });
+    boy.userData.head.rotation.y = Math.PI;
+    girl.userData.head.rotation.y = 0;
+  }
+
+  function walkTo(target, callback) {
+    if (!renderer || !boy) {
+      window.setTimeout(callback, 180);
+      return;
+    }
+    state.animation = {
+      type: "walk",
+      from: state.progress,
+      to: target,
+      start: performance.now(),
+      duration: reducedMotion.matches ? 220 : 1780,
+      callback
+    };
+  }
+
+  function moveBack(target, callback) {
+    if (!renderer || !boy) {
+      window.setTimeout(callback, 180);
+      return;
+    }
+    state.animation = {
+      type: "walk",
+      from: state.progress,
+      to: target,
+      start: performance.now(),
+      duration: reducedMotion.matches ? 220 : 1220,
+      callback
+    };
+  }
+
+  function beginHug() {
+    if (!renderer || !boy || !girl) {
+      window.setTimeout(showEnding, 350);
+      return;
+    }
+    const end = pathCurve.getPointAt(0.94);
+    const boyTarget = new THREE.Vector3(-0.43, 0.035, -4.75);
+    const girlTarget = new THREE.Vector3(0.43, 0.035, -4.75);
+    state.animation = {
+      type: "hug",
+      start: performance.now(),
+      duration: reducedMotion.matches ? 260 : 2050,
+      boyFrom: boy.position.clone(),
+      girlFrom: girl.position.clone(),
+      boyTo: boyTarget,
+      girlTo: girlTarget,
+      boyYawFrom: boy.rotation.y,
+      girlYawFrom: girl.rotation.y,
+      boyYawTo: Math.PI / 2,
+      girlYawTo: -Math.PI / 2,
+      cameraFrom: camera.position.clone(),
+      cameraTo: new THREE.Vector3(0, 5.2, 3.8),
+      targetFrom: cameraTarget.clone(),
+      targetTo: new THREE.Vector3(0, 1.15, -4.72),
+      startPoint: end
+    };
+  }
+
+  function applyHugPose() {
+    boy.userData.head.rotation.y = 0;
+    girl.userData.head.rotation.y = 0;
+    boy.userData.arms[0].rotation.z = 1.08;
+    boy.userData.arms[1].rotation.z = -0.84;
+    girl.userData.arms[0].rotation.z = 1.0;
+    girl.userData.arms[1].rotation.z = -1.02;
+    boy.userData.legs.forEach((leg) => { leg.rotation.x = 0.08; });
+    girl.userData.legs.forEach((leg) => { leg.rotation.x = -0.06; });
+  }
+
+  function celebrate() {
+    if (reducedMotion.matches) {
+      showEnding();
+      return;
+    }
+    burstConfetti();
+    playChime();
+    window.setTimeout(showEnding, 1800);
+  }
+
+  function showEnding() {
+    const reveal = state.answers[2] === null ? 0 : state.answers[2];
+    const titles = [
+      "ملیکا، این گل برای توئه.",
+      "فقط یه راهنمایی کوچولو…",
+      "باشه، سورپرایز می‌مونه برای پنج‌شنبه.",
+      "تو برای بازی اومدی، منم فرصت رو غنیمت شمردم!"
+    ];
+    const messages = [
+      "پنج‌شنبه رو از صبح تا شب برای خودمون کنار گذاشتم. برنامه‌ش با منه؛ دلم می‌خواد باقی‌ش رو کنار هم کشف کنیم. ❤️",
+      "یه راهنمایی: پنج‌شنبه از صبح تا شب کنار همیم. باقی‌ش رو وقتی رسیدیم به هم می‌فهمی.",
+      "قبول، راز می‌مونه برای پنج‌شنبه. فقط بدون من با یه شاخه گل و کلی ذوق می‌رسم.",
+      "یه خبر کوچیک از طرف من: پنج‌شنبه از صبح تا شب برای خودمونه. جزئیاتش رو حضوری می‌گم."
+    ];
+    $("resultTitle").textContent = titles[reveal];
+    $("resultSub").textContent = messages[reveal];
+    $("status").textContent = "رسیدی به ملیکا؛ آغوش و جشن شروع شد.";
+    showView("result");
+  }
+
+  function updateAnimation(now) {
+    const animation = state.animation;
+    if (!animation) return;
+
+    const raw = THREE.MathUtils.clamp((now - animation.start) / animation.duration, 0, 1);
+    const progress = ease(raw);
+
+    if (animation.type === "walk") {
+      const next = THREE.MathUtils.lerp(animation.from, animation.to, progress);
+      state.progress = next;
+      const point = pathCurve.getPointAt(next);
+      boy.position.set(point.x, 0.035, point.z);
+      boy.rotation.y = Math.PI + Math.sin(now * 0.003) * 0.025;
+      boy.userData.head.rotation.y = THREE.MathUtils.lerp(Math.PI, 0, Math.max(0, (next - 0.62) / 0.33));
+      setWalkPose(boy, now * 0.001, 1 - raw * 0.18);
+      boy.position.y = Math.abs(Math.sin(now * 0.0105)) * 0.045;
+    } else if (animation.type === "hug") {
+      boy.position.lerpVectors(animation.boyFrom, animation.boyTo, progress);
+      girl.position.lerpVectors(animation.girlFrom, animation.girlTo, progress);
+      boy.rotation.y = lerpAngle(animation.boyYawFrom, animation.boyYawTo, progress);
+      girl.rotation.y = lerpAngle(animation.girlYawFrom, animation.girlYawTo, progress);
+      boy.userData.head.rotation.y = THREE.MathUtils.lerp(0, 0.03, progress);
+      girl.userData.head.rotation.y = THREE.MathUtils.lerp(0, -0.03, progress);
+      camera.position.lerpVectors(animation.cameraFrom, animation.cameraTo, progress);
+      cameraTarget.lerpVectors(animation.targetFrom, animation.targetTo, progress);
+      camera.lookAt(cameraTarget);
+      setWalkPose(boy, now * 0.001, 1 - progress);
+      setWalkPose(girl, now * 0.001 + 1.5, 0.72 * (1 - progress));
+      girl.position.y = Math.sin(progress * Math.PI) * 0.045;
+      boy.position.y = Math.sin(progress * Math.PI) * 0.035;
+      if (raw >= 1) {
+        boy.position.copy(animation.boyTo);
+        girl.position.copy(animation.girlTo);
+        boy.rotation.y = animation.boyYawTo;
+        girl.rotation.y = animation.girlYawTo;
+        state.animation = null;
+        applyHugPose();
+        celebrate();
+      }
+      return;
+    }
+
+    if (raw >= 1) {
+      state.progress = animation.to;
+      state.animation = null;
+      if (animation.callback) animation.callback();
+    }
+  }
+
+  function updateFireflies(time) {
+    if (reducedMotion.matches) return;
+    fireflies.forEach((item, index) => {
+      const phase = time * item.drift + item.phase;
+      item.mesh.position.set(
+        item.home.x + Math.sin(phase) * 0.24,
+        item.home.y + Math.sin(phase * 1.3) * 0.19,
+        item.home.z + Math.cos(phase * 0.8) * 0.2
+      );
+      const pulse = 0.68 + (Math.sin(phase * 2.2) + 1) * 0.27;
+      item.mesh.scale.setScalar(pulse);
+      item.mesh.material.emissiveIntensity = 1.35 + pulse * 0.8;
+    });
+  }
+
+  function updateConfetti(delta) {
+    if (!state.celebrating) return;
+    let activeCount = 0;
+    confettiGroups.forEach((group) => {
+      group.particles.forEach((p, index) => {
+        if (p.active) {
+          activeCount++;
+          p.velocity.y -= 4.6 * delta;
+          p.position.addScaledVector(p.velocity, delta);
+          p.rotation.x += p.spin.x * delta;
+          p.rotation.y += p.spin.y * delta;
+          p.rotation.z += p.spin.z * delta;
+          if (p.position.y < -0.2) p.active = false;
+        }
+        dummy.position.copy(p.position);
+        dummy.rotation.copy(p.rotation);
+        dummy.scale.setScalar(p.active ? 1 : 0);
+        dummy.updateMatrix();
+        group.mesh.setMatrixAt(index, dummy.matrix);
+      });
+      group.mesh.instanceMatrix.needsUpdate = true;
+    });
+    if (celebrationRing && celebrationRing.visible) {
+      const elapsed = (performance.now() - state.celebrationStarted) / 1000;
+      const scale = 0.2 + Math.min(elapsed, 1.1) * 1.15;
+      celebrationRing.scale.setScalar(scale);
+      celebrationRing.material.opacity = Math.max(0, 0.86 - elapsed * 0.48);
+      if (elapsed > 1.9) celebrationRing.visible = false;
+    }
+    if (celebrationLight) {
+      celebrationLight.intensity = Math.max(0, 4.2 - (performance.now() - state.celebrationStarted) / 420);
+    }
+    if (activeCount === 0 && celebrationRing && !celebrationRing.visible) {
+      state.celebrating = false;
+    }
+  }
+
+  function frame() {
+    if (document.hidden || !renderer || !scene) return;
+    timer.update();
+    const delta = Math.min(timer.getDelta(), 0.045);
+    const time = timer.getElapsed();
+    const now = performance.now();
+
+    updateAnimation(now);
+    updateFireflies(time);
+    updateConfetti(delta);
+
+    if (boy && !state.animation && !state.celebrating && !reducedMotion.matches) {
+      const idle = Math.sin(time * 1.7) * 0.018;
+      boy.rotation.z = idle * 0.22;
+      girl.rotation.z = Math.sin(time * 1.45 + 0.8) * 0.018;
+      if (boy.userData.bouquet) boy.userData.bouquet.rotation.z = -0.2 + Math.sin(time * 1.8) * 0.035;
+      girl.userData.head.rotation.z = Math.sin(time * 1.25) * 0.018;
+    }
+    renderer.render(scene, camera);
+    lastFrameTime = now;
+  }
+
+  function showView(id) {
+    document.querySelectorAll(".view").forEach((view) => {
+      view.classList.toggle("active", view.id === id);
+    });
+    $("panel").classList.remove("is-moving");
+    $("panel").setAttribute("aria-hidden", "false");
+  }
+
+  function hidePanel() {
+    $("panel").classList.add("is-moving");
+    $("panel").setAttribute("aria-hidden", "true");
+  }
+
+  function drawGame() {
+    const question = questions[state.step];
+    $("stepLabel").textContent = (state.step + 1) + " از ۳";
+    $("progressFill").style.width = (((state.step + 1) / 3) * 100) + "%";
+    $("question").textContent = question.title;
+    $("error").textContent = "";
+    $("back").style.visibility = state.step === 0 ? "hidden" : "visible";
+    $("next").innerHTML = state.step === 2 ? 'رسیدن بهت <span aria-hidden="true">←</span>' : 'ادامه مسیر <span aria-hidden="true">←</span>';
+    $("options").innerHTML = question.choices.map((choice, index) => {
+      const selected = state.answers[state.step] === index;
+      return '<button class="option' + (selected ? ' selected' : '') + '" type="button" data-choice="' + index +
+        '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+        '<span class="option-mark" aria-hidden="true">' + choice[0] + '</span>' +
+        '<span class="option-text">' + escapeHTML(choice[1]) + '</span></button>';
+    }).join("");
+    showView("game");
+    $("status").textContent = "مرحله " + (state.step + 1) + " از سه.";
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+  }
+
+  function resetJourney() {
+    state.step = 0;
+    state.answers = [null, null, null];
+    state.progress = 0.025;
+    state.animation = null;
+    state.celebrating = false;
+    if (boy && girl && pathCurve) {
+      const start = pathCurve.getPointAt(0.025);
+      const end = pathCurve.getPointAt(0.985);
+      boy.position.set(start.x, 0.035, start.z);
+      boy.rotation.set(0, Math.PI, 0);
+      girl.position.set(end.x + 0.34, 0.035, end.z);
+      girl.rotation.set(0, 0, 0);
+      resetCharacterPose();
+      confettiGroups.forEach((group) => {
+        group.particles.forEach((p) => { p.active = false; p.position.set(0, -10, 0); });
+        group.mesh.visible = false;
+      });
+      if (celebrationRing) celebrationRing.visible = false;
+      if (celebrationLight) celebrationLight.intensity = 0;
+      resizeScene();
+    }
+  }
+
+  function startJourney() {
+    resetJourney();
+    drawGame();
+  }
+
+  function chooseOption(event) {
+    const button = event.target.closest("[data-choice]");
+    if (!button || state.animation) return;
+    const value = Number(button.dataset.choice);
+    state.answers[state.step] = value;
+    drawGame();
+  }
+
+  function nextStep() {
+    if (state.animation) return;
+    if (state.answers[state.step] === null) {
+      $("error").textContent = "یکی از گزینه‌ها رو انتخاب کن.";
+      return;
+    }
+    $("error").textContent = "";
+    const target = progressTargets[state.step];
+    hidePanel();
+    if (state.step < 2) {
+      walkTo(target, () => {
+        state.step += 1;
+        drawGame();
+      });
+    } else {
+      walkTo(target, beginHug);
+    }
+  }
+
+  function previousStep() {
+    if (state.animation) return;
+    if (state.step === 0) {
+      showView("welcome");
+      return;
+    }
+    const destination = state.step === 1 ? 0.025 : progressTargets[state.step - 2];
+    hidePanel();
+    moveBack(destination, () => {
+      state.step -= 1;
+      drawGame();
+    });
+  }
+
+  function finishAndReset() {
+    resetJourney();
+    showView("welcome");
+  }
+
+  function playTone(frequency, startTime, duration, volume, type) {
+    if (!audioContext || !musicMaster) return;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+    oscillator.type = type || "sine";
+    oscillator.frequency.setValueAtTime(frequency, startTime);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1900, startTime);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(Math.max(volume, 0.0002), startTime + 0.045);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    oscillator.connect(filter);
+    filter.connect(gain);
+    gain.connect(musicMaster);
+    oscillator.start(startTime);
+    oscillator.stop(startTime + duration + 0.035);
+  }
+
+  function playChord(notes, time) {
+    notes.forEach((frequency, index) => {
+      playTone(frequency, time + index * 0.035, 3.35, 0.009, "sine");
+    });
+  }
+
+  function updateMusicButton() {
+    const button = $("musicToggle");
+    button.setAttribute("aria-pressed", state.musicOn ? "true" : "false");
+    button.setAttribute("aria-label", state.musicOn ? "خاموش کردن موسیقی" : "پخش موسیقی");
+    $("musicLabel").textContent = state.musicOn ? "روشن" : "موسیقی";
+  }
+
+  function startMusic() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      $("musicLabel").textContent = "در دسترس نیست";
+      return;
+    }
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      musicMaster = audioContext.createGain();
+      musicMaster.gain.value = 0.0001;
+      musicMaster.connect(audioContext.destination);
+    }
+    audioContext.resume().then(() => {
+      musicMaster.gain.cancelScheduledValues(audioContext.currentTime);
+      musicMaster.gain.setTargetAtTime(0.17, audioContext.currentTime, 0.45);
+      if (musicTimer) window.clearInterval(musicTimer);
+      const melody = [
+        523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46,
+        523.25, 587.33, 659.25, 783.99, 698.46, 587.33, 523.25, 392
+      ];
+      const chords = [
+        [130.81, 164.81, 196],
+        [110, 130.81, 164.81],
+        [98, 123.47, 146.83],
+        [116.54, 146.83, 174.61]
+      ];
+      musicIndex = 0;
+      let beat = 0;
+      musicTimer = window.setInterval(() => {
+        if (!state.musicOn || !audioContext || audioContext.state !== "running") return;
+        const now = audioContext.currentTime + 0.035;
+        playTone(melody[musicIndex], now, 0.72, 0.025, "triangle");
+        if (beat % 8 === 0) playChord(chords[(beat / 8) % chords.length], now);
+        musicIndex = (musicIndex + 1) % melody.length;
+        beat += 1;
+      }, 510);
+    }).catch(() => {
+      state.musicOn = false;
+      updateMusicButton();
+    });
+  }
+
+  function stopMusic() {
+    if (musicTimer) {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
+    }
+    if (audioContext && musicMaster) {
+      musicMaster.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
+    }
+  }
+
+  function playChime() {
+    if (!state.musicOn || !audioContext || audioContext.state !== "running") return;
+    const now = audioContext.currentTime + 0.04;
+    playTone(783.99, now, 0.85, 0.035, "sine");
+    playTone(987.77, now + 0.18, 1.15, 0.026, "sine");
+    playTone(1174.66, now + 0.38, 1.35, 0.02, "sine");
+  }
+
+  $("start").addEventListener("click", startJourney);
+  $("options").addEventListener("click", chooseOption);
+  $("next").addEventListener("click", nextStep);
+  $("back").addEventListener("click", previousStep);
+  $("restart").addEventListener("click", finishAndReset);
+  $("musicToggle").addEventListener("click", () => {
+    state.musicOn = !state.musicOn;
+    updateMusicButton();
+    if (state.musicOn) startMusic();
+    else stopMusic();
+  });
+
+  window.addEventListener("resize", resizeScene, { passive: true });
+  try {
+    createScene();
+  } catch (error) {
+    document.documentElement.classList.add("no-webgl");
+    $("sceneFallback").style.display = "block";
+    $("status").textContent = "نمای سه‌بعدی روی این دستگاه در دسترس نیست؛ بازی همچنان قابل استفاده است.";
+    console.error("Three.js scene could not start:", error);
+  }
+  updateMusicButton();
 })();

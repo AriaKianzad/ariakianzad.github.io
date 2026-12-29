@@ -1,41 +1,76 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff7f4"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="یه سورپرایز کوچیک از طرف آریا برای پنج‌شنبه؛ بدون لو دادن جزئیات.">
-<title>قرارِ ملیکا | یه بازی کوچیک دونفره</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/gharar-melika/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11182b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="یه مسیر سه‌بعدی کوتاه برای رسیدن به ملیکا؛ با یک شاخه گل و یک سورپرایز.">
+  <title>قرارِ ملیکا | یه مسیر تا تو</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/Mian-e-Ma/assets/estedad-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/gharar-melika/style.css">
 </head>
 <body>
-<div class="shell">
-<header>
-<a class="brand" href="#" aria-label="قرار ملیکا"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.7 2 .7 1.5L20 4l-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.5.7-1.5Z" fill="currentColor"/></svg></span><span><b>قرارِ ملیکا</b></span></a>
+  <div class="scene-root">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="scene-shade" aria-hidden="true"></div>
+    <div class="scene-fallback" id="sceneFallback" aria-hidden="true">
+      <span class="fallback-moon"></span>
+      <span class="fallback-path"></span>
+      <span class="fallback-flower">✿</span>
+      <span class="fallback-heart">♡</span>
+    </div>
 
-</header>
-<main><div class="wrap"><div class="halo" aria-hidden="true"></div><section class="card" aria-live="polite">
-<div class="view active" id="welcome">
-<div class="intro"><div>
-<h1>ملیکا، برای پنج‌شنبه <em>یه نقشه دارم…</em></h1>
-<p class="copy">پنج‌شنبه رو از صبح تا شب برای خودمون کنار گذاشتم. باقی‌ش سورپرایزه.</p>
-<button class="primary" id="start">ببینیم چی می‌شه <span class="arrow">←</span></button>
-</div><div class="art" aria-hidden="true"><div class="orbit"></div><div class="heart"><svg viewBox="0 0 80 80" fill="none"><path d="M40 67S9 48 9 27a17 17 0 0 1 31-9 17 17 0 0 1 31 9C71 48 40 67 40 67Z" fill="#FFF6F4"/><path d="m27 39 8 8 18-20" stroke="#BC5578" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="spark s1">✳</span><span class="spark s2">✦</span><span class="spark s3">✧</span></div></div>
-</div>
-<div class="view" id="game">
-<div class="progress"><span><strong id="stepLabel">۱ از ۳</strong>　<span id="stepName">حال‌وهوای پنج‌شنبه</span></span><div class="track"><div class="fill" id="fill"></div></div></div>
-<h2 id="question">برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟</h2>
-<div class="options" id="options"></div><div class="no-escape" id="noEscape" hidden aria-live="polite"><button class="honest-no" id="honestNo" type="button">نه، واقعاً نمی‌خوام</button></div><div class="error" id="error" aria-live="polite"></div>
-<div class="actions"><button class="textbtn" id="back" type="button">← برگشت</button><button class="primary" id="next" type="button">مرحله‌ی بعد <span class="arrow">←</span></button></div>
-</div>
-<div class="view result" id="result">
-<div class="result-icon" id="resultIcon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 41S5 29 5 16a10 10 0 0 1 19-5 10 10 0 0 1 19 5C43 29 24 41 24 41Z" fill="currentColor"/><path d="m16 23 5 5 11-12" stroke="#A34F6C" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<span class="eyebrow">یه پیام از طرف من</span><h2 id="resultTitle">ملیکا، پنج‌شنبه رو برات نگه داشتم.</h2><p class="result-sub" id="resultSub"></p>
-<div class="result-actions"><button class="primary" id="restart">از اول سورپرایز رو ببینیم <span class="arrow">←</span></button></div>
-</div>
-</section></div></main>
-</div>
-<div class="confetti" id="confetti" aria-hidden="true"></div>
-<script src="/gharar-melika/app.js" defer></script>
-</body></html>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="قرار ملیکا">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>قرارِ ملیکا</span>
+      </a>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="پخش موسیقی" aria-pressed="false">
+        <span class="music-note" aria-hidden="true">♫</span>
+        <span class="music-label" id="musicLabel">موسیقی</span>
+      </button>
+    </header>
+
+    <main class="game-stage">
+      <section class="panel" id="panel" aria-live="polite">
+        <div class="view active" id="welcome">
+          <p class="eyebrow">برای ملیکا</p>
+          <h1>ملیکا، <em>یه چیزی</em> برات دارم.</h1>
+          <p class="lead">من و یه شاخه گل، توی آخر این مسیر.</p>
+          <button class="primary" id="start" type="button">
+            بریم؟ <span aria-hidden="true">←</span>
+          </button>
+        </div>
+
+        <div class="view" id="game">
+          <div class="progress-row">
+            <span class="step-label" id="stepLabel">۱ از ۳</span>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <h2 id="question">برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟</h2>
+          <div class="options" id="options"></div>
+          <p class="error" id="error" role="status"></p>
+          <div class="actions">
+            <button class="back-button" id="back" type="button">برگشت</button>
+            <button class="primary continue-button" id="next" type="button">ادامه <span aria-hidden="true">←</span></button>
+          </div>
+        </div>
+
+        <div class="view result" id="result">
+          <p class="eyebrow">بالاخره رسیدم</p>
+          <h2 id="resultTitle">ملیکا، این گل برای توئه.</h2>
+          <p class="result-copy" id="resultSub"></p>
+          <button class="primary restart-button" id="restart" type="button">یه بار دیگه <span aria-hidden="true">↻</span></button>
+        </div>
+      </section>
+    </main>
+
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <script type="module" src="/gharar-melika/app.js"></script>
+</body>
+</html>
