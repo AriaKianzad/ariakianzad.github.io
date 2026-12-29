@@ -15,7 +15,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     musicOn: false,
     musicEnergy: 0,
     submissionId: null,
-    emailDelivery: "idle"
+    emailDelivery: "idle",
+    flow: "intro",
+    awaitingChoice: false,
+    selectedChoice: null
   };
 
   const questions = [
@@ -48,6 +51,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
   ];
   const progressTargets = [0.29, 0.61, 0.86];
+  const choiceObjectTypes = [
+    ["lantern", "balloons", "compass", "flower"],
+    ["map", "dessert", "ticket", "gift"],
+    ["envelope", "blossom", "leaf", "teddy"]
+  ];
 
   let scene, camera, renderer, timer, pathCurve, boy, girl, cameraTarget;
   let fireflies = [];
@@ -65,6 +73,14 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   let musicReverbGain = null;
   let musicCompressor = null;
   let musicReactiveLamps = [];
+  let choiceObjects = [];
+  let startFlower = null;
+  let retryEnvelope = null;
+  let raycaster = null;
+  let pointer = null;
+  let choiceLabels = null;
+  let stageMarkerElements = [];
+  let selectionTimer = null;
 
   const GAME_EMAIL_ENDPOINT = "https://bkohdqwecnvbmeaiuyyx.supabase.co/functions/v1/melika-game-submit";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_FZBK8LPOyf2nAtS8jhchUw_3SVXvo6h";
@@ -588,6 +604,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     girl.rotation.y = 0;
     girl.scale.setScalar(0.98);
     scene.add(boy, girl);
+    raycaster = new THREE.Raycaster();
+    pointer = new THREE.Vector2();
+    createStartFlower();
 
     createConfetti();
     celebrationRing = new THREE.Mesh(
@@ -622,6 +641,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
     cameraTarget = new THREE.Vector3(0, 0.5, 1.8);
     camera.lookAt(cameraTarget);
+    if (state.flow !== "intro" && pathCurve) {
+      const pose = cameraPoseForProgress(state.progress);
+      camera.position.copy(pose.position);
+      cameraTarget.copy(pose.target);
+      camera.lookAt(cameraTarget);
+    }
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
@@ -839,6 +864,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
     const raw = THREE.MathUtils.clamp((now - animation.start) / animation.duration, 0, 1);
     const progress = ease(raw);
+    if (animation.type === "walk" && animation.cameraTo && camera && cameraTarget) {
+      camera.position.lerpVectors(animation.cameraFrom, animation.cameraTo, progress);
+      cameraTarget.lerpVectors(animation.targetFrom, animation.targetTo, progress);
+      camera.lookAt(cameraTarget);
+    }
 
     if (animation.type === "walk") {
       const next = THREE.MathUtils.lerp(animation.from, animation.to, progress);
@@ -965,6 +995,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     updateMusicResponse(delta, time);
     updateAnimation(now);
     updateFireflies(time);
+    updateChoiceObjects(time);
+    updateChoiceLabelPositions();
     updateConfetti(delta);
 
     if (boy && !state.animation && !state.celebrating && !reducedMotion.matches) {
@@ -1223,17 +1255,534 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     playTone(1174.66, now + 0.38, 1.35, 0.02, "sine");
   }
 
-  $("start").addEventListener("click", startJourney);
-  $("options").addEventListener("click", chooseOption);
-  $("next").addEventListener("click", nextStep);
-  $("back").addEventListener("click", previousStep);
-  $("restart").addEventListener("click", finishAndReset);
-  $("retryEmail").addEventListener("click", () => { void sendSelectionEmail(); });
+
+  function cameraPoseForProgress(progress) {
+    const point = pathCurve.getPointAt(THREE.MathUtils.clamp(progress, 0.02, 0.98));
+    const tangent = pathCurve.getTangentAt(THREE.MathUtils.clamp(progress, 0.02, 0.98)).normalize();
+    const backward = tangent.clone().negate();
+    const mobile = window.matchMedia("(max-width: 700px)").matches;
+    const position = point.clone().addScaledVector(backward, mobile ? 11.8 : 10.1);
+    position.y += mobile ? 8.8 : 7.1;
+    const target = point.clone().addScaledVector(tangent, 0.9);
+    target.y = 1.05;
+    return { position, target };
+  }
+
+  function createStartFlower() {
+    if (!scene || !pathCurve) return;
+    startFlower = new THREE.Group();
+    const point = pathCurve.getPointAt(0.025);
+    const tangent = pathCurve.getTangentAt(0.025).normalize();
+    const side = new THREE.Vector3(tangent.z, 0, -tangent.x).normalize();
+    startFlower.position.copy(point).addScaledVector(tangent, -1.65).addScaledVector(side, 0.9);
+    startFlower.userData.action = "start";
+    const blossom = createFlower([0, 0.12, 0], 1.52, 0xf0a3ba);
+    startFlower.add(blossom);
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.58, 0.025, 8, 48),
+      new THREE.MeshBasicMaterial({ color: 0xf1c994, transparent: true, opacity: 0.68 })
+    );
+    halo.rotation.x = Math.PI / 2;
+    halo.position.y = 0.09;
+    startFlower.add(halo);
+    const hit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.92, 12, 10),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.001, colorWrite: false, depthWrite: false })
+    );
+    hit.position.y = 0.66;
+    startFlower.add(hit);
+    scene.add(startFlower);
+  }
+
+  function addEnvelopeVisual(root, color) {
+    const paper = material(color || 0xf0c7ca, 0.64);
+    mesh(root, new THREE.BoxGeometry(0.88, 0.56, 0.075), paper, [0, 0.75, 0.02]);
+    const flapShape = new THREE.Shape();
+    flapShape.moveTo(-0.43, 0.27);
+    flapShape.lineTo(0.43, 0.27);
+    flapShape.lineTo(0, -0.07);
+    flapShape.closePath();
+    const flap = mesh(root, new THREE.ShapeGeometry(flapShape), material(0xd98fa7, 0.65), [0, 0.91, 0.065]);
+    flap.material.side = THREE.DoubleSide;
+    const seal = mesh(root, new THREE.SphereGeometry(0.075, 12, 10),
+      material(0xf0c98e, 0.45, { emissive: 0x9b593d, emissiveIntensity: 0.42 }), [0, 0.72, 0.12], [1, 0.9, 0.55]);
+    return { flap, seal };
+  }
+
+  function addChoiceVisual(root, kind, color) {
+    const darkMetal = material(0x465366, 0.52, { metalness: 0.38 });
+    const warmGlass = material(color, 0.36, { emissive: color, emissiveIntensity: 0.85, transparent: true, opacity: 0.92 });
+    const warmGold = material(0xf0c98e, 0.44, { emissive: 0x8e552b, emissiveIntensity: 0.24 });
+    const green = material(0x64896d, 0.84);
+    if (kind === "lantern") {
+      mesh(root, new THREE.CylinderGeometry(0.13, 0.18, 0.11, 12), darkMetal, [0, 0.16, 0]);
+      mesh(root, new THREE.CylinderGeometry(0.045, 0.065, 0.48, 8), darkMetal, [0, 0.43, 0]);
+      mesh(root, new THREE.SphereGeometry(0.22, 16, 12), warmGlass, [0, 0.75, 0], [0.82, 1.08, 0.82]);
+      mesh(root, new THREE.ConeGeometry(0.24, 0.15, 8), darkMetal, [0, 0.98, 0]);
+      const lamp = new THREE.PointLight(color, 0.48, 2.2, 2);
+      lamp.position.set(0, 0.78, 0);
+      root.add(lamp);
+    } else if (kind === "balloons") {
+      const balloonColors = [0xf0a3ba, 0xf1cf99, 0xb9acd9];
+      [-0.23, 0, 0.23].forEach((x, i) => {
+        const y = i === 1 ? 1.26 : 1.08;
+        mesh(root, new THREE.SphereGeometry(0.25, 16, 12),
+          material(balloonColors[i], 0.34, { metalness: 0.04, emissive: balloonColors[i], emissiveIntensity: 0.1 }),
+          [x, y, i === 1 ? -0.03 : 0.04], [0.82, 1.12, 0.78]);
+        const stringCurve = new THREE.QuadraticBezierCurve3(
+          new THREE.Vector3(x, y - 0.22, 0.04),
+          new THREE.Vector3(x + (i - 1) * 0.1, 0.55, 0.08),
+          new THREE.Vector3((i - 1) * 0.07, 0.22, 0)
+        );
+        mesh(root, new THREE.TubeGeometry(stringCurve, 10, 0.008, 5, false), material(0xe4cbb4, 0.82));
+      });
+    } else if (kind === "compass") {
+      mesh(root, new THREE.CylinderGeometry(0.39, 0.42, 0.14, 32), darkMetal, [0, 0.42, 0]);
+      const rim = mesh(root, new THREE.TorusGeometry(0.37, 0.035, 8, 40), warmGold, [0, 0.51, 0]);
+      rim.rotation.x = Math.PI / 2;
+      mesh(root, new THREE.ConeGeometry(0.095, 0.44, 4), material(0xe5a0ae, 0.45, { emissive: 0x6a344b, emissiveIntensity: 0.3 }), [0, 0.75, 0.01]);
+      mesh(root, new THREE.SphereGeometry(0.065, 10, 8), warmGold, [0, 0.72, 0.08]);
+    } else if (kind === "flower" || kind === "blossom") {
+      root.add(createFlower([0, 0.02, 0], kind === "flower" ? 1.45 : 1.22, color));
+    } else if (kind === "map") {
+      const mapPaper = material(0xe7d5b9, 0.9);
+      const sheet = mesh(root, new THREE.PlaneGeometry(0.98, 0.72), mapPaper, [0, 0.55, 0]);
+      sheet.rotation.x = -Math.PI / 2 + 0.08;
+      const mapRoute = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.34, 0.59, 0.2),
+        new THREE.Vector3(-0.14, 0.6, 0.04),
+        new THREE.Vector3(0.13, 0.6, 0.1),
+        new THREE.Vector3(0.28, 0.6, -0.2)
+      ]);
+      mesh(root, new THREE.TubeGeometry(mapRoute, 24, 0.014, 5, false), material(0x8f6570, 0.8));
+      mesh(root, new THREE.SphereGeometry(0.07, 10, 8), material(0xc87883, 0.5, { emissive: 0x8e414d, emissiveIntensity: 0.22 }), [0.28, 0.62, -0.2]);
+      mesh(root, new THREE.CylinderGeometry(0.035, 0.045, 0.28, 7), green, [-0.26, 0.28, 0.22]);
+    } else if (kind === "dessert") {
+      mesh(root, new THREE.CylinderGeometry(0.36, 0.39, 0.3, 24), material(0xc88b7d, 0.62), [0, 0.34, 0]);
+      mesh(root, new THREE.CylinderGeometry(0.37, 0.37, 0.09, 24), material(0xf3d9d0, 0.48), [0, 0.52, 0]);
+      mesh(root, new THREE.SphereGeometry(0.09, 12, 10), material(0xd96d83, 0.4), [0.1, 0.62, -0.05]);
+      mesh(root, new THREE.CylinderGeometry(0.025, 0.025, 0.19, 8), warmGold, [-0.1, 0.68, 0]);
+      mesh(root, new THREE.SphereGeometry(0.04, 8, 7), material(0xf1a56f, 0.4, { emissive: 0xf18a46, emissiveIntensity: 0.8 }), [-0.1, 0.79, 0]);
+    } else if (kind === "ticket") {
+      mesh(root, new THREE.BoxGeometry(0.92, 0.085, 0.58), material(0xe9c9ad, 0.74), [0, 0.47, 0]);
+      mesh(root, new THREE.BoxGeometry(0.055, 0.09, 0.42), material(0xc77d8d, 0.7), [-0.29, 0.52, 0]);
+      mesh(root, new THREE.BoxGeometry(0.055, 0.09, 0.42), material(0xc77d8d, 0.7), [0.29, 0.52, 0]);
+      [-0.12, 0, 0.12].forEach((x) => mesh(root, new THREE.SphereGeometry(0.025, 8, 6), material(0x8b5963, 0.8), [x, 0.525, 0.12]));
+    } else if (kind === "gift") {
+      mesh(root, new THREE.BoxGeometry(0.64, 0.62, 0.64), material(0x9b6077, 0.62), [0, 0.48, 0]);
+      mesh(root, new THREE.BoxGeometry(0.13, 0.68, 0.68), warmGold, [0, 0.5, 0]);
+      mesh(root, new THREE.BoxGeometry(0.68, 0.68, 0.13), warmGold, [0, 0.5, 0]);
+      mesh(root, new THREE.TorusGeometry(0.15, 0.035, 8, 18), material(0xf2d5a5, 0.42), [-0.13, 0.86, 0]);
+      mesh(root, new THREE.TorusGeometry(0.15, 0.035, 8, 18), material(0xf2d5a5, 0.42), [0.13, 0.86, 0]);
+    } else if (kind === "envelope") {
+      addEnvelopeVisual(root, 0xe7c2ce);
+    } else if (kind === "leaf") {
+      mesh(root, new THREE.SphereGeometry(0.36, 16, 12), material(0x769a79, 0.84), [0, 0.6, 0], [0.62, 0.16, 1.34]);
+      mesh(root, new THREE.CylinderGeometry(0.014, 0.022, 0.8, 6), material(0xb2bd88, 0.85), [0, 0.6, 0], [1, 1, 0.8]);
+      mesh(root, new THREE.SphereGeometry(0.045, 8, 6), warmGold, [0, 0.63, 0.26], [0.7, 0.7, 0.6]);
+    } else if (kind === "teddy") {
+      const teddy = material(0xb98c79, 0.92);
+      mesh(root, new THREE.SphereGeometry(0.34, 16, 12), teddy, [0, 0.48, 0], [1, 1.12, 0.86]);
+      mesh(root, new THREE.SphereGeometry(0.27, 16, 12), teddy, [0, 0.94, 0], [1, 1.03, 0.9]);
+      mesh(root, new THREE.SphereGeometry(0.12, 12, 10), teddy, [-0.2, 1.15, 0], [1, 1, 0.72]);
+      mesh(root, new THREE.SphereGeometry(0.12, 12, 10), teddy, [0.2, 1.15, 0], [1, 1, 0.72]);
+      mesh(root, new THREE.SphereGeometry(0.04, 8, 7), material(0x302a34, 0.42), [-0.09, 0.98, 0.235]);
+      mesh(root, new THREE.SphereGeometry(0.04, 8, 7), material(0x302a34, 0.42), [0.09, 0.98, 0.235]);
+      mesh(root, new THREE.SphereGeometry(0.07, 9, 8), material(0xe8c5b7, 0.8), [0, 0.86, 0.24]);
+    }
+  }
+
+  function makeChoiceObject(stageIndex, choiceIndex, position) {
+    const colors = [0xf0b77e, 0xe99eb4, 0xb5acd8, 0x9fc4b0];
+    const root = new THREE.Group();
+    root.position.copy(position);
+    const base = mesh(root, new THREE.CylinderGeometry(0.57, 0.64, 0.065, 32),
+      material(0x26364a, 0.86, { emissive: 0x253448, emissiveIntensity: 0.12 }), [0, 0.055, 0]);
+    base.castShadow = false;
+    const ring = mesh(root, new THREE.TorusGeometry(0.48, 0.018, 6, 36),
+      new THREE.MeshBasicMaterial({ color: 0xeecb99, transparent: true, opacity: 0.72 }), [0, 0.1, 0]);
+    ring.rotation.x = Math.PI / 2;
+    addChoiceVisual(root, choiceObjectTypes[stageIndex][choiceIndex], colors[choiceIndex]);
+    const hit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.92, 12, 10),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.001, colorWrite: false, depthWrite: false })
+    );
+    hit.position.y = 0.72;
+    root.add(hit);
+    root.userData.action = "choice";
+    root.userData.choiceIndex = choiceIndex;
+    root.userData.stageIndex = stageIndex;
+    root.userData.baseY = position.y;
+    root.userData.phase = choiceIndex * 1.12 + stageIndex * 0.8;
+    scene.add(root);
+    return root;
+  }
+
+  function clearChoiceObjects() {
+    choiceObjects.forEach((item) => {
+      scene.remove(item.root);
+      item.root.traverse((child) => {
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((mat) => mat.dispose());
+        }
+      });
+    });
+    choiceObjects = [];
+    if (choiceLabels) choiceLabels.innerHTML = "";
+  }
+
+  function activateStage(stageIndex) {
+    state.step = stageIndex;
+    state.flow = "playing";
+    state.awaitingChoice = true;
+    state.selectedChoice = null;
+    clearChoiceObjects();
+    $("storyIntro").hidden = true;
+    $("storyEnding").hidden = true;
+    $("storyPrompt").hidden = false;
+    $("stageMarkers").hidden = false;
+    const stageNames = ["اولین نشونه", "یه حدس کوچولو", "آخرین انتخاب"];
+    $("stageKicker").textContent = stageNames[stageIndex];
+    $("question").textContent = questions[stageIndex].title;
+    $("storyHint").textContent = "یکی از نشونه‌های باغ رو لمس کن.";
+    const fallback = !renderer;
+    choiceLabels.classList.toggle("fallback-grid", fallback);
+    choiceLabels.innerHTML = questions[stageIndex].choices.map((choice, index) =>
+      '<span class="choice-label" role="button" tabindex="0" data-choice="' + index + '">' +
+      escapeHTML(choice[1]) + '</span>'
+    ).join("");
+    if (renderer && pathCurve) {
+      const point = pathCurve.getPointAt(progressTargets[stageIndex]);
+      const tangent = pathCurve.getTangentAt(progressTargets[stageIndex]).normalize();
+      const side = new THREE.Vector3(tangent.z, 0, -tangent.x).normalize();
+      const offsets = [
+        { side: -1.35, forward: -1.3 },
+        { side: 1.35, forward: -1.3 },
+        { side: -1.35, forward: -3.2 },
+        { side: 1.35, forward: -3.2 }
+      ];
+      questions[stageIndex].choices.forEach((choice, index) => {
+        const position = point.clone()
+          .addScaledVector(side, offsets[index].side)
+          .addScaledVector(tangent, offsets[index].forward);
+        position.y = 0.07;
+        const root = makeChoiceObject(stageIndex, index, position);
+        const label = choiceLabels.querySelector('[data-choice="' + index + '"]');
+        choiceObjects.push({ root, index, label });
+      });
+    }
+    updateStageMarkers();
+    updateChoiceLabelPositions();
+    $("status").textContent = "مرحله " + (stageIndex + 1) + " از سه؛ یکی از نشانه‌ها را لمس کن.";
+  }
+
+  function updateChoiceObjects(time) {
+    if (!choiceObjects.length) return;
+    choiceObjects.forEach((item) => {
+      const root = item.root;
+      const phase = root.userData.phase;
+      const selected = state.selectedChoice === item.index && !state.awaitingChoice;
+      root.position.y = root.userData.baseY + (reducedMotion.matches ? 0 : Math.sin(time * 1.6 + phase) * 0.055);
+      root.rotation.y = Math.sin(time * 0.72 + phase) * 0.075;
+      const scale = selected ? 1.13 + Math.sin(time * 4.2) * 0.035 : 1 + Math.sin(time * 1.5 + phase) * 0.018;
+      root.scale.setScalar(scale);
+    });
+  }
+
+  function updateChoiceLabelPositions() {
+    if (!renderer || !camera || !choiceObjects.length) return;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    choiceObjects.forEach((item) => {
+      if (!item.label) return;
+      const anchor = item.root.position.clone().add(new THREE.Vector3(0, 1.65, 0));
+      anchor.project(camera);
+      let x = (anchor.x * 0.5 + 0.5) * width;
+      let y = (-anchor.y * 0.5 + 0.5) * height + 12;
+      x = THREE.MathUtils.clamp(x, 74, width - 74);
+      y = THREE.MathUtils.clamp(y, height * 0.48, height * 0.82);
+      item.label.style.left = x + "px";
+      item.label.style.top = y + "px";
+    });
+  }
+
+  function updateStageMarkers() {
+    stageMarkerElements.forEach((marker, index) => {
+      const complete = state.answers[index] !== null;
+      const active = state.step === index;
+      marker.classList.toggle("is-active", active);
+      marker.classList.toggle("is-complete", complete && !active);
+      marker.setAttribute("aria-disabled", index < state.step ? "false" : "true");
+      marker.tabIndex = index < state.step ? 0 : -1;
+    });
+  }
+
+  function returnToStage(stageIndex) {
+    if (state.flow !== "playing" || !state.awaitingChoice || state.animation || stageIndex >= state.step) return;
+    if (selectionTimer) window.clearTimeout(selectionTimer);
+    state.awaitingChoice = false;
+    clearChoiceObjects();
+    moveBack(progressTargets[stageIndex], () => activateStage(stageIndex));
+  }
+
+  function chooseWorldOption(choiceIndex) {
+    if (state.flow !== "playing" || !state.awaitingChoice || state.animation) return;
+    if (!Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex > 3) return;
+    state.answers[state.step] = choiceIndex;
+    state.awaitingChoice = false;
+    state.selectedChoice = choiceIndex;
+    updateStageMarkers();
+    const selectedLabel = choiceLabels.querySelector('[data-choice="' + choiceIndex + '"]');
+    choiceLabels.querySelectorAll(".choice-label").forEach((label) => {
+      label.classList.toggle("is-selected", label === selectedLabel);
+      label.classList.toggle("is-muted", label !== selectedLabel);
+      label.setAttribute("aria-disabled", "true");
+      label.tabIndex = -1;
+    });
+    $("storyHint").textContent = "این انتخاب رو گرفتم؛ بقیه‌ش با من…";
+    $("status").textContent = "انتخاب ثبت شد. آریا به مسیر ادامه می‌دهد.";
+    selectionTimer = window.setTimeout(() => {
+      clearChoiceObjects();
+      if (state.step < 2) {
+        const nextStepIndex = state.step + 1;
+        walkTo(progressTargets[nextStepIndex], () => activateStage(nextStepIndex));
+      } else {
+        state.flow = "walking";
+        walkTo(0.94, () => {
+          state.flow = "hugging";
+          beginHug();
+        });
+      }
+    }, reducedMotion.matches ? 80 : 880);
+  }
+
+  function onScenePointerDown(event) {
+    if (!renderer || !raycaster || !camera || !scene) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    let targets = [];
+    if (state.flow === "intro" && startFlower) targets = [startFlower];
+    if (state.flow === "playing" && state.awaitingChoice) targets = choiceObjects.map((item) => item.root);
+    if (state.flow === "ending" && retryEnvelope) targets = [retryEnvelope];
+    if (!targets.length) return;
+    const intersections = raycaster.intersectObjects(targets, true);
+    if (!intersections.length) return;
+    event.preventDefault();
+    let node = intersections[0].object;
+    while (node && !node.userData.action) node = node.parent;
+    if (!node) return;
+    if (node.userData.action === "start") startJourney();
+    else if (node.userData.action === "choice") chooseWorldOption(node.userData.choiceIndex);
+    else if (node.userData.action === "retry-email") void sendSelectionEmail();
+  }
+
+  function setEmailStatus(message, failed) {
+    $("emailStatus").textContent = message;
+    $("emailRetryHint").hidden = !failed;
+    if (failed) createRetryEnvelope();
+    else if (retryEnvelope) retryEnvelope.visible = false;
+  }
+
+  function createRetryEnvelope() {
+    if (!scene || retryEnvelope) {
+      if (retryEnvelope) retryEnvelope.visible = true;
+      return;
+    }
+    retryEnvelope = new THREE.Group();
+    retryEnvelope.position.set(1.05, 0.08, -3.6);
+    retryEnvelope.userData.action = "retry-email";
+    addEnvelopeVisual(retryEnvelope, 0xe8c6ce);
+    const glow = new THREE.PointLight(0xf0bfd0, 0.7, 2.8, 2);
+    glow.position.set(0, 1.1, 0.2);
+    retryEnvelope.add(glow);
+    const hit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.86, 12, 10),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.001, colorWrite: false, depthWrite: false })
+    );
+    hit.position.y = 0.72;
+    retryEnvelope.add(hit);
+    scene.add(retryEnvelope);
+  }
+
+  function showEnding() {
+    const reveal = state.answers[2] === null ? 0 : state.answers[2];
+    const titles = [
+      "ملیکا، این گل برای توئه.",
+      "فقط یه راهنمایی کوچولو…",
+      "باشه، سورپرایز می‌مونه برای پنج‌شنبه.",
+      "تو برای بازی اومدی، منم فرصت رو غنیمت شمردم!"
+    ];
+    const messages = [
+      "پنج‌شنبه رو از صبح تا شب برای خودمون کنار گذاشتم. برنامه‌ش با منه؛ دلم می‌خواد باقی‌ش رو کنار هم کشف کنیم. ❤️",
+      "یه راهنمایی: پنج‌شنبه از صبح تا شب کنار همیم. باقی‌ش رو وقتی رسیدیم به هم می‌فهمی.",
+      "قبول، راز می‌مونه برای پنج‌شنبه. فقط بدون من با یه شاخه گل و کلی ذوق می‌رسم.",
+      "یه خبر کوچیک از طرف من: پنج‌شنبه از صبح تا شب برای خودمونه. جزئیاتش رو حضوری می‌گم."
+    ];
+    state.flow = "ending";
+    state.awaitingChoice = false;
+    clearChoiceObjects();
+    $("storyIntro").hidden = true;
+    $("storyPrompt").hidden = true;
+    $("storyEnding").hidden = false;
+    $("stageMarkers").hidden = true;
+    $("resultTitle").textContent = titles[reveal];
+    $("resultSub").textContent = messages[reveal];
+    $("emailStatus").textContent = "";
+    $("emailRetryHint").hidden = true;
+    $("status").textContent = "به پایان مسیر رسیدی؛ آغوش و جشن شروع شد.";
+    void sendSelectionEmail();
+  }
+
+  function resetJourney() {
+    state.step = 0;
+    state.answers = [null, null, null];
+    state.progress = 0.025;
+    state.animation = null;
+    state.celebrating = false;
+    state.celebrationStarted = 0;
+    state.flow = "intro";
+    state.awaitingChoice = false;
+    state.selectedChoice = null;
+    state.submissionId = createSubmissionId();
+    state.emailDelivery = "idle";
+    if (selectionTimer) window.clearTimeout(selectionTimer);
+    selectionTimer = null;
+    clearChoiceObjects();
+    if (retryEnvelope) retryEnvelope.visible = false;
+    if ($("emailStatus")) $("emailStatus").textContent = "";
+    if ($("emailRetryHint")) $("emailRetryHint").hidden = true;
+    if (startFlower) startFlower.visible = true;
+    if (boy && girl && pathCurve) {
+      const start = pathCurve.getPointAt(0.025);
+      const end = pathCurve.getPointAt(0.985);
+      boy.position.set(start.x, 0.035, start.z);
+      boy.rotation.set(0, Math.PI, 0);
+      boy.userData.head.rotation.y = Math.PI;
+      girl.position.set(end.x + 0.34, 0.035, end.z);
+      girl.rotation.set(0, 0, 0);
+      resetCharacterPose();
+      confettiGroups.forEach((group) => {
+        group.particles.forEach((p) => { p.active = false; p.position.set(0, -10, 0); });
+        group.mesh.visible = false;
+      });
+      if (celebrationRing) celebrationRing.visible = false;
+      if (celebrationLight) celebrationLight.intensity = 0;
+      resizeScene();
+    }
+    $("storyIntro").hidden = false;
+    $("storyPrompt").hidden = true;
+    $("storyEnding").hidden = true;
+    $("stageMarkers").hidden = true;
+  }
+
+  function walkTo(target, callback) {
+    if (!renderer || !boy || !pathCurve) {
+      window.setTimeout(callback, 180);
+      return;
+    }
+    const pose = cameraPoseForProgress(target);
+    state.flow = "walking";
+    state.animation = {
+      type: "walk",
+      from: state.progress,
+      to: target,
+      fromYaw: boy.rotation.y,
+      start: performance.now(),
+      duration: reducedMotion.matches ? 220 : 1540,
+      cameraFrom: camera.position.clone(),
+      cameraTo: pose.position,
+      targetFrom: cameraTarget.clone(),
+      targetTo: pose.target,
+      callback
+    };
+  }
+
+  function moveBack(target, callback) {
+    if (!renderer || !boy || !pathCurve) {
+      window.setTimeout(callback, 180);
+      return;
+    }
+    const pose = cameraPoseForProgress(target);
+    state.flow = "walking";
+    state.animation = {
+      type: "walk",
+      from: state.progress,
+      to: target,
+      fromYaw: boy.rotation.y,
+      start: performance.now(),
+      duration: reducedMotion.matches ? 220 : 1120,
+      cameraFrom: camera.position.clone(),
+      cameraTo: pose.position,
+      targetFrom: cameraTarget.clone(),
+      targetTo: pose.target,
+      callback
+    };
+  }
+
+  function startJourney() {
+    if (state.flow !== "intro") return;
+    resetJourney();
+    state.flow = "walking";
+    if (startFlower) startFlower.visible = false;
+    if (!state.musicOn) {
+      state.musicOn = true;
+      updateMusicButton();
+      startMusic();
+    }
+    $("storyIntro").hidden = true;
+    $("stageMarkers").hidden = false;
+    walkTo(progressTargets[0], () => activateStage(0));
+  }
+
+  choiceLabels = $("choiceLabels");
+  stageMarkerElements = Array.from(document.querySelectorAll(".stage-marker"));
+  choiceLabels.addEventListener("click", (event) => {
+    const label = event.target.closest("[data-choice]");
+    if (label) chooseWorldOption(Number(label.dataset.choice));
+  });
+  choiceLabels.addEventListener("keydown", (event) => {
+    const label = event.target.closest("[data-choice]");
+    if (label && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      chooseWorldOption(Number(label.dataset.choice));
+    }
+  });
+  stageMarkerElements.forEach((marker) => {
+    const activate = () => returnToStage(Number(marker.dataset.stage));
+    marker.addEventListener("click", activate);
+    marker.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        activate();
+      }
+    });
+  });
   $("musicToggle").addEventListener("click", () => {
     state.musicOn = !state.musicOn;
     updateMusicButton();
     if (state.musicOn) startMusic();
     else stopMusic();
+  });
+  $("musicToggle").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      state.musicOn = !state.musicOn;
+      updateMusicButton();
+      if (state.musicOn) startMusic();
+      else stopMusic();
+    }
+  });
+  $("scene").addEventListener("pointerdown", onScenePointerDown, { passive: false });
+  $("fallbackFlower").addEventListener("click", startJourney);
+  $("fallbackFlower").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      startJourney();
+    }
   });
 
   window.addEventListener("resize", resizeScene, { passive: true });
