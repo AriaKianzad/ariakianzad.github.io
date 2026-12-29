@@ -153,7 +153,7 @@ Deno.serve(async(request:Request)=>{
       "<p style=\\"margin:18px 0 10px\\">ملیکا مسیر رو به پایان رسوند. این‌ها انتخاب‌هاشن:</p>"+
       "<table style=\\"width:100%;border-collapse:collapse;border:1px solid #eee1e1\\">"+htmlRows+"</table>"+
       "<p style=\\"margin:16px 0 0;color:#7e7280;font-size:12px\\">زمان ثبت: "+escapeHtml(sentAt)+"</p></div>";
-    const textBody=rows.map(([label,value])=>label+": "+value).join("\\n")+"\\n\\nزمان ثبت: "+sentAt;
+    const textBody=rows.map(([label,value])=>label+": "+value).join("\n")+"\n\nزمان ثبت: "+sentAt;
     const mailResponse=await fetch(scriptUrl.toString(),{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
