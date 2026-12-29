@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-type AdminClient = SupabaseClient<any, "public", "public", any, any>;
+type AdminClient = SupabaseClient;
 
 const SITE_ORIGIN = "https://ariakianzad.github.io";
 const GITHUB_RELEASE_API =
