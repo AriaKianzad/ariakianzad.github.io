@@ -3,7 +3,7 @@ const MAX_BODY_BYTES=8*1024;
 const REPLY_TO="no-reply@ariakianzad.github.io";
 const corsHeaders={
   "Access-Control-Allow-Origin":SITE_ORIGIN,
-  "Access-Control-Allow-Headers":"content-type",
+  "Access-Control-Allow-Headers":"apikey, content-type",
   "Access-Control-Allow-Methods":"POST, OPTIONS",
   "Access-Control-Max-Age":"86400",
   "Vary":"Origin"

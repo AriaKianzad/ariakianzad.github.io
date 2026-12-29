@@ -67,6 +67,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   let musicReactiveLamps = [];
 
   const GAME_EMAIL_ENDPOINT = "https://bkohdqwecnvbmeaiuyyx.supabase.co/functions/v1/melika-game-submit";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_FZBK8LPOyf2nAtS8jhchUw_3SVXvo6h";
   const dummy = new THREE.Object3D();
   const scratchColor = new THREE.Color();
 
@@ -790,7 +791,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     try {
       const response = await fetch(GAME_EMAIL_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
         body: JSON.stringify({ submissionId: state.submissionId, answers: state.answers.slice() }),
         signal: controller.signal,
         cache: "no-store"
