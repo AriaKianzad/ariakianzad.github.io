@@ -151,9 +151,9 @@ body.is-celebrating .celebration-flash { animation: celebration-flash 1.3s ease-
   .wordmark { font-size: 12px; }
   .wordmark-mark { width: 30px; height: 30px; border-radius: 10px; }
   .music-toggle { min-height: 34px; padding: 0 11px; }
-  main { align-items: flex-end; padding-bottom: max(8px,env(safe-area-inset-bottom)); }
-  .panel { width: 100%; max-height: min(54svh,470px); padding: 21px 19px; border-radius: 23px; background: linear-gradient(145deg,rgba(25,29,53,.9),rgba(19,23,43,.87)); }
-  .welcome-panel { max-height: 42svh; }
+  main { align-items: flex-start; padding-top: clamp(8px,2svh,18px); padding-bottom: 4px; }
+  .panel { width: 100%; max-height: min(47svh,410px); padding: 21px 19px; border-radius: 23px; background: linear-gradient(145deg,rgba(25,29,53,.79),rgba(19,23,43,.75)); }
+  .welcome-panel { max-height: 37svh; }
   h1 { font-size: clamp(30px,8.5vw,41px); }
   .lead { margin-bottom: 17px; font-size: 12px; }
   .progress { gap: 8px; margin-bottom: 14px; }
