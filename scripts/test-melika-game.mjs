@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-const read = (path) => readFile(new URL("../" + path, "file:///tmp/test-melika-game.mjs"), "utf8");
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [html,app,css,endpoint,configText] = await Promise.all([
   read("public/gharar-melika/index.html"),
   read("public/gharar-melika/app.js"),
