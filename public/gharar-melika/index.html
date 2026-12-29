@@ -12,37 +12,30 @@
 <body>
 <div class="shell">
 <header>
-<a class="brand" href="#" aria-label="قرار ملیکا"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.7 2 .7 1.5L20 4l-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.5.7-1.5Z" fill="currentColor"/></svg></span><span><b>قرارِ ملیکا</b><small>یک بازی کوچیک دونفره</small></span></a>
-<div class="top-note">✦ یه سورپرایز کوچیک از طرف من</div>
+<a class="brand" href="#" aria-label="قرار ملیکا"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 6.9l-1.1-1.1a5 5 0 0 0-7.1 7.1l1.1 1.1L12 21l7.1-7 1.1-1.1a5 5 0 0 0 0-7.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.7 2 .7 1.5L20 4l-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.5.7-1.5Z" fill="currentColor"/></svg></span><span><b>قرارِ ملیکا</b></span></a>
+
 </header>
 <main><div class="wrap"><div class="halo" aria-hidden="true"></div><section class="card" aria-live="polite">
 <div class="view active" id="welcome">
 <div class="intro"><div>
-<span class="eyebrow">یه پیام مخصوص تو</span>
 <h1>ملیکا، برای پنج‌شنبه <em>یه نقشه دارم…</em></h1>
-<p class="copy">قرارمون از قبل چیده شده؛ پس این بازی قرار نیست چیزی رو برنامه‌ریزی کنه. فقط می‌خوام قبل از پنج‌شنبه یه کم کنجکاوت کنم. سه قدم کوچیک، چند انتخاب بامزه و آخرش یه پیام از طرف من.</p>
-<div class="tags"><span>۳ مرحله‌ی کوتاه</span><span>بدون اسپویل</span><span>یه سورپرایز از طرف من</span></div>
+<p class="copy">پنج‌شنبه رو از صبح تا شب برای خودمون کنار گذاشتم. باقی‌ش سورپرایزه.</p>
 <button class="primary" id="start">ببینیم چی می‌شه <span class="arrow">←</span></button>
-<div class="privacy"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>انتخاب‌هات فقط برای همین بازی‌ان؛ چیزی ذخیره یا خودکار برای من فرستاده نمی‌شه.</div>
 </div><div class="art" aria-hidden="true"><div class="orbit"></div><div class="heart"><svg viewBox="0 0 80 80" fill="none"><path d="M40 67S9 48 9 27a17 17 0 0 1 31-9 17 17 0 0 1 31 9C71 48 40 67 40 67Z" fill="#FFF6F4"/><path d="m27 39 8 8 18-20" stroke="#BC5578" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="spark s1">✳</span><span class="spark s2">✦</span><span class="spark s3">✧</span></div></div>
 </div>
 <div class="view" id="game">
 <div class="progress"><span><strong id="stepLabel">۱ از ۳</strong>　<span id="stepName">حال‌وهوای پنج‌شنبه</span></span><div class="track"><div class="fill" id="fill"></div></div></div>
-<span class="eyebrow" id="eyebrow">مرحله‌ی اول · حال‌وهوا</span>
-<h2 id="question">برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟</h2><p class="sub" id="description">من برنامه رو چیدم؛ این انتخاب فقط یه سرنخ از مود توئه، نه تغییر برنامه!</p>
-<div class="options" id="options"></div><p class="playful-reaction" id="reaction" aria-live="polite"></p><div class="no-escape" id="noEscape" hidden><span id="noPrankStatus">اوووه! دکمۀ «نه» فعلاً از دسترس خارج شد 😅</span><button class="honest-no" id="honestNo" type="button">شوخی بسه؛ واقعاً فعلاً نه</button></div><div class="error" id="error" aria-live="polite"></div>
-<div class="actions"><button class="textbtn" id="back" type="button">← برگشت</button><span class="hint" id="hint">هر وقت آماده‌ای، ادامه بده.</span><button class="primary" id="next" type="button">مرحله‌ی بعد <span class="arrow">←</span></button></div>
+<h2 id="question">برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟</h2>
+<div class="options" id="options"></div><div class="no-escape" id="noEscape" hidden aria-live="polite"><button class="honest-no" id="honestNo" type="button">نه، واقعاً نمی‌خوام</button></div><div class="error" id="error" aria-live="polite"></div>
+<div class="actions"><button class="textbtn" id="back" type="button">← برگشت</button><button class="primary" id="next" type="button">مرحله‌ی بعد <span class="arrow">←</span></button></div>
 </div>
 <div class="view result" id="result">
 <div class="result-icon" id="resultIcon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 41S5 29 5 16a10 10 0 0 1 19-5 10 10 0 0 1 19 5C43 29 24 41 24 41Z" fill="currentColor"/><path d="m16 23 5 5 11-12" stroke="#A34F6C" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <span class="eyebrow">یه پیام از طرف من</span><h2 id="resultTitle">ملیکا، پنج‌شنبه رو برات نگه داشتم.</h2><p class="result-sub" id="resultSub"></p>
-<div class="summary" id="summary"></div><div class="message" id="message"></div>
 <div class="result-actions"><button class="primary" id="restart">از اول سورپرایز رو ببینیم <span class="arrow">←</span></button></div>
-<p class="note">این همۀ چیزیه که فعلاً از طرف من لو می‌ره؛ باقی‌ش برای پنج‌شنبه. ❤️</p>
 </div>
 </section></div></main>
-<footer><span>یه سورپرایز کوچیک از طرف من</span><span class="footer-heart">♥</span><span>برای پنج‌شنبه‌مون</span></footer>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="confetti" id="confetti" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
 <script src="/gharar-melika/app.js" defer></script>
 </body></html>
