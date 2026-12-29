@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11182b">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://bkohdqwecnvbmeaiuyyx.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="یه مسیر سه‌بعدی کوتاه برای رسیدن به ملیکا؛ با یک شاخه گل و یک سورپرایز.">
   <title>قرارِ ملیکا | یه مسیر تا تو</title>
@@ -40,6 +40,7 @@
           <p class="eyebrow">برای ملیکا</p>
           <h1>ملیکا، <em>یه چیزی</em> برات دارم.</h1>
           <p class="lead">من و یه شاخه گل، توی آخر این مسیر.</p>
+          <p class="privacy-note">آخر مسیر، انتخاب‌هات برای آریا ایمیل می‌شن.</p>
           <button class="primary" id="start" type="button">
             بریم؟ <span aria-hidden="true">←</span>
           </button>
@@ -63,6 +64,8 @@
           <p class="eyebrow">بالاخره رسیدم</p>
           <h2 id="resultTitle">ملیکا، این گل برای توئه.</h2>
           <p class="result-copy" id="resultSub"></p>
+          <p class="email-status" id="emailStatus" role="status" aria-live="polite"></p>
+          <button class="email-retry" id="retryEmail" type="button" hidden>تلاش دوباره برای ارسال</button>
           <button class="primary restart-button" id="restart" type="button">یه بار دیگه <span aria-hidden="true">↻</span></button>
         </div>
       </section>

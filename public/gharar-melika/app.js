@@ -12,7 +12,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     animation: null,
     celebrating: false,
     celebrationStarted: 0,
-    musicOn: false
+    musicOn: false,
+    musicEnergy: 0,
+    submissionId: null,
+    emailDelivery: "idle"
   };
 
   const questions = [
@@ -56,7 +59,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   let musicMaster = null;
   let musicTimer = null;
   let musicIndex = 0;
+  let musicAnalyser = null;
+  let musicSpectrum = null;
+  let musicReverb = null;
+  let musicReverbGain = null;
+  let musicCompressor = null;
+  let musicReactiveLamps = [];
 
+  const GAME_EMAIL_ENDPOINT = "https://bkohdqwecnvbmeaiuyyx.supabase.co/functions/v1/melika-game-submit";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_FZBK8LPOyf2nAtS8jhchUw_3SVXvo6h";
   const dummy = new THREE.Object3D();
   const scratchColor = new THREE.Color();
 
@@ -362,6 +373,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const lamp = new THREE.PointLight(0xffc98d, 0.62, 3.1, 2);
     lamp.position.set(group.position.x, 0.9, group.position.z);
     scene.add(lamp);
+    musicReactiveLamps.push({ light: lamp, phase: Math.random() * Math.PI * 2 });
     return lamp;
   }
 
@@ -623,23 +635,45 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
   function setWalkPose(person, phase, amount) {
     const data = person.userData;
-    const swing = Math.sin(phase * 10.5) * 0.54 * amount;
-    data.legs[0].rotation.x = swing;
-    data.legs[1].rotation.x = -swing;
-    data.arms[0].rotation.x = -swing * 0.52;
-    data.arms[1].rotation.x = swing * (data.isBoy ? 0.1 : 0.44);
-    data.arms[0].rotation.z = 0;
-    if (data.isBoy) data.arms[1].rotation.z = -0.18;
+    const stridePhase = phase * 9.6;
+    const leftSwing = Math.sin(stridePhase) * 0.5 * amount;
+    const rightSwing = Math.sin(stridePhase + Math.PI) * 0.5 * amount;
+    const leftLift = Math.max(0, Math.cos(stridePhase)) * 0.045 * amount;
+    const rightLift = Math.max(0, Math.cos(stridePhase + Math.PI)) * 0.045 * amount;
+
+    data.legs[0].rotation.x = leftSwing;
+    data.legs[1].rotation.x = rightSwing;
+    data.legs[0].position.y = 0.49 + leftLift;
+    data.legs[1].position.y = 0.49 + rightLift;
+    data.legs[0].rotation.z = Math.sin(stridePhase) * 0.018 * amount;
+    data.legs[1].rotation.z = Math.sin(stridePhase + Math.PI) * 0.018 * amount;
+    data.arms[0].rotation.x = -leftSwing * 0.48;
+    data.arms[1].rotation.x = -rightSwing * (data.isBoy ? 0.08 : 0.42);
+    data.arms[0].rotation.z = Math.sin(stridePhase + Math.PI / 2) * 0.035 * amount;
+    data.arms[1].rotation.z = data.isBoy
+      ? -0.18 + Math.sin(stridePhase * 0.5) * 0.045 * amount
+      : -Math.sin(stridePhase + Math.PI / 2) * 0.035 * amount;
+    data.head.rotation.x = Math.abs(Math.sin(stridePhase)) * 0.018 * amount;
+    data.head.rotation.z = Math.sin(stridePhase * 0.5) * 0.014 * amount;
+    person.rotation.z = Math.sin(stridePhase * 0.5) * 0.018 * amount;
+    if (data.bouquet) {
+      data.bouquet.rotation.z = -0.2 + Math.sin(stridePhase * 0.5 + 0.4) * 0.075 * amount;
+      data.bouquet.rotation.x = 0.035 + Math.cos(stridePhase) * 0.035 * amount;
+    }
   }
 
   function resetCharacterPose() {
     if (!boy || !girl) return;
     [boy, girl].forEach((person) => {
-      person.userData.legs.forEach((leg) => { leg.rotation.set(0, 0, 0); });
+      person.userData.legs.forEach((leg) => {
+        leg.rotation.set(0, 0, 0);
+        leg.position.y = 0.49;
+      });
       person.userData.arms.forEach((arm) => { arm.rotation.set(0, 0, 0); });
+      person.userData.head.rotation.set(0, person.userData.isBoy ? Math.PI : 0, 0);
+      person.rotation.z = 0;
+      if (person.userData.bouquet) person.userData.bouquet.rotation.set(0, 0, -0.2);
     });
-    boy.userData.head.rotation.y = Math.PI;
-    girl.userData.head.rotation.y = 0;
   }
 
   function walkTo(target, callback) {
@@ -651,6 +685,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       type: "walk",
       from: state.progress,
       to: target,
+      fromYaw: boy.rotation.y,
       start: performance.now(),
       duration: reducedMotion.matches ? 220 : 1780,
       callback
@@ -666,6 +701,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       type: "walk",
       from: state.progress,
       to: target,
+      fromYaw: boy.rotation.y,
       start: performance.now(),
       duration: reducedMotion.matches ? 220 : 1220,
       callback
@@ -701,14 +737,17 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   }
 
   function applyHugPose() {
-    boy.userData.head.rotation.y = 0;
-    girl.userData.head.rotation.y = 0;
-    boy.userData.arms[0].rotation.z = 1.08;
-    boy.userData.arms[1].rotation.z = -0.84;
-    girl.userData.arms[0].rotation.z = 1.0;
-    girl.userData.arms[1].rotation.z = -1.02;
+    boy.userData.head.rotation.set(-0.035, 0, -0.045);
+    girl.userData.head.rotation.set(0.035, 0, 0.045);
+    boy.userData.arms[0].rotation.set(0.12, 0, 1.08);
+    boy.userData.arms[1].rotation.set(0.1, 0, -0.84);
+    girl.userData.arms[0].rotation.set(0.12, 0, 1.0);
+    girl.userData.arms[1].rotation.set(0.1, 0, -1.02);
     boy.userData.legs.forEach((leg) => { leg.rotation.x = 0.08; });
     girl.userData.legs.forEach((leg) => { leg.rotation.x = -0.06; });
+    boy.rotation.z = -0.035;
+    girl.rotation.z = 0.035;
+    if (boy.userData.bouquet) boy.userData.bouquet.rotation.set(0.08, 0, -0.34);
   }
 
   function celebrate() {
@@ -719,6 +758,58 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     burstConfetti();
     playChime();
     window.setTimeout(showEnding, 1800);
+  }
+
+  function createSubmissionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  }
+
+  function setEmailStatus(message, failed) {
+    $("emailStatus").textContent = message;
+    $("retryEmail").hidden = !failed;
+  }
+
+  async function sendSelectionEmail() {
+    if (state.emailDelivery === "sent" || state.emailDelivery === "sending") return;
+    if (!state.answers.every((answer) => Number.isInteger(answer) && answer >= 0 && answer <= 3)) {
+      state.emailDelivery = "failed";
+      setEmailStatus("انتخاب‌ها کامل ثبت نشدن.", true);
+      return;
+    }
+
+    const submissionId = state.submissionId || createSubmissionId();
+    const answers = state.answers.slice();
+    state.submissionId = submissionId;
+    state.emailDelivery = "sending";
+    setEmailStatus("دارم انتخاب‌هات رو برای آریا می‌فرستم…", false);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 18000);
+    try {
+      const response = await fetch(GAME_EMAIL_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
+        body: JSON.stringify({ submissionId: submissionId, answers: answers }),
+        signal: controller.signal,
+        cache: "no-store"
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok !== true) throw new Error("email delivery rejected");
+      if (state.submissionId !== submissionId) return;
+      state.emailDelivery = "sent";
+      setEmailStatus("انتخاب‌هات برای آریا فرستاده شد. ❤️", false);
+    } catch (error) {
+      if (state.submissionId !== submissionId) return;
+      state.emailDelivery = "failed";
+      setEmailStatus("ارسال ایمیل انجام نشد؛ دوباره امتحان کن.", true);
+    } finally {
+      window.clearTimeout(timeout);
+    }
   }
 
   function showEnding() {
@@ -739,6 +830,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     $("resultSub").textContent = messages[reveal];
     $("status").textContent = "رسیدی به ملیکا؛ آغوش و جشن شروع شد.";
     showView("result");
+    void sendSelectionEmail();
   }
 
   function updateAnimation(now) {
@@ -752,11 +844,17 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       const next = THREE.MathUtils.lerp(animation.from, animation.to, progress);
       state.progress = next;
       const point = pathCurve.getPointAt(next);
+      const tangent = pathCurve.getTangentAt(THREE.MathUtils.clamp(next, 0.002, 0.998));
+      const reverse = animation.to < animation.from;
+      const targetYaw = Math.atan2(tangent.x, tangent.z) + (reverse ? Math.PI : 0);
+      const turnProgress = THREE.MathUtils.smoothstep(raw, 0.025, 0.58);
       boy.position.set(point.x, 0.035, point.z);
-      boy.rotation.y = Math.PI + Math.sin(now * 0.003) * 0.025;
-      boy.userData.head.rotation.y = THREE.MathUtils.lerp(Math.PI, 0, Math.max(0, (next - 0.62) / 0.33));
-      setWalkPose(boy, now * 0.001, 1 - raw * 0.18);
-      boy.position.y = Math.abs(Math.sin(now * 0.0105)) * 0.045;
+      boy.rotation.y = lerpAngle(animation.fromYaw, targetYaw, turnProgress) +
+        Math.sin(raw * Math.PI * 2) * 0.012 * (1 - raw);
+      const lookAhead = THREE.MathUtils.smoothstep(next, 0.44, 0.86);
+      boy.userData.head.rotation.y = reverse ? 0 : THREE.MathUtils.lerp(Math.PI, 0, lookAhead);
+      setWalkPose(boy, now * 0.001 * Math.sign(animation.to - animation.from), 1 - raw * 0.16);
+      boy.position.y = 0.035 + (reducedMotion.matches ? 0 : Math.abs(Math.sin((now - animation.start) * 0.010)) * 0.038);
     } else if (animation.type === "hug") {
       boy.position.lerpVectors(animation.boyFrom, animation.boyTo, progress);
       girl.position.lerpVectors(animation.girlFrom, animation.girlTo, progress);
@@ -790,18 +888,33 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
   }
 
+  function updateMusicResponse(delta, time) {
+    let energy = 0;
+    if (musicAnalyser && musicSpectrum && state.musicOn) {
+      musicAnalyser.getByteFrequencyData(musicSpectrum);
+      const end = Math.min(12, musicSpectrum.length);
+      for (let i = 1; i < end; i += 1) energy += musicSpectrum[i];
+      energy = energy / Math.max(1, end - 1) / 255;
+    }
+    state.musicEnergy = THREE.MathUtils.damp(state.musicEnergy, energy, 6.5, Math.min(delta, 0.04));
+    musicReactiveLamps.forEach((item) => {
+      const flicker = reducedMotion.matches ? 0 : Math.sin(time * 1.65 + item.phase) * 0.035;
+      item.light.intensity = 0.62 + flicker + state.musicEnergy * 1.1;
+    });
+  }
+
   function updateFireflies(time) {
     if (reducedMotion.matches) return;
-    fireflies.forEach((item, index) => {
+    fireflies.forEach((item) => {
       const phase = time * item.drift + item.phase;
       item.mesh.position.set(
         item.home.x + Math.sin(phase) * 0.24,
         item.home.y + Math.sin(phase * 1.3) * 0.19,
         item.home.z + Math.cos(phase * 0.8) * 0.2
       );
-      const pulse = 0.68 + (Math.sin(phase * 2.2) + 1) * 0.27;
+      const pulse = 0.68 + (Math.sin(phase * 2.2) + 1) * 0.27 + state.musicEnergy * 0.22;
       item.mesh.scale.setScalar(pulse);
-      item.mesh.material.emissiveIntensity = 1.35 + pulse * 0.8;
+      item.mesh.material.emissiveIntensity = 1.35 + pulse * 0.8 + state.musicEnergy * 1.4;
     });
   }
 
@@ -849,6 +962,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const time = timer.getElapsed();
     const now = performance.now();
 
+    updateMusicResponse(delta, time);
     updateAnimation(now);
     updateFireflies(time);
     updateConfetti(delta);
@@ -908,6 +1022,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     state.progress = 0.025;
     state.animation = null;
     state.celebrating = false;
+    state.submissionId = createSubmissionId();
+    state.emailDelivery = "idle";
+    if ($("emailStatus")) $("emailStatus").textContent = "";
+    if ($("retryEmail")) $("retryEmail").hidden = true;
     if (boy && girl && pathCurve) {
       const start = pathCurve.getPointAt(0.025);
       const end = pathCurve.getPointAt(0.985);
@@ -985,20 +1103,23 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     oscillator.type = type || "sine";
     oscillator.frequency.setValueAtTime(frequency, startTime);
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1900, startTime);
+    filter.frequency.setValueAtTime(type === "triangle" ? 2450 : 2100, startTime);
+    filter.Q.setValueAtTime(0.72, startTime);
     gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.exponentialRampToValueAtTime(Math.max(volume, 0.0002), startTime + 0.045);
+    gain.gain.exponentialRampToValueAtTime(Math.max(volume, 0.0002), startTime + 0.075);
+    gain.gain.setValueAtTime(Math.max(volume, 0.0002) * 0.72, startTime + 0.16);
     gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
     oscillator.connect(filter);
     filter.connect(gain);
     gain.connect(musicMaster);
     oscillator.start(startTime);
-    oscillator.stop(startTime + duration + 0.035);
+    oscillator.stop(startTime + duration + 0.08);
   }
 
   function playChord(notes, time) {
     notes.forEach((frequency, index) => {
-      playTone(frequency, time + index * 0.035, 3.35, 0.009, "sine");
+      playTone(frequency, time + index * 0.025, 2.9, 0.024, "sine");
+      playTone(frequency * 2, time + 0.055 + index * 0.02, 2.2, 0.0065, "triangle");
     });
   }
 
@@ -1016,35 +1137,68 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       return;
     }
     if (!audioContext) {
-      audioContext = new AudioContextClass();
+      audioContext = new AudioContextClass({ latencyHint: "interactive" });
       musicMaster = audioContext.createGain();
       musicMaster.gain.value = 0.0001;
-      musicMaster.connect(audioContext.destination);
+      musicCompressor = audioContext.createDynamicsCompressor();
+      musicCompressor.threshold.setValueAtTime(-19, audioContext.currentTime);
+      musicCompressor.knee.setValueAtTime(18, audioContext.currentTime);
+      musicCompressor.ratio.setValueAtTime(3.2, audioContext.currentTime);
+      musicCompressor.attack.setValueAtTime(0.008, audioContext.currentTime);
+      musicCompressor.release.setValueAtTime(0.32, audioContext.currentTime);
+      musicAnalyser = audioContext.createAnalyser();
+      musicAnalyser.fftSize = 256;
+      musicAnalyser.smoothingTimeConstant = 0.78;
+      musicSpectrum = new Uint8Array(musicAnalyser.frequencyBinCount);
+      musicReverb = audioContext.createConvolver();
+      const impulseLength = Math.floor(audioContext.sampleRate * 2.6);
+      const impulse = audioContext.createBuffer(2, impulseLength, audioContext.sampleRate);
+      for (let channel = 0; channel < 2; channel += 1) {
+        const samples = impulse.getChannelData(channel);
+        for (let i = 0; i < impulseLength; i += 1) {
+          samples[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / impulseLength, 3.1) * 0.24;
+        }
+      }
+      musicReverb.buffer = impulse;
+      musicReverbGain = audioContext.createGain();
+      musicReverbGain.gain.value = 0.19;
+      musicMaster.connect(musicCompressor);
+      musicCompressor.connect(musicAnalyser);
+      musicAnalyser.connect(audioContext.destination);
+      musicCompressor.connect(musicReverb);
+      musicReverb.connect(musicReverbGain);
+      musicReverbGain.connect(musicAnalyser);
     }
     audioContext.resume().then(() => {
       musicMaster.gain.cancelScheduledValues(audioContext.currentTime);
-      musicMaster.gain.setTargetAtTime(0.17, audioContext.currentTime, 0.45);
+      musicMaster.gain.setTargetAtTime(0.38, audioContext.currentTime, 0.5);
       if (musicTimer) window.clearInterval(musicTimer);
       const melody = [
-        523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46,
-        523.25, 587.33, 659.25, 783.99, 698.46, 587.33, 523.25, 392
+        523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25,
+        440, 523.25, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25
       ];
       const chords = [
-        [130.81, 164.81, 196],
-        [110, 130.81, 164.81],
-        [98, 123.47, 146.83],
-        [116.54, 146.83, 174.61]
+        [130.81, 164.81, 196, 246.94],
+        [174.61, 220, 261.63, 329.63],
+        [220, 261.63, 329.63, 392],
+        [196, 246.94, 293.66, 349.23]
       ];
       musicIndex = 0;
       let beat = 0;
       musicTimer = window.setInterval(() => {
         if (!state.musicOn || !audioContext || audioContext.state !== "running") return;
-        const now = audioContext.currentTime + 0.035;
-        playTone(melody[musicIndex], now, 0.72, 0.025, "triangle");
-        if (beat % 8 === 0) playChord(chords[(beat / 8) % chords.length], now);
+        const now = audioContext.currentTime + 0.04;
+        const note = melody[musicIndex];
+        playTone(note, now, 0.92, 0.061, "triangle");
+        playTone(note * 2, now + 0.035, 0.62, 0.012, "sine");
+        if (beat % 4 === 0) {
+          const chord = chords[(beat / 4) % chords.length];
+          playChord(chord, now);
+          playTone(chord[0] / 2, now, 2.4, 0.035, "sine");
+        }
         musicIndex = (musicIndex + 1) % melody.length;
         beat += 1;
-      }, 510);
+      }, 640);
     }).catch(() => {
       state.musicOn = false;
       updateMusicButton();
@@ -1074,6 +1228,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   $("next").addEventListener("click", nextStep);
   $("back").addEventListener("click", previousStep);
   $("restart").addEventListener("click", finishAndReset);
+  $("retryEmail").addEventListener("click", () => { void sendSelectionEmail(); });
   $("musicToggle").addEventListener("click", () => {
     state.musicOn = !state.musicOn;
     updateMusicButton();
