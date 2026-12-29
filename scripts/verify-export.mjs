@@ -24,28 +24,38 @@ const files = walkHtmlFiles(outDir);
 /** The canonical link defines which absolute URLs are this site's own. */
 const indexHtml = readFileSync(join(outDir, "index.html"), "utf8");
 
-/* Validate the profile graph and the founder relationship, not just JSON syntax. */
+/* Validate all homepage JSON-LD blocks and the complete founder relationship. */
 try {
-  const tag = indexHtml.match(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
-  if (!tag) {
+  const tags = [...indexHtml.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  if (tags.length === 0) {
     problems.push("index.html: JSON-LD ProfilePage block is missing");
   } else {
-    const jsonLd = JSON.parse(tag[1]);
-    const graph = Array.isArray(jsonLd["@graph"]) ? jsonLd["@graph"] : [jsonLd];
-    const byType = (type) => graph.find((entry) => entry["@type"] === type);
-    const profile = byType("ProfilePage");
-    const person = byType("Person");
+    const graph = tags.flatMap((tag) => {
+      const jsonLd = JSON.parse(tag[1]);
+      return Array.isArray(jsonLd["@graph"]) ? jsonLd["@graph"] : [jsonLd];
+    });
+    const byType = (type) => graph.filter((entry) => entry["@type"] === type);
+    const profile = byType("ProfilePage")[0];
+    const people = byType("Person");
+    const personId = profile?.mainEntity?.["@id"];
+    const person = people.find((entry) => entry["@id"] === personId);
+    const coFounder = people.find((entry) => entry.name === "Mehrdad Kazemi Javan");
     const organization = graph.find((entry) => entry["@type"] === "Organization" && entry.url === "https://rexo.agency/");
-    const personId = person?.["@id"];
     const organizationId = organization?.["@id"];
-    if (!profile || profile.mainEntity?.["@id"] !== personId) {
+    if (!profile || !person) {
       problems.push("index.html: ProfilePage.mainEntity must reference the Person entity");
     }
     if (!person || !Array.isArray(person.sameAs) || person.sameAs.length !== 6) {
       problems.push("index.html: Person.sameAs must contain the six supplied social profiles");
     }
-    if (!organization || organization.founder?.["@id"] !== personId) {
-      problems.push("index.html: Rexo Organization.founder must reference the Person entity");
+    const founderRefs = Array.isArray(organization?.founder)
+      ? organization.founder
+      : organization?.founder ? [organization.founder] : [];
+    if (!organization || !founderRefs.some((entry) => entry?.["@id"] === personId)) {
+      problems.push("index.html: Rexo Organization.founder must reference Aria's Person entity");
+    }
+    if (!coFounder || !founderRefs.some((entry) => entry?.["@id"] === coFounder["@id"])) {
+      problems.push("index.html: Rexo Organization.founder must reference Mehrdad Kazemi Javan");
     }
     if (!person || person.worksFor?.["@id"] !== organizationId) {
       problems.push("index.html: Person.worksFor must reference the Rexo Organization entity");
@@ -152,6 +162,20 @@ for (const [name, csp] of [
 for (const file of files) {
   const html = readFileSync(file, "utf8");
   const rel = file.slice(outDir.length + 1);
+
+  if (rel !== "index.html") {
+    for (const match of html.matchAll(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+      try {
+        const jsonLd = JSON.parse(match[1]);
+        const graph = Array.isArray(jsonLd["@graph"]) ? jsonLd["@graph"] : [jsonLd];
+        if (graph.some((entry) => entry["@type"] === "ProfilePage")) {
+          problems.push(rel + ": ProfilePage structured data must be limited to the homepage");
+        }
+      } catch {
+        // JSON-LD syntax is checked by the script-element validation below.
+      }
+    }
+  }
 
   if (!html.includes('href="/favicon.svg')) {
     problems.push(rel + ": the shared site favicon is missing");
