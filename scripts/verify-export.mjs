@@ -164,7 +164,7 @@ for (const file of files) {
   const rel = file.slice(outDir.length + 1);
 
   if (rel !== "index.html") {
-    for (const match of html.matchAll(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+    for (const match of html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
         const jsonLd = JSON.parse(match[1]);
         const graph = Array.isArray(jsonLd["@graph"]) ? jsonLd["@graph"] : [jsonLd];
