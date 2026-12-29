@@ -143,16 +143,16 @@ Deno.serve(async(request:Request)=>{
     const rows=(answers as number[]).map((answer,index)=>[questionLabels[index],choiceLabels[index][answer]]);
     const sentAt=new Date().toISOString();
     const htmlRows=rows.map(([label,value])=>
-      "<tr><th style=\\"padding:12px 14px;text-align:right;background:#f5eee9;color:#61404f;white-space:nowrap\\">"+
-      escapeHtml(label)+"</th><td style=\\"padding:12px 14px;border-bottom:1px solid #eee1e1;color:#2d2936\\">"+
+      "<tr><th style=\"padding:12px 14px;text-align:right;background:#f5eee9;color:#61404f;white-space:nowrap\">"+
+      escapeHtml(label)+"</th><td style=\"padding:12px 14px;border-bottom:1px solid #eee1e1;color:#2d2936\">"+
       escapeHtml(value)+"</td></tr>").join("");
-    const html="<div dir=\\"rtl\\" style=\\"font-family:Tahoma,Arial,sans-serif;max-width:620px;margin:auto;color:#29263a;line-height:2\\">"+
-      "<div style=\\"padding:22px;border-radius:18px;background:#1b2038;color:#fff4ef\\">"+
-      "<p style=\\"margin:0 0 4px;color:#f0c98e;font-size:12px\\">قرار پنج‌شنبه</p>"+
-      "<h2 style=\\"margin:0;font-size:22px\\">انتخاب‌های ملیکا</h2></div>"+
-      "<p style=\\"margin:18px 0 10px\\">ملیکا مسیر رو به پایان رسوند. این‌ها انتخاب‌هاشن:</p>"+
-      "<table style=\\"width:100%;border-collapse:collapse;border:1px solid #eee1e1\\">"+htmlRows+"</table>"+
-      "<p style=\\"margin:16px 0 0;color:#7e7280;font-size:12px\\">زمان ثبت: "+escapeHtml(sentAt)+"</p></div>";
+    const html="<div dir=\"rtl\" style=\"font-family:Tahoma,Arial,sans-serif;max-width:620px;margin:auto;color:#29263a;line-height:2\">"+
+      "<div style=\"padding:22px;border-radius:18px;background:#1b2038;color:#fff4ef\">"+
+      "<p style=\"margin:0 0 4px;color:#f0c98e;font-size:12px\">قرار پنج‌شنبه</p>"+
+      "<h2 style=\"margin:0;font-size:22px\">انتخاب‌های ملیکا</h2></div>"+
+      "<p style=\"margin:18px 0 10px\">ملیکا مسیر رو به پایان رسوند. این‌ها انتخاب‌هاشن:</p>"+
+      "<table style=\"width:100%;border-collapse:collapse;border:1px solid #eee1e1\">"+htmlRows+"</table>"+
+      "<p style=\"margin:16px 0 0;color:#7e7280;font-size:12px\">زمان ثبت: "+escapeHtml(sentAt)+"</p></div>";
     const textBody=rows.map(([label,value])=>label+": "+value).join("\n")+"\n\nزمان ثبت: "+sentAt;
     const mailResponse=await fetch(scriptUrl.toString(),{
       method:"POST",headers:{"Content-Type":"application/json"},
