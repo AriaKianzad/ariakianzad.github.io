@@ -158,7 +158,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
   function createBouquet(parent) {
     const bouquet = new THREE.Group();
-    bouquet.position.set(0.015, -0.46, 0.11);
+    bouquet.position.set(0.015, -0.46, -0.13);
     bouquet.rotation.z = -0.2;
     const stemMat = material(0x61856a, 0.8);
     const leafMat = material(0x83a077, 0.75);
