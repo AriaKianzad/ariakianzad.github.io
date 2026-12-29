@@ -1067,10 +1067,10 @@ Deno.serve(async (request: Request) => {
     // tokens, service-account fields or raw Google API response bodies.
     console.info("site-analytics report diagnostics", {
       ga4: ga4Result.status === "fulfilled"
-        ? { status: ga4.status, ...ga4.diagnostics }
+        ? { status: ga4Result.value.status, ...ga4Result.value.diagnostics }
         : { status: "error" },
       searchConsole: gscResult.status === "fulfilled"
-        ? { status: searchConsole.status, ...searchConsole.diagnostics }
+        ? { status: gscResult.value.status, ...gscResult.value.diagnostics }
         : { status: "error" },
     });
     if (ga4Result.status === "rejected") {
