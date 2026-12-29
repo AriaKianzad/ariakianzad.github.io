@@ -1363,7 +1363,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
             break;
           case "flower":
           case "blossom":
-            if (part) part.scale.setScalar(1 + Math.min(elapsed * 0.45, 0.38) + Math.sin(elapsed * 8) * 0.035);
+            if (part) {
+              const baseScale = root.userData.kind === "flower" ? 1.45 : 1.22;
+              part.scale.setScalar(baseScale * (1 + Math.min(elapsed * 0.45, 0.38) + Math.sin(elapsed * 8) * 0.035));
+            }
             break;
           case "map":
             if (part) {
@@ -1424,6 +1427,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       marker.classList.toggle("is-active", active);
       marker.classList.toggle("is-complete", complete && !active);
       marker.setAttribute("aria-disabled", index < state.step ? "false" : "true");
+      marker.setAttribute("aria-label", index < state.step ? "بازگشت به مرحله " + (index + 1) : "مرحله " + (index + 1));
       marker.tabIndex = index < state.step ? 0 : -1;
     });
   }
@@ -1439,6 +1443,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   function chooseWorldOption(choiceIndex) {
     if (state.flow !== "playing" || !state.awaitingChoice || state.animation) return;
     if (!Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex > 3) return;
+    for (let later = state.step + 1; later < state.answers.length; later += 1) state.answers[later] = null;
     state.answers[state.step] = choiceIndex;
     state.awaitingChoice = false;
     state.selectedChoice = choiceIndex;
