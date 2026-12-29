@@ -137,6 +137,9 @@ jobs:
           grep -Fq 'Make it matter.' out/index.html
           grep -Fq 'hero-visual__fallback' out/index.html
           grep -Fq 'ProfilePage' out/index.html
+          ! grep -R -Fq '"@type":"ProfilePage"' out/blog out/Mian-e-Ma/index.html
+          grep -Fq 'Mehrdad Kazemi Javan' out/index.html
+          grep -Fq 'co-founded by Aria Kianzad and Mehrdad Kazemi Javan' out/llms.txt
           grep -Fq 'Person' out/index.html
           grep -Fq 'Personal branding' out/llms.txt
           test -s out/Mian-e-Ma/index.html
