@@ -1583,6 +1583,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   function setEmailStatus(message, failed) {
     $("emailStatus").textContent = message;
     $("emailRetryHint").hidden = !failed;
+    $("emailRetryHint").tabIndex = failed ? 0 : -1;
     if (failed) createRetryEnvelope();
     else if (retryEnvelope) retryEnvelope.visible = false;
   }
@@ -1777,6 +1778,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
   });
   $("scene").addEventListener("pointerdown", onScenePointerDown, { passive: false });
+  $("emailRetryHint").addEventListener("click", () => {
+    if (state.emailDelivery === "failed") void sendSelectionEmail();
+  });
+  $("emailRetryHint").addEventListener("keydown", (event) => {
+    if ((event.key === "Enter" || event.key === " ") && state.emailDelivery === "failed") {
+      event.preventDefault();
+      void sendSelectionEmail();
+    }
+  });
   $("fallbackFlower").addEventListener("click", startJourney);
   $("fallbackFlower").addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
