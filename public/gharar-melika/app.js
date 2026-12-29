@@ -701,37 +701,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     });
   }
 
-  function walkTo(target, callback) {
-    if (!renderer || !boy) {
-      window.setTimeout(callback, 180);
-      return;
-    }
-    state.animation = {
-      type: "walk",
-      from: state.progress,
-      to: target,
-      fromYaw: boy.rotation.y,
-      start: performance.now(),
-      duration: reducedMotion.matches ? 220 : 1780,
-      callback
-    };
-  }
 
-  function moveBack(target, callback) {
-    if (!renderer || !boy) {
-      window.setTimeout(callback, 180);
-      return;
-    }
-    state.animation = {
-      type: "walk",
-      from: state.progress,
-      to: target,
-      fromYaw: boy.rotation.y,
-      start: performance.now(),
-      duration: reducedMotion.matches ? 220 : 1220,
-      callback
-    };
-  }
 
   function beginHug() {
     if (!renderer || !boy || !girl) {
@@ -795,10 +765,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
   }
 
-  function setEmailStatus(message, failed) {
-    $("emailStatus").textContent = message;
-    $("retryEmail").hidden = !failed;
-  }
 
   async function sendSelectionEmail() {
     if (state.emailDelivery === "sent" || state.emailDelivery === "sending") return;
@@ -837,26 +803,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
   }
 
-  function showEnding() {
-    const reveal = state.answers[2] === null ? 0 : state.answers[2];
-    const titles = [
-      "ملیکا، این گل برای توئه.",
-      "فقط یه راهنمایی کوچولو…",
-      "باشه، سورپرایز می‌مونه برای پنج‌شنبه.",
-      "تو برای بازی اومدی، منم فرصت رو غنیمت شمردم!"
-    ];
-    const messages = [
-      "پنج‌شنبه رو از صبح تا شب برای خودمون کنار گذاشتم. برنامه‌ش با منه؛ دلم می‌خواد باقی‌ش رو کنار هم کشف کنیم. ❤️",
-      "یه راهنمایی: پنج‌شنبه از صبح تا شب کنار همیم. باقی‌ش رو وقتی رسیدیم به هم می‌فهمی.",
-      "قبول، راز می‌مونه برای پنج‌شنبه. فقط بدون من با یه شاخه گل و کلی ذوق می‌رسم.",
-      "یه خبر کوچیک از طرف من: پنج‌شنبه از صبح تا شب برای خودمونه. جزئیاتش رو حضوری می‌گم."
-    ];
-    $("resultTitle").textContent = titles[reveal];
-    $("resultSub").textContent = messages[reveal];
-    $("status").textContent = "رسیدی به ملیکا؛ آغوش و جشن شروع شد.";
-    showView("result");
-    void sendSelectionEmail();
-  }
 
   function updateAnimation(now) {
     const animation = state.animation;
@@ -1010,37 +956,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     lastFrameTime = now;
   }
 
-  function showView(id) {
-    document.querySelectorAll(".view").forEach((view) => {
-      view.classList.toggle("active", view.id === id);
-    });
-    $("panel").classList.remove("is-moving");
-    $("panel").setAttribute("aria-hidden", "false");
-  }
 
-  function hidePanel() {
-    $("panel").classList.add("is-moving");
-    $("panel").setAttribute("aria-hidden", "true");
-  }
 
-  function drawGame() {
-    const question = questions[state.step];
-    $("stepLabel").textContent = (state.step + 1) + " از ۳";
-    $("progressFill").style.width = (((state.step + 1) / 3) * 100) + "%";
-    $("question").textContent = question.title;
-    $("error").textContent = "";
-    $("back").style.visibility = state.step === 0 ? "hidden" : "visible";
-    $("next").innerHTML = state.step === 2 ? 'رسیدن بهت <span aria-hidden="true">←</span>' : 'ادامه مسیر <span aria-hidden="true">←</span>';
-    $("options").innerHTML = question.choices.map((choice, index) => {
-      const selected = state.answers[state.step] === index;
-      return '<button class="option' + (selected ? ' selected' : '') + '" type="button" data-choice="' + index +
-        '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
-        '<span class="option-mark" aria-hidden="true">' + choice[0] + '</span>' +
-        '<span class="option-text">' + escapeHTML(choice[1]) + '</span></button>';
-    }).join("");
-    showView("game");
-    $("status").textContent = "مرحله " + (state.step + 1) + " از سه.";
-  }
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
@@ -1048,84 +965,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }[char]));
   }
 
-  function resetJourney() {
-    state.step = 0;
-    state.answers = [null, null, null];
-    state.progress = 0.025;
-    state.animation = null;
-    state.celebrating = false;
-    state.submissionId = createSubmissionId();
-    state.emailDelivery = "idle";
-    if ($("emailStatus")) $("emailStatus").textContent = "";
-    if ($("retryEmail")) $("retryEmail").hidden = true;
-    if (boy && girl && pathCurve) {
-      const start = pathCurve.getPointAt(0.025);
-      const end = pathCurve.getPointAt(0.985);
-      boy.position.set(start.x, 0.035, start.z);
-      boy.rotation.set(0, Math.PI, 0);
-      girl.position.set(end.x + 0.34, 0.035, end.z);
-      girl.rotation.set(0, 0, 0);
-      resetCharacterPose();
-      confettiGroups.forEach((group) => {
-        group.particles.forEach((p) => { p.active = false; p.position.set(0, -10, 0); });
-        group.mesh.visible = false;
-      });
-      if (celebrationRing) celebrationRing.visible = false;
-      if (celebrationLight) celebrationLight.intensity = 0;
-      resizeScene();
-    }
-  }
 
-  function startJourney() {
-    resetJourney();
-    drawGame();
-  }
 
-  function chooseOption(event) {
-    const button = event.target.closest("[data-choice]");
-    if (!button || state.animation) return;
-    const value = Number(button.dataset.choice);
-    state.answers[state.step] = value;
-    drawGame();
-  }
 
-  function nextStep() {
-    if (state.animation) return;
-    if (state.answers[state.step] === null) {
-      $("error").textContent = "یکی از گزینه‌ها رو انتخاب کن.";
-      return;
-    }
-    $("error").textContent = "";
-    const target = progressTargets[state.step];
-    hidePanel();
-    if (state.step < 2) {
-      walkTo(target, () => {
-        state.step += 1;
-        drawGame();
-      });
-    } else {
-      walkTo(target, beginHug);
-    }
-  }
 
-  function previousStep() {
-    if (state.animation) return;
-    if (state.step === 0) {
-      showView("welcome");
-      return;
-    }
-    const destination = state.step === 1 ? 0.025 : progressTargets[state.step - 2];
-    hidePanel();
-    moveBack(destination, () => {
-      state.step -= 1;
-      drawGame();
-    });
-  }
 
-  function finishAndReset() {
-    resetJourney();
-    showView("welcome");
-  }
 
   function playTone(frequency, startTime, duration, volume, type) {
     if (!audioContext || !musicMaster) return;
