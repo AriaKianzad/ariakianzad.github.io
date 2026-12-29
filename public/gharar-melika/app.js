@@ -46,7 +46,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   ];
   const progressTargets = [0.29, 0.61, 0.86];
 
-  let scene, camera, renderer, timer, pathCurve, boy, girl;
+  let scene, camera, renderer, timer, pathCurve, boy, girl, cameraTarget;
   let fireflies = [];
   let confettiGroups = [];
   let celebrationRing = null;
@@ -604,12 +604,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     if (width < 700) {
       camera.fov = 45;
       camera.position.set(0, 11.2, 19.5);
-      camera.lookAt(0, 0.5, 1.8);
     } else {
       camera.fov = 42;
       camera.position.set(0, 9.5, 16.8);
-      camera.lookAt(0, 0.5, 1.8);
     }
+    cameraTarget = new THREE.Vector3(0, 0.5, 1.8);
+    camera.lookAt(cameraTarget);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
@@ -692,6 +692,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       girlYawFrom: girl.rotation.y,
       boyYawTo: Math.PI / 2,
       girlYawTo: -Math.PI / 2,
+      cameraFrom: camera.position.clone(),
+      cameraTo: new THREE.Vector3(0, 5.2, 3.8),
+      targetFrom: cameraTarget.clone(),
+      targetTo: new THREE.Vector3(0, 1.15, -4.72),
       startPoint: end
     };
   }
@@ -760,6 +764,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       girl.rotation.y = lerpAngle(animation.girlYawFrom, animation.girlYawTo, progress);
       boy.userData.head.rotation.y = THREE.MathUtils.lerp(0, 0.03, progress);
       girl.userData.head.rotation.y = THREE.MathUtils.lerp(0, -0.03, progress);
+      camera.position.lerpVectors(animation.cameraFrom, animation.cameraTo, progress);
+      cameraTarget.lerpVectors(animation.targetFrom, animation.targetTo, progress);
+      camera.lookAt(cameraTarget);
       setWalkPose(boy, now * 0.001, 1 - progress);
       setWalkPose(girl, now * 0.001 + 1.5, 0.72 * (1 - progress));
       girl.position.y = Math.sin(progress * Math.PI) * 0.045;
