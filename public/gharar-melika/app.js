@@ -100,6 +100,36 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     return new THREE.CatmullRomCurve3(points, false, "catmullrom", 0.35);
   }
 
+  function makeRibbonGeometry(curve, width, segments) {
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+    const total = segments || 160;
+    for (let i = 0; i <= total; i++) {
+      const t = i / total;
+      const point = curve.getPointAt(t);
+      const tangent = curve.getTangentAt(t);
+      const side = new THREE.Vector3(tangent.z, 0, -tangent.x).normalize();
+      const left = point.clone().addScaledVector(side, width * 0.5);
+      const right = point.clone().addScaledVector(side, -width * 0.5);
+      positions.push(left.x, 0.035, left.z, right.x, 0.035, right.z);
+      uvs.push(t, 0, t, 1);
+      if (i < total) {
+        const a = i * 2;
+        const b = a + 1;
+        const c = a + 2;
+        const d = a + 3;
+        indices.push(a, b, c, b, d, c);
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
   function createFlower(position, scale, petalColor) {
     const group = new THREE.Group();
     group.position.set(position[0], position[1], position[2]);
@@ -485,7 +515,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       new THREE.Vector3(0.05, 0.035, -5.1)
     ], false, "catmullrom", 0.42);
 
-    mesh(scene, new THREE.TubeGeometry(pathCurve, 190, 0.66, 14, false),
+    mesh(scene, makeRibbonGeometry(pathCurve, 1.34, 190),
       material(0x62706d, 0.94), [0, 0, 0]);
     const centerLine = mesh(scene, new THREE.TubeGeometry(pathCurve, 190, 0.022, 6, false),
       material(0xd4ad8b, 0.42, { emissive: 0xc28b69, emissiveIntensity: 0.55 }), [0, 0, 0]);
@@ -539,10 +569,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     girl = createPerson("girl");
     const startPoint = pathCurve.getPointAt(0.025);
     const endPoint = pathCurve.getPointAt(0.985);
-    boy.position.set(startPoint.x, 0, startPoint.z);
+    boy.position.set(startPoint.x, 0.035, startPoint.z);
     boy.rotation.y = Math.PI;
     boy.userData.head.rotation.y = Math.PI;
-    girl.position.set(endPoint.x + 0.34, 0, endPoint.z);
+    girl.position.set(endPoint.x + 0.34, 0.035, endPoint.z);
     girl.rotation.y = 0;
     girl.scale.setScalar(0.98);
     scene.add(boy, girl);
@@ -648,8 +678,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       return;
     }
     const end = pathCurve.getPointAt(0.94);
-    const boyTarget = new THREE.Vector3(-0.43, 0, -4.75);
-    const girlTarget = new THREE.Vector3(0.43, 0, -4.75);
+    const boyTarget = new THREE.Vector3(-0.43, 0.035, -4.75);
+    const girlTarget = new THREE.Vector3(0.43, 0.035, -4.75);
     state.animation = {
       type: "hug",
       start: performance.now(),
@@ -718,7 +748,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       const next = THREE.MathUtils.lerp(animation.from, animation.to, progress);
       state.progress = next;
       const point = pathCurve.getPointAt(next);
-      boy.position.set(point.x, 0, point.z);
+      boy.position.set(point.x, 0.035, point.z);
       boy.rotation.y = Math.PI + Math.sin(now * 0.003) * 0.025;
       boy.userData.head.rotation.y = THREE.MathUtils.lerp(Math.PI, 0, Math.max(0, (next - 0.62) / 0.33));
       setWalkPose(boy, now * 0.001, 1 - raw * 0.18);
@@ -874,9 +904,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     if (boy && girl && pathCurve) {
       const start = pathCurve.getPointAt(0.025);
       const end = pathCurve.getPointAt(0.985);
-      boy.position.set(start.x, 0, start.z);
+      boy.position.set(start.x, 0.035, start.z);
       boy.rotation.set(0, Math.PI, 0);
-      girl.position.set(end.x + 0.34, 0, end.z);
+      girl.position.set(end.x + 0.34, 0.035, end.z);
       girl.rotation.set(0, 0, 0);
       resetCharacterPose();
       confettiGroups.forEach((group) => {
