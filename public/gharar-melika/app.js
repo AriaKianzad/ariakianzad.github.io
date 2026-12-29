@@ -783,7 +783,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       return;
     }
 
-    state.submissionId = state.submissionId || createSubmissionId();
+    const submissionId = state.submissionId || createSubmissionId();
+    const answers = state.answers.slice();
+    state.submissionId = submissionId;
     state.emailDelivery = "sending";
     setEmailStatus("دارم انتخاب‌هات رو برای آریا می‌فرستم…", false);
     const controller = new AbortController();
@@ -792,15 +794,17 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       const response = await fetch(GAME_EMAIL_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
-        body: JSON.stringify({ submissionId: state.submissionId, answers: state.answers.slice() }),
+        body: JSON.stringify({ submissionId: submissionId, answers: answers }),
         signal: controller.signal,
         cache: "no-store"
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true) throw new Error("email delivery rejected");
+      if (state.submissionId !== submissionId) return;
       state.emailDelivery = "sent";
       setEmailStatus("انتخاب‌هات برای آریا فرستاده شد. ❤️", false);
     } catch (error) {
+      if (state.submissionId !== submissionId) return;
       state.emailDelivery = "failed";
       setEmailStatus("ارسال ایمیل انجام نشد؛ دوباره امتحان کن.", true);
     } finally {
