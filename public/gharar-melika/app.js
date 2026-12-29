@@ -1166,6 +1166,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       const lamp = new THREE.PointLight(color, 0.48, 2.2, 2);
       lamp.position.set(0, 0.78, 0);
       root.add(lamp);
+      root.userData.reactionLight = lamp;
     } else if (kind === "balloons") {
       const balloonColors = [0xf0a3ba, 0xf1cf99, 0xb9acd9];
       [-0.23, 0, 0.23].forEach((x, i) => {
@@ -1184,10 +1185,13 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       mesh(root, new THREE.CylinderGeometry(0.39, 0.42, 0.14, 32), darkMetal, [0, 0.42, 0]);
       const rim = mesh(root, new THREE.TorusGeometry(0.37, 0.035, 8, 40), warmGold, [0, 0.51, 0]);
       rim.rotation.x = Math.PI / 2;
-      mesh(root, new THREE.ConeGeometry(0.095, 0.44, 4), material(0xe5a0ae, 0.45, { emissive: 0x6a344b, emissiveIntensity: 0.3 }), [0, 0.75, 0.01]);
+      const needle = mesh(root, new THREE.ConeGeometry(0.095, 0.44, 4), material(0xe5a0ae, 0.45, { emissive: 0x6a344b, emissiveIntensity: 0.3 }), [0, 0.75, 0.01]);
       mesh(root, new THREE.SphereGeometry(0.065, 10, 8), warmGold, [0, 0.72, 0.08]);
+      root.userData.reactionPart = needle;
     } else if (kind === "flower" || kind === "blossom") {
-      root.add(createFlower([0, 0.02, 0], kind === "flower" ? 1.45 : 1.22, color));
+      const bloom = createFlower([0, 0.02, 0], kind === "flower" ? 1.45 : 1.22, color);
+      root.add(bloom);
+      root.userData.reactionPart = bloom;
     } else if (kind === "map") {
       const mapPaper = material(0xe7d5b9, 0.9);
       const sheet = mesh(root, new THREE.PlaneGeometry(0.98, 0.72), mapPaper, [0, 0.55, 0]);
@@ -1199,6 +1203,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         new THREE.Vector3(0.28, 0.6, -0.2)
       ]);
       mesh(root, new THREE.TubeGeometry(mapRoute, 24, 0.014, 5, false), material(0x8f6570, 0.8));
+      root.userData.reactionPart = sheet;
       mesh(root, new THREE.SphereGeometry(0.07, 10, 8), material(0xc87883, 0.5, { emissive: 0x8e414d, emissiveIntensity: 0.22 }), [0.28, 0.62, -0.2]);
       mesh(root, new THREE.CylinderGeometry(0.035, 0.045, 0.28, 7), green, [-0.26, 0.28, 0.22]);
     } else if (kind === "dessert") {
@@ -1206,20 +1211,28 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       mesh(root, new THREE.CylinderGeometry(0.37, 0.37, 0.09, 24), material(0xf3d9d0, 0.48), [0, 0.52, 0]);
       mesh(root, new THREE.SphereGeometry(0.09, 12, 10), material(0xd96d83, 0.4), [0.1, 0.62, -0.05]);
       mesh(root, new THREE.CylinderGeometry(0.025, 0.025, 0.19, 8), warmGold, [-0.1, 0.68, 0]);
-      mesh(root, new THREE.SphereGeometry(0.04, 8, 7), material(0xf1a56f, 0.4, { emissive: 0xf18a46, emissiveIntensity: 0.8 }), [-0.1, 0.79, 0]);
+      const flame = mesh(root, new THREE.SphereGeometry(0.04, 8, 7), material(0xf1a56f, 0.4, { emissive: 0xf18a46, emissiveIntensity: 0.8 }), [-0.1, 0.79, 0]);
+      const candleGlow = new THREE.PointLight(0xffb27a, 0.25, 1.4, 2);
+      candleGlow.position.set(-0.1, 0.82, 0);
+      root.add(candleGlow);
+      root.userData.reactionPart = flame;
+      root.userData.reactionLight = candleGlow;
     } else if (kind === "ticket") {
       mesh(root, new THREE.BoxGeometry(0.92, 0.085, 0.58), material(0xe9c9ad, 0.74), [0, 0.47, 0]);
       mesh(root, new THREE.BoxGeometry(0.055, 0.09, 0.42), material(0xc77d8d, 0.7), [-0.29, 0.52, 0]);
       mesh(root, new THREE.BoxGeometry(0.055, 0.09, 0.42), material(0xc77d8d, 0.7), [0.29, 0.52, 0]);
       [-0.12, 0, 0.12].forEach((x) => mesh(root, new THREE.SphereGeometry(0.025, 8, 6), material(0x8b5963, 0.8), [x, 0.525, 0.12]));
     } else if (kind === "gift") {
-      mesh(root, new THREE.BoxGeometry(0.64, 0.62, 0.64), material(0x9b6077, 0.62), [0, 0.48, 0]);
+      mesh(root, new THREE.BoxGeometry(0.64, 0.5, 0.64), material(0x9b6077, 0.62), [0, 0.39, 0]);
+      const giftLid = mesh(root, new THREE.BoxGeometry(0.72, 0.14, 0.72), material(0xb8758d, 0.62), [0, 0.72, 0]);
       mesh(root, new THREE.BoxGeometry(0.13, 0.68, 0.68), warmGold, [0, 0.5, 0]);
       mesh(root, new THREE.BoxGeometry(0.68, 0.68, 0.13), warmGold, [0, 0.5, 0]);
       mesh(root, new THREE.TorusGeometry(0.15, 0.035, 8, 18), material(0xf2d5a5, 0.42), [-0.13, 0.86, 0]);
       mesh(root, new THREE.TorusGeometry(0.15, 0.035, 8, 18), material(0xf2d5a5, 0.42), [0.13, 0.86, 0]);
+      root.userData.reactionPart = giftLid;
     } else if (kind === "envelope") {
-      addEnvelopeVisual(root, 0xe7c2ce);
+      const envelope = addEnvelopeVisual(root, 0xe7c2ce);
+      root.userData.reactionPart = envelope.flap;
     } else if (kind === "leaf") {
       mesh(root, new THREE.SphereGeometry(0.36, 16, 12), material(0x769a79, 0.84), [0, 0.6, 0], [0.62, 0.16, 1.34]);
       mesh(root, new THREE.CylinderGeometry(0.014, 0.022, 0.8, 6), material(0xb2bd88, 0.85), [0, 0.6, 0], [1, 1, 0.8]);
@@ -1227,7 +1240,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     } else if (kind === "teddy") {
       const teddy = material(0xb98c79, 0.92);
       mesh(root, new THREE.SphereGeometry(0.34, 16, 12), teddy, [0, 0.48, 0], [1, 1.12, 0.86]);
-      mesh(root, new THREE.SphereGeometry(0.27, 16, 12), teddy, [0, 0.94, 0], [1, 1.03, 0.9]);
+      const teddyHead = mesh(root, new THREE.SphereGeometry(0.27, 16, 12), teddy, [0, 0.94, 0], [1, 1.03, 0.9]);
+      root.userData.reactionPart = teddyHead;
       mesh(root, new THREE.SphereGeometry(0.12, 12, 10), teddy, [-0.2, 1.15, 0], [1, 1, 0.72]);
       mesh(root, new THREE.SphereGeometry(0.12, 12, 10), teddy, [0.2, 1.15, 0], [1, 1, 0.72]);
       mesh(root, new THREE.SphereGeometry(0.04, 8, 7), material(0x302a34, 0.42), [-0.09, 0.98, 0.235]);
@@ -1254,6 +1268,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     hit.position.y = 0.72;
     root.add(hit);
     root.userData.action = "choice";
+    root.userData.kind = choiceObjectTypes[stageIndex][choiceIndex];
     root.userData.choiceIndex = choiceIndex;
     root.userData.stageIndex = stageIndex;
     root.userData.baseY = position.y;
@@ -1332,6 +1347,55 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       root.rotation.y = Math.sin(time * 0.72 + phase) * 0.075;
       const scale = selected ? 1.13 + Math.sin(time * 4.2) * 0.035 : 1 + Math.sin(time * 1.5 + phase) * 0.018;
       root.scale.setScalar(scale);
+      if (selected) {
+        const elapsed = Math.max(0, (performance.now() - root.userData.reactionStarted) / 1000);
+        const part = root.userData.reactionPart;
+        switch (root.userData.kind) {
+          case "lantern":
+            if (root.userData.reactionLight) root.userData.reactionLight.intensity = 0.5 + Math.min(elapsed * 3.2, 2.4);
+            break;
+          case "balloons":
+            root.position.y += Math.min(elapsed * 0.3, 0.28);
+            root.rotation.z = Math.sin(elapsed * 4) * 0.11;
+            break;
+          case "compass":
+            if (part) part.rotation.y = elapsed * 7.5;
+            break;
+          case "flower":
+          case "blossom":
+            if (part) part.scale.setScalar(1 + Math.min(elapsed * 0.45, 0.38) + Math.sin(elapsed * 8) * 0.035);
+            break;
+          case "map":
+            if (part) {
+              part.scale.x = 1 + Math.min(elapsed * 0.5, 0.34);
+              part.rotation.z = -Math.min(elapsed * 0.25, 0.14);
+            }
+            break;
+          case "dessert":
+            if (part) part.scale.setScalar(1 + Math.sin(elapsed * 12) * 0.4);
+            if (root.userData.reactionLight) root.userData.reactionLight.intensity = 0.4 + Math.sin(elapsed * 12) * 0.22;
+            break;
+          case "ticket":
+            root.rotation.y = elapsed * 5.2;
+            break;
+          case "gift":
+            if (part) {
+              part.position.y = 0.72 + Math.min(elapsed * 0.5, 0.3);
+              part.rotation.z = -Math.min(elapsed * 0.9, 0.58);
+            }
+            break;
+          case "envelope":
+            if (part) part.rotation.x = -Math.min(elapsed * 1.8, 0.82);
+            break;
+          case "leaf":
+            root.rotation.z = Math.sin(elapsed * 5) * 0.22;
+            break;
+          case "teddy":
+            root.position.y += Math.abs(Math.sin(elapsed * 7)) * 0.2;
+            if (part) part.rotation.z = Math.sin(elapsed * 7) * 0.12;
+            break;
+        }
+      }
     });
   }
 
@@ -1345,7 +1409,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       anchor.project(camera);
       let x = (anchor.x * 0.5 + 0.5) * width;
       let y = (-anchor.y * 0.5 + 0.5) * height + 12;
-      x = THREE.MathUtils.clamp(x, 74, width - 74);
+      const halfLabel = item.label.offsetWidth * 0.5 + 8;
+      x = THREE.MathUtils.clamp(x, halfLabel, width - halfLabel);
       y = THREE.MathUtils.clamp(y, height * 0.48, height * 0.82);
       item.label.style.left = x + "px";
       item.label.style.top = y + "px";
@@ -1377,6 +1442,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     state.answers[state.step] = choiceIndex;
     state.awaitingChoice = false;
     state.selectedChoice = choiceIndex;
+    const selectedObject = choiceObjects.find((item) => item.index === choiceIndex);
+    if (selectedObject) selectedObject.root.userData.reactionStarted = performance.now();
     updateStageMarkers();
     const selectedLabel = choiceLabels.querySelector('[data-choice="' + choiceIndex + '"]');
     choiceLabels.querySelectorAll(".choice-label").forEach((label) => {
