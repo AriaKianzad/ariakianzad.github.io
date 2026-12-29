@@ -41,6 +41,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   } catch (error) {
     document.body.classList.add("scene-fallback");
     if (fallback) fallback.hidden = false;
+    window.melikaSceneReady = true;
+    window.dispatchEvent(new CustomEvent("melika:scene-ready"));
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
@@ -518,7 +520,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     var tangent = pathCurve.getTangentAt(progress);
     boy.root.position.copy(position);
     var walking = Math.abs(targetProgress-actualProgress)>0.002;
-    var directionYaw = Math.atan2(tangent.x,-tangent.z);
+    var directionYaw = Math.atan2(-tangent.x,-tangent.z);
     var yawBlend = THREE.MathUtils.smoothstep(actualProgress,0.76,1);
     boy.root.rotation.y = directionYaw*(1-yawBlend)+(Math.PI/2)*yawBlend;
     if (!reducedMotion && walking) walkPhase += delta*(5.5+Math.abs(targetProgress-actualProgress)*30);
@@ -536,15 +538,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     if (actualProgress>0.985 && celebrationActive && !celebrationStarted) {
       celebrationStarted = true;
       celebrationTime = 0;
-      spawnConfetti();
+      if (!reducedMotion) spawnConfetti();
       document.body.classList.add("is-celebrating");
     }
     if (celebrationActive && celebrationStarted) {
       celebrationTime += delta;
       hugProgress = reducedMotion ? 1 : THREE.MathUtils.damp(hugProgress,1,2.3,delta);
       boy.root.position.lerp(new THREE.Vector3(-0.78,0,-3.75),reducedMotion?1:1-Math.exp(-delta*2.8));
-      boy.root.rotation.y = THREE.MathUtils.damp(boy.root.rotation.y,Math.PI/2,3.4,delta);
-      girl.root.rotation.y = THREE.MathUtils.damp(girl.root.rotation.y,-Math.PI/2,3.4,delta);
+      boy.root.rotation.y = THREE.MathUtils.damp(boy.root.rotation.y,-Math.PI/2,3.4,delta);
+      girl.root.rotation.y = THREE.MathUtils.damp(girl.root.rotation.y,Math.PI/2,3.4,delta);
       var reach = 0.1+hugProgress*1.16;
       boy.leftArm.rotation.x = THREE.MathUtils.damp(boy.leftArm.rotation.x,reach,3.2,delta);
       boy.rightArm.rotation.x = THREE.MathUtils.damp(boy.rightArm.rotation.x,reach,3.2,delta);
@@ -650,4 +652,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   else setStage(null);
   timer.connect(document);
   renderer.setAnimationLoop(renderFrame);
+  window.melikaSceneReady = true;
+  window.dispatchEvent(new CustomEvent("melika:scene-ready"));
 })();

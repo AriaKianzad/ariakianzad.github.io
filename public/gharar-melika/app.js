@@ -159,4 +159,16 @@
     signal("melika:music", { enabled: musicOn });
   });
   publishState("welcome");
+
+  var sceneFallbackTimer = window.setTimeout(function () {
+    if (!window.melikaSceneReady) {
+      document.body.classList.add("scene-fallback");
+      $("sceneFallback").hidden = false;
+    }
+  }, 10000);
+  window.addEventListener("melika:scene-ready", function () {
+    window.melikaSceneReady = true;
+    window.clearTimeout(sceneFallbackTimer);
+  });
+  if (window.melikaSceneReady) window.clearTimeout(sceneFallbackTimer);
 })();
