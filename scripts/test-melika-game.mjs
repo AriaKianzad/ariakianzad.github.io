@@ -38,7 +38,7 @@ assert.match(app,/applyHugPose/);
 assert.match(app,/new THREE\.Raycaster\(\)/);
 assert.match(app,/function onScenePointerDown\(/);
 assert.match(app,/function makeChoiceObject\(/);
-assert.match(app,/function activateStage\(/);
+assert.match(app,/function activateStage\(/);\nassert.doesNotMatch(app,/function drawGame\(|function nextStep\(|function previousStep\(|function chooseOption\(/);
 assert.match(app,/function chooseWorldOption\(/);
 assert.match(app,/function returnToStage\(/);
 assert.match(app,/choiceObjectTypes/);
