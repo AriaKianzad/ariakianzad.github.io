@@ -16,6 +16,19 @@ import { site } from "@/lib/site";
 
 const homepageTitle = `${site.name} | ${site.title}`;
 const homepageDescription = site.description;
+const homepageProfilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": site.url + "/#profilepage",
+  url: site.url + "/",
+  name: homepageTitle,
+  description: homepageDescription,
+  inLanguage: site.locale,
+  isPartOf: { "@id": site.url + "/#website" },
+  mainEntity: { "@id": site.url + "/#person" },
+  about: { "@id": site.url + "/#person" },
+};
+const homepageProfilePageJson = JSON.stringify(homepageProfilePage).replace(/</g, "\\u003c");
 
 export const metadata: Metadata = {
   title: homepageTitle,
@@ -49,6 +62,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: homepageProfilePageJson }}
+    />
     <div className="home-page">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero__shell">
