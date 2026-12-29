@@ -71,6 +71,9 @@ jobs:
       - name: Test Supabase security contract
         run: npm run test:supabase
 
+      - name: Test Melika mobile game and mail flow
+        run: npm run test:melika
+
       - name: Test Google Analytics and Search Console reporting
         run: npm run test:analytics
 
