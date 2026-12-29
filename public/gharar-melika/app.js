@@ -246,33 +246,74 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   }
 
   function createFlowerField() {
-    const grassGeometry = new THREE.ConeGeometry(0.035, 0.42, 4);
-    const grassMaterial = material(0x385c50, 0.96);
-    const grass = new THREE.InstancedMesh(grassGeometry, grassMaterial, 300);
-    grass.receiveShadow = true;
-    for (let i = 0; i < 300; i++) {
-      const x = (random() - 0.5) * 15;
-      const z = (random() - 0.5) * 19;
-      const nearPath = Math.abs(x) < 1.4;
-      dummy.position.set(x, 0.13, z);
-      dummy.rotation.set(0, random() * Math.PI, (random() - 0.5) * 0.28);
-      const size = nearPath ? 0.4 + random() * 0.25 : 0.55 + random() * 0.6;
-      dummy.scale.set(size, size, size);
-      dummy.updateMatrix();
-      grass.setMatrixAt(i, dummy.matrix);
-    }
-    scene.add(grass);
+    const count = 64;
+    const stems = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.018, 0.024, 0.52, 6),
+      material(0x567b68, 0.92), count
+    );
+    const petals = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.083, 9, 7),
+      material(0xe8a0b7, 0.58), count * 5
+    );
+    const centers = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.06, 9, 7),
+      material(0xf2cc91, 0.5, { emissive: 0x7d4d24, emissiveIntensity: 0.12 }), count
+    );
+    const leaves = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.085, 8, 7),
+      material(0x789777, 0.9), count * 2
+    );
+    [stems, petals, centers, leaves].forEach((item) => {
+      item.castShadow = false;
+      item.receiveShadow = true;
+    });
 
-    const palette = [0xe8a0b7, 0xf0c4c0, 0xd88da9, 0xe8c69b, 0xc9a5c9];
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < count; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       const x = side * (1.45 + random() * 3.6);
       const z = -5.8 + random() * 11.6;
-      if (Math.abs(z) < 1.1 && Math.abs(x) < 2.2) continue;
-      const flower = createFlower([x, 0, z], 0.52 + random() * 0.55, palette[i % palette.length]);
-      flower.rotation.y = random() * Math.PI * 2;
-      scene.add(flower);
+      const size = 0.52 + random() * 0.55;
+
+      dummy.position.set(x, 0.26 * size, z);
+      dummy.rotation.set(0, random() * Math.PI * 2, 0);
+      dummy.scale.setScalar(size);
+      dummy.updateMatrix();
+      stems.setMatrixAt(i, dummy.matrix);
+
+      dummy.position.set(x, 0.55 * size, z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(size, size * 0.85, size);
+      dummy.updateMatrix();
+      centers.setMatrixAt(i, dummy.matrix);
+
+      for (let p = 0; p < 5; p++) {
+        const angle = (p / 5) * Math.PI * 2;
+        dummy.position.set(
+          x + Math.cos(angle) * 0.095 * size,
+          0.55 * size,
+          z + Math.sin(angle) * 0.095 * size
+        );
+        dummy.rotation.set(0, -angle, 0);
+        dummy.scale.set(size, size * 0.72, size * 0.82);
+        dummy.updateMatrix();
+        petals.setMatrixAt(i * 5 + p, dummy.matrix);
+      }
+
+      for (let leaf = 0; leaf < 2; leaf++) {
+        const sideLeaf = leaf === 0 ? -1 : 1;
+        dummy.position.set(x + sideLeaf * 0.085 * size, (0.25 + leaf * 0.12) * size, z);
+        dummy.rotation.set(0, 0, sideLeaf * 0.5);
+        dummy.scale.set(size * 1.3, size * 0.42, size * 0.55);
+        dummy.updateMatrix();
+        leaves.setMatrixAt(i * 2 + leaf, dummy.matrix);
+      }
     }
+
+    stems.instanceMatrix.needsUpdate = true;
+    petals.instanceMatrix.needsUpdate = true;
+    centers.instanceMatrix.needsUpdate = true;
+    leaves.instanceMatrix.needsUpdate = true;
+    scene.add(stems, leaves, petals, centers);
   }
 
   function createLantern(point, side) {
@@ -364,7 +405,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
     camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 90);
     camera.position.set(0, 9.5, 16.8);
-    camera.lookAt(0, 0.8, -0.3);
+    camera.lookAt(0, 0.5, 1.8);
 
     renderer = new THREE.WebGLRenderer({
       canvas: $("scene"),
@@ -533,11 +574,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     if (width < 700) {
       camera.fov = 45;
       camera.position.set(0, 11.2, 19.5);
-      camera.lookAt(0, 0.65, -0.6);
+      camera.lookAt(0, 0.5, 1.8);
     } else {
       camera.fov = 42;
       camera.position.set(0, 9.5, 16.8);
-      camera.lookAt(0, 0.8, -0.3);
+      camera.lookAt(0, 0.5, 1.8);
     }
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -637,10 +678,13 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   }
 
   function celebrate() {
-    state.celebrating = true;
+    if (reducedMotion.matches) {
+      showEnding();
+      return;
+    }
     burstConfetti();
     playChime();
-    window.setTimeout(showEnding, reducedMotion.matches ? 450 : 1800);
+    window.setTimeout(showEnding, 1800);
   }
 
   function showEnding() {
@@ -710,6 +754,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   }
 
   function updateFireflies(time) {
+    if (reducedMotion.matches) return;
     fireflies.forEach((item, index) => {
       const phase = time * item.drift + item.phase;
       item.mesh.position.set(
@@ -771,7 +816,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     updateFireflies(time);
     updateConfetti(delta);
 
-    if (boy && !state.animation && !state.celebrating) {
+    if (boy && !state.animation && !state.celebrating && !reducedMotion.matches) {
       const idle = Math.sin(time * 1.7) * 0.018;
       boy.rotation.z = idle * 0.22;
       girl.rotation.z = Math.sin(time * 1.45 + 0.8) * 0.018;
@@ -999,10 +1044,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
   });
 
   window.addEventListener("resize", resizeScene, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && timer) timer.reset();
-  });
-
   try {
     createScene();
   } catch (error) {
