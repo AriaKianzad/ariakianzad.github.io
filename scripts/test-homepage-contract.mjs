@@ -477,10 +477,11 @@ assert.ok(metadata.includes('alternates: { canonical: "/" }') &&
   metadata.includes("robots:") &&
   metadata.includes('card: "summary_large_image"'),
   "homepage canonical, robots and social metadata must remain defined");
-assert.ok(layout.includes('"@type": "ProfilePage"') &&
+assert.ok(!layout.includes('"@type": "ProfilePage"') &&
+  page.includes('"@type": "ProfilePage"') &&
   layout.includes('"@type": "Person"') &&
   layout.includes('"@type": "WebSite"'),
-  "homepage structured data graph must keep its page, person and website entities");
+  "ProfilePage markup must be scoped to the homepage while shared person and website entities remain global");
 
 // Animation must degrade gracefully and remain responsive.
 assert.ok(globals.includes("@media (prefers-reduced-motion: reduce)"), "global reduced-motion fallback missing");
@@ -506,13 +507,19 @@ assert.ok(globals.includes("opacity 900ms var(--ease-out)") &&
 assert.ok(ui.includes('querySelectorAll("[data-reveal]")'), "existing progressive reveal controller should remain active");
 
 // Metadata and AI-readable site information must match the new positioning.
-for (const schemaType of ["WebSite", "ProfilePage", "Person", "Organization"]) {
-  assert.ok(layout.includes(`"@type": "${schemaType}"`), `JSON-LD ${schemaType} missing`);
+for (const schemaType of ["WebSite", "Person", "Organization"]) {
+  assert.ok(layout.includes(`"@type": "${schemaType}"`), `shared JSON-LD ${schemaType} missing`);
 }
+assert.ok(page.includes('"@type": "ProfilePage"'), "homepage ProfilePage JSON-LD missing");
 assert.ok(metadata.includes("const pageTitle = `${site.name} | ${site.title}`;"), "SEO page title must use the shared public positioning");
 assert.ok(metadata.includes("brand positioning"), "SEO description/keywords must mention positioning");
 assert.ok(site.includes('title: "Brand Strategist & Creative Copywriter"'), "Person job title must match the current public positioning");
-assert.ok(layout.includes('name: `${site.name} | ${site.title}`'), "ProfilePage structured data must use the same public positioning");
+assert.ok(page.includes("name: homepageTitle"), "ProfilePage structured data must use the same public positioning");
+assert.ok(site.includes('name: "Mehrdad Kazemi Javan"') &&
+  layout.includes("founder: [{ \"@id\": personId }, { \"@id\": rexoCoFounderId }]") &&
+  content.includes("Mehrdad Kazemi Javan and I co-founded Rexo in 2024") &&
+  llms.includes("co-founded by Aria Kianzad and Mehrdad Kazemi Javan"),
+  "Rexo co-founder information must be consistent across copy, structured data and llms.txt");
 assert.ok(llms.includes("Personal branding"), "llms.txt must describe personal branding");
 assert.ok(llms.includes("brand strategist and creative copywriter"), "llms.txt must use the current public professional positioning");
 assert.ok(llms.includes("research and insight"), "llms.txt must describe research-led strategy");
