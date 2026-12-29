@@ -1,4 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+type AdminClient = SupabaseClient;
 
 const SITE_ORIGIN = "https://ariakianzad.github.io";
 const GITHUB_RELEASE_API =
@@ -133,7 +135,7 @@ async function isAllowedAdmin(
 }
 
 async function saveSnapshot(
-  admin: ReturnType<typeof createClient>,
+  admin: AdminClient,
   snapshotDate: string,
   totalDownloads: number,
 ): Promise<void> {
@@ -149,7 +151,7 @@ async function saveSnapshot(
 }
 
 async function readDailyHistory(
-  admin: ReturnType<typeof createClient>,
+  admin: AdminClient,
   today: string,
   currentTotal: number,
   assetCreatedDate: string,

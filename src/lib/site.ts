@@ -40,13 +40,18 @@ export const site = {
   email: "kianzadaria@gmail.com",
 } as const;
 
-/** Rexo is the independent creative agency Aria founded in 2024. */
+/** Rexo is the independent creative agency Aria Kianzad and Mehrdad Kazemi Javan co-founded in 2024. */
 export const rexo = {
   name: "Rexo",
   url: "https://rexo.agency/",
   founded: "2024",
+  coFounder: {
+    name: "Mehrdad Kazemi Javan",
+    url: "https://rexo.agency/about/",
+    jobTitle: "Visual Identity & Art Direction",
+  },
   description:
-    "Independent creative agency founded by Aria Kianzad, bringing brand strategy and creative execution together.",
+    "Independent creative agency co-founded by Aria Kianzad and Mehrdad Kazemi Javan, bringing brand strategy and creative execution together.",
 } as const;
 
 export const socials = [

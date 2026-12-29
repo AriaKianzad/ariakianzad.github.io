@@ -71,6 +71,20 @@ jobs:
       - name: Test Supabase security contract
         run: npm run test:supabase
 
+      - name: Set up Deno for Edge Functions
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: 2.9.10
+
+      - name: Type-check Supabase Edge Functions
+        run: |
+          deno check --no-lock --config supabase/functions/blog-admin/deno.json supabase/functions/blog-admin/index.ts
+          deno check --no-lock --config supabase/functions/blog-ad-click/deno.json supabase/functions/blog-ad-click/index.ts
+          deno check --no-lock --config supabase/functions/download-stats/deno.json supabase/functions/download-stats/index.ts
+          deno check --no-lock --config supabase/functions/site-analytics/deno.json supabase/functions/site-analytics/index.ts
+          deno check --no-lock supabase/functions/blog-contact/index.ts
+
+
       - name: Test Google Analytics and Search Console reporting
         run: npm run test:analytics
 
@@ -137,6 +151,9 @@ jobs:
           grep -Fq 'Make it matter.' out/index.html
           grep -Fq 'hero-visual__fallback' out/index.html
           grep -Fq 'ProfilePage' out/index.html
+          ! grep -R -Fq '"@type":"ProfilePage"' out/blog out/Mian-e-Ma/index.html
+          grep -Fq 'Mehrdad Kazemi Javan' out/index.html
+          grep -Fq 'co-founded by Aria Kianzad and Mehrdad Kazemi Javan' out/llms.txt
           grep -Fq 'Person' out/index.html
           grep -Fq 'Personal branding' out/llms.txt
           test -s out/Mian-e-Ma/index.html

@@ -22,7 +22,7 @@ Core areas of work:
 - Perspective: clarity, relevance and communicating with intention rather than volume.
 - Expertise: research and insight, positioning and identity, content and communication.
 - Method: listen, investigate, position and express.
-- Rexo: an independent creative agency founded by Aria Kianzad in 2024, connecting brand strategy with creative execution.
+- Rexo: an independent creative agency co-founded by Aria Kianzad and Mehrdad Kazemi Javan in 2024, connecting brand strategy with creative execution.
 - Writing: Aria's first-party Persian editorial blog, plus selected external publications.
 - About and contact: professional background and direct contact.
 
@@ -56,7 +56,7 @@ Aria Kianzad is the author of the Persian book «میانِ ما», published by
 
 ## Structured information
 
-The personal website provides Schema.org WebSite, ProfilePage, Person and Organization entities.
+The homepage provides Schema.org ProfilePage markup for Aria. The shared site graph provides WebSite, Person and Organization entities.
 The book page provides Book and FAQ structured data.
 
 ## Technical notes

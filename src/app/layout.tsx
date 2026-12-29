@@ -20,6 +20,7 @@ const contentSecurityPolicy = `default-src 'self'; script-src 'self' https://www
 
 const personId = site.url + "/#person";
 const rexoId = rexo.url.replace(/\/$/, "") + "/#organization";
+const rexoCoFounderId = rexoId + "-mehrdad";
 const siteId = site.url + "/#website";
 
 const structuredData = {
@@ -33,17 +34,6 @@ const structuredData = {
       url: site.url,
       inLanguage: site.locale,
       publisher: { "@id": personId },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": site.url + "/#profilepage",
-      url: site.url,
-      name: `${site.name} | ${site.title}`,
-      description: site.description,
-      inLanguage: site.locale,
-      isPartOf: { "@id": siteId },
-      mainEntity: { "@id": personId },
-      about: { "@id": personId },
     },
     {
       "@type": "Person",
@@ -60,13 +50,21 @@ const structuredData = {
       worksFor: { "@id": rexoId },
     },
     {
+      "@type": "Person",
+      "@id": rexoCoFounderId,
+      name: rexo.coFounder.name,
+      url: rexo.coFounder.url,
+      jobTitle: rexo.coFounder.jobTitle,
+      worksFor: { "@id": rexoId },
+    },
+    {
       "@type": "Organization",
       "@id": rexoId,
       name: rexo.name,
       url: rexo.url,
       foundingDate: rexo.founded,
       description: rexo.description,
-      founder: { "@id": personId },
+      founder: [{ "@id": personId }, { "@id": rexoCoFounderId }],
     },
   ],
 };

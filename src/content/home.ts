@@ -101,7 +101,7 @@ export const rexoSection = {
   meta: "Founded in 2024",
   heading: "Strategy and creative work, in the same room.",
   body:
-    "I founded Rexo in 2024 to connect strategic thinking with creative execution. We begin by understanding the business, its audience and the difference it needs to communicate, then shape the work around that direction.",
+    "Mehrdad Kazemi Javan and I co-founded Rexo in 2024 to connect strategic thinking with creative execution. We begin by understanding the business, its audience and the difference it needs to communicate, then shape the work around that direction.",
   secondary:
     "Rexo works across brand strategy, creative direction, identity and campaigns. The scope follows the brief and the problem to solve.",
   diagram: [
