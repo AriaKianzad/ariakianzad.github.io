@@ -14,13 +14,13 @@
 </head>
 <body>
   <div class="scene-root">
-    <canvas id="scene" aria-hidden="true"></canvas>
+    <canvas id="scene" aria-label="باغ سه‌بعدی قرار ملیکا"></canvas>
     <div class="scene-shade" aria-hidden="true"></div>
-    <div class="scene-fallback" id="sceneFallback" aria-hidden="true">
-      <span class="fallback-moon"></span>
-      <span class="fallback-path"></span>
-      <span class="fallback-flower">✿</span>
-      <span class="fallback-heart">♡</span>
+    <div class="scene-fallback" id="sceneFallback">
+      <span class="fallback-moon" aria-hidden="true"></span>
+      <span class="fallback-path" aria-hidden="true"></span>
+      <span class="fallback-flower" id="fallbackFlower" role="button" tabindex="0" aria-label="شروع بازی با لمس گل">✿</span>
+      <span class="fallback-heart" aria-hidden="true">♡</span>
     </div>
 
     <header class="topbar">
@@ -28,46 +28,41 @@
         <span class="brand-mark" aria-hidden="true">✦</span>
         <span>قرارِ ملیکا</span>
       </a>
-      <button class="music-toggle" id="musicToggle" type="button" aria-label="پخش موسیقی" aria-pressed="false">
+      <span class="sound-control" id="musicToggle" role="button" tabindex="0" aria-label="خاموش کردن موسیقی" aria-pressed="true">
         <span class="music-note" aria-hidden="true">♫</span>
-        <span class="music-label" id="musicLabel">موسیقی</span>
-      </button>
+        <span class="music-label sr-only" id="musicLabel">روشن</span>
+      </span>
     </header>
 
-    <main class="game-stage">
-      <section class="panel" id="panel" aria-live="polite">
-        <div class="view active" id="welcome">
-          <p class="eyebrow">برای ملیکا</p>
-          <h1>ملیکا، <em>یه چیزی</em> برات دارم.</h1>
-          <p class="lead">من و یه شاخه گل، توی آخر این مسیر.</p>
-          <p class="privacy-note">آخر مسیر، انتخاب‌هات برای آریا ایمیل می‌شن.</p>
-          <button class="primary" id="start" type="button">
-            بریم؟ <span aria-hidden="true">←</span>
-          </button>
-        </div>
+    <main class="story-ui" id="storyUi">
+      <section class="intro-copy" id="storyIntro" aria-live="polite">
+        <p class="eyebrow">برای ملیکا</p>
+        <h1>ملیکا، <em>یه چیزی</em> برات دارم.</h1>
+        <p class="lead">من و یه شاخه گل، توی آخر این مسیر.</p>
+        <p class="privacy-note">آخر مسیر، انتخاب‌هات برای آریا ایمیل می‌شن.</p>
+        <p class="touch-hint"><span class="hint-pulse" aria-hidden="true"></span> گل رو لمس کن تا راه بیفتیم</p>
+      </section>
 
-        <div class="view" id="game">
-          <div class="progress-row">
-            <span class="step-label" id="stepLabel">۱ از ۳</span>
-            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-          </div>
-          <h2 id="question">برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟</h2>
-          <div class="options" id="options"></div>
-          <p class="error" id="error" role="status"></p>
-          <div class="actions">
-            <button class="back-button" id="back" type="button">برگشت</button>
-            <button class="primary continue-button" id="next" type="button">ادامه <span aria-hidden="true">←</span></button>
-          </div>
-        </div>
+      <section class="story-prompt" id="storyPrompt" aria-live="polite" hidden>
+        <p class="stage-kicker" id="stageKicker">اولین نشونه</p>
+        <h2 id="question">برای پنج‌شنبه چه حال‌وهوایی رو بیشتر دوست داری؟</h2>
+        <p class="choice-hint" id="storyHint">یکی از نشونه‌های باغ رو لمس کن.</p>
+      </section>
 
-        <div class="view result" id="result">
-          <p class="eyebrow">بالاخره رسیدم</p>
-          <h2 id="resultTitle">ملیکا، این گل برای توئه.</h2>
-          <p class="result-copy" id="resultSub"></p>
-          <p class="email-status" id="emailStatus" role="status" aria-live="polite"></p>
-          <button class="email-retry" id="retryEmail" type="button" hidden>تلاش دوباره برای ارسال</button>
-          <button class="primary restart-button" id="restart" type="button">یه بار دیگه <span aria-hidden="true">↻</span></button>
-        </div>
+      <div class="choice-labels" id="choiceLabels" aria-label="انتخاب‌های این مرحله"></div>
+
+      <nav class="stage-markers" id="stageMarkers" aria-label="مراحل مسیر" hidden>
+        <span class="stage-marker" data-stage="0" role="button" tabindex="-1" aria-label="مرحله اول" aria-disabled="true"><i></i></span>
+        <span class="stage-marker" data-stage="1" role="button" tabindex="-1" aria-label="مرحله دوم" aria-disabled="true"><i></i></span>
+        <span class="stage-marker" data-stage="2" role="button" tabindex="-1" aria-label="مرحله سوم" aria-disabled="true"><i></i></span>
+      </nav>
+
+      <section class="story-ending" id="storyEnding" aria-live="polite" hidden>
+        <p class="eyebrow">بالاخره رسیدم</p>
+        <h2 id="resultTitle">ملیکا، این گل برای توئه.</h2>
+        <p class="result-copy" id="resultSub"></p>
+        <p class="email-status" id="emailStatus" role="status" aria-live="polite"></p>
+        <p class="email-retry-hint" id="emailRetryHint" role="button" tabindex="-1" aria-label="تلاش دوباره برای ارسال انتخاب‌ها" hidden>برای فرستادن دوباره، پاکت نورانی رو لمس کن.</p>
       </section>
     </main>
 
