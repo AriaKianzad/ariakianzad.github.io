@@ -31,3 +31,110 @@ footer{display:flex;align-items:center;justify-content:center;padding:8px 0 23px
 .honest-no{flex:0 0 auto;border:0;border-radius:10px;padding:8px 11px;background:#8f3157;color:#fff;font:inherit;font-size:10px;font-weight:750;cursor:pointer;transition:background .2s,transform .2s}
 .honest-no:hover{background:#68213f;transform:translateY(-1px)}
 @media(max-width:520px){.no-escape{align-items:flex-start;flex-direction:column}.honest-no{width:100%;min-height:40px}}
+
+/* Richer motion layer: ambient atmosphere, playful feedback, and gentle depth */
+body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);will-change:transform}
+body::before{width:clamp(240px,36vw,500px);height:clamp(240px,36vw,500px);top:-12%;left:-9%;background:radial-gradient(circle,rgba(236,160,184,.24),rgba(236,160,184,0) 68%);animation:ambient-drift-a 17s ease-in-out infinite alternate}
+body::after{width:clamp(280px,42vw,560px);height:clamp(280px,42vw,560px);right:-12%;bottom:-18%;background:radial-gradient(circle,rgba(204,126,157,.17),rgba(204,126,157,0) 70%);animation:ambient-drift-b 21s ease-in-out infinite alternate}
+.shell{position:relative;z-index:1}
+@keyframes ambient-drift-a{0%{transform:translate3d(0,0,0) scale(.92)}100%{transform:translate3d(11vw,9vh,0) scale(1.13)}}
+@keyframes ambient-drift-b{0%{transform:translate3d(0,0,0) scale(1.04)}100%{transform:translate3d(-12vw,-8vh,0) scale(.9)}}
+
+.card{animation:card-breathe 9s ease-in-out infinite}
+@keyframes card-breathe{0%,100%{box-shadow:var(--shadow),inset 0 1px #fff}50%{box-shadow:0 29px 78px rgba(102,39,68,.14),inset 0 1px #fff}}
+.card:before{animation:card-orbit 19s linear infinite}
+@keyframes card-orbit{to{transform:rotate(360deg)}}
+
+.mark{animation:mark-float 5s ease-in-out infinite}
+@keyframes mark-float{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
+.top-note{animation:note-glow 4.8s ease-in-out infinite}
+@keyframes note-glow{0%,100%{box-shadow:0 0 0 rgba(143,49,87,0)}50%{box-shadow:0 0 22px rgba(143,49,87,.09)}}
+
+.orbit{animation:orbit-turn 24s linear infinite}
+.orbit:before{animation:orbit-counter 18s linear infinite}
+.orbit:after{animation:orbit-dot 3s ease-in-out infinite}
+@keyframes orbit-turn{from{transform:rotate(-22deg)}to{transform:rotate(338deg)}}
+@keyframes orbit-counter{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes orbit-dot{0%,100%{transform:scale(.85);box-shadow:0 0 0 5px #d977911c}50%{transform:scale(1.2);box-shadow:0 0 0 10px #d9779122}}
+
+.heart{transform-origin:50% 54%;animation:pulse 3.2s ease-in-out infinite,heart-hover 6.5s ease-in-out infinite}
+@keyframes heart-hover{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.spark{animation:drift 4s ease-in-out infinite,spark-twinkle 2.7s ease-in-out infinite}
+@keyframes spark-twinkle{0%,100%{filter:brightness(.92);text-shadow:0 0 0 rgba(209,125,152,0)}50%{filter:brightness(1.18);text-shadow:0 0 13px rgba(209,125,152,.42)}}
+.s1{animation-delay:0s,-.7s}.s2{animation-delay:-1.7s,-1.3s}.s3{animation-delay:-2.5s,-2s}
+
+.eyebrow:before{transform-origin:right center;animation:eyebrow-line 2.8s ease-in-out infinite}
+@keyframes eyebrow-line{0%,100%{transform:scaleX(.65);opacity:.65}50%{transform:scaleX(1.2);opacity:1}}
+h1 em:after{animation:underline-breathe 4s ease-in-out infinite}
+@keyframes underline-breathe{0%,100%{transform:rotate(-1.5deg) scaleX(.9);opacity:.65}50%{transform:rotate(1deg) scaleX(1.04);opacity:1}}
+
+.tags span{animation:tag-float 5.2s ease-in-out infinite}
+.tags span:nth-child(2){animation-delay:-1.7s}
+.tags span:nth-child(3){animation-delay:-3.2s}
+@keyframes tag-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+.primary,.honest-no{position:relative;isolation:isolate;overflow:hidden}
+.primary:before{content:"";position:absolute;inset:-40% auto -40% -55%;width:34%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:button-sheen 5.5s ease-in-out infinite}
+@keyframes button-sheen{0%,58%{left:-55%}78%,100%{left:125%}}
+.primary:hover{animation:button-lift .35s ease both}
+@keyframes button-lift{50%{transform:translateY(-4px) scale(1.015)}100%{transform:translateY(-2px) scale(1)}}
+.primary:active{animation:button-press .18s ease both}
+@keyframes button-press{50%{transform:translateY(2px) scale(.975)}}
+.arrow{display:inline-block;animation:arrow-nudge 2.6s ease-in-out infinite}
+@keyframes arrow-nudge{0%,76%,100%{transform:translateX(0)}84%{transform:translateX(-4px)}91%{transform:translateX(1px)}}
+
+.option{animation:option-arrive .48s cubic-bezier(.2,.8,.2,1) both}
+.option:nth-child(1){animation-delay:.02s}.option:nth-child(2){animation-delay:.08s}.option:nth-child(3){animation-delay:.14s}.option:nth-child(4){animation-delay:.2s}.option:nth-child(5){animation-delay:.26s}.option:nth-child(6){animation-delay:.32s}
+@keyframes option-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.option:hover .ico{animation:icon-pop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes icon-pop{50%{transform:rotate(-9deg) scale(1.13)}}
+.option.selected{animation:option-selected .38s cubic-bezier(.2,.8,.2,1)}
+.option.selected .ico{animation:selected-icon .55s ease}
+@keyframes option-selected{0%{transform:scale(.985)}55%{transform:scale(1.018)}100%{transform:scale(1)}}
+@keyframes selected-icon{0%{transform:scale(.85) rotate(-8deg)}60%{transform:scale(1.13) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+.option.selected:after{animation:check-pop .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes check-pop{from{opacity:0;transform:scale(.35)}75%{transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+
+.progress{animation:progress-enter .45s ease both}
+@keyframes progress-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+.fill{position:relative;overflow:hidden;background-size:180% 100%;animation:progress-color 5s ease-in-out infinite}
+.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.52),transparent);transform:translateX(-100%);animation:progress-sheen 2.8s ease-in-out infinite}
+@keyframes progress-color{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes progress-sheen{65%,100%{transform:translateX(120%)}}
+
+.playful-reaction{animation:reaction-in .32s cubic-bezier(.2,.8,.2,1) both}
+.no-escape:not([hidden]){animation:escape-reveal .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes escape-reveal{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.is-dodging{animation:dodge-jiggle .28s ease both}
+@keyframes dodge-jiggle{25%{filter:brightness(1.08)}60%{filter:brightness(.98)}100%{filter:none}}
+
+.result-icon{animation:result-float 4s ease-in-out infinite,result-icon-in .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes result-float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(2deg) translateY(-8px)}}
+@keyframes result-icon-in{from{opacity:0;scale:.65}to{opacity:1;scale:1}}
+.summary .row{animation:row-arrive .38s ease both}
+.summary .row:nth-child(2){animation-delay:.09s}.summary .row:nth-child(3){animation-delay:.18s}
+@keyframes row-arrive{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.message{position:relative;overflow:hidden;animation:message-arrive .55s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes message-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+footer .footer-heart{display:inline-block;animation:footer-heartbeat 2.4s ease-in-out infinite}
+@keyframes footer-heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.28)}24%{transform:scale(1)}36%{transform:scale(1.16)}48%{transform:scale(1)}}
+.toast.show{animation:toast-pop .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes toast-pop{0%{opacity:0;transform:translate(-50%,18px) scale(.94)}75%{transform:translate(-50%,-2px) scale(1.01)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+
+@media(max-width:700px){
+  body:before,body:after{filter:blur(1px);opacity:.72}
+  .card{animation-duration:12s}
+  .orbit{animation-duration:32s}
+  .spark{animation-duration:5.5s,3.8s}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,body:after,.card,.card:before,.mark,.top-note,.orbit,.orbit:before,.orbit:after,
+  .heart,.spark,.eyebrow:before,h1 em:after,.tags span,.primary:before,.arrow,.option,
+  .option:hover .ico,.option.selected,.option.selected .ico,.option.selected:after,
+  .progress,.fill,.fill:after,.playful-reaction,.no-escape:not([hidden]),.is-dodging,
+  .result-icon,.summary .row,.message,footer .footer-heart,.toast.show{
+    animation:none!important;transition:none!important;transform:none!important;filter:none!important
+  }
+  .card{box-shadow:var(--shadow),inset 0 1px #fff}
+}
+
