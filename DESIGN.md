@@ -52,14 +52,15 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 - Spacing uses a 4px base; controls target 44px where practical.
 - Radius tiers remain restrained and component-specific.
 
-### Telegram invitation dialog
-- Remove the eyebrow label entirely; the headline is the entry point and the copy should not repeat a secondary tagline.
-- Light and Paper CTA: cobalt `#2937D6` with white text, hover `#1F2AA8`. Never use a pale/periwinkle fill with white text.
-- Dark CTA: signal lime `#D8F36A` with deep-ink text `#151725`; hover `#E8FA91`.
-- Close control: coral fill with a theme-appropriate dark/light glyph; hover deepens or brightens coral without losing contrast. Keep the keyboard focus ring circular and clearly visible.
-- Keep the dialog expressive through restrained overlapping color fields, a fine orbital outline and a strong headline accent. Decorative layers stay behind content and never interfere with reading or focus.
-- Maintain reduced-motion behavior, 44px touch targets, and WCAG AA text contrast for all button states.
+## Telegram invitation dialog
 
+- Treat this as a small editorial interruption, not an advertising banner. The dialog uses the site's existing Signal / Ink palette, Estedad typography, restrained border, and established spacing rhythm.
+- Keep one focal point: headline, concise description, one primary action. No eyebrow, ornamental color bars, stacked gradients, orbital rings, decorative dots, or unnecessary secondary copy.
+- The dialog surface follows the active theme token. Light and Paper primary action use the cobalt action/link pairing with its matching on-color; Dark uses the lime action pairing with deep-ink text. Never pair a pale action fill with white text.
+- The close control is a real native `method="dialog"` form action, circular, coral, keyboard accessible, and has explicit hover, active and focus-visible states.
+- The dialog must fit its content without an internal scrollbar. Keep the responsive layout compact; do not clip content or introduce horizontal overflow.
+- Preserve the five-second delay, blog-index/article route targeting, Escape and backdrop dismissal, Telegram destination, and reduced-motion behavior.
+- Validate the close action in the static export (where React hydration is absent), all three theme pairings, keyboard focus, narrow viewports, and contrast.
 ## Deliberate exceptions
 - Three.js orbit animation remains the site's visual signature, with a reduced-motion fallback.
 - Blog reading tools retain Light, Paper and Dark choices; article-specific reading settings do not alter the book microsite.
