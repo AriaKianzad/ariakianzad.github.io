@@ -24,15 +24,13 @@
     }
   };
 
-  const closeButton = dialog.querySelector(".telegram-subscribe-dialog__close");
-  closeButton?.addEventListener("click", closeDialog);
-
+  // The close control uses a native method="dialog" form, so it remains
+  // functional in the static export even when React hydration is unavailable.
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog();
   });
 
-  // showModal() provides native focus containment, Escape handling and a top-layer backdrop.
-  // Keep a non-modal fallback for older or restricted browser implementations.
+  // showModal() provides native focus containment and Escape handling.
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dialog.open) closeDialog();
   });
