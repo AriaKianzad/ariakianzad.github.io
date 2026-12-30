@@ -16,16 +16,11 @@ export function TelegramSubscribeDialog() {
         aria-label="بستن پنجره"
       >
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       </button>
 
       <div className="telegram-subscribe-dialog__body">
-        <p className="telegram-subscribe-dialog__eyebrow">
-          <span aria-hidden="true" />
-          یادداشت‌هایی کوتاه، بیرون از وب‌سایت
-        </p>
-
         <h2 id="telegram-subscribe-title">دنیای برند، فراتر از تیترها.</h2>
 
         <p id="telegram-subscribe-description" className="telegram-subscribe-dialog__description">
@@ -41,7 +36,7 @@ export function TelegramSubscribeDialog() {
           >
             <span>مشاهدۀ کانال در تلگرام</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4.2 10h11.3m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4.2 10h11.3m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
           <span className="telegram-subscribe-dialog__handle" dir="ltr">@KianzadAria</span>
