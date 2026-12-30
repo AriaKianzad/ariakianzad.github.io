@@ -146,6 +146,9 @@ jobs:
           test -s out/blog/index.html
           test -s out/blog-listing.js
           grep -Fq '/blog-listing.js' out/blog/index.html
+          test -s out/blog-telegram-popup.js
+          grep -Fq '/blog-telegram-popup.js' out/blog/index.html
+          grep -Fq '/blog-telegram-popup.js' out/blog/marketing-strategy-2027/index.html
           grep -Fq 'data-blog-search' out/blog/index.html
           grep -Fq 'data-blog-post-card' out/blog/index.html
           test -s out/blog/feed.xml
