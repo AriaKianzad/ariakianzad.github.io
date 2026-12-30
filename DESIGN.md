@@ -56,3 +56,9 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 - Three.js orbit animation remains the site's visual signature, with a reduced-motion fallback.
 - Blog reading tools retain Light, Paper and Dark choices; article-specific reading settings do not alter the book microsite.
 - Portfolio and blog keep distinct headers and footers because their information architectures differ.
+
+## Telegram invitation dialog
+- The invitation is a compact editorial surface, not a separate brand panel.
+- Its accent mix uses the site's cobalt/periwinkle link, restrained coral signal and lime signal; gradients remain low-opacity and decorative only.
+- The CTA is cobalt in Light and Paper, periwinkle in Dark, with an explicit high-contrast ink pairing. Avoid the default dark-mode lime action for this one component so the invitation doesn't read as a generic utility button.
+- Theme-specific foreground, muted text, border, hover and focus states continue to use semantic mode tokens.
