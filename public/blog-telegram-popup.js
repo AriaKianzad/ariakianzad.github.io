@@ -57,7 +57,6 @@
     if (typeof dialog.showModal === "function") {
       try {
         dialog.showModal();
-        dialog.focus({ preventScroll: true });
         return;
       } catch {
         // Fall through to the accessible open-attribute fallback.
@@ -66,6 +65,5 @@
 
     dialog.setAttribute("open", "");
     dialog.setAttribute("aria-modal", "true");
-    dialog.focus({ preventScroll: true });
   }, 5000);
 })();
