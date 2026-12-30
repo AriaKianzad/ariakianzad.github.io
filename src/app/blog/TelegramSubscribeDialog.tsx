@@ -25,7 +25,7 @@ export function TelegramSubscribeDialog() {
         <h2 id="telegram-subscribe-title">دنیای برند، فراتر از تیترها.</h2>
 
         <p id="telegram-subscribe-description" className="telegram-subscribe-dialog__description">
-          گزیده‌ای از دنیای برند، تبلیغات، طراحی و هوش مصنوعی؛ همراه با تحلیل‌های کوتاه و نکته‌هایی برای دقیق‌تر دیدن.
+          از برند و تبلیغات تا طراحی و هوش مصنوعی؛ با تحلیل‌های کوتاه و نگاه دقیق‌تر.
         </p>
 
         <div className="telegram-subscribe-dialog__actions">
