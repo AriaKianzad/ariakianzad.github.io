@@ -1,0 +1,76 @@
+/* Telegram invitation — higher-energy Signal / Ink treatment.
+   Loaded after the shared blog and color-system styles so component focus
+   states remain circular instead of inheriting the generic button outline. */
+.telegram-subscribe-dialog {
+  --telegram-signal: #D8F36A;
+  --telegram-coral: #F06445;
+  border-color: color-mix(in srgb, var(--telegram-accent) 42%, var(--telegram-line));
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--telegram-coral) 20%, transparent), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--telegram-accent) 17%, transparent), transparent 54%),
+    radial-gradient(ellipse at 54% 112%, color-mix(in srgb, var(--telegram-signal) 10%, transparent), transparent 48%),
+    var(--telegram-bg);
+  box-shadow: 0 28px 90px rgba(8, 10, 24, .38);
+}
+.telegram-subscribe-dialog::before {
+  height: 4px;
+  background: linear-gradient(90deg, var(--telegram-coral) 0%, var(--telegram-accent) 48%, var(--telegram-signal) 100%);
+}
+.telegram-subscribe-dialog[data-theme="dark"] {
+  --telegram-signal: #D8F36A;
+  --telegram-coral: #F06445;
+  --telegram-cta-bg: var(--dark-signal);
+  --telegram-cta-ink: #171A2B;
+  --telegram-cta-hover: #E8FA91;
+}
+.telegram-subscribe-dialog[data-theme="paper"] {
+  --telegram-signal: #718F00;
+  --telegram-coral: #C94F35;
+}
+.telegram-subscribe-dialog__body::before {
+  width: 4px;
+  background: linear-gradient(180deg, var(--telegram-coral), var(--telegram-accent) 52%, var(--telegram-signal));
+}
+.telegram-subscribe-dialog__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border-color: color-mix(in srgb, var(--telegram-line) 72%, transparent);
+  background: color-mix(in srgb, var(--telegram-bg) 76%, transparent);
+}
+.telegram-subscribe-dialog__close:hover {
+  border-color: var(--telegram-accent);
+  background: color-mix(in srgb, var(--telegram-accent) 14%, var(--telegram-bg));
+}
+.blog-theme .telegram-subscribe-dialog .telegram-subscribe-dialog__close:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--telegram-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--telegram-accent) 18%, transparent);
+}
+.telegram-subscribe-dialog__eyebrow span {
+  width: 8px;
+  height: 8px;
+  background: var(--telegram-coral);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--telegram-coral) 19%, transparent);
+}
+.telegram-subscribe-dialog__cta {
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 5px;
+  font-size: 13px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--telegram-cta-bg) 24%, transparent);
+}
+.telegram-subscribe-dialog__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--telegram-cta-bg) 32%, transparent);
+}
+@media (max-width: 600px) {
+  .telegram-subscribe-dialog__close {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .telegram-subscribe-dialog__cta:hover { transform: none; }
+}
