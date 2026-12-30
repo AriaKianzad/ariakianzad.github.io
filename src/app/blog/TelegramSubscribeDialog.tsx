@@ -8,6 +8,7 @@ export function TelegramSubscribeDialog() {
       aria-describedby="telegram-subscribe-description"
       dir="rtl"
       tabIndex={-1}
+      autoFocus
     >
       <button
         className="telegram-subscribe-dialog__close"
