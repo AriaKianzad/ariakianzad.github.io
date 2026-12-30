@@ -1470,3 +1470,78 @@ assert.ok(adClickEdge.includes("error instanceof PayloadTooLargeError") && adCli
 assert.ok(articlePage.includes("function toIsoDateTime") && articlePage.includes("modifiedTime: toIsoDateTime(post.updated_at || post.published_at)") && articlePage.includes("dateModified: toIsoDateTime(post.updated_at || post.published_at)"), "Open Graph and Article JSON-LD modification dates must be normalized to ISO 8601");
 
 assert.ok(dataSource.includes('background_theme:"paper"|"white"|"warm"') && dataSource.includes('const backgroundTheme = ["paper", "white", "warm"].includes(storedTheme) ? storedTheme : defaults.background_theme;'), "unsupported legacy CMS shell themes must fall back to a supported theme; article reader modes remain separate");
+
+
+// Telegram invitation must use a static controller: postbuild intentionally removes React hydration.
+const telegramPopupScript = await read("public/blog-telegram-popup.js");
+new Script(telegramPopupScript, { filename: "public/blog-telegram-popup.js" });
+assert.ok(blogLayout.includes('<script src="/blog-telegram-popup.js" defer />') &&
+  !blogLayout.includes("TelegramSubscribePopup") &&
+  !blogLayout.includes('import { TelegramSubscribePopup }'),
+  "the Telegram invitation must load through a same-origin deferred script, not a React client component");
+
+function runTelegramPopup(pathname, { readerTheme = "", siteTheme = "light", nativeDialog = true } = {}) {
+  const timers = [];
+  const handlers = {};
+  const closeHandlers = {};
+  const closeButton = {
+    addEventListener(type, handler) { closeHandlers[type] = handler; },
+  };
+  const dialog = {
+    dataset: {},
+    open: false,
+    attributes: {},
+    addEventListener(type, handler) { handlers[type] = handler; },
+    querySelector(selector) {
+      return selector === ".telegram-subscribe-dialog__close" ? closeButton : null;
+    },
+    showModal: nativeDialog ? function () { this.open = true; } : undefined,
+    close() { this.open = false; },
+    setAttribute(name, value) { this.attributes[name] = value; if (name === "open") this.open = true; },
+    removeAttribute(name) { delete this.attributes[name]; if (name === "open") this.open = false; },
+  };
+  const article = readerTheme ? { dataset: { readerTheme } } : null;
+  const documentHandlers = {};
+  const document = {
+    documentElement: { dataset: { siteTheme } },
+    addEventListener(type, handler) { documentHandlers[type] = handler; },
+    querySelector(selector) {
+      if (selector === ".telegram-subscribe-dialog") return dialog;
+      if (selector === ".blog-article-main") return article;
+      return null;
+    },
+  };
+  const window = {
+    location: { pathname },
+    setTimeout(callback, delay) { timers.push({ callback, delay }); return timers.length; },
+  };
+  runInNewContext(telegramPopupScript, { document, window, Set });
+  return { dialog, timers, handlers, closeHandlers, documentHandlers };
+}
+
+const archivePopup = runTelegramPopup("/blog/");
+assert.equal(archivePopup.timers.length, 1, "the blog archive must schedule the invitation");
+assert.equal(archivePopup.timers[0].delay, 5000, "the invitation must wait five seconds");
+archivePopup.timers[0].callback();
+assert.equal(archivePopup.dialog.open, true, "the archive invitation must open after its delay");
+assert.equal(archivePopup.dialog.dataset.theme, "light", "the archive invitation must inherit the light site theme");
+archivePopup.closeHandlers.click();
+assert.equal(archivePopup.dialog.open, false, "the close button must dismiss the invitation");
+
+const articlePopup = runTelegramPopup("/blog/example-article/", { readerTheme: "paper", siteTheme: "dark" });
+assert.equal(articlePopup.timers.length, 1, "article pages must schedule the invitation");
+articlePopup.timers[0].callback();
+assert.equal(articlePopup.dialog.dataset.theme, "paper", "the invitation must follow the article reader theme");
+
+const backdropPopup = runTelegramPopup("/blog/");
+backdropPopup.timers[0].callback();
+backdropPopup.handlers.click({ target: backdropPopup.dialog });
+assert.equal(backdropPopup.dialog.open, false, "clicking the dialog backdrop must dismiss the invitation");
+
+for (const path of ["/", "/blog/category/branding/", "/blog/contact/", "/blog/feed.xml"]) {
+  assert.equal(runTelegramPopup(path).timers.length, 0, path + " must not schedule the Telegram invitation");
+}
+assert.ok(!telegramPopupScript.includes("localStorage") &&
+  !telegramPopupScript.includes("sessionStorage") &&
+  !telegramPopupScript.includes("document.cookie"),
+  "the invitation must remain eligible on every new page visit without a frequency cap");
