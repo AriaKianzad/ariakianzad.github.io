@@ -5,6 +5,7 @@ import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
 import { TelegramSubscribeDialog } from "./TelegramSubscribeDialog";
 import "../color-system.css";
+import "./telegram-popup-refinements.css";
 
 export const metadata: Metadata = {
   icons: {
