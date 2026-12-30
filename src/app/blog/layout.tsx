@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { getBlogSettings } from "@/lib/blog-data";
 import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
-import { TelegramSubscribePopup } from "./TelegramSubscribePopup";
 import "../color-system.css";
 
 export const metadata: Metadata = {
@@ -36,8 +35,8 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       <script src="/admin/config.js" />
       <script src="/blog-ad-click.js" />
       <script src="/blog-listing.js" defer />
+      <script src="/blog-telegram-popup.js" defer />
       {children}
-      <TelegramSubscribePopup />
     </div>
   );
 }
