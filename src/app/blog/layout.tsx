@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { getBlogSettings } from "@/lib/blog-data";
 import { getBlogThemeStyles } from "@/lib/blog-style-variables";
 import "./blog.css";
+import { TelegramSubscribeDialog } from "./TelegramSubscribeDialog";
 import "../color-system.css";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       <script src="/blog-listing.js" defer />
       <script src="/blog-telegram-popup.js" defer />
       {children}
+      <TelegramSubscribeDialog />
     </div>
   );
 }
