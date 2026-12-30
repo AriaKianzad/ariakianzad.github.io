@@ -1475,10 +1475,14 @@ assert.ok(dataSource.includes('background_theme:"paper"|"white"|"warm"') && data
 // Telegram invitation must use a static controller: postbuild intentionally removes React hydration.
 const telegramPopupScript = await read("public/blog-telegram-popup.js");
 new Script(telegramPopupScript, { filename: "public/blog-telegram-popup.js" });
+const telegramDialogComponent = await read("src/app/blog/TelegramSubscribeDialog.tsx");
 assert.ok(blogLayout.includes('<script src="/blog-telegram-popup.js" defer />') &&
-  !blogLayout.includes("TelegramSubscribePopup") &&
-  !blogLayout.includes('import { TelegramSubscribePopup }'),
-  "the Telegram invitation must load through a same-origin deferred script, not a React client component");
+  blogLayout.includes('import { TelegramSubscribeDialog } from "./TelegramSubscribeDialog";') &&
+  blogLayout.includes("<TelegramSubscribeDialog />") &&
+  !telegramDialogComponent.includes('"use client"') &&
+  telegramDialogComponent.includes('<dialog') &&
+  telegramDialogComponent.includes('href={TELEGRAM_URL}'),
+  "the Telegram invitation must keep its dialog markup server-rendered and its behavior in a same-origin deferred script");
 
 function runTelegramPopup(pathname, { readerTheme = "", siteTheme = "light", nativeDialog = true } = {}) {
   const timers = [];
