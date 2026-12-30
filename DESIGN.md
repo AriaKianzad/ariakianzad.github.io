@@ -58,7 +58,8 @@ Reference palette → mode-specific ramps → semantic tokens → component stat
 - Portfolio and blog keep distinct headers and footers because their information architectures differ.
 
 ## Telegram invitation dialog
-- The invitation is a compact editorial surface, not a separate brand panel.
-- Its accent mix uses the site's cobalt/periwinkle link, restrained coral signal and lime signal; gradients remain low-opacity and decorative only.
-- The CTA is cobalt in Light and Paper, periwinkle in Dark, with an explicit high-contrast ink pairing. Avoid the default dark-mode lime action for this one component so the invitation doesn't read as a generic utility button.
-- Theme-specific foreground, muted text, border, hover and focus states continue to use semantic mode tokens.
+- Keep the invitation compact and editorial, but give its visual accents enough saturation to read clearly against the neutral surface.
+- Use the established cobalt/periwinkle, coral and lime signals with a more decisive three-stop rule, a stronger vertical accent and controlled color fields. Decorative color must not reduce text contrast.
+- In Dark mode, use the semantic lime primary-action pairing (`#D8F36A` on deep ink); Light and Paper retain their cobalt action pairing.
+- The close control keeps a circular keyboard-focus indicator. Component focus styles must override the generic blog button radius without removing visible focus.
+- Preserve theme-specific foreground, muted text, border, hover, pressed and reduced-motion behavior.
