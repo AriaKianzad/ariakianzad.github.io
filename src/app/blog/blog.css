@@ -4755,13 +4755,15 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
 }
 
 
-/* Telegram channel invitation — compact editorial composition */
+/* Telegram channel invitation — vivid Signal / Ink editorial accent */
 .telegram-subscribe-dialog {
   --telegram-bg: var(--light-surface);
   --telegram-text: var(--light-text);
   --telegram-muted: var(--light-text-2);
   --telegram-line: var(--light-line);
   --telegram-accent: var(--light-link);
+  --telegram-signal: #718F00;
+  --telegram-coral: #C94F35;
   --telegram-cta-bg: var(--light-action);
   --telegram-cta-ink: var(--light-on-action);
   --telegram-cta-hover: var(--light-action-hover);
@@ -4773,10 +4775,20 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
   overflow: auto;
   border: 1px solid var(--telegram-line);
   border-radius: 10px;
-  background: var(--telegram-bg);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--telegram-coral) 10%, transparent), transparent 46%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--telegram-accent) 9%, transparent), transparent 52%),
+    var(--telegram-bg);
   color: var(--telegram-text);
-  box-shadow: 0 24px 80px rgba(8, 10, 24, .26);
+  box-shadow: 0 24px 80px rgba(8, 10, 24, .3);
   font-family: var(--font-estedad), Estedad, Tahoma, sans-serif;
+}
+.telegram-subscribe-dialog::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--telegram-coral), var(--telegram-accent) 56%, var(--telegram-signal));
+  content: "";
 }
 .telegram-subscribe-dialog[data-theme="dark"] {
   --telegram-bg: var(--dark-surface);
@@ -4784,6 +4796,8 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
   --telegram-muted: var(--dark-text-2);
   --telegram-line: var(--dark-line);
   --telegram-accent: var(--dark-link);
+  --telegram-signal: var(--dark-signal);
+  --telegram-coral: var(--dark-pop);
   --telegram-cta-bg: var(--dark-link);
   --telegram-cta-ink: var(--dark-page);
   --telegram-cta-hover: var(--dark-link-hover);
@@ -4794,20 +4808,22 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
   --telegram-muted: var(--paper-text-2);
   --telegram-line: var(--paper-line);
   --telegram-accent: var(--paper-link);
+  --telegram-signal: #718F00;
+  --telegram-coral: #C94F35;
   --telegram-cta-bg: var(--paper-link);
   --telegram-cta-ink: #fff;
   --telegram-cta-hover: var(--paper-link-hover);
 }
 .telegram-subscribe-dialog::backdrop {
-  background: rgba(8, 10, 20, .58);
-  backdrop-filter: blur(3px);
+  background: rgba(8, 10, 20, .62);
+  backdrop-filter: blur(4px);
 }
 .telegram-subscribe-dialog[open] {
   animation: telegram-dialog-enter 220ms cubic-bezier(.23, 1, .32, 1) both;
 }
 .blog-theme .telegram-subscribe-dialog:focus-visible {
   outline: none;
-  box-shadow: 0 24px 80px rgba(8, 10, 24, .26);
+  box-shadow: 0 24px 80px rgba(8, 10, 24, .3);
 }
 .telegram-subscribe-dialog__body {
   position: relative;
@@ -4819,7 +4835,7 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
   inset-block: 34px;
   inset-inline-end: 0;
   width: 3px;
-  background: var(--telegram-accent);
+  background: linear-gradient(180deg, var(--telegram-coral), var(--telegram-accent) 58%, var(--telegram-signal));
   content: "";
 }
 .telegram-subscribe-dialog__close {
@@ -4842,7 +4858,7 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
 .telegram-subscribe-dialog__close svg { width: 16px; height: 16px; }
 .telegram-subscribe-dialog__close:hover {
   border-color: var(--telegram-line);
-  background: color-mix(in srgb, var(--telegram-text) 5%, transparent);
+  background: color-mix(in srgb, var(--telegram-text) 7%, transparent);
   color: var(--telegram-text);
 }
 .telegram-subscribe-dialog__close:focus-visible,
@@ -4866,7 +4882,8 @@ html[data-site-theme="dark"] .blog-theme .blog-theme-toggle { color: var(--blog-
   height: 6px;
   flex: 0 0 auto;
   border-radius: 1px;
-  background: currentColor;
+  background: var(--telegram-coral);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--telegram-coral) 15%, transparent);
   transform: rotate(45deg);
 }
 .telegram-subscribe-dialog__body h2 {
