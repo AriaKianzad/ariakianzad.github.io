@@ -24,8 +24,13 @@
     }
   };
 
-  // The close control uses a native method="dialog" form, so it remains
-  // functional in the static export even when React hydration is unavailable.
+  // Keep a JS fallback as well as the native method="dialog" form. This
+  // preserves dismissal in static exports and older dialog implementations.
+  const closeButton = dialog.querySelector(".telegram-subscribe-dialog__close");
+  closeButton?.addEventListener("click", () => {
+    if (dialog.open) closeDialog();
+  });
+
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog();
   });
