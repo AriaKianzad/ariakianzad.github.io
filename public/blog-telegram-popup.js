@@ -24,15 +24,18 @@
     }
   };
 
+  // Keep a JS fallback as well as the native method="dialog" form. This
+  // preserves dismissal in static exports and older dialog implementations.
   const closeButton = dialog.querySelector(".telegram-subscribe-dialog__close");
-  closeButton?.addEventListener("click", closeDialog);
+  closeButton?.addEventListener("click", () => {
+    if (dialog.open) closeDialog();
+  });
 
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog();
   });
 
-  // showModal() provides native focus containment, Escape handling and a top-layer backdrop.
-  // Keep a non-modal fallback for older or restricted browser implementations.
+  // showModal() provides native focus containment and Escape handling.
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dialog.open) closeDialog();
   });
