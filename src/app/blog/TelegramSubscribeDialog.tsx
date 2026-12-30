@@ -8,17 +8,18 @@ export function TelegramSubscribeDialog() {
       aria-describedby="telegram-subscribe-description"
       dir="rtl"
       tabIndex={-1}
-      autoFocus
     >
-      <button
-        className="telegram-subscribe-dialog__close"
-        type="button"
-        aria-label="بستن پنجره"
-      >
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      </button>
+      <form method="dialog" className="telegram-subscribe-dialog__close-form">
+        <button
+          className="telegram-subscribe-dialog__close"
+          type="submit"
+          aria-label="بستن پنجره"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          </svg>
+        </button>
+      </form>
 
       <div className="telegram-subscribe-dialog__body">
         <h2 id="telegram-subscribe-title">دنیای برند، فراتر از تیترها.</h2>
@@ -36,7 +37,7 @@ export function TelegramSubscribeDialog() {
           >
             <span>مشاهدۀ کانال در تلگرام</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4.2 10h11.3m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4.2 10h11.3m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
           <span className="telegram-subscribe-dialog__handle" dir="ltr">@KianzadAria</span>
